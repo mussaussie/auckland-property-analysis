@@ -996,6 +996,9 @@ def view_explore():
         ])
 
     with t3:
+        if on(r, "has_hotspot_sa2"):
+            caveat("Total, property and person crimes and the rate leave out this suburb's hotspot areas; "
+                   "'Understand the local crime figures' below counts every area.")
         kpis([
             ("Total crimes", num(r["crime_total"], "{:,.0f}"), "Recorded victimisations, latest 12 months", RED),
             ("Property crimes", num(r["crime_property"], "{:,.0f}"), "Burglary and theft", RED),
@@ -1007,8 +1010,9 @@ def view_explore():
         cats = {"Theft": "crime_theft", "Burglary": "crime_burglary", "Assault": "crime_assault", "Harm or endanger": "crime_harm_or_endanger_persons",
                 "Robbery": "crime_robbery", "Sexual offences": "crime_sexual_offences"}
         vals = pd.Series({k: r[c] for k, c in cats.items()}).sort_values()
-        fig = go.Figure(go.Bar(x=vals.values, y=vals.index, orientation="h", marker_color=SERIES[7], hovertemplate="%{y}: %{x:,.0f}<extra></extra>"))
-        st.plotly_chart(style(fig, 300, "Recorded victimisations by type, latest 12 months"), use_container_width=True)
+        if vals.notna().any():  # blank when every SA2 is a hotspot; the full breakdown is below
+            fig = go.Figure(go.Bar(x=vals.values, y=vals.index, orientation="h", marker_color=SERIES[7], hovertemplate="%{y}: %{x:,.0f}<extra></extra>"))
+            st.plotly_chart(style(fig, 300, "Recorded victimisations by type, latest 12 months"), use_container_width=True)
         caveat("NZ Police victimisations (Oct 2025 – Sep 2026), counted where the crime happened and divided by the people who live there, so "
                "busy centres look worse. Police data leaves out crimes inside homes other than burglary. Ratings are thirds of analysis-ready, "
                "non-hotspot areas; hotspots (over 300 per 1,000) are not rated.")

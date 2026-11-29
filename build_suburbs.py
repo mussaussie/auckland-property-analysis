@@ -196,7 +196,7 @@ def core_figures(mem):
     # crime: exclude SA2-level hotspots so a mall/town-centre SA2 can't inflate the suburb's residential rate
     crime = [c for c in master.columns if c.startswith("crime_") and c != "crime_per_1000_residents"]
     resi = sa[~sa.flag_crime_hotspot].groupby("suburb_id")
-    out[crime] = resi[crime].sum(min_count=0).reindex(out.index).fillna(0)
+    out[crime] = resi[crime].sum(min_count=0).reindex(out.index)  # blank, not 0, when every SA2 is a hotspot
     out["has_hotspot_sa2"] = g["flag_crime_hotspot"].any()
     resi_pop = resi["population_2023"].sum().reindex(out.index).fillna(0)
     out["crime_per_1000_residents"] = 1000 * out.crime_total / resi_pop.where(resi_pop >= 100)
