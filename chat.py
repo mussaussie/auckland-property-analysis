@@ -105,6 +105,8 @@ Rent, crime, schools, GPs and shopping centres are always shown. show: extra fac
 Muslim %", "how many parks?", "how deprived is it?"): muslim, mosque, halal, park, playground, supermarket, deprivation
 (NZDep index, living conditions, poverty). A requirement ("more than 5% Muslim",
 "near a mosque") sets the filter field instead.
+Set a filter only for a wish the user states. Vague words are not filters: "good", "nice", "best", "family" or "cheap" (with no
+amount) do not set low_crime, school, park or max_rent, and "Muslim family" alone does not set near_mosque, min_muslim_pct or near_halal.
 
 Follow-ups: the user's current preferences and the recent conversation are given. Set a filter only if this message states or
 changes it; leave it null otherwise, so earlier preferences carry over. A short follow-up ("what about 2 bedrooms?", "and $700?")
@@ -333,7 +335,7 @@ def answer(data, ask, prefs):
         fails = (res["under"]["check"] == "verify").sum()
         apt_in = p.get("include_apt", dwelling == "Apartment")  # rental_search's own default
         excluded = ("Crime hotspots are left out" + ("" if apt_in else ", and so are apartment and inner-city areas (ask to include them)")
-                    + ". " + (f"{n_none} areas have no published rent for a {home}, so they are not shown." if (n_none := (res["areas"]["check"] == "no estimate").sum()) else ""))
+                    + ". " + (f"{n_none} area{'s' if n_none > 1 else ''} {'have' if n_none > 1 else 'has'} no published rent for a {home}, so they are not shown." if (n_none := (res["areas"]["check"] == "no estimate").sum()) else ""))
         tables = []
         cap = f" of ${budget:,} a week or less" if budget else ""
         if len(m):
@@ -348,11 +350,11 @@ def answer(data, ask, prefs):
                     + (f" The cheapest figure that passes them is ${cheapest:,.0f} a week; try a higher budget or fewer bedrooms."
                        if pd.notna(cheapest) else " Try fewer conditions, another home type or fewer bedrooms."))
         if fails:
-            text += (f" {fails} more areas have a figure{' under budget' if budget else ''} that fails the sample checks, "
+            text += (f" {fails} more area{'s' if fails > 1 else ''} {'have' if fails > 1 else 'has'} a figure{' under budget' if budget else ''} that fails the sample checks, "
                      "so they are not listed as matches.")
         if len(fb):
             tables.append((f"Areas to investigate ({len(fb)}): not matches, broader rent data", area_table(fb, home, extras, unit(data))))
-            text += (f" {len(fb)} areas have a broader steady rent{' under budget' if budget else ''}, listed separately: a rent across "
+            text += (f" {len(fb)} area{'s' * (len(fb) > 1)} {'have' if len(fb) > 1 else 'has'} a broader steady rent{' under budget' if budget else ''}, listed separately: a rent across "
                      f"all sizes cannot show what a {home} costs, so check live listings.")
         sh = res["shared"]
         if len(sh):
