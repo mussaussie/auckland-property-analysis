@@ -197,7 +197,7 @@ ALL_RENT = _all.set_index("sa2_code").rename(columns={"lodged_bonds_4q_in_suburb
 DIST_FROM = ("a point inside the suburb's LINZ boundary (its representative point, not the centre)" if SUB
              else "the SA2's representative point (a point inside it, not the centre)")
 RENT_PERIOD = rent_period(D)
-DATA_REFRESHED = "29 November 2026"  # last rebuild of data/clean (git log -1 -- data/clean); release_checks.py compares
+DATA_REFRESHED = "30 November 2026"  # last rebuild of data/clean (git log -1 -- data/clean); release_checks.py compares
 # File 8 backtest, shown beside every forecast: the selected model ("auckland") against the unchanged-rent benchmark ("naive")
 @st.cache_data
 def backtest():
