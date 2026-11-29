@@ -3,8 +3,10 @@
 Reads only data/clean/, the SA2 geojson (the Glossary is written for dashboard readers).
 Run: streamlit run app.py      Previous design: app_v1_2026-11-18.py
 """
+import glob
 import html
 import io
+import os
 import json
 import time
 import unicodedata
@@ -130,11 +132,18 @@ def style(fig, height=360, title=None):
 
 
 # ---------- data ----------
-load = st.cache_data(max_entries=2)(load_data)  # search.py: shared with the chat; 2 = suburb and SA2 level
+# st.cache_data hashes only the cached function's own code, so a deploy with new clean files (or a changed search.py) kept serving
+# the old frames (KeyError 'nzdep2023', 29 Nov 2026). The newest clean-file time is part of the key, so new data reloads.
+STAMP = max(os.path.getmtime(p) for p in glob.glob(f"{CLEAN}/*.csv"))
+
+
+@st.cache_data(max_entries=2)
+def load(level, stamp):  # search.py: shared with the chat; 2 = suburb and SA2 level
+    return load_data(level)
 
 
 @st.cache_data(max_entries=1)
-def sa2_figures():
+def sa2_figures(stamp):
     """SA2 rows only (no series), for the suburb drill-down, so it doesn't load the whole SA2 level."""
     return _sa2_rows()[["sa2_code", "sa2_name", "population_2023", "median_rent_weekly", "crime_per_1000_residents",
                         "analysis_ready"]].set_index("sa2_code")
@@ -165,7 +174,7 @@ with st.sidebar:
                      format_func={"suburb": "Suburbs", "sa2": "SA2 areas"}.get)
 SUB = LEVEL == "suburb"
 UNIT = "suburb" if SUB else "SA2"
-D = load(LEVEL)
+D = load(LEVEL, STAMP)
 S = D["sa2"]
 READY = S[S["analysis_ready"]]
 RANKED = S[S["ranked"] == True]  # noqa: E712 (object column after merge)
@@ -611,7 +620,7 @@ def report_docx(name, r):
 
 def sa2_parts(r):
     """Drill-down: the SA2 areas this suburb is built from, with their own figures."""
-    sa2 = sa2_figures()
+    sa2 = sa2_figures(STAMP)
     codes = [int(c) for c in str(r["sa2_codes"]).split(";")]
     lk = D["sa2_to_suburb"].set_index("sa2_code").reindex(codes)
     p = sa2.reindex(codes)
