@@ -387,7 +387,8 @@ SA2 view stays one click away ("Show figures for" in the sidebar) and each subur
    (land put Waiake in Torbay). 44 ambiguous SA2s were reviewed by hand; overrides need census residents and council address
    labels to agree. 6 water SA2s are excluded. Places with no SA2 of their own (70) reuse their parent SA2 and are flagged.
 2. **Combining, one rule per measure** (`build_suburbs.py`): counts summed; census shares from summed counts (never a mean of
-   percentages); medians as weighted means of SA2 medians (`*_approx`); crime summed and re-rated across suburbs; nearest =
+   percentages); medians as weighted means of SA2 medians (`*_approx`); crime summed over the non-hotspot SA2s only (`has_hotspot_sa2` marks the 23 suburbs with one left out; the 4 made only of
+   hotspot SA2s stay `flag_crime_hotspot` with no rate) and re-rated across suburbs; nearest =
    minimum over the parts; rent = rent-area medians weighted by new lodgements × the suburb's share of each rent area's renters;
    communities from summed counts over summed denominators (each SA2's denominator backed out of count / share).
 3. **Re-scored, not copied:** the File 4 screen is run again across suburbs (180 ranked); File 8's Auckland factors and bands are
@@ -427,7 +428,7 @@ benchmarks that borrowed rows could move. Fixes (SA2 source files and reviewed m
    requests a session and 400 a day (retries count; held in app memory, so they reset on restart: basic protection, not a
    persistent limit; Google's own quota still applies), numeric filters validated, and each answer tagged with its geography.
 9. **Distinct rent areas.** Counted as the MBIE source ids with a positive weight behind the rows (`search.rent_areas`), not as
-   unique combinations of ids: the default Opportunity result has 288 source areas (93 combinations).
+   unique combinations of ids: the default Opportunity result has 319 source areas (98 combinations).
 
 ## 12. Living standard: deprivation (29 Nov 2026)
 

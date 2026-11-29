@@ -23,6 +23,7 @@ from fpdf import FPDF, XPos, YPos
 from plotly.subplots import make_subplots
 
 import chat
+from crime_context import CRIME_NOTE, TYPES as CRIME_TYPES, crime_explanation, crime_parts
 from search import _sa2_rows, check_note, load_data, rent_areas, rent_period, rental_search
 
 CLEAN = "data/clean"
@@ -146,7 +147,7 @@ def load(level, stamp):  # search.py: shared with the chat; 2 = suburb and SA2 l
 def sa2_figures(stamp):
     """SA2 rows only (no series), for the suburb drill-down, so it doesn't load the whole SA2 level."""
     return _sa2_rows()[["sa2_code", "sa2_name", "population_2023", "median_rent_weekly", "crime_per_1000_residents",
-                        "analysis_ready"]].set_index("sa2_code")
+                        "analysis_ready", "crime_total", "flag_crime_hotspot", *CRIME_TYPES.values()]].set_index("sa2_code")
 
 
 @st.cache_data(max_entries=2)
@@ -268,6 +269,7 @@ def badges(r):
     if rating in ("Low", "Moderate", "High"):
         out.append((f"Crime: {rating}", {"Low": "ok", "Moderate": "warn", "High": "bad"}[rating]))
     if on(r, "flag_crime_hotspot"): out.append(("Crime hotspot: rate not comparable", "bad"))
+    if on(r, "has_hotspot_sa2") and not on(r, "flag_crime_hotspot"): out.append(("Contains a busy commercial area (excluded from crime rate)", "info"))
     if r.get("coverage") == "borrowed": out.append(("Wider-area estimate—covers neighbouring places", "warn"))
     if on(r, "flag_shared_rent_area" if SUB else "flag_borrowed_rent"): out.append(("Shares rent figures with a neighbour", "warn"))
     if rent_fails(r): out.append(("Rent fails sample checks", "warn"))
@@ -784,6 +786,13 @@ def report_sections(r):
                                ("Mosques (mapped)", "mosques_in_area", "nearest_mosque", "km_to_nearest_mosque")][:None if MOSQUES else -1]]),
         ("Largest communities (2023 Census)", [(g, f"{p:.1f}% of residents") for g, p in zip(c["group"], c["pct_2023"])]),
     ]
+    if SUB:
+        parts = crime_parts(r, sa2_figures(STAMP))
+        out.append(("Crime: understand the local areas", [
+            ("Context", note) for note in crime_explanation(r, parts)] + [
+            (str(p.sa2_name), f"{p.crime_total:,.0f} recorded victimisations; "
+             + (f"{p.crime_per_1000_residents:.1f} per 1,000 residents" if pd.notna(p.crime_per_1000_residents) else "rate unavailable"))
+            for _, p in parts.iterrows()] + [("Limits", CRIME_NOTE)]))
     if not y.empty:
         note = f" ({JUMPY_NOTE})" if r["sa2_code"] in JUMPY else ""
         out.insert(1, ("Year-to-year rent", [("Best year", f"{y['growth'].idxmax()}: {y['growth'].max():+.1f}%{note}"),
@@ -831,6 +840,47 @@ def report_docx(name, r):
     buf = io.BytesIO()
     doc.save(buf)
     return buf.getvalue()
+
+
+def open_crime_part(name):
+    st.session_state["level"] = "sa2"
+    st.session_state["suburb"] = name
+    st.session_state["view"] = "Explore suburb"
+
+
+def crime_local_context(r, key):
+    st.markdown("#### Understand the local crime figures")
+    if SUB:
+        parts = crime_parts(r, sa2_figures(STAMP))
+        for note in crime_explanation(r, parts):
+            st.write(note)
+    else:
+        caveat("This is one statistical area. The data cannot establish the risk at a particular street or address.")
+    caveat(CRIME_NOTE)
+    caveat("Low, Moderate and High are thirds of comparable Auckland areas in this app, not official Police safety ratings. "
+           "A high rate alone does not explain why incidents occurred. Use the sidebar's searchable suburb picker for any locality; "
+           "choose SA2 areas under 'Show figures for' to search smaller statistical areas across Auckland.")
+    if not SUB:
+        return
+    with st.expander("Search smaller areas and see the full breakdown"):
+        query = st.text_input("Filter smaller areas by name", key=f"crime_filter_{key}")
+        shown = parts[parts.sa2_name.str.contains(query.strip(), case=False, regex=False, na=False)]
+        total = parts.crime_total.sum(min_count=1)
+        table = shown[["sa2_name", "population_2023", "crime_total", "crime_per_1000_residents", *CRIME_TYPES.values()]].copy()
+        table["Share of all records (%)"] = (100 * shown.crime_total / total).round(1) if total > 0 else float("nan")
+        table["Hotspot source area"] = shown.flag_crime_hotspot.map({True: "Yes", False: "No"})
+        table = table.rename(columns={"sa2_name": "Statistical area", "population_2023": "Residents (2023)",
+                                     "crime_total": "Recorded victimisations", "crime_per_1000_residents": "Per 1,000 residents",
+                                     **{v: k for k, v in CRIME_TYPES.items()}})
+        st.dataframe(table, hide_index=True, use_container_width=True)
+        caveat("Counts include every assigned source area, including hotspots. Whole statistical areas are assigned to a suburb; "
+               "their boundaries can extend beyond it. A hotspot flag means over 300 recorded victimisations per 1,000 residents; "
+               "visitor activity can affect this measure, but the flag does not prove an area is a shopping centre.")
+        if shown.empty:
+            st.info("No smaller area matches this name. Try another name or clear the filter.")
+        else:
+            name = st.selectbox("Smaller area to explore", shown.sa2_name.tolist(), key=f"crime_part_{key}")
+            st.button("Explore this smaller area", key=f"crime_open_{key}", on_click=open_crime_part, args=(name,))
 
 
 def sa2_parts(r):
@@ -962,6 +1012,7 @@ def view_explore():
         caveat("NZ Police victimisations (Oct 2025 – Sep 2026), counted where the crime happened and divided by the people who live there, so "
                "busy centres look worse. Police data leaves out crimes inside homes other than burglary. Ratings are thirds of analysis-ready, "
                "non-hotspot areas; hotspots (over 300 per 1,000) are not rated.")
+        crime_local_context(r, "explore")
 
     with t4:
         kpis([
@@ -1488,6 +1539,8 @@ def view_simple():
         fact("red", "Crime: busy centre", "Many visitors come here, so crime per resident looks very high and can't be compared with other areas.")
     else:
         fact("grey", "Crime: no rating", "Too few residents to rate crime fairly.")
+
+    crime_local_context(r, "simple")
 
     light, title = count_fact(r, "Primary schools (Year 1)", "year1_schools_in_area", "nearest_year1_school", "km_to_nearest_year1_school")
     fact(light, title, "Being near a school does not mean you are in its zone; check the school's enrolment scheme.")

@@ -193,10 +193,13 @@ def core_figures(mem):
     out["cv_change_2021_2024_pct"] = 100 * (out.median_cv_2024 / out.median_cv_2021 - 1)
     out["land_share_of_cv_pct"] = 100 * out.median_land_value_2024 / out.median_cv_2024
 
-    # crime: summed counts over summed residents (same 100-resident and 300 hotspot rules as the SA2 file)
+    # crime: exclude SA2-level hotspots so a mall/town-centre SA2 can't inflate the suburb's residential rate
     crime = [c for c in master.columns if c.startswith("crime_") and c != "crime_per_1000_residents"]
-    out[crime] = g[crime].sum()
-    out["crime_per_1000_residents"] = 1000 * out.crime_total / out.population_2023.where(out.population_2023 >= 100)
+    resi = sa[~sa.flag_crime_hotspot].groupby("suburb_id")
+    out[crime] = resi[crime].sum(min_count=0).reindex(out.index).fillna(0)
+    out["has_hotspot_sa2"] = g["flag_crime_hotspot"].any()
+    resi_pop = resi["population_2023"].sum().reindex(out.index).fillna(0)
+    out["crime_per_1000_residents"] = 1000 * out.crime_total / resi_pop.where(resi_pop >= 100)
 
     # amenities: counts inside the area add up; "within x km" counts are measured from each SA2, so residents' average
     inside = ["schools", "pt_stops"] + [c for c in ap.columns if c.endswith("_in_area")]
@@ -219,7 +222,8 @@ def core_figures(mem):
     out["flag_low_population"] = out.population_2023.fillna(0) < 100
     out["flag_non_residential"] = (out.units_per_dwelling > 2) | (out.dwellings_2023.fillna(0) < 30)
     out["analysis_ready"] = ~out.flag_non_residential & ~out.flag_low_population
-    out["flag_crime_hotspot"] = out.crime_per_1000_residents > 300
+    # every SA2 a hotspot leaves no residential rate; keep the suburb flagged rather than "too few residents"
+    out["flag_crime_hotspot"] = (out.crime_per_1000_residents > 300) | g["flag_crime_hotspot"].all()
     return out
 
 
@@ -596,9 +600,11 @@ if __name__ == "__main__":
     kept = master[~master.sa2_code.isin(EXCLUDED)]
     own = prof[prof.suburb_source_sa2.isna()]
     kept = kept.merge(pd.read_csv(CLEAN / "area_profiles_by_sa2.csv")[["sa2_code", "mosques_in_area", "gp_clinics_in_area"]], on="sa2_code")
-    for c, k in [(c, c) for c in ["population_2023", "households_2023", "dwellings_2023", "crime_total", "rating_units", "schools"]] + [
+    kept_resi = kept[~kept.flag_crime_hotspot]  # crime_total now excludes hotspot SA2s
+    for c, k in [(c, c) for c in ["population_2023", "households_2023", "dwellings_2023", "rating_units", "schools"]] + [
             ("mosques_in_assigned_sa2s", "mosques_in_area"), ("gp_clinics_in_assigned_sa2s", "gp_clinics_in_area")]:
         assert abs(own[c].sum() - kept[k].sum()) < 1e-6, (c, own[c].sum(), kept[k].sum())
+    assert abs(own.crime_total.sum() - kept_resi.crime_total.sum()) < 1e-6, ("crime_total", own.crime_total.sum(), kept_resi.crime_total.sum())
     # bonds: each rent area's shares over the own-SA2 suburbs add to 1, so apportioned bonds sum back to MBIE totals
     tot = shares[shares.main].groupby("rent_source_sa2").share.sum()
     assert tot[tot > 0].sub(1).abs().max() < 1e-9, tot[(tot - 1).abs() > 1e-9]

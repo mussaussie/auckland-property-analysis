@@ -515,8 +515,8 @@ _p = pd.read_csv(f"{CLEAN}/suburb_profiles.csv").set_index("suburb_name")
 check("Huntington Park and Mangawhai caveat column leads with their warning",
       _p.loc["Huntington Park", "caveat"].startswith("Statistical coverage is tiny") and _p.loc["Mangawhai", "caveat"].startswith("Mostly outside Auckland"))
 at = run("Opportunity finder", level="suburb")
-check("Opportunity 'MBIE rent areas' counts the source ids behind the matches (288), not id combinations (93)",
-      not at.exception and kpi(at, "MBIE rent areas")[0] == "288", str(kpi(at, "MBIE rent areas")))
+check("Opportunity 'MBIE rent areas' counts the source ids behind the matches (319), not id combinations (98)",
+      not at.exception and kpi(at, "MBIE rent areas")[0] == "319", str(kpi(at, "MBIE rent areas")))
 at = run("Explore suburb", "Newmarket", level="suburb")
 check("Commercial / mixed units badge (rating units > 1.4 per dwelling) on Explore: Newmarket",
       not at.exception and "Commercial / mixed units" in "".join(m.value for m in at.markdown), f"{(_p.units_per_dwelling > 1.4).sum()} suburbs carry it")
@@ -578,6 +578,26 @@ _note = data["by_type"].query("beds == '1'")["data_note"].dropna().iloc[0]
 at = run("Find a rental under my budget", setup=lambda a: widget(a.selectbox, "Bedrooms").set_value("1"))
 check("Find a rental: 1-bedroom search shows the Tenancy Services bedroom note (as Family screen and chat do)",
       not at.exception and _note[:40] in text(at))
+
+# Crime reports retain full source counts, show concentration and let a visitor search and open a smaller area.
+from crime_context import crime_parts, crime_explanation  # noqa: E402
+_crime_subs = pd.read_csv(f"{CLEAN}/suburb_profiles.csv")
+_crime_sa2 = sa2.set_index("sa2_code")
+check("Crime context: all 295 suburbs have complete named source areas and an explanation",
+      len(_crime_subs) == 295 and all(
+          crime_parts(r, _crime_sa2).sa2_name.notna().all() and bool(crime_explanation(r, crime_parts(r, _crime_sa2)))
+          for _, r in _crime_subs.iterrows()))
+at = run("Explore suburb", "New Lynn", level="suburb")
+_frames = [d.value for d in at.dataframe if "Recorded victimisations" in d.value.columns]
+check("New Lynn crime context: includes all 8 areas, 2,791 records and central concentration",
+      not at.exception and len(_frames) == 1 and len(_frames[0]) == 8
+      and _frames[0]["Recorded victimisations"].sum() == 2791 and "1,882 of 2,791" in text(at))
+at.text_input(key="crime_filter_explore").set_value("South").run()
+_frames = [d.value for d in at.dataframe if "Recorded victimisations" in d.value.columns]
+check("Crime smaller-area search filters New Lynn to its three South areas", not at.exception and len(_frames[0]) == 3)
+at.button(key="crime_open_explore").click().run()
+check("Crime smaller-area button opens the chosen SA2 in Explore",
+      not at.exception and at.session_state["level"] == "sa2" and "South" in at.session_state["suburb"])
 
 # ---------- report ----------
 width = max(len(n) for n, _, _ in results)

@@ -117,6 +117,8 @@ through `search.load_data()` (`level="suburb"`, default; `"sa2"` for the SA2 are
 
 ### Risk
 
+Crime context (30 November 2026): Explore's Crime insights, Suburb in plain English and PDF/Word reports show the full assigned-SA2 counts, including hotspots, the largest contributing SA2 and the largest crime category. This supports all 295 suburbs/localities; single-SA2 and borrowed places explicitly state their limits. The smaller-area table can be searched by name and opened at SA2 level. If `has_hotspot_sa2` is present and true, the context explains that the current suburb headline excludes hotspot SA2s while the full breakdown includes them. Never infer a supermarket/shoplifting location from the theft category, call the residual area safe, or describe the app's thirds as an official Police safety rating. SA2 totals describe assigned statistical areas, not exact LINZ boundaries.
+
 | Metric | Column (file) | Definition | Sample / threshold | Caveat to state |
 |---|---|---|---|---|
 | Crime rate | `crime_per_1000_residents` (`master_flagged`) | Recorded victimisations, latest 12 months, ÷ residents × 1,000 | Blank where fewer than 100 residents | **"Recorded victimisations per 1,000 residents."** Counted where crime happens but divided by people who live there, so busy centres look worse. Police data leaves out crimes inside homes other than burglary. |
