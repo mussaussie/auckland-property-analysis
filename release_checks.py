@@ -544,6 +544,24 @@ c.session_state["level"] = "sa2"
 c.run()
 check("Chat history marks the geography and says when it switches", "Figures for LINZ suburbs" in text(c) and "Switched to Stats NZ SA2 areas" in text(c))
 
+# NZDep2023 (living.py -> living_by_sa2.csv; suburbs in build_suburbs.core_figures)
+_l = pd.read_csv(f"{CLEAN}/living_by_sa2.csv").merge(pd.read_csv(f"{CLEAN}/master_flagged.csv")[["sa2_code", "analysis_ready"]], on="sa2_code")
+check("NZDep: every analysis-ready SA2 has a decile 1-10",
+      _l.loc[_l.analysis_ready, "nzdep2023"].between(1, 10).all(), f"{_l.nzdep2023.notna().sum()} of {len(_l)} SA2s")
+_lk = pd.read_csv(f"{CLEAN}/sa2_to_suburb.csv").dropna(subset=["suburb_id"])
+_one = _lk.groupby("suburb_id").filter(lambda g: len(g) == 1).merge(_l, on="sa2_code").merge(
+    pd.read_csv(f"{CLEAN}/suburb_profiles.csv"), on="suburb_id").dropna(subset=["nzdep2023"])
+check("NZDep: single-SA2 suburbs reproduce the SA2 score and decile",
+      len(_one) > 50 and (_one.nzdep2023_score_approx.round(6) == _one.nzdep2023_score).all()
+      and (_one.nzdep2023_approx == _one.nzdep2023).all(),
+      f"{len(_one)} suburbs, decile match {(_one.nzdep2023_approx == _one.nzdep2023).mean():.1%}")
+at = run("Explore suburb", "Ōtara", level="suburb")
+check("Explore People tab shows the NZDep decile and its caveat (Ōtara)",
+      not at.exception and kpi(at, "Deprivation (NZDep2023)") and "NZDep2023 (University of Otago" in text(at), str(kpi(at, "Deprivation (NZDep2023)")))
+c = ask(A(intent="area_info", areas=["Ōtara"], show=["deprivation"]), level="suburb")
+check("Chat 'show deprivation' adds the NZDep column and note", any("Deprivation NZDep2023" in str(d.value.columns.tolist()) for d in c.dataframe)
+      and "NZDep2023 (University of Otago)" in text(c))
+
 # ---------- report ----------
 width = max(len(n) for n, _, _ in results)
 for name, ok, detail in results:

@@ -65,7 +65,7 @@ def over_limit(used_session, used_today):
         return "Ask Auckland has reached its daily AI request limit (shared free AI quota). It resets tomorrow; the manual filters give the same results:"
 
 
-EXTRAS = Literal["muslim", "mosque", "halal", "park", "playground", "supermarket"]
+EXTRAS = Literal["muslim", "mosque", "halal", "park", "playground", "supermarket", "deprivation"]
 
 
 class Ask(BaseModel):
@@ -102,7 +102,8 @@ beds: "1" to "4", "5+" or "ALL"; a studio is "1".
 areas: suburb names in full, with nicknames expanded (Pt Chev -> Point Chevalier, Grey Lynn stays Grey Lynn). Fill areas for any
 intent when the message names a place, including a budget search limited to a place.
 Rent, crime, schools, GPs and shopping centres are always shown. show: extra facts asked about but not required ("show the
-Muslim %", "how many parks?"): muslim, mosque, halal, park, playground, supermarket. A requirement ("more than 5% Muslim",
+Muslim %", "how many parks?", "how deprived is it?"): muslim, mosque, halal, park, playground, supermarket, deprivation
+(NZDep index, living conditions, poverty). A requirement ("more than 5% Muslim",
 "near a mosque") sets the filter field instead.
 
 Follow-ups: the user's current preferences and the recent conversation are given. Set a filter only if this message states or
@@ -176,7 +177,8 @@ EXTRA_COLS = {
               "Nearest halal butcher km": "km_to_nearest_halal_butcher"},
     "park": {"Parks in area": "parks_in_area", "Nearest park km": "km_to_nearest_park"},
     "playground": {"Playgrounds in area": "playgrounds_in_area", "Nearest playground km": "km_to_nearest_playground"},
-    "supermarket": {"Supermarkets in area": "supermarkets_in_area", "Nearest supermarket km": "km_to_nearest_supermarket"}}
+    "supermarket": {"Supermarkets in area": "supermarkets_in_area", "Nearest supermarket km": "km_to_nearest_supermarket"},
+    "deprivation": {"Deprivation NZDep2023 (1 least - 10 most)": "nzdep2023"}}
 EXTRA_NOTES = {
     "muslim": "Muslim % = residents who gave Islam as their religion, 2023 Census. Census shares show where people live, not where "
               "mosques, halal shops or faith schools are.",
@@ -184,9 +186,12 @@ EXTRA_NOTES = {
               "distances are straight-line from the area's representative point; check other sources for prayer rooms.",
     "halal": "Halal food and butchers come from OpenStreetMap, which is incomplete: 0 means none mapped, not none. Check other "
              "sources before relying on it.",
-    "park": "", "playground": "", "supermarket": ""}  # covered by the OpenStreetMap note every answer has
+    "park": "", "playground": "", "supermarket": "",  # covered by the OpenStreetMap note every answer has
+    "deprivation": "Deprivation = NZDep2023 (University of Otago) from 2023 Census answers: 1 least, 10 most deprived. It describes the "
+                   "area, not any household, and is a ranking, not a measure (10 is not twice 5). At suburb level it is approximate "
+                   "(population-weighted SA2 scores)."}
 EXTRA_NAMES = {"muslim": "Muslim %", "mosque": "mapped mosques", "halal": "halal food", "park": "parks", "playground": "playgrounds",
-               "supermarket": "supermarkets"}
+               "supermarket": "supermarkets", "deprivation": "deprivation (NZDep)"}
 
 
 def home_label(dwelling, beds):

@@ -428,3 +428,21 @@ benchmarks that borrowed rows could move. Fixes (SA2 source files and reviewed m
    persistent limit; Google's own quota still applies), numeric filters validated, and each answer tagged with its geography.
 9. **Distinct rent areas.** Counted as the MBIE source ids with a positive weight behind the rows (`search.rent_areas`), not as
    unique combinations of ids: the default Opportunity result has 288 source areas (93 combinations).
+
+## 12. Living standard: deprivation (29 Nov 2026)
+
+The dashboard is for choosing where to live, not for investors, so living-standard measures are being added (flood and school
+zones next). First: **NZDep2023**, the University of Otago's index of socioeconomic deprivation (CC BY 4.0).
+
+1. **What it is.** A score from nine 2023 Census variables (income, benefits, employment, qualifications, home ownership,
+   single-parent families, crowding, damp/mould, no internet or car access) for each SA1, then averaged by population for each
+   SA2. Deciles are tenths of New Zealand's SA2s: 1 least deprived, 10 most. It is a ranking, not a measure.
+2. **Source.** `NZDep2023_WgtAvSA2-text.txt` from Otago. Their server refuses scripts (HTTP 403), so it is a manual download to
+   `data/census/nzdep2023_sa2.txt` (noted in `download_data.py`). `living.py` writes `data/clean/living_by_sa2.csv`
+   (`sa2_code`, `nzdep2023`, `nzdep2023_score`); all 618 analysis-ready SA2s have a value.
+3. **Suburbs.** Population-weighted mean of the SA2 scores (`nzdep2023_score_approx`), placed in the national SA2 deciles from the
+   same file (`nzdep2023_approx`). Approximate, like the other medians: Otago publishes no suburb figure. Single-SA2 suburbs
+   reproduce the SA2 decile (release check).
+4. **Shown** on Explore suburb (People tab, with caveat), Compare, Map lab, and in the chat when asked ("how deprived is it?").
+
+**Weak point:** an average hides mixed areas: a suburb in decile 5 can hold SA1s in decile 1 and 10.

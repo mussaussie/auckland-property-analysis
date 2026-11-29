@@ -197,6 +197,10 @@ def backtest():
 _bt = backtest()
 LATEST, ROLLING = "trained to Sep 2024", "13 origins 2012-2024"
 FC_LABEL = "Experimental Auckland-trend scenario"
+NZDEP_NOTE = ("Deprivation: NZDep2023 (University of Otago, CC BY 4.0), built from nine 2023 Census answers (income, benefits, jobs, "
+              "qualifications, home ownership, single parents, crowding, damp, car and internet access). It describes the area, not any "
+              "household, and the 1–10 scale is a ranking: 10 is not twice as deprived as 5."
+              + (" Suburb figure: population-weighted average of its SA2 scores, placed in the national SA2 deciles (approximate)." if SUB else ""))
 FC_NOTE = (f"{FC_LABEL}: Auckland's damped rent trend applied to this area's current rent, so every area gets the same % change. "
            f"Chosen because over 13 tests (starting each September, 2012–2024) its average error was {_bt[ROLLING, 1, 'auckland']:.1f}% "
            f"at one year and {_bt[ROLLING, 2, 'auckland']:.1f}% at two, against {_bt[ROLLING, 1, 'naive']:.1f}% and "
@@ -743,6 +747,7 @@ def view_explore():
             ("Owner-occupied", num(r["pct_owner_occupied"], suffix="%"), "Of households", BLUE),
             ("Under 15", num(r["pct_under_15"], suffix="%"), "Of residents", GREEN),
             ("Crowded", num(r["pct_crowded"], suffix="%"), "Households needing a bedroom", RED),
+            ("Deprivation (NZDep2023)", num(r["nzdep2023"], "{:.0f}", " of 10"), "1 least, 10 most deprived" + (", approximate" if SUB else ""), AMBER),
         ])
         mix = {"European": "pct_european", "Māori": "pct_maori", "Pacific": "pct_pacific", "Asian": "pct_asian",
                "Christian": "pct_christian", "No religion": "pct_no_religion", "Hindu": "pct_hindu", "Muslim": "pct_muslim", "Buddhist": "pct_buddhist"}
@@ -755,6 +760,7 @@ def view_explore():
         st.plotly_chart(style(fig, 420, "Ethnicity and religion, 2023 Census"), use_container_width=True)
         caveat("Multi-response: one person can count in several groups, so shares can add to more than 100%. Census shares show where people "
                "live, not where mosques, temples, halal shops or faith schools are.")
+        caveat(NZDEP_NOTE)
 
     with t5:
         rows = [
@@ -817,6 +823,7 @@ def view_compare():
             ("Crime /1,000 residents", lambda r: num(r["crime_per_1000_residents"], "{:.0f}")), ("Crime rating", lambda r: r["crime_rating"]),
             (f"Screen rank (of {len(RANKED)})", lambda r: num(r.get("rank_Balanced"), "{:.0f}")), ("Residents 2023", lambda r: f"{r['population_2023']:,.0f}"),
             ("Median household income", lambda r: money(r["median_household_income"])), ("Owner-occupied", lambda r: num(r["pct_owner_occupied"], suffix="%")),
+            ("Deprivation, NZDep2023 (1 least – 10 most)", lambda r: num(r["nzdep2023"], "{:.0f}")),
             ("Under 15", lambda r: num(r["pct_under_15"], suffix="%")), ("Muslim", lambda r: num(r["pct_muslim"], suffix="%"))]
     if MOSQUES:
         spec += [("Mosques mapped inside", lambda r: mosque_inside(r["mosques_in_area"])),
@@ -978,7 +985,9 @@ MAP_METRICS = {
     "rent_cagr_10y_pct": ("Rent growth, 10 years (% a year)", "Past performance.", "seq", ":.1f"),
     "cooling_pa": ("Rent trend, last 2 years (% a year)", "Annualised; noisy.", "div", ":.1f"),
     "crime_per_1000_residents": ("Crime rate per 1,000 residents", "Recorded victimisations; busy centres look worse because visitors are not residents.", "seq", ":.0f"),
-    "pct_muslim": ("Muslim share (%)", "2023 Census. Where people live, not where mosques or halal shops are.", "seq", ":.1f"),
+    "nzdep2023": ("Deprivation, NZDep2023 (1 least – 10 most)", "University of Otago, from 2023 Census answers. Describes the area, "
+                  "not any household" + ("; suburb = population-weighted score placed in the national deciles" if SUB else "") + ".", "seq", ":.0f"),
+    "pct_muslim": ("Muslim share (%)","2023 Census. Where people live, not where mosques or halal shops are.", "seq", ":.1f"),
     "km_to_nearest_mosque": ("Mosque distance (km)", "From 33 mapped mosques (6 verified, 27 OpenStreetMap); the list may miss some. Straight-line.", "seq", ":.1f"),
 }
 

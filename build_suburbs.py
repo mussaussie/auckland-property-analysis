@@ -173,6 +173,16 @@ def core_figures(mem):
         out[f"{col}_approx"] = wmean(sa, col, w)
     out["land_area_sq_km"] = g.land_area_sq_km.sum()
 
+    # NZDep2023: population-weighted SA2 scores, placed in the national SA2 deciles (approximate, like the medians)
+    import living
+    sa = sa.merge(pd.read_csv(CLEAN / "living_by_sa2.csv"), on="sa2_code", how="left")
+    out["nzdep2023_score_approx"] = wmean(sa, "nzdep2023_score", "population_2023")
+    dec = np.searchsorted(living.decile_cutoffs(), out.nzdep2023_score_approx, side="left") + 1
+    out["nzdep2023_approx"] = pd.Series(dec, index=out.index, dtype=float).where(out.nzdep2023_score_approx.notna())
+    # one SA2 behind the suburb: Otago's own decile (scores are whole numbers, so a score on a cutoff sits in two deciles)
+    one = sa.groupby("suburb_id").filter(lambda x: x.sa2_code.nunique() == 1).set_index("suburb_id")["nzdep2023"]
+    out.loc[one.index, "nzdep2023_approx"] = one
+
     # capital values: a true median of the rating units inside the suburb's SA2s (not an average of SA2 medians)
     sa2 = gpd.read_file(DATA / "boundaries" / "auckland_sa2_2023.geojson").rename(columns={"SA22023_V1_00": "sa2_code"})
     cv = pd.read_csv(DATA / "property_prices" / "auckland_cv_2021_2024.csv", usecols=["CV", "LCV", "LLV", "lon", "lat"])

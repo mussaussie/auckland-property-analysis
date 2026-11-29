@@ -388,6 +388,11 @@ if __name__ == "__main__":
 
     download(ckan_url("urban-development", "NPS UD data catalogue"), DATA / "property_prices" / "hud_ta_sales_rents.zip")
 
+    # manual: NZDep2023 by SA2 (University of Otago, CC BY 4.0); the server refuses scripts (403), so save it from a browser:
+    # https://otago.ac.nz/__data/assets/text_file/0023/593141/NZDep2023_WgtAvSA2-text.txt -> data/census/nzdep2023_sa2.txt
+    if not (DATA / "census" / "nzdep2023_sa2.txt").exists():
+        print("MISSING data/census/nzdep2023_sa2.txt: download it by hand (see comment above)")
+
     boundaries()
     suburbs()
     sa1_population()

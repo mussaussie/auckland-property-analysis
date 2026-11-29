@@ -14,7 +14,7 @@ CLEAN = "data/clean"
 def _sa2_rows():
     sa2 = pd.read_csv(f"{CLEAN}/master_flagged.csv")
     for f in ["rent_metrics_by_sa2", "area_profiles_by_sa2", "risk_value_screen", "rent_market_by_sa2", "rent_premium_by_sa2",
-              "rent_forecast_by_sa2"]:
+              "rent_forecast_by_sa2", "living_by_sa2"]:
         d = pd.read_csv(f"{CLEAN}/{f}.csv").rename(columns={"flag_thin_sample": "forecast_thin_sample"})  # only the forecast file has it
         new = [c for c in d.columns if c not in sa2.columns]
         sa2 = sa2.merge(d[["sa2_code"] + new], on="sa2_code", how="left")
@@ -36,7 +36,8 @@ def _suburb_rows():
         s = s.merge(d[["suburb_id"] + [c for c in d.columns if c not in s.columns]], on="suburb_id", how="left")
     s = s.rename(columns={"suburb_id": "sa2_code", "suburb_name": "sa2_name", "median_age_approx": "median_age",
                           "median_personal_income_approx": "median_personal_income", "median_household_income_approx": "median_household_income",
-                          "census_median_rent_weekly_approx": "census_median_rent_weekly", "pt_stops_800m_avg": "pt_stops_800m",
+                          "census_median_rent_weekly_approx": "census_median_rent_weekly",
+                          "nzdep2023_approx": "nzdep2023", "nzdep2023_score_approx": "nzdep2023_score","pt_stops_800m_avg": "pt_stops_800m",
                           "s_bonds_in_suburb": "s_bonds_per_sa2",
                           # all-home rent checks: renamed so they don't collide with the per-home columns with_home_rent() adds
                           "lodged_bonds_4q": "lodged_all_4q", "flag_thin_sample": "flag_thin_all", "flag_unstable_rent": "flag_unstable_all"})
