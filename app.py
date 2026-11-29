@@ -163,7 +163,7 @@ def geo(level):
     return g
 
 
-VIEWS = ["Overview", "Ask Auckland", "Rent in Auckland", "Explore suburb", "Compare suburbs", "Opportunity finder", "Map lab", "Suburb in plain English",
+VIEWS = ["Overview", "Auckland's Story", "Ask Auckland","Rent in Auckland", "Explore suburb", "Compare suburbs", "Opportunity finder", "Map lab", "Suburb in plain English",
          "Find a rental under my budget", "Family screen", "Data & Methods", "Glossary"]
 with st.sidebar:
     st.markdown('<div class="brand"><div class="t">Auckland Property Insights</div><div class="s">Suburb Property Dashboard</div></div>',
@@ -196,7 +196,7 @@ ALL_RENT = _all.set_index("sa2_code").rename(columns={"lodged_bonds_4q_in_suburb
 DIST_FROM = ("a point inside the suburb's LINZ boundary (its representative point, not the centre)" if SUB
              else "the SA2's representative point (a point inside it, not the centre)")
 RENT_PERIOD = rent_period(D)
-DATA_REFRESHED = "26 November 2026"  # last rebuild of data/clean (git log -1 -- data/clean); release_checks.py compares
+DATA_REFRESHED = "29 November 2026"  # last rebuild of data/clean (git log -1 -- data/clean); release_checks.py compares
 # File 8 backtest, shown beside every forecast: the selected model ("auckland") against the unchanged-rent benchmark ("naive")
 @st.cache_data
 def backtest():
@@ -355,7 +355,8 @@ def choropleth(df, col, label, scale, fmt, height=600, highlight=None, analysis=
 def shortlist_table(df, n=15):
     t = df.head(n)[["sa2_name", "area_type", "median_rent_weekly", "median_cv_2024", "gross_yield_pct", "rent_cagr_10y_pct",
                     "cooling_pa", "crime_per_1000_residents", "rank_Balanced"]].copy()
-    t.insert(3, "Rent check", np.where(df.head(n)["sa2_code"].isin(JUMPY), "Fails sample checks", "Passes"))
+    t.insert(3, "Rent check", np.select([t["median_rent_weekly"].isna(), df.head(n)["sa2_code"].isin(JUMPY)],
+                                        ["No rent figure", "Fails sample checks"], "Passes"))
     st.dataframe(t.rename(columns={
         "sa2_name": "Area", "area_type": "Area type", "median_rent_weekly": "Rent $/wk", "median_cv_2024": "CV 2024",
         "gross_yield_pct": "Gross yield %", "rent_cagr_10y_pct": "Rent growth 10y %/yr", "cooling_pa": "Rent trend 2y %/yr",
@@ -404,7 +405,8 @@ QUICK = {
     "Family friendly": (lambda: BENCH[~BENCH["flag_crime_hotspot"] & (BENCH["year1_schools_in_area"] > 0) & (BENCH["playgrounds_in_area"] > 0)
                                       & (BENCH["crime_per_1000_residents"] <= BENCH["crime_per_1000_residents"].median())]
                         .sort_values("pct_under_15", ascending=False),
-                        f"Areas with {FAMILY_RULE}, sorted by share of children under 15. A starting list, not a rating. Playgrounds come from OpenStreetMap."),
+                        f"Areas with {FAMILY_RULE}, sorted by share of children under 15. A starting list, not a rating. Playgrounds come from OpenStreetMap. "
+                        "Areas with no all-dwelling rent figure are kept (rent shows as —), because the list ranks children, not rent."),
 }
 
 
@@ -441,7 +443,9 @@ def view_overview():
             st.session_state.qs = name
             st.rerun()
     fn, desc = QUICK[st.session_state.qs]
-    df = fn().dropna(subset=["median_rent_weekly"]) if st.session_state.qs not in ("Lowest recorded crime", "Highest crime") else fn().dropna(subset=["crime_per_1000_residents"])
+    # drop rows missing the column each list ranks by (Family friendly ranks children, so no-rent areas stay)
+    need = {"Lowest recorded crime": "crime_per_1000_residents", "Highest crime": "crime_per_1000_residents", "Family friendly": "pct_under_15"}
+    df = fn().dropna(subset=[need.get(st.session_state.qs, "median_rent_weekly")])
     st.markdown(f"#### {st.session_state.qs}")
     shortlist_table(df)
     caveat(f"{st.session_state.qs}: {desc} {len(df)} areas qualify."
@@ -454,6 +458,217 @@ def view_overview():
     caveat(f"Each bubble is one of the {len(RANKED)} ranked areas, sized by population. Return = mean of the value (yield) and growth (rent, population) "
            f"percentiles; risk = 100 − the risk percentile (crime, rent volatility, CV fall, rental depth). Percentiles are relative to these {len(RANKED)} areas. "
            "A research screen, not investment advice.")
+
+
+# ---------- Auckland's Story: the 36 research charts (visualizations/*.png, Notebooks 01-08) in six chapters ----------
+# Each chart: (file stem, title, takeaway, caveat). Figures quote the notebooks' summaries and METRIC_RULES.md.
+STORY = [
+    ("Big picture & geography", "Who lives where, what homes are valued at, and why areas differ.", "Map lab", [
+        ("01_cv_distribution", "Council valuations by area",
+         "Most areas have a median 2024 council valuation between about $0.8m and $1.6m; the top mixes Remuera and Herne Bay with "
+         "industrial land and hospital sites.", "Council valuation (CV), not a sale price; it mixes all property types, including commercial."),
+        ("01_cv_maps", "Valuations fell between 2021 and 2024",
+         "The median area's CV fell 8.6%, and only 56 of 599 rose, mostly on the rural fringe.",
+         "Two valuation dates only (2021 near the peak), so this is a before-and-after, not a trend."),
+        ("01_correlation", "How the measures move together",
+         "Valuations follow income (r 0.68), age (0.67) and home ownership (0.56); five-year rent change barely relates to anything.",
+         "Correlation is not cause."),
+        ("03_population_change", "Growth went to the edges",
+         "Auckland grew 5.4% from 2018 to 2023, almost all in new subdivisions, while 243 of 599 areas shrank, the inner city most.",
+         "The 2023 census came soon after the border reopened, when students and new migrants were few."),
+        ("03_life_stage_maps", "Children, older residents and crowding",
+         "Children and crowded homes cluster in the south (Ōtara, Māngere, Manurewa, Papakura); older residents on the coast.",
+         "2023 Census, randomly rounded; small areas are noisy."),
+        ("03_area_types", "Six types of area",
+         "Areas group into six types: apartments & inner city, affluent established, middle, outer & lifestyle, crowded family, older & coastal.",
+         "Useful labels, not sharp borders (silhouette 0.25)."),
+        ("03_rent_price_drivers", "What goes with higher rent and price",
+         "Rent and price rise with income and ownership and fall with crowding; every link is weaker for rent than for price.",
+         "Correlation is not cause; schools and stops nearby barely separate areas."),
+        ("01_crime_top20", "Where crime is recorded",
+         "Recorded crime follows visitors: town centres, malls, the CBD and the airport top the list because few people live there.",
+         "Victimisations per resident; crimes inside homes other than burglary are not in Police data."),
+    ]),
+    ("33 years of rent vs sale prices", "Auckland-wide rent since 1993, and sale prices since their 2021 peak.", "Rent in Auckland", [
+        ("05_rent_long_run", "Rent since 1994",
+         "New-tenancy rent went from $200 to $650 a week between 1994 and 2025, about 3.9% a year.",
+         "MBIE bonds for new tenancies, not what sitting tenants pay."),
+        ("05_rent_growth_by_year", "Rent growth year by year",
+         "Rent rose almost every year; 2025 (−0.1%) and 2026 so far (−1.1%) are the first back-to-back falls in 27 years.",
+         "2026 is part-year. The data does not show why rent cooled."),
+        ("01_rent_trend", "Rent flattened after 2024",
+         "Average rent grew about 2–6% a year up to 2024, then went flat (−0.8% in 2025, +0.4% so far in 2026).",
+         "A bond-weighted average of area medians; the official Auckland median ($643/wk, Jul–Sep 2026) is the headline figure."),
+        ("05_sale_prices", "Sale prices fell; rent did not",
+         "The Auckland median sale price peaked at $1,207,000 in 2021 Q4 and was $965,000 in 2025 Q4 (−20%); rent rose 8.8% over the same span.",
+         "The archived Urban Development TA.csv used here is Auckland-wide: no suburb sale prices. The provisional 2026 Q1 is skipped."),
+        ("05_covid", "COVID: volume fell, price barely moved",
+         "New bonds fell 65% in April 2020 and bounced back within about a month; rent dipped only briefly ($570 to $550).",
+         "Monthly MBIE series; rent did fall briefly, so never say it 'never fell'."),
+        ("05_seasonality", "Moving season",
+         "February and March are the busiest months for new tenancies; rent itself barely has a season (within ±1% of trend).",
+         "Compare a quarter with the same quarter a year earlier."),
+        ("05_market_size_turnover", "A bigger, slower rental market",
+         "Tenancies running grew 4.4 times since 1994 (35k to 157k), and the turnover proxy fell from 75% to 31% a year.",
+         "The turnover proxy is not an average tenancy length."),
+        ("05_boom_cooling_by_type", "The areas that rose most are falling most",
+         "Crowded family suburbs rose fastest in 2020–24 (+5.3% a year) and are now falling fastest (−1.5% a year).",
+         "Two-year changes are noisy; past change, not a forecast."),
+    ]),
+    ("Rent gaps & affordability", "What a home costs to rent, and how new-tenancy rent compares with what all renters pay.",
+     "Find a rental under my budget", [
+        ("01_rent_distribution", "The spread of area rents",
+         "Most areas' typical new-tenancy rent sits between about $600 and $700 a week, with a long tail above $800.",
+         "All home types mixed; inner-city areas look cheap because their rentals are small apartments."),
+        ("02_rent_maps", "Rent level and 5-year change on the map",
+         "Rent is highest on the isthmus and North Shore; over five years cheaper areas rose faster.",
+         "Big moves in small areas are often changes in the homes let, not in price."),
+        ("02_rent_bands", "Cheaper areas caught up",
+         "Areas in the cheapest fifth 10 years ago grew 3.6% a year against 2.6% for the dearest; all bands have been flat since 2024.",
+         "Median area per band; mix changes move small areas."),
+        ("02_rent_by_type_beds", "Rent by home type and bedrooms",
+         "A 3-bedroom house rents for about $700 a week across Auckland, the largest and cleanest category in the bond data.",
+         "Bedroom counts for 1-bedroom houses look wrong in MBIE data, so they are left off."),
+        ("02_affordability_map", "Area rent against area income",
+         "The median area's annual new-tenancy rent is 29.4% of its median household income (2023); 259 of 585 areas are above 30%.",
+         "An area-level ratio of new-tenancy rent to all-household income: not rental stress, not what renters pay."),
+        ("06_census_rent_bands", "What all renters paid in 2023",
+         "All renting households paid a median $540 a week at the 2023 Census, against $603 for new tenancies: an observed gap of about 12%.",
+         "Two different populations; the gap is observed, not what any one tenancy is short of the market."),
+        ("06_premium_vs_social", "Social housing drives the extremes",
+         "Where over half of renters are in social housing, census rent is income-related and the gap passes 100%; under 30% it is modest.",
+         "Not a market signal in social-heavy areas."),
+        ("06_premium_by_type", "The gap by area type",
+         "Where social housing is small, the observed gap is about 6–7% (+7.1%, $48/wk, 129 areas); typical area gap +11.2%.",
+         "305 areas with 30+ new bonds; the gap shrinks as the sample rule tightens (20 bonds +12.1%, 50 bonds +9.5%)."),
+        ("06_premium_maps", "Where the gap is largest",
+         "Gaps are largest in affluent established and older coastal areas (about 12%) and smallest in apartment areas (2%).",
+         "Only areas with 30+ new bonds and under 30% social housing are mapped."),
+    ]),
+    ("Changing communities", "How Auckland's communities grew and where they live (2013–2023 censuses).", "Explore suburb", [
+        ("07_community_growth", "Who grew",
+         "From 2013 to 2023 Asian (+69%), Muslim (+55%), Hindu (+47%), Māori (+43%) and Pacific (+41%) Aucklanders grew far faster than European (+5%).",
+         "Multi-response census groups: one person can be in several."),
+        ("07_dissimilarity", "Communities are spreading out",
+         "Almost every community became less concentrated; Muslims went from 0.39 to 0.33 on the dissimilarity index.",
+         "0 = spread evenly, 1 = fully separate; same areas in all three censuses."),
+        ("07_lq_maps", "Where each community is most common",
+         "Muslim residents cluster in Mount Roskill–Blockhouse Bay–Avondale and Māngere–Papatoetoe; Pacific residents in Māngere, Ōtāhuhu, Ōtara and Manurewa.",
+         "Census shares show where people live, not where mosques, temples, halal shops or faith schools are."),
+        ("07_rent_by_community", "Rent where each community lives",
+         "Area rents where each community lives differ less than expected: $649 to $698 a week against $672 for all Auckland.",
+         "Describes the areas where members live, not what members pay or earn."),
+    ]),
+    ("Risk vs return screen", "The File 4 research screen: value, growth and risk, ranked across house-dominated areas.", "Opportunity finder", [
+        ("01_yield_scatter", "Yield is mostly the inverse of price",
+         "Gross yield (2024 CV proxy) and valuation move in opposite directions (rank correlation −0.93); median yield 3.25%.",
+         "Yields above 6% are inner-city apartments with low CVs per unit, not hidden bargains."),
+        ("04_yield_vs_growth", "Yield against 10-year rent growth",
+         "The top 20 sit at high yield (about 4–4.8%) with above-median rent growth; value, growth and risk are nearly independent.",
+         "Gross yield (2024 CV proxy), before costs. Past growth, not a forecast."),
+        ("04_top20_scores", "The top of the screen",
+         "The top 20 are mostly South Auckland (Papatoetoe, Takanini, Pukekohe, Papakura, Manurewa); 16 of them have above-median recorded crime.",
+         "A research screen, not investment advice. 6 of the top 20 have a 3-bed rent that fails sample checks."),
+        ("04_weight_sensitivity", "The ranking holds under different weights",
+         "Rank correlation is 0.97 between the Balanced, Income-focused and Cautious weightings; 13 areas are top 20 under all three.",
+         "Scores are relative to the 481 ranked areas, not absolute quality."),
+        ("04_score_map", "Screen scores on the map",
+         "Scores are highest in the south and lowest in affluent established suburbs (median score 35).",
+         "Read the score as past performance: 15 of the top 20 saw rent fall over the last two years."),
+    ]),
+    ("Experimental rent outlook", "File 8: a tested, deliberately simple rent scenario.", "Rent in Auckland", [
+        ("08_backtest_error", "How wrong past forecasts were",
+         "Over 13 tests the Auckland-trend model missed by 5.1% (year 1) and 6.9% (year 2), against 5.8% and 8.5% for assuming rent stays unchanged.",
+         "In the latest test (trained to Sep 2024) unchanged rent did slightly better: 4.7% against 5.0% at one year."),
+        ("08_auckland_outlook", "The two-year scenario",
+         "Experimental Auckland-trend scenario: −0.3% for the year to Sep 2027 and −0.6% to Sep 2028, the same % for every area.",
+         "Ranges built from past errors held 79% of 2024–26 outcomes. Never rank areas by forecast growth."),
+    ]),
+]
+
+
+def story_renter_charts():
+    """Two suburb-level charts for renters; same sample rules as the rest of the dashboard."""
+    sd = load("suburb", STAMP)
+    s = sd["sa2"]
+    s = s[s["analysis_ready"] & s["independent"] & ~s["flag_crime_hotspot"]].set_index("sa2_code")
+    bt = sd["by_type"]
+    h = bt[(bt["dwelling"] == "House") & (bt["beds"] == "3") & bt["rent"].notna()
+           & (bt["flag_thin_sample"] == False) & (bt["flag_unstable_rent"] == False)]  # noqa: E712  passes sample checks
+    h = h.set_index("sa2_code").join(s[["sa2_name", "crime_per_1000_residents", "year1_schools_in_area", "playgrounds_in_area"]],
+                                     how="inner").dropna(subset=["crime_per_1000_residents"])
+    st.markdown("#### 3-bedroom house rent against recorded crime, by suburb")
+    size = st.radio("Bubble size", ["year1_schools_in_area", "playgrounds_in_area"], horizontal=True, key="story_size",
+                    format_func={"year1_schools_in_area": "Year 1 schools inside", "playgrounds_in_area": "Playgrounds mapped inside"}.get)
+    fig = px.scatter(h.reset_index(), x="rent", y="crime_per_1000_residents", size=h[size].fillna(0).to_numpy() + 1, size_max=26,
+                     hover_name="sa2_name", color_discrete_sequence=[SERIES[0]],
+                     hover_data={"rent": ":$,.0f", "crime_per_1000_residents": ":.0f", "year1_schools_in_area": True,
+                                 "playgrounds_in_area": True, "lodged_bonds_4q": True})
+    fig.update_traces(marker=dict(opacity=0.7, line=dict(width=0.5, color="#ffffff")))
+    fig.update_xaxes(title="3-bed house rent, $ a week", tickprefix="$")
+    fig.update_yaxes(title="Recorded victimisations per 1,000 residents")
+    st.plotly_chart(style(fig, 460), use_container_width=True)
+    caveat(f"{len(h)} suburbs whose 3-bed house rent passes the sample checks (30+ new bonds in 12 months on the source area, steady price), "
+           f"average of {RENT_PERIOD}; suburbs sharing one MBIE rent area show the same rent. Crime hotspots and wider-area estimates are left "
+           "out. Crime is recorded victimisations per resident (busy centres look worse). Year 1 school counts are inside the LINZ suburb "
+           "boundary; playgrounds come from OpenStreetMap (0 = none mapped). Suburb rents are approximate.")
+
+    # same rule as 'Rent falling fastest': all-home rent passes the checks, one row per MBIE rent area (suburb level whatever the sidebar says)
+    a = bt[(bt["dwelling"] == "ALL") & (bt["beds"] == "ALL")]
+    jumpy = set(a.loc[(a["flag_unstable_rent"] == True) | (a["flag_thin_sample"] == True), "sa2_code"])  # noqa: E712
+    c = s[(s["forecast_thin_sample"] == False) & ~s.index.isin(jumpy)].dropna(subset=["cooling_pa"])  # noqa: E712
+    c = c.reset_index().drop_duplicates("rent_source_sa2").sort_values("cooling_pa")
+    both = pd.concat([c.head(10), c.tail(10)])
+    st.markdown("#### Where rent cooled most and rose most, last 2 years")
+    fig = go.Figure(go.Bar(x=both["cooling_pa"], y=both["sa2_name"], orientation="h",
+                           marker_color=[RED if v < 0 else GREEN for v in both["cooling_pa"]],
+                           hovertemplate="%{y}: %{x:+.1f}% a year<extra></extra>"))
+    fig.update_xaxes(ticksuffix="%", title="Rent change, % a year (annualised over 2 years)")
+    fig.update_yaxes(autorange="reversed")
+    st.plotly_chart(style(fig, 560), use_container_width=True)
+    caveat("Top 10 falls and top 10 rises in all-home new-tenancy rent, annualised over 2 years. Only suburbs whose rent passes the sample "
+           "checks; neighbours sharing one MBIE rent area appear once. Two-year changes are noisy and describe the past, not a forecast.")
+
+
+def view_story():
+    st.markdown("## Auckland's Story")
+    caveat("Six chapters built from the 36 research charts in Notebooks 01–08. These charts are static and SA2-level (Stats NZ "
+           "statistical areas, not suburbs); the last chapter adds two interactive suburb-level charts for renters. Click a chart to see it full size.")
+    names = [c[0] for c in STORY] + ["For renters: your suburb"]
+    if "story_ch" not in st.session_state:
+        st.session_state.story_ch = names[0]
+    st.radio("Chapter", names, horizontal=True, key="story_ch", label_visibility="collapsed")
+    i = names.index(st.session_state.story_ch)
+    nav = st.columns([1, 1, 4])
+    nav[0].button("◀ Previous", disabled=i == 0, use_container_width=True,
+                  on_click=lambda: st.session_state.update(story_ch=names[i - 1], story_img=None))
+    nav[1].button("Next ▶", disabled=i == len(names) - 1, use_container_width=True,
+                  on_click=lambda: st.session_state.update(story_ch=names[i + 1], story_img=None))
+    if i == len(STORY):
+        story_renter_charts()
+        st.button("Open Find a rental under my budget", on_click=lambda: st.session_state.update(view="Find a rental under my budget"))
+        return
+    title, intro, target, charts = STORY[i]
+    st.markdown(f"### Chapter {i + 1}: {title}")
+    st.markdown(intro)
+    pick = st.session_state.get("story_img")
+    if pick in {c[0] for c in charts}:
+        stem, t, take, cav = next(c for c in charts if c[0] == pick)
+        st.markdown(f"#### {t}")
+        st.image(f"visualizations/{stem}.png")
+        st.markdown(take)
+        caveat(cav)
+        st.button("Close full size", on_click=lambda: st.session_state.update(story_img=None))
+    cols = st.columns(2)
+    for j, (stem, t, take, cav) in enumerate(charts):
+        with cols[j % 2]:
+            st.image(f"visualizations/{stem}.png")
+            st.button(f"🔍 {t}", key=f"img_{stem}", use_container_width=True,
+                      on_click=lambda stem=stem: st.session_state.update(story_img=stem))
+            st.markdown(take)
+            caveat(cav + " SA2-level research chart.")
+    st.button(f"Explore this in the dashboard: {target}", type="primary",
+              on_click=lambda: st.session_state.update(view=target))
 
 
 def positioning(r):
@@ -760,10 +975,10 @@ def view_explore():
         ])
         mix = {"European": "pct_european", "Māori": "pct_maori", "Pacific": "pct_pacific", "Asian": "pct_asian",
                "Christian": "pct_christian", "No religion": "pct_no_religion", "Hindu": "pct_hindu", "Muslim": "pct_muslim", "Buddhist": "pct_buddhist"}
-        w = OWN["population_2023"]
-        akl = {k: (OWN[c] * w).sum() / w[OWN[c].notna()].sum() for k, c in mix.items()}
+        # Auckland baseline: File 7 totals (people in the group / people who stated), the same figure as the Communities tab
+        akl = D["community_akl"].reindex(list(mix))
         fig = go.Figure([go.Bar(y=list(mix), x=[r[c] for c in mix.values()], orientation="h", name=suburb, marker_color=SERIES[0]),
-                         go.Bar(y=list(mix), x=list(akl.values()), orientation="h", name="Auckland (population-weighted)", marker_color="#cbd5e1")])
+                         go.Bar(y=list(mix), x=akl.values, orientation="h", name="Auckland (2023 Census)", marker_color="#cbd5e1")])
         fig.update_layout(barmode="group", bargap=0.25)
         fig.update_yaxes(autorange="reversed"); fig.update_xaxes(ticksuffix="%")
         st.plotly_chart(style(fig, 420, "Ethnicity and religion, 2023 Census"), use_container_width=True)
@@ -1331,6 +1546,8 @@ def view_find():
     beds = c[2].selectbox("Bedrooms", BEDS, index=2, format_func=lambda x: BED_LABEL.get(x, x))
     res = family_screen(max_rent, dwelling, beds)
     s, ok, shaky = res["areas"], res["matches"], res["fallbacks"]
+    if beds == "1":  # same Tenancy Services note as the Family screen and the chat
+        caveat(D["by_type"].loc[D["by_type"]["beds"] == "1", "data_note"].dropna().iloc[0])
     home = f"{'' if beds == 'ALL' else beds + '-bedroom '}{'home' if dwelling == 'ALL' else dwelling.lower()}"
     if ok.empty:
         cheapest = res["cheapest_ok"]
@@ -1488,7 +1705,7 @@ def view_ask():
 
 
 {"Ask Auckland": view_ask, "Suburb in plain English": view_simple, "Rent in Auckland": view_rent, "Find a rental under my budget": view_find,
- "Overview": view_overview, "Explore suburb": view_explore, "Compare suburbs": view_compare, "Opportunity finder": view_opportunity,
+ "Overview": view_overview, "Auckland's Story": view_story, "Explore suburb": view_explore, "Compare suburbs": view_compare, "Opportunity finder": view_opportunity,
  "Family screen": view_family, "Map lab": view_map, "Data & Methods": view_data, "Glossary": view_glossary}[view]()
 
 st.divider()

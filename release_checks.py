@@ -75,7 +75,7 @@ check("Data & Methods refresh date matches the last data/clean commit",
 check("No 'reliable rent' wording left in app.py", not re.search(r"reliable (rent|figure|typical)|Reliable (rent|figure)", app_src))
 
 # ---------- app ----------
-VIEWS = ["Overview", "Ask Auckland", "Rent in Auckland", "Explore suburb", "Compare suburbs", "Opportunity finder", "Map lab", "Suburb in plain English",
+VIEWS = ["Overview", "Auckland's Story", "Ask Auckland","Rent in Auckland", "Explore suburb", "Compare suburbs", "Opportunity finder", "Map lab", "Suburb in plain English",
          "Find a rental under my budget", "Family screen", "Data & Methods", "Glossary"]
 for v in VIEWS:
     at = run(v)
@@ -561,6 +561,23 @@ check("Explore People tab shows the NZDep decile and its caveat (Ōtara)",
 c = ask(A(intent="area_info", areas=["Ōtara"], show=["deprivation"]), level="suburb")
 check("Chat 'show deprivation' adds the NZDep column and note", any("Deprivation NZDep2023" in str(d.value.columns.tolist()) for d in c.dataframe)
       and "NZDep2023 (University of Otago)" in text(c))
+
+# Auckland's Story: every chapter renders; the six chapters hold all 36 research charts; renter chapter has its 2 suburb charts
+at = run("Auckland's Story")
+_imgs, _exc, _ch = 0, [], at.radio(key="story_ch").options
+for _n in _ch:
+    at.radio(key="story_ch").set_value(_n).run()
+    _exc += [f"{_n}: {e.value}" for e in at.exception]
+    _imgs += len(at.get("imgs"))
+    _last_charts = len(at.get("plotly_chart"))
+import glob as _glob  # noqa: E402
+check("Auckland's Story: 7 chapters render without exceptions, all 36 visualizations/*.png shown, 2 renter charts",
+      not _exc and len(_ch) == 7 and _imgs == len(_glob.glob("visualizations/*.png")) == 36 and _last_charts == 2,
+      f"{_imgs} images, {_last_charts} charts; " + "; ".join(_exc)[:200])
+_note = data["by_type"].query("beds == '1'")["data_note"].dropna().iloc[0]
+at = run("Find a rental under my budget", setup=lambda a: widget(a.selectbox, "Bedrooms").set_value("1"))
+check("Find a rental: 1-bedroom search shows the Tenancy Services bedroom note (as Family screen and chat do)",
+      not at.exception and _note[:40] in text(at))
 
 # ---------- report ----------
 width = max(len(n) for n, _, _ in results)

@@ -446,3 +446,42 @@ zones next). First: **NZDep2023**, the University of Otago's index of socioecono
 4. **Shown** on Explore suburb (People tab, with caveat), Compare, Map lab, and in the chat when asked ("how deprived is it?").
 
 **Weak point:** an average hides mixed areas: a suburb in decile 5 can hold SA1s in decile 1 and 10.
+
+## 13. Run, rebuild, release checks and rollback
+
+Moved here from the README (29 Nov 2026) so the README can lead with the findings.
+
+**Run the dashboard.** The clean data is in the repo, so it runs straight after cloning: `pip install -r requirements.txt`, then
+`streamlit run app.py`. Ask Auckland needs a free Gemini API key from Google AI Studio: locally in `.streamlit/secrets.toml`
+(gitignored) as `GEMINI_API_KEY = "your-key"`, on Streamlit Community Cloud in the app's **Settings → Secrets**. Without a key the
+chat says it isn't set up and every other page works.
+
+**Rebuild from raw data.** Raw downloads (about 640 MB) are not in git:
+
+```bash
+pip install -r requirements-analysis.txt
+python download_data.py
+python build_master.py
+```
+
+Then run the notebooks in order, 01 to 08, `python living.py`, and `python build_suburbs.py` for the suburb files. Some source
+links carry a date in the file name and may need updating; the NZDep2023 file is a manual download (see `download_data.py`).
+`python review_evidence.py` regenerates the evidence behind the 50 reviewed SA2-to-suburb decisions and reports any difference
+from `data/boundaries/sa2_to_suburb_review.csv`.
+
+**Release checks.** `python release_checks.py` (needs `requirements-analysis.txt` and the raw LINZ suburb file from
+`download_data.py`) checks the figures every page shows: headline numbers, chat = manual search, facility counts recounted inside
+the LINZ boundaries, shared-area disclosures, benchmark invariance, MBIE source ids, rent-quality labels, timeout recovery, the
+exceptional suburbs and every story chapter. Run it before every push to `main`; exit code 0 = release.
+
+**Rollback.** Streamlit Community Cloud deploys `main`:
+
+```bash
+git revert --no-edit <bad-commit>   # one commit; for a range: git revert --no-edit <first-bad>^..<last-bad>
+python release_checks.py
+git push origin main
+```
+
+`git revert` keeps history (no force-push). The app redeploys from the new commit in a few minutes; if it does not, use **Manage
+app → Reboot app** on share.streamlit.io. Data files are versioned with the code, so a revert restores matching data, and the data
+caches are keyed on the newest clean-file time, so the app reloads them. The Gemini key lives only in the app's Secrets.
