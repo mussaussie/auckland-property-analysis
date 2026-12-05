@@ -86,6 +86,22 @@ class CityDashboardTests(unittest.TestCase):
         finally:
             city.use("auckland")
 
+    def test_auckland_school_cards_hidden_after_switch_and_riccarton_mosque(self):
+        at = app("Explore suburb", "auckland", mosques=True)
+        self.assertFalse(at.exception)
+        for name in ("Al-Madinah School", "Zayed College for Girls"):
+            self.assertIn(name, copy(at))
+        at.selectbox(key="city").set_value("christchurch").run()
+        at.selectbox(key="suburb").set_value("Riccarton").run()
+        self.assertFalse(at.exception)
+        message = copy(at)
+        for name in ("Al-Madinah School", "Zayed College for Girls"):
+            self.assertNotIn(name, message)
+        mosque = next(row for table in at.dataframe for _, row in table.value.iterrows()
+                      if row.get("Facility") == "Mosques (mapped)")
+        self.assertEqual(mosque["Nearest"], "Al Noor Mosque")
+        self.assertEqual(mosque["Straight-line distance"], "1.0 km")
+
     def test_sales_reader_does_not_treat_spar_as_fisher(self):
         raw = pd.DataFrame({
             "NAME": "Example City", "Date": pd.date_range("2025-03-31", periods=5, freq="QE"),

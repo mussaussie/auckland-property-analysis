@@ -1117,8 +1117,10 @@ def view_explore():
                                                                      "Nearest", "Straight-line distance"]),
                      hide_index=True, use_container_width=True)
         kpis([
-            ("Al-Madinah School", num(r["km_to_al_madinah_coed"], suffix=" km"), "Co-educational, Māngere", GREEN),
-            ("Zayed College for Girls", num(r["km_to_zayed_college_girls"], suffix=" km"), "Girls, Years 7–15, Māngere", GREEN),
+            # Both schools are in Māngere, Auckland; other cities have no verified local list, so the cards are hidden there
+            *[("Al-Madinah School", num(r["km_to_al_madinah_coed"], suffix=" km"), "Co-educational, Māngere", GREEN),
+              ("Zayed College for Girls", num(r["km_to_zayed_college_girls"], suffix=" km"), "Girls, Years 7–15, Māngere", GREEN)]
+            * (city.CITY == "auckland"),
             ("Stops within 800 m", num(r["pt_stops_800m"], "{:.0f}"), "Bus, train, ferry; frequency not counted" + ("; average of the SA2 parts" if SUB else ""), BLUE),
         ])
         if pd.notna(r["nearest_year1_school_authority"]):
