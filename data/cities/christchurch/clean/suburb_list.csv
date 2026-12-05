@@ -1,0 +1,124 @@
+suburb_id,suburb_name,suburb_type,n_sa2,sa2_codes,suburb_source_sa2,flag_shared_rural_sa2,caveat,population_2023,population_estimate
+3.0,Addington,Suburb,4,325500;326100;326400;327400,,False,,5694.0,6825.0
+8958.0,Aidanfield,Suburb,1,325400,,False,,3870.0,3873.0
+10.0,Akaroa,Suburb,1,333500,,False,,636.0,899.0
+8832.0,Allandale,Locality,0,332200,332200,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",882.0,193.0
+39.0,Aranui,Suburb,2,328600;329800,,False,,6933.0,7221.0
+2068.0,Ataahua,Locality,0,333100,333100,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",1287.0,109.0
+72.0,Avondale,Suburb,1,327500,,False,,2457.0,2888.0
+73.0,Avonhead,Suburb,4,318501;318901;319500;319700,,False,,9930.0,10802.0
+74.0,Avonside,Suburb,1,327800,,False,,1719.0,1599.0
+107.0,Beckenham,Suburb,1,330600,,False,,2367.0,2032.0
+110.0,Belfast,Suburb,2,316900;317301,,False,,4668.0,4562.0
+121.0,Bexley,Suburb,0,326200,326200,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",81.0,88.0
+2138.0,Birdlings Flat,Locality,1,333000,,False,,0.0,95.0
+128.0,Bishopdale,Suburb,3,317800;318000;319000,,False,,9285.0,9303.0
+146.0,Bottle Lake,Suburb,0,317201,317201,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",1065.0,218.0
+6566.0,Bromley,Suburb,2,330400;330700,,False,,2967.0,3297.0
+163.0,Brooklands,Suburb,1,317100,,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",762.0,158.0
+166.0,Broomfield,Suburb,1,318700,,False,,2790.0,2940.0
+173.0,Bryndwr,Suburb,2,319900;320800,,False,,6228.0,7089.0
+181.0,Burnside,Suburb,3,317501;318300;319200,,False,,7878.0,9167.0
+184.0,Burwood,Suburb,3,324001;325601;326200,,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",6180.0,7155.0
+200.0,Casebrook,Suburb,2,317600;317900,,False,,6084.0,5958.0
+201.0,Cashmere,Suburb,2,330300;331300,,False,,6714.0,6962.0
+202.0,Cass Bay,Suburb,0,332501,332501,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",3123.0,370.0
+4062.0,Charteris Bay,Locality,1,332801,,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",246.0,381.0
+224.0,Christchurch Airport,Suburb,0,316700,316700,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",153.0,11.0
+2081.0,Christchurch Central,Suburb,6,324900;325700;325800;326600;327000;327100,,False,,8151.0,8984.0
+8771.0,Clifton,Suburb,1,332400,,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",1881.0,808.0
+261.0,Corsair Bay,Suburb,0,332501,332501,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",3123.0,90.0
+263.0,Coutts Island,Suburb,0,316401,316401,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",207.0,86.0
+8703.0,Cracroft,Suburb,0,330000,330000,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",2661.0,805.0
+278.0,Dallington,Suburb,1,326500,,False,,2427.0,1837.0
+289.0,Diamond Harbour,Locality,1,332901,,False,,1608.0,1381.0
+318.0,Duvauchelle,Locality,0,333300,333300,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",813.0,205.0
+332.0,Edgeware,Suburb,2,325301;325302,,False,,4404.0,4900.0
+375.0,Fendalton,Suburb,2,321500;322400,,False,,4659.0,3885.0
+380.0,Ferrymead,Suburb,1,332301,,False,,0.0,137.0
+400.0,French Farm,Locality,0,333300,333300,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",813.0,48.0
+2160.0,Gebbies Valley,Locality,0,333100,333100,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",1287.0,147.0
+453.0,Goughs Bay,Locality,0,333201,333201,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",576.0,6.0
+455.0,Governors Bay,Locality,1,332200,,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",882.0,736.0
+490.0,Halswell,Suburb,8,324300;324501;324502;326301;327301;328001;329001;329002,,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",18321.0,20682.0
+501.0,Harewood,Suburb,2,316700;317000,,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",1476.0,2951.0
+519.0,Heathcote Valley,Suburb,1,331900,,False,,2379.0,2355.0
+523.0,Hei Hei,Suburb,1,319300,,False,,3429.0,4511.0
+531.0,Hickory Bay,Locality,0,333201,333201,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",576.0,6.0
+8755.0,Hillmorton,Suburb,1,325000,,False,,2847.0,3196.0
+546.0,Hillsborough,Suburb,1,331400,,False,,2370.0,2680.0
+566.0,Hoon Hay,Suburb,3,326701;327700;329500,,False,,9027.0,8529.0
+569.0,Hornby,Suburb,4,320300;320400;321101;321102,,False,,7782.0,8474.0
+570.0,Hornby South,Suburb,1,319101,,False,,354.0,45.0
+8840.0,Huntsbury,Suburb,1,331200,,False,,2541.0,2436.0
+598.0,Ilam,Suburb,4,320200;320600;320700;321200,,False,,13329.0,10775.0
+611.0,Islington,Suburb,1,318200,,False,,960.0,1861.0
+633.0,Kainga,Suburb,1,317201,,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",1065.0,579.0
+636.0,Kairaki,Suburb,0,317100,317100,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",762.0,101.0
+676.0,Kennedys Bush,Suburb,1,331600,,False,,78.0,821.0
+8830.0,Lansdowne,Suburb,0,329001,329001,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",885.0,97.0
+6565.0,Le Bons Bay,Locality,0,333201,333201,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",576.0,114.0
+756.0,Linwood,Suburb,4,327901;327902;328500;329300,,False,,9954.0,11699.0
+6564.0,Little Akaloa,Locality,0,333201,333201,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",576.0,78.0
+2354.0,Little River,Locality,1,333100,,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",1287.0,763.0
+762.0,Long Bay,Locality,0,333201,333201,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",576.0,12.0
+781.0,Lyttelton,Suburb,1,332501,,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",3123.0,2760.0
+798.0,Mairehau,Suburb,2,321701;323100,,False,,6792.0,8047.0
+865.0,Marshland,Suburb,4,318401;318402;321301;321302,,False,,6024.0,5402.0
+906.0,McLeans Island,Suburb,1,316401,,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",207.0,72.0
+919.0,Merivale,Suburb,2,322600;323000,,False,,5346.0,4887.0
+927.0,Middleton,Suburb,1,323500,,False,,204.0,83.0
+8756.0,Moncks Bay,Suburb,0,332400,332400,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",1881.0,562.0
+6567.0,Mount Pleasant,Suburb,1,332000,,False,,3903.0,4144.0
+1011.0,New Brighton,Suburb,2,328300;330200,,False,,6180.0,6843.0
+1053.0,North New Brighton,Suburb,1,327200,,False,,4101.0,4294.0
+1060.0,Northcote,Suburb,2,319400;320501,,False,,4611.0,2811.0
+1066.0,Northwood,Suburb,2,316800;317400,,False,,4287.0,4665.0
+1089.0,Okains Bay,Locality,0,333201,333201,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",576.0,82.0
+2426.0,Okuti Valley,Locality,0,333100,333100,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",1287.0,63.0
+1114.0,Opawa,Suburb,1,330900,,False,,1398.0,1378.0
+1545.0,Ouruhia,Suburb,0,317201,317201,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",1065.0,484.0
+1198.0,Papanui,Suburb,3,320000;320100;320900,,False,,5397.0,7131.0
+1218.0,Parklands,Suburb,3,321600;323700;325100,,False,,10137.0,10890.0
+1240.0,Peraki,Locality,0,333100,333100,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",1287.0,33.0
+1243.0,Phillipstown,Suburb,1,328900,,False,,4092.0,4475.0
+6563.0,Pigeon Bay,Locality,0,333201,333201,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",576.0,120.0
+6562.0,Port Levy,Locality,1,333201,,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",576.0,117.0
+2450.0,Prices Valley,Locality,0,333100,333100,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",1287.0,32.0
+4084.0,Purau,Locality,1,332601,,False,,0.0,113.0
+1383.0,Redcliffs,Suburb,1,332100,,False,,2058.0,2007.0
+1385.0,Redwood,Suburb,3,318600;318800;319600,,False,,8076.0,9005.0
+1394.0,Riccarton,Suburb,5,323200;323300;324200;324400;325200,,False,,9993.0,12451.0
+1396.0,Richmond,Suburb,2,325900;326800,,False,,4776.0,4412.0
+8772.0,Richmond Hill,Suburb,0,332400,332400,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",1881.0,519.0
+1419.0,Robinsons Bay,Locality,0,333300,333300,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",813.0,113.0
+1457.0,Russley,Suburb,1,317701,,False,,2325.0,2989.0
+1527.0,Saint Martins,Suburb,1,330800,,False,,2805.0,3010.0
+8932.0,Scarborough,Suburb,0,332700,332700,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",3411.0,667.0
+1488.0,Shirley,Suburb,2,323400;324600,,False,,6879.0,6095.0
+1497.0,Sockburn,Suburb,2,319800;321000,,False,,6156.0,6018.0
+1499.0,Somerfield,Suburb,2,329100;329200,,False,,6810.0,7276.0
+1503.0,South New Brighton,Suburb,1,331700,,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",3327.0,2111.0
+1509.0,Southshore,Suburb,0,331700,331700,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",3327.0,1140.0
+8913.0,Spencerville,Suburb,0,317100,317100,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",762.0,694.0
+1513.0,Spreydon,Suburb,3,326900;327600;328200,,False,,9273.0,9459.0
+1522.0,St Albans,Suburb,5,322100;322200;323800;323900;324800,,False,,13986.0,14759.0
+1544.0,Strowan,Suburb,1,321400,,False,,3558.0,3674.0
+6568.0,Sumner,Suburb,1,332700,,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",3411.0,2867.0
+1553.0,Sydenham,Suburb,4,328100;328700;329400;329700,,False,,6555.0,7808.0
+1574.0,Takamatua,Locality,0,333300,333300,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",813.0,136.0
+2127.0,Te Oka,Locality,0,333100,333100,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",1287.0,24.0
+8931.0,Te Onepoto / Taylors Mistake,Suburb,0,332700,332700,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",3411.0,113.0
+1373.0,Te Rāpaki-o-Te Rakiwhakaputa,Locality,0,332501,332501,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",3123.0,208.0
+1654.0,Teddington,Locality,0,332801,332801,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",246.0,103.0
+1656.0,Templeton,Suburb,2,316500;318100,,False,,2865.0,3287.0
+1754.0,Upper Riccarton,Suburb,3,321800;322000;322700,,False,,7641.0,8663.0
+1803.0,Waimairi Beach,Suburb,1,326000,,False,,1293.0,1272.0
+1816.0,Wainoni,Suburb,1,328400,,False,,2868.0,2503.0
+1817.0,Wainui,Locality,2,333300;333400,,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",813.0,111.0
+1878.0,Waltham,Suburb,3,328800;329600;329900,,False,,3921.0,4156.0
+1913.0,Westmorland,Suburb,1,330000,,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",2661.0,2331.0
+1943.0,Wigram,Suburb,8,321901;322300;322500;322800;322900;323600;324100;324700,,False,,10203.0,10761.0
+1973.0,Woolston,Suburb,6,330100;330500;331000;331100;331500;331801,,False,,11760.0,11798.0
+1978.0,Yaldhurst,Suburb,1,316600,,False,,2349.0,2331.0
+4853.0,Ōtamahua / Quail Island,Island,0,332801,332801,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",246.0,3.0

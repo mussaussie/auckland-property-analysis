@@ -1,0 +1,124 @@
+suburb_id,suburb_name,census_median_rent_weekly_approx,flag_shared_rent_area,suburb_source_sa2,analysis_ready,bond_rent_census_time,rent_quarters_census_time,lodged_census_time,rent_premium_pct,rent_premium_dollars,social_pct,kainga_ora_pct,private_landlord_pct,in_premium_analysis
+3.0,Addington,391.73,False,,True,359.49,2.0,339.0,-8.23,-32.24,19.18,10.93,80.0,True
+8958.0,Aidanfield,610.0,False,,True,665.0,2.0,21.0,9.02,55.0,0.0,0.0,100.0,False
+10.0,Akaroa,318.0,False,,True,,,,,,7.69,0.0,80.77,False
+8832.0,Allandale,340.0,False,332200,True,,,,,,0.0,0.0,100.0,False
+39.0,Aranui,231.87,False,,True,454.0,2.0,27.0,95.8,222.13,56.13,53.85,44.16,False
+2068.0,Ataahua,300.0,False,333100,True,,,,,,0.0,0.0,100.0,False
+72.0,Avondale,425.0,False,,True,525.0,2.0,18.0,23.53,100.0,8.86,7.59,92.41,False
+73.0,Avonhead,487.0,True,,True,586.28,2.0,165.0,20.39,99.28,2.68,1.0,95.99,False
+74.0,Avonside,158.0,False,,True,484.5,2.0,18.0,206.65,326.5,58.33,34.17,42.5,False
+107.0,Beckenham,475.0,False,,True,575.0,2.0,30.0,21.05,100.0,2.08,2.08,100.0,True
+110.0,Belfast,464.21,False,,True,537.14,2.0,51.0,15.71,72.93,13.42,8.05,86.58,True
+121.0,Bexley,350.0,False,326200,False,,,,,,20.0,20.0,80.0,False
+2138.0,Birdlings Flat,,False,,False,,,,,,,,,False
+128.0,Bishopdale,427.4,False,,True,541.37,2.0,114.0,26.67,113.97,23.89,17.78,76.11,True
+146.0,Bottle Lake,350.0,False,317201,True,,,,,,6.9,0.0,93.1,False
+6566.0,Bromley,340.42,False,,True,426.5,2.0,18.0,25.29,86.08,37.72,36.84,61.4,False
+163.0,Brooklands,405.0,False,,False,,,,,,0.0,0.0,92.31,False
+166.0,Broomfield,178.0,False,,True,565.0,2.0,21.0,217.42,387.0,62.28,62.28,37.72,False
+173.0,Bryndwr,390.0,False,,True,543.99,2.0,93.0,39.49,153.99,37.89,32.92,61.8,True
+181.0,Burnside,470.0,False,,True,592.54,2.0,84.0,26.07,122.54,10.94,10.94,89.06,True
+184.0,Burwood,433.68,False,,True,546.17,2.0,57.0,25.94,112.49,13.19,6.59,85.71,True
+200.0,Casebrook,444.37,False,,True,566.5,2.0,24.0,27.49,122.13,11.45,11.45,87.79,False
+201.0,Cashmere,475.21,False,,True,563.34,2.0,54.0,18.55,88.13,0.95,0.0,99.05,True
+202.0,Cass Bay,420.0,False,332501,True,532.5,2.0,24.0,26.79,112.5,8.7,3.26,91.3,False
+4062.0,Charteris Bay,325.0,False,,True,,,,,,,,100.0,False
+224.0,Christchurch Airport,200.0,False,316700,False,,,,,,0.0,0.0,100.0,False
+2081.0,Christchurch Central,432.04,False,,True,447.95,2.0,822.0,3.68,15.91,6.91,4.19,92.98,True
+8771.0,Clifton,550.0,False,,True,627.5,2.0,21.0,14.09,77.5,0.0,0.0,100.0,False
+261.0,Corsair Bay,420.0,False,332501,True,532.5,2.0,24.0,26.79,112.5,8.7,3.26,91.3,False
+263.0,Coutts Island,368.0,False,316401,True,,,,,,0.0,0.0,100.0,False
+8703.0,Cracroft,600.0,False,330000,True,,,,,,0.0,0.0,100.0,False
+278.0,Dallington,400.0,False,,True,524.0,2.0,36.0,31.0,124.0,27.83,25.22,71.3,True
+289.0,Diamond Harbour,380.0,False,,True,450.0,1.0,6.0,18.42,70.0,0.0,0.0,100.0,False
+318.0,Duvauchelle,300.0,False,333300,True,,,,,,0.0,0.0,100.0,False
+332.0,Edgeware,398.93,False,,True,480.0,2.0,276.0,20.32,81.07,7.05,4.55,92.27,True
+375.0,Fendalton,521.43,False,,True,613.85,2.0,93.0,17.73,92.43,2.63,0.88,99.12,True
+380.0,Ferrymead,,False,,False,,,,,,,,,False
+400.0,French Farm,300.0,False,333300,True,,,,,,0.0,0.0,100.0,False
+2160.0,Gebbies Valley,300.0,False,333100,True,,,,,,0.0,0.0,100.0,False
+453.0,Goughs Bay,210.0,False,333201,True,,,,,,9.09,0.0,81.82,False
+455.0,Governors Bay,340.0,False,,True,,,,,,0.0,0.0,100.0,False
+490.0,Halswell,533.5,False,,True,619.25,2.0,174.0,16.07,85.75,4.08,2.17,95.65,True
+501.0,Harewood,437.92,False,,True,,,,,,0.0,0.0,100.0,False
+519.0,Heathcote Valley,450.0,False,,True,550.0,1.0,12.0,22.22,100.0,12.28,7.02,85.96,False
+523.0,Hei Hei,420.0,False,,True,530.0,2.0,24.0,26.19,110.0,25.4,19.84,74.6,False
+531.0,Hickory Bay,210.0,False,333201,True,,,,,,9.09,0.0,81.82,False
+8755.0,Hillmorton,430.0,False,,True,537.5,2.0,36.0,25.0,107.5,12.28,6.14,86.84,True
+546.0,Hillsborough,415.0,False,,True,550.0,1.0,9.0,32.53,135.0,21.05,5.26,78.95,False
+566.0,Hoon Hay,371.25,False,,True,535.97,2.0,75.0,44.37,164.71,28.47,25.42,71.19,True
+569.0,Hornby,418.77,False,,True,494.56,2.0,96.0,18.1,75.79,15.08,11.38,84.62,True
+570.0,Hornby South,230.0,False,,False,,,,,,5.0,0.0,100.0,False
+8840.0,Huntsbury,520.0,False,,True,515.0,2.0,27.0,-0.96,-5.0,2.78,2.78,97.22,False
+598.0,Ilam,523.99,False,,True,669.05,2.0,492.0,27.68,145.06,2.09,1.67,97.08,True
+611.0,Islington,380.0,False,,True,455.0,1.0,6.0,19.74,75.0,10.26,10.26,87.18,False
+633.0,Kainga,350.0,False,,True,,,,,,6.9,0.0,93.1,False
+636.0,Kairaki,405.0,False,317100,False,,,,,,0.0,0.0,92.31,False
+676.0,Kennedys Bush,,False,,False,,,,,,,,,False
+8830.0,Lansdowne,328.0,False,329001,False,715.0,1.0,6.0,117.99,387.0,0.0,0.0,100.0,False
+6565.0,Le Bons Bay,210.0,False,333201,True,,,,,,9.09,0.0,81.82,False
+756.0,Linwood,356.51,False,,True,403.02,2.0,393.0,13.05,46.52,15.86,12.18,83.88,True
+6564.0,Little Akaloa,210.0,False,333201,True,,,,,,9.09,0.0,81.82,False
+2354.0,Little River,300.0,False,,True,,,,,,0.0,0.0,100.0,False
+762.0,Long Bay,210.0,False,333201,True,,,,,,9.09,0.0,81.82,False
+781.0,Lyttelton,420.0,False,,True,532.5,2.0,24.0,26.79,112.5,8.7,3.26,91.3,False
+798.0,Mairehau,422.69,False,,True,535.0,2.0,84.0,26.57,112.31,25.42,20.34,74.15,True
+865.0,Marshland,555.76,False,,True,639.11,2.0,63.0,15.0,83.34,0.0,0.0,97.37,True
+906.0,McLeans Island,368.0,False,,True,,,,,,0.0,0.0,100.0,False
+919.0,Merivale,466.37,False,,True,551.54,2.0,144.0,18.26,85.17,0.43,0.0,99.14,True
+927.0,Middleton,360.0,False,,False,160.0,1.0,39.0,-55.56,-200.0,6.25,6.25,87.5,False
+8756.0,Moncks Bay,550.0,False,332400,True,627.5,2.0,21.0,14.09,77.5,0.0,0.0,100.0,False
+6567.0,Mount Pleasant,550.0,False,,True,585.0,2.0,36.0,6.36,35.0,0.0,0.0,100.0,True
+1011.0,New Brighton,379.06,False,,True,483.19,2.0,78.0,27.47,104.13,12.14,4.64,87.5,True
+1053.0,North New Brighton,395.0,False,,True,494.0,2.0,24.0,25.06,99.0,14.81,13.33,85.19,False
+1060.0,Northcote,329.23,False,,True,493.25,2.0,57.0,49.82,164.02,35.62,34.76,64.38,True
+1066.0,Northwood,515.76,False,,True,610.71,2.0,33.0,18.41,94.96,0.0,0.0,100.0,True
+1089.0,Okains Bay,210.0,False,333201,True,,,,,,9.09,0.0,81.82,False
+2426.0,Okuti Valley,300.0,False,333100,True,,,,,,0.0,0.0,100.0,False
+1114.0,Opawa,400.0,False,,True,475.0,1.0,9.0,18.75,75.0,22.73,15.91,75.0,False
+1545.0,Ouruhia,350.0,False,317201,True,,,,,,6.9,0.0,93.1,False
+1198.0,Papanui,434.81,False,,True,526.37,2.0,90.0,21.06,91.56,7.94,1.87,91.59,True
+1218.0,Parklands,434.98,False,,True,569.11,2.0,45.0,30.83,134.12,24.9,22.57,75.1,True
+1240.0,Peraki,300.0,False,333100,True,,,,,,0.0,0.0,100.0,False
+1243.0,Phillipstown,350.0,False,,True,425.0,2.0,156.0,21.43,75.0,20.64,12.87,78.55,True
+6563.0,Pigeon Bay,210.0,False,333201,True,,,,,,9.09,0.0,81.82,False
+6562.0,Port Levy,210.0,False,,True,,,,,,9.09,0.0,81.82,False
+2450.0,Prices Valley,300.0,False,333100,True,,,,,,0.0,0.0,100.0,False
+4084.0,Purau,,False,,False,,,,,,,,,False
+1383.0,Redcliffs,470.0,False,,True,556.5,2.0,27.0,18.4,86.5,1.89,1.89,98.11,False
+1385.0,Redwood,323.01,False,,True,524.0,2.0,48.0,62.22,200.99,36.09,29.32,63.53,True
+1394.0,Riccarton,430.41,False,,True,521.16,2.0,639.0,21.09,90.75,15.16,12.91,84.84,True
+1396.0,Richmond,369.31,False,,True,471.24,2.0,204.0,27.6,101.93,22.6,14.74,77.15,True
+8772.0,Richmond Hill,550.0,False,332400,True,627.5,2.0,21.0,14.09,77.5,0.0,0.0,100.0,False
+1419.0,Robinsons Bay,300.0,False,333300,True,,,,,,0.0,0.0,100.0,False
+1457.0,Russley,470.0,True,,True,570.0,2.0,36.0,21.28,100.0,1.45,1.45,97.1,False
+1527.0,Saint Martins,400.0,False,,True,535.0,2.0,33.0,33.75,135.0,21.37,17.09,78.63,True
+8932.0,Scarborough,480.0,False,332700,True,522.5,2.0,48.0,8.85,42.5,5.0,1.0,96.0,False
+1488.0,Shirley,326.44,False,,True,498.25,2.0,57.0,52.63,171.81,42.55,40.43,57.09,True
+1497.0,Sockburn,440.27,False,,True,538.62,2.0,108.0,22.34,98.36,12.65,4.49,87.35,True
+1499.0,Somerfield,437.23,False,,True,539.23,2.0,96.0,23.33,102.0,15.88,10.73,84.12,True
+1503.0,South New Brighton,400.0,False,,True,457.5,2.0,18.0,14.38,57.5,5.32,4.26,94.68,False
+1509.0,Southshore,400.0,False,331700,True,457.5,2.0,18.0,14.38,57.5,5.32,4.26,94.68,False
+8913.0,Spencerville,405.0,False,317100,False,,,,,,0.0,0.0,92.31,False
+1513.0,Spreydon,396.05,False,,True,506.16,2.0,258.0,27.8,110.11,26.98,16.79,73.21,True
+1522.0,St Albans,416.85,False,,True,500.34,2.0,546.0,20.03,83.48,8.39,2.83,90.85,True
+1544.0,Strowan,430.0,False,,True,580.0,2.0,45.0,34.88,150.0,22.61,12.17,76.52,True
+6568.0,Sumner,480.0,False,,True,522.5,2.0,48.0,8.85,42.5,5.0,1.0,96.0,True
+1553.0,Sydenham,380.67,False,,True,467.77,2.0,246.0,22.88,87.09,14.1,5.79,84.81,True
+1574.0,Takamatua,300.0,False,333300,True,,,,,,0.0,0.0,100.0,False
+2127.0,Te Oka,300.0,False,333100,True,,,,,,0.0,0.0,100.0,False
+8931.0,Te Onepoto / Taylors Mistake,480.0,False,332700,True,522.5,2.0,48.0,8.85,42.5,5.0,1.0,96.0,False
+1373.0,Te Rāpaki-o-Te Rakiwhakaputa,420.0,False,332501,True,532.5,2.0,24.0,26.79,112.5,8.7,3.26,91.3,False
+1654.0,Teddington,325.0,False,332801,True,,,,,,,,100.0,False
+1656.0,Templeton,419.12,False,,True,520.0,1.0,6.0,24.07,100.88,6.52,4.35,93.48,False
+1754.0,Upper Riccarton,425.21,False,,True,602.26,2.0,414.0,41.64,177.05,21.05,16.76,78.36,True
+1803.0,Waimairi Beach,500.0,False,,True,,,,,,0.0,0.0,100.0,False
+1816.0,Wainoni,395.0,False,,True,449.0,2.0,27.0,13.67,54.0,13.82,5.69,85.37,False
+1817.0,Wainui,300.0,False,,True,,,,,,0.0,0.0,100.0,False
+1878.0,Waltham,378.59,False,,True,438.11,2.0,213.0,15.72,59.52,12.46,7.54,86.96,True
+1913.0,Westmorland,600.0,False,,True,,,,,,0.0,0.0,100.0,False
+1943.0,Wigram,544.89,False,,True,466.43,2.0,177.0,-14.4,-78.45,2.92,2.19,97.08,True
+1973.0,Woolston,369.27,False,,True,478.93,2.0,123.0,29.7,109.66,23.52,16.72,76.66,True
+1978.0,Yaldhurst,570.0,False,,True,631.5,2.0,27.0,10.79,61.5,0.0,0.0,100.0,False
+4853.0,Ōtamahua / Quail Island,325.0,False,332801,True,,,,,,,,100.0,False

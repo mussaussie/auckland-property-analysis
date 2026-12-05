@@ -8,14 +8,15 @@ Self-check: python search.py
 import numpy as np
 import pandas as pd
 
-CLEAN = "data/clean"
+import city
+
 
 
 def _sa2_rows():
-    sa2 = pd.read_csv(f"{CLEAN}/master_flagged.csv")
+    sa2 = pd.read_csv(f"{city.CLEAN}/master_flagged.csv")
     for f in ["rent_metrics_by_sa2", "area_profiles_by_sa2", "risk_value_screen", "rent_market_by_sa2", "rent_premium_by_sa2",
               "rent_forecast_by_sa2", "living_by_sa2"]:
-        d = pd.read_csv(f"{CLEAN}/{f}.csv").rename(columns={"flag_thin_sample": "forecast_thin_sample"})  # only the forecast file has it
+        d = pd.read_csv(f"{city.CLEAN}/{f}.csv").rename(columns={"flag_thin_sample": "forecast_thin_sample"})  # only the forecast file has it
         new = [c for c in d.columns if c not in sa2.columns]
         sa2 = sa2.merge(d[["sa2_code"] + new], on="sa2_code", how="left")
     comparable = sa2["analysis_ready"] & ~sa2["flag_crime_hotspot"]
@@ -30,9 +31,9 @@ def _suburb_rows():
     """build_suburbs.py outputs joined on suburb_id, under the SA2 column names the pages and chat read.
     shortcut: suburb_id/suburb_name are stored as sa2_code/sa2_name so every page works at both levels unchanged;
     rename to area_code/area_name if the SA2 level is ever dropped."""
-    s = pd.read_csv(f"{CLEAN}/suburb_profiles.csv")
+    s = pd.read_csv(f"{city.CLEAN}/suburb_profiles.csv")
     for f in ["suburb_screen", "suburb_rent_premium", "suburb_rent_forecast"]:
-        d = pd.read_csv(f"{CLEAN}/{f}.csv").rename(columns={"flag_thin_sample": "forecast_thin_sample"})
+        d = pd.read_csv(f"{city.CLEAN}/{f}.csv").rename(columns={"flag_thin_sample": "forecast_thin_sample"})
         s = s.merge(d[["suburb_id"] + [c for c in d.columns if c not in s.columns]], on="suburb_id", how="left")
     s = s.rename(columns={"suburb_id": "sa2_code", "suburb_name": "sa2_name", "median_age_approx": "median_age",
                           "median_personal_income_approx": "median_personal_income", "median_household_income_approx": "median_household_income",
@@ -48,7 +49,7 @@ def _suburb_rows():
     s["flag_borrowed_rent"] = s["flag_shared_rural_sa2"] | s["flag_shared_rent_area"]
     # one key per independent rent figure: the set of MBIE rent areas behind it (suburb_rent_sources.csv, real MBIE ids), so
     # Arkles Bay and Wade Heads, fed by the same area, count once in 'distinct rent areas'
-    src = pd.read_csv(f"{CLEAN}/suburb_rent_sources.csv")
+    src = pd.read_csv(f"{city.CLEAN}/suburb_rent_sources.csv")
     src = src[src["weight"] > 0]  # only sources that feed the rent (no lodgements: no weight, no figure)
     key = src.groupby("suburb_id")["rent_source_sa2"].agg(lambda x: ";".join(map(str, sorted(set(x)))))
     s["rent_source_sa2"] = s["sa2_code"].map(key)
@@ -69,25 +70,25 @@ def load_data(level="suburb"):
     rows["risk_level"] = 100 - rows["risk_score"]          # risk_score: 100 = lowest risk
     # independently represented rows: the base for benchmarks, rankings and budget matches (borrowed places are listed apart)
     rows["independent"] = rows["coverage"].ne("borrowed") if sub else True
-    by_sa2 = pd.read_csv(f"{CLEAN}/rent_by_type_sa2.csv", dtype={"beds": str})
+    by_sa2 = pd.read_csv(f"{city.CLEAN}/rent_by_type_sa2.csv", dtype={"beds": str})
     if sub:
-        by_type = pd.read_csv(f"{CLEAN}/suburb_rent_by_type.csv", dtype={"beds": str}).rename(columns={"suburb_id": "sa2_code"})
+        by_type = pd.read_csv(f"{city.CLEAN}/suburb_rent_by_type.csv", dtype={"beds": str}).rename(columns={"suburb_id": "sa2_code"})
         by_type["data_note"] = by_type["beds"].map(by_sa2.dropna(subset=["data_note"]).drop_duplicates("beds").set_index("beds")["data_note"])
-        q = pd.read_csv(f"{CLEAN}/suburb_rent_quarterly.csv", dtype={"beds": str}, parse_dates=["quarter"])
+        q = pd.read_csv(f"{city.CLEAN}/suburb_rent_quarterly.csv", dtype={"beds": str}, parse_dates=["quarter"])
         rent_ts = q[(q["dwelling"] == "ALL") & (q["beds"] == "ALL")].rename(columns={"suburb_id": "sa2_code"})
-        community = pd.read_csv(f"{CLEAN}/suburb_community.csv").rename(columns={"suburb_id": "sa2_code"})
+        community = pd.read_csv(f"{city.CLEAN}/suburb_community.csv").rename(columns={"suburb_id": "sa2_code"})
         for d in (by_type, rent_ts, community):
             d["sa2_code"] = d["sa2_code"].astype(int)
     else:
-        by_type, community = by_sa2, pd.read_csv(f"{CLEAN}/community_by_sa2.csv")
-        rent_ts = pd.read_csv(f"{CLEAN}/rent_timeseries_by_sa2.csv", parse_dates=["quarter"])
+        by_type, community = by_sa2, pd.read_csv(f"{city.CLEAN}/community_by_sa2.csv")
+        rent_ts = pd.read_csv(f"{city.CLEAN}/rent_timeseries_by_sa2.csv", parse_dates=["quarter"])
     return dict(
         level=level, sa2=rows, rent_ts=rent_ts, by_type=by_type, community=community,
-        rent_m=pd.read_csv(f"{CLEAN}/auckland_rent_monthly.csv", parse_dates=["month"]),
-        sales=pd.read_csv(f"{CLEAN}/auckland_sales_quarterly.csv", parse_dates=["quarter_end"]),
-        community_akl=pd.read_csv(f"{CLEAN}/community_summary.csv").set_index("group")["pct_2023"],
+        rent_m=pd.read_csv(f"{city.CLEAN}/auckland_rent_monthly.csv", parse_dates=["month"]),
+        sales=pd.read_csv(f"{city.CLEAN}/auckland_sales_quarterly.csv", parse_dates=["quarter_end"]),
+        community_akl=pd.read_csv(f"{city.CLEAN}/community_summary.csv").set_index("group")["pct_2023"],
         # SA2 parts of each suburb (drill-down) and SA2 name -> suburb (chat: someone types an SA2 name)
-        sa2_to_suburb=pd.read_csv(f"{CLEAN}/sa2_to_suburb.csv"),
+        sa2_to_suburb=pd.read_csv(f"{city.CLEAN}/sa2_to_suburb.csv"),
     )
 
 

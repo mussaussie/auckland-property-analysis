@@ -1,0 +1,180 @@
+sa2_code,sa2_name,area_type,rent_source_sa2,bond_rent_census_time,rent_quarters_census_time,lodged_census_time,census_median_rent_weekly,rent_premium_pct,rent_premium_dollars,social_pct,kainga_ora_pct,private_landlord_pct,flag_borrowed_rent,analysis_ready,in_premium_analysis
+333100,Banks Peninsula South,Older & coastal,333100,,,,300.0,,,0.0,0.0,100.0,False,True,False
+333201,Banks Peninsula Eastern Bays,Older & coastal,333200,,,,210.0,,,9.09,0.0,81.82,False,True,False
+333300,Akaroa Harbour,Older & coastal,333300,,,,300.0,,,0.0,0.0,100.0,False,True,False
+316401,McLeans Island,Older & coastal,316400,,,,368.0,,,0.0,0.0,100.0,False,True,False
+333000,Inland water Lake Ellesmere/Te Waihora South,,333000,,,,,,,,,,False,False,False
+332801,Teddington,Affluent established suburbs,332800,,,,325.0,,,,,100.0,False,True,False
+331600,Port Hills,,331600,,,,,,,,,,False,False,False
+333400,Inlet Akaroa Harbour,,333400,,,,,,,,,,False,False,False
+332601,Inlet Port Lyttelton,,332600,,,,,,,,,,False,False,False
+332301,Inlets other Christchurch City,,332300,,,,,,,,,,False,False,False
+317201,Styx,Older & coastal,317200,,,,350.0,,,6.9,0.0,93.1,False,True,False
+316500,Paparua,Older & coastal,316500,,,,400.0,,,10.0,0.0,90.0,False,True,False
+316600,Yaldhurst,Affluent established suburbs,316600,631.5,2.0,27.0,570.0,10.79,61.5,0.0,0.0,100.0,False,True,False
+316700,Christchurch Airport,,316700,,,,200.0,,,0.0,0.0,100.0,False,False,False
+329001,Kennedys Bush,,329000,715.0,1.0,6.0,328.0,117.99,387.0,0.0,0.0,100.0,True,False,False
+318401,Marshland,Affluent established suburbs,318400,612.5,2.0,36.0,414.0,47.95,198.5,0.0,0.0,100.0,True,True,False
+319101,Islington-Hornby Industrial,,319100,,,,230.0,,,5.0,0.0,100.0,False,False,False
+317100,Brooklands-Spencerville,,317100,,,,405.0,,,0.0,0.0,92.31,False,False,False
+330700,Bromley North,,330700,,,,350.0,,,,,80.0,False,False,False
+326200,Ōtakaro-Avon River Corridor,,326200,,,,350.0,,,20.0,20.0,80.0,False,False,False
+316800,Clearwater,Older & coastal,316800,400.0,1.0,6.0,326.0,22.7,74.0,0.0,0.0,100.0,False,True,False
+330000,Westmorland,Affluent established suburbs,330000,,,,600.0,,,0.0,0.0,100.0,False,True,False
+332501,Lyttelton,Older & coastal,332500,532.5,2.0,24.0,420.0,26.79,112.5,8.7,3.26,91.3,False,True,False
+331900,Heathcote Valley,Older & coastal,331900,550.0,1.0,12.0,450.0,22.22,100.0,12.28,7.02,85.96,False,True,False
+317301,Belfast East,Middle suburbs,317300,550.0,2.0,30.0,470.0,17.02,80.0,17.43,10.09,82.57,False,True,True
+324501,Halswell West,Affluent established suburbs,324500,635.0,2.0,63.0,570.0,11.4,65.0,4.17,3.12,95.83,True,True,False
+317000,Harewood,Affluent established suburbs,317000,,,,500.0,,,0.0,0.0,100.0,False,True,False
+332200,Governors Bay,Affluent established suburbs,332200,,,,340.0,,,0.0,0.0,100.0,False,True,False
+332901,Diamond Harbour,Older & coastal,332900,450.0,1.0,6.0,380.0,18.42,70.0,0.0,0.0,100.0,False,True,False
+325000,Hillmorton,Outer suburbs & lifestyle blocks,325000,537.5,2.0,36.0,430.0,25.0,107.5,12.28,6.14,86.84,False,True,True
+324502,Halswell South West,Affluent established suburbs,324500,635.0,2.0,63.0,612.0,3.76,23.0,5.0,5.0,95.0,True,True,False
+331700,South New Brighton,Outer suburbs & lifestyle blocks,331700,457.5,2.0,18.0,400.0,14.38,57.5,5.32,4.26,94.68,False,True,False
+332700,Sumner,Affluent established suburbs,332700,522.5,2.0,48.0,480.0,8.85,42.5,5.0,1.0,96.0,False,True,True
+321302,Prestons Park,Affluent established suburbs,321300,675.0,2.0,27.0,640.0,5.47,35.0,0.0,0.0,100.0,True,True,False
+316900,Belfast West,Outer suburbs & lifestyle blocks,316900,520.0,2.0,21.0,450.0,15.56,70.0,2.5,2.5,97.5,False,True,False
+332400,Clifton Hill,Affluent established suburbs,332400,627.5,2.0,21.0,550.0,14.09,77.5,0.0,0.0,100.0,False,True,False
+322300,Sockburn South,,322300,,,,380.0,,,15.0,10.0,90.0,False,False,False
+332000,Mount Pleasant,Affluent established suburbs,332000,585.0,2.0,36.0,550.0,6.36,35.0,0.0,0.0,100.0,False,True,True
+324001,Burwood North,Outer suburbs & lifestyle blocks,324000,574.0,2.0,24.0,430.0,33.49,144.0,16.46,1.27,81.01,False,True,False
+329002,Halswell South East,Affluent established suburbs,329000,715.0,1.0,6.0,620.0,15.32,95.0,5.88,0.0,100.0,True,True,False
+331500,Woolston South,,331500,,,,380.0,,,2.94,2.94,97.06,False,False,False
+330300,Cashmere West,Affluent established suburbs,330300,592.5,2.0,18.0,450.0,31.67,142.5,1.85,0.0,98.15,False,True,False
+331300,Cashmere East,Affluent established suburbs,331300,552.5,2.0,36.0,500.0,10.5,52.5,0.0,0.0,100.0,False,True,True
+331801,Brookhaven-Ferrymead,Outer suburbs & lifestyle blocks,331800,650.0,1.0,6.0,470.0,38.3,180.0,0.0,0.0,97.62,False,True,False
+320400,Hornby Central,,320400,,,,400.0,,,0.0,0.0,100.0,False,False,False
+324900,Hagley Park,,324900,,,,385.0,,,,,100.0,False,False,False
+321701,Mairehau North,Older & coastal,321700,505.0,2.0,27.0,400.0,26.25,105.0,36.63,27.72,62.38,False,True,False
+327301,Halswell North,Affluent established suburbs,327300,639.0,2.0,24.0,578.0,10.55,61.0,3.12,3.12,93.75,False,True,False
+333500,Akaroa,Older & coastal,333500,,,,318.0,,,7.69,0.0,80.77,False,True,False
+327200,North Beach,Middle suburbs,327200,494.0,2.0,24.0,395.0,25.06,99.0,14.81,13.33,85.19,False,True,False
+328300,Rawhiti,Middle suburbs,328300,507.5,2.0,33.0,400.0,26.88,107.5,17.78,6.67,82.22,False,True,True
+323500,Middleton,,323500,160.0,1.0,39.0,360.0,-55.56,-200.0,6.25,6.25,87.5,False,False,False
+317501,Burnside West,Outer suburbs & lifestyle blocks,317500,,,,480.0,,,4.76,4.76,100.0,False,True,False
+321600,Waitikiri,Affluent established suburbs,321600,,,,580.0,,,0.0,0.0,100.0,False,True,False
+332100,Redcliffs,Older & coastal,332100,556.5,2.0,27.0,470.0,18.4,86.5,1.89,1.89,98.11,False,True,False
+317900,Casebrook,Outer suburbs & lifestyle blocks,317900,566.5,2.0,24.0,430.0,31.74,136.5,12.4,12.4,86.78,False,True,False
+327700,Hoon Hay East,Outer suburbs & lifestyle blocks,327700,547.5,2.0,36.0,442.0,23.87,105.5,6.82,6.82,92.05,False,True,True
+325100,Parklands,Outer suburbs & lifestyle blocks,325100,546.5,2.0,27.0,430.0,27.09,116.5,22.9,19.08,77.1,False,True,False
+320501,Northcote (Christchurch City),Middle suburbs,320500,476.5,2.0,27.0,425.0,12.12,51.5,13.27,12.39,87.61,False,True,False
+318200,Islington,Middle suburbs,318200,455.0,1.0,6.0,380.0,19.74,75.0,10.26,10.26,87.18,False,True,False
+330200,New Brighton,Middle suburbs,330200,465.5,2.0,45.0,360.0,29.31,105.5,6.9,2.76,92.41,False,True,True
+324300,Oaklands West,Outer suburbs & lifestyle blocks,324300,623.5,2.0,24.0,560.0,11.34,63.5,0.0,0.0,100.0,False,True,False
+324600,Shirley East,Older & coastal,324600,482.5,2.0,24.0,400.0,20.63,82.5,28.38,20.27,71.62,False,True,False
+319800,Riccarton Racecourse,Middle suburbs,319800,507.5,2.0,27.0,460.0,10.33,47.5,8.43,4.82,90.36,False,True,False
+325400,Aidanfield,Affluent established suburbs,325400,665.0,2.0,21.0,610.0,9.02,55.0,0.0,0.0,100.0,False,True,False
+331400,Hillsborough (Christchurch City),Outer suburbs & lifestyle blocks,331400,550.0,1.0,9.0,415.0,32.53,135.0,21.05,5.26,78.95,False,True,False
+326701,Hoon Hay West,Middle suburbs,326700,520.0,2.0,18.0,292.0,78.08,228.0,51.68,46.31,48.99,False,True,False
+323400,Shirley West,Middle suburbs,323400,509.0,2.0,33.0,300.0,69.67,209.0,47.6,47.6,51.92,False,True,True
+328400,Wainoni,Middle suburbs,328400,449.0,2.0,27.0,395.0,13.67,54.0,13.82,5.69,85.37,False,True,False
+322900,Awatea South,Affluent established suburbs,322900,600.0,2.0,24.0,620.0,-3.23,-20.0,0.0,0.0,100.0,False,True,False
+328001,Halswell South,Outer suburbs & lifestyle blocks,328000,600.0,2.0,30.0,480.0,25.0,120.0,9.62,1.92,90.38,False,True,True
+317600,Regents Park,Older & coastal,317600,,,,600.0,,,0.0,0.0,100.0,False,True,False
+317400,Northwood,Older & coastal,317400,645.0,2.0,27.0,570.0,13.16,75.0,0.0,0.0,100.0,False,True,False
+321301,Prestons,Affluent established suburbs,321300,675.0,2.0,27.0,578.0,16.78,97.0,0.0,0.0,92.86,True,True,False
+321400,Strowan,Affluent established suburbs,321400,580.0,2.0,45.0,430.0,34.88,150.0,22.61,12.17,76.52,False,True,True
+328600,Aranui,Middle suburbs,328600,430.0,2.0,12.0,180.0,138.89,250.0,63.27,60.41,36.73,False,True,False
+323100,Mairehau South,Outer suburbs & lifestyle blocks,323100,550.0,2.0,57.0,440.0,25.0,110.0,17.04,14.81,82.96,False,True,True
+317800,Bishopdale North,Outer suburbs & lifestyle blocks,317800,540.0,2.0,51.0,430.0,25.58,110.0,17.93,17.93,82.07,False,True,True
+331200,Huntsbury,Affluent established suburbs,331200,515.0,2.0,27.0,520.0,-0.96,-5.0,2.78,2.78,97.22,False,True,False
+319600,Redwood East,Middle suburbs,319600,530.0,2.0,30.0,400.0,32.5,130.0,27.1,21.5,71.03,False,True,True
+319200,Burnside,Outer suburbs & lifestyle blocks,319200,601.5,2.0,45.0,455.0,32.2,146.5,16.44,16.44,83.56,False,True,True
+318501,Avonhead North,Older & coastal,317700,570.0,2.0,36.0,500.0,14.0,70.0,0.0,0.0,97.3,True,True,False
+318300,Burnside Park,Outer suburbs & lifestyle blocks,318300,584.0,2.0,39.0,490.0,19.18,94.0,4.08,4.08,94.9,False,True,True
+320600,Jellie Park,Affluent established suburbs,320600,620.0,2.0,60.0,510.0,21.57,110.0,7.77,6.8,92.23,False,True,True
+330100,Woolston North,Middle suburbs,330100,482.5,2.0,42.0,390.0,23.72,92.5,21.34,13.41,78.05,False,True,True
+331100,Woolston East,Middle suburbs,331100,445.0,2.0,39.0,350.0,27.14,95.0,28.03,22.29,71.97,False,True,True
+322400,Deans Bush,Affluent established suburbs,322400,595.0,2.0,63.0,540.0,10.19,55.0,0.0,0.0,100.0,False,True,True
+327100,Christchurch Central-South,,327100,493.0,2.0,75.0,450.0,9.56,43.0,2.41,0.0,96.39,False,False,False
+327500,Avondale (Christchurch City),Middle suburbs,327500,525.0,2.0,18.0,425.0,23.53,100.0,8.86,7.59,92.41,False,True,False
+319300,Hei Hei,Middle suburbs,319300,530.0,2.0,24.0,420.0,26.19,110.0,25.4,19.84,74.6,False,True,False
+330400,Bromley South,Middle suburbs,330400,426.5,2.0,18.0,340.0,25.44,86.5,39.45,38.53,60.55,False,True,False
+321000,Sockburn North,Middle suburbs,321000,549.0,2.0,81.0,430.0,27.67,119.0,14.81,4.32,85.8,False,True,True
+320200,Ilam North,Outer suburbs & lifestyle blocks,320200,630.0,2.0,189.0,540.0,16.67,90.0,1.26,0.63,98.74,False,True,True
+329100,Somerfield East,Outer suburbs & lifestyle blocks,329100,532.5,2.0,66.0,429.0,24.13,103.5,16.67,13.89,82.64,False,True,True
+321200,Ilam University,Crowded family suburbs,321200,740.0,2.0,105.0,554.0,33.57,186.0,0.0,0.0,96.05,False,True,True
+327600,Spreydon North,Middle suburbs,327600,509.0,2.0,126.0,400.0,27.25,109.0,23.48,14.78,76.52,False,True,True
+328100,Sydenham Central,,328100,460.0,2.0,30.0,420.0,9.52,40.0,0.0,0.0,100.0,False,False,False
+325601,Burwood South,Outer suburbs & lifestyle blocks,325600,522.5,2.0,33.0,440.0,18.75,82.5,10.2,10.2,89.8,False,True,True
+329200,Somerfield West,Outer suburbs & lifestyle blocks,329200,550.0,2.0,30.0,450.0,22.22,100.0,14.61,5.62,86.52,False,True,True
+325900,Richmond North (Christchurch City),Middle suburbs,325900,476.5,2.0,48.0,390.0,22.18,86.5,23.39,17.74,77.42,False,True,True
+318600,Redwood North,Outer suburbs & lifestyle blocks,318600,550.0,1.0,12.0,430.0,27.91,120.0,13.21,13.21,88.68,False,True,False
+318000,Bishopdale West,Outer suburbs & lifestyle blocks,318000,557.5,2.0,33.0,400.0,39.38,157.5,38.93,23.66,61.07,False,True,True
+322600,Holmwood,Affluent established suburbs,322600,600.0,2.0,24.0,540.0,11.11,60.0,0.0,0.0,97.56,False,True,False
+323700,Queenspark,Outer suburbs & lifestyle blocks,323700,597.5,2.0,18.0,398.0,50.13,199.5,34.0,33.0,66.0,False,True,False
+328800,Lancaster Park,,328800,233.0,1.0,6.0,390.0,-40.26,-157.0,5.88,0.0,94.12,False,False,False
+323000,Merivale,Apartments & inner city,323000,540.0,2.0,120.0,450.0,20.0,90.0,0.52,0.0,99.48,False,True,True
+319900,Bryndwr North,Outer suburbs & lifestyle blocks,319900,539.0,2.0,60.0,390.0,38.21,149.0,37.97,32.09,62.03,False,True,True
+325500,Tower Junction,,325500,,,,390.0,,,,,100.0,False,False,False
+326301,Oaklands East,Outer suburbs & lifestyle blocks,326300,560.0,2.0,27.0,480.0,16.67,80.0,3.41,2.27,95.45,False,True,False
+330800,St Martins,Outer suburbs & lifestyle blocks,330800,535.0,2.0,33.0,400.0,33.75,135.0,21.37,17.09,78.63,False,True,True
+318901,Avonhead West,Outer suburbs & lifestyle blocks,318900,605.0,2.0,18.0,480.0,26.04,125.0,14.89,4.26,82.98,False,True,False
+326900,Spreydon West,Middle suburbs,326900,501.5,2.0,75.0,400.0,25.37,101.5,24.54,14.11,75.46,False,True,True
+319700,Avonhead South,Outer suburbs & lifestyle blocks,319700,574.0,2.0,60.0,475.0,20.84,99.0,0.0,0.0,99.13,False,True,True
+320100,Papanui West,Outer suburbs & lifestyle blocks,320100,525.0,2.0,45.0,450.0,16.67,75.0,13.16,2.63,87.72,False,True,True
+318700,Broomfield,Middle suburbs,318700,565.0,2.0,21.0,178.0,217.42,387.0,62.28,62.28,37.72,False,True,False
+322100,Malvern,Outer suburbs & lifestyle blocks,322100,585.0,2.0,57.0,480.0,21.88,105.0,1.94,1.94,98.06,False,True,True
+322200,Rutland,Affluent established suburbs,322200,554.0,2.0,54.0,442.0,25.34,112.0,1.09,1.09,98.91,False,True,True
+318402,Burlington-Oakbridge,Older & coastal,318400,612.5,2.0,36.0,600.0,2.08,12.5,,,100.0,True,True,False
+328900,Phillipstown,Apartments & inner city,328900,425.0,2.0,156.0,350.0,21.43,75.0,20.64,12.87,78.55,False,True,True
+321101,Hornby South,Middle suburbs,321100,487.5,2.0,63.0,395.0,23.42,92.5,17.72,17.09,81.65,True,True,False
+321500,Fendalton,Affluent established suburbs,321500,652.5,2.0,30.0,495.0,31.82,157.5,6.52,2.17,97.83,False,True,True
+329300,Linwood East,Middle suburbs,329300,474.0,2.0,24.0,340.0,39.41,134.0,33.33,29.17,66.67,False,True,False
+320700,Ilam South,Crowded family suburbs,320700,700.0,2.0,138.0,500.0,40.0,200.0,0.0,0.0,99.29,False,True,True
+320800,Bryndwr South,Outer suburbs & lifestyle blocks,320800,545.0,2.0,33.0,390.0,39.74,155.0,37.78,34.07,61.48,False,True,True
+329800,Bexley,Middle suburbs,329800,471.5,2.0,15.0,347.0,35.88,124.5,39.62,38.68,61.32,False,True,False
+318100,Templeton,Outer suburbs & lifestyle blocks,318100,520.0,1.0,6.0,425.0,22.35,95.0,5.56,5.56,94.44,False,True,False
+330600,Beckenham,Affluent established suburbs,330600,575.0,2.0,30.0,475.0,21.05,100.0,2.08,2.08,100.0,False,True,True
+330500,Ensors,Middle suburbs,330500,480.0,2.0,27.0,350.0,37.14,130.0,30.58,17.36,71.07,False,True,False
+328500,Linwood North,Middle suburbs,328500,481.5,2.0,54.0,388.0,24.1,93.5,18.01,14.29,81.99,False,True,True
+321800,Bush Inn,Crowded family suburbs,321800,637.5,2.0,198.0,440.0,44.89,197.5,15.17,6.16,84.36,False,True,True
+322700,Wharenui,Crowded family suburbs,322700,555.0,2.0,153.0,430.0,29.07,125.0,19.79,18.18,80.21,False,True,True
+319500,Avonhead East,Outer suburbs & lifestyle blocks,319500,594.0,2.0,51.0,500.0,18.8,94.0,1.0,1.0,98.0,False,True,True
+320900,Papanui East,Older & coastal,320900,526.5,2.0,45.0,418.0,25.96,108.5,2.13,1.06,96.81,False,True,True
+326500,Dallington,Middle suburbs,326500,524.0,2.0,36.0,400.0,31.0,124.0,27.83,25.22,71.3,False,True,True
+318800,Redwood West,Middle suburbs,318800,490.0,1.0,6.0,189.0,159.26,301.0,56.6,45.28,43.4,False,True,False
+330900,Opawa,Older & coastal,330900,475.0,1.0,9.0,400.0,18.75,75.0,22.73,15.91,75.0,False,True,False
+327800,Avonside,Middle suburbs,327800,484.5,2.0,18.0,158.0,206.65,326.5,58.33,34.17,42.5,False,True,False
+326800,Richmond South (Christchurch City),Apartments & inner city,326800,470.0,2.0,156.0,360.0,30.56,110.0,22.26,13.43,77.03,False,True,True
+329500,Hoon Hay South,Outer suburbs & lifestyle blocks,329500,531.5,2.0,21.0,460.0,15.54,71.5,1.72,0.0,96.55,False,True,False
+321102,Branston,Middle suburbs,321100,487.5,2.0,63.0,460.0,5.98,27.5,4.69,3.12,96.88,True,True,False
+325800,Christchurch Central-North,Apartments & inner city,325800,451.5,2.0,312.0,420.0,7.5,31.5,8.54,4.11,91.14,False,True,True
+322500,Wigram North,Older & coastal,322500,535.0,2.0,33.0,474.0,12.87,61.0,2.44,0.0,97.56,False,True,True
+317701,Russley,Outer suburbs & lifestyle blocks,317700,570.0,2.0,36.0,470.0,21.28,100.0,1.45,1.45,97.1,True,True,False
+320300,Hornby West,Middle suburbs,320300,507.5,2.0,33.0,430.0,18.02,77.5,18.56,8.25,80.41,False,True,True
+328200,Spreydon South,Middle suburbs,328200,510.0,2.0,57.0,385.0,32.47,125.0,35.77,23.36,64.96,False,True,True
+326600,Christchurch Central,,326600,460.0,1.0,6.0,430.0,6.98,30.0,0.0,0.0,100.0,False,False,False
+327000,Christchurch Central-East,Apartments & inner city,327000,420.0,2.0,309.0,426.0,-1.41,-6.0,9.33,7.0,91.25,False,True,True
+319000,Bishopdale South,Outer suburbs & lifestyle blocks,319000,526.5,2.0,30.0,466.0,12.98,60.5,10.71,8.33,89.29,False,True,True
+325700,Christchurch Central-West,Apartments & inner city,325700,487.5,2.0,120.0,466.0,4.61,21.5,0.0,0.0,99.24,False,True,True
+323900,St Albans West,Apartments & inner city,323900,459.0,2.0,120.0,385.0,19.22,74.0,8.64,0.91,89.55,False,True,True
+324800,St Albans East,Apartments & inner city,324800,485.0,2.0,225.0,420.0,15.48,65.0,7.62,4.57,91.77,False,True,True
+327902,Linwood Central,Apartments & inner city,327900,384.5,2.0,315.0,350.0,9.86,34.5,10.2,7.82,89.46,True,True,False
+323800,St Albans North,Apartments & inner city,323800,511.5,2.0,90.0,400.0,27.88,111.5,17.14,3.43,82.29,False,True,True
+320000,Northlands (Christchurch City),,320000,,,,410.0,,,0.0,0.0,83.33,False,False,False
+323300,Riccarton West,Crowded family suburbs,323300,557.5,2.0,306.0,420.0,32.74,137.5,26.17,25.17,73.49,False,True,True
+319400,Papanui North,Middle suburbs,319400,509.0,2.0,30.0,235.0,116.6,274.0,56.67,55.83,42.5,False,True,True
+329900,Waltham,Apartments & inner city,329900,437.5,2.0,150.0,380.0,15.13,57.5,14.14,7.58,85.35,False,True,True
+325302,Edgeware South,Apartments & inner city,325300,480.0,2.0,276.0,400.0,20.0,80.0,8.05,4.64,91.33,True,True,False
+326000,Waimairi Beach,Affluent established suburbs,326000,,,,500.0,,,0.0,0.0,100.0,False,True,False
+321901,Awatea North,Outer suburbs & lifestyle blocks,321900,230.0,2.0,63.0,550.0,-58.18,-320.0,3.64,3.64,96.36,False,True,True
+327400,Addington East,Apartments & inner city,327400,470.0,2.0,165.0,385.0,22.08,85.0,23.51,15.09,76.14,False,True,True
+329700,Sydenham South,Apartments & inner city,329700,470.0,2.0,93.0,380.0,23.68,90.0,10.78,6.37,88.24,False,True,True
+326100,Addington West,Apartments & inner city,326100,242.5,2.0,165.0,400.0,-39.38,-157.5,13.4,5.15,85.05,False,True,True
+323200,Mona Vale,Outer suburbs & lifestyle blocks,323200,463.0,2.0,63.0,450.0,2.89,13.0,1.14,1.14,96.59,False,True,True
+324400,Riccarton South,Crowded family suburbs,324400,494.0,2.0,201.0,420.0,17.62,74.0,11.25,7.81,89.38,False,True,True
+322000,Upper Riccarton,Crowded family suburbs,322000,602.5,2.0,63.0,390.0,54.49,212.5,33.91,33.91,64.35,False,True,True
+331000,Woolston West,Middle suburbs,331000,485.0,1.0,9.0,318.0,52.52,167.0,32.14,30.36,69.64,False,True,False
+328700,Sydenham West,Apartments & inner city,328700,479.0,2.0,39.0,380.0,26.05,99.0,21.93,3.51,76.32,False,True,True
+329400,Sydenham North,Apartments & inner city,329400,460.0,2.0,84.0,375.0,22.67,85.0,15.5,7.5,83.5,False,True,True
+322800,Wigram West,Outer suburbs & lifestyle blocks,322800,637.5,2.0,18.0,565.0,12.83,72.5,0.0,0.0,97.44,False,True,False
+326400,Addington North,,326400,500.0,1.0,9.0,500.0,0.0,0.0,,,100.0,False,False,False
+325301,Edgeware North,Apartments & inner city,325300,480.0,2.0,276.0,396.0,21.21,84.0,4.27,4.27,94.87,True,True,False
+327901,Stanmore,Apartments & inner city,327900,384.5,2.0,315.0,350.0,9.86,34.5,14.35,9.28,85.23,True,True,False
+324700,Broken Run,Affluent established suburbs,324700,,,,620.0,,,0.0,0.0,100.0,False,True,False
+323600,Wigram South,Outer suburbs & lifestyle blocks,323600,642.0,2.0,21.0,560.0,14.64,82.0,2.27,2.27,97.73,False,True,False
+324200,Riccarton Central,,324200,320.0,1.0,6.0,300.0,6.67,20.0,,,100.0,False,False,False
+329600,Charleston (Christchurch City),Apartments & inner city,329600,460.0,2.0,57.0,375.0,22.67,85.0,10.77,8.46,88.46,False,True,True
+324100,Wigram East,Affluent established suburbs,324100,620.0,2.0,18.0,570.0,8.77,50.0,4.0,4.0,96.0,False,True,False
+325200,Riccarton East,Apartments & inner city,325200,505.0,2.0,63.0,486.0,3.91,19.0,6.74,2.25,94.38,False,True,True

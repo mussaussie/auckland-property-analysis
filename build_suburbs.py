@@ -2,14 +2,12 @@
 
 Run after download_data.py and build_master.py:  python build_suburbs.py
 """
-from pathlib import Path
 
 import geopandas as gpd
 import numpy as np
 import pandas as pd
 
-DATA = Path(__file__).parent / "data"
-CLEAN = DATA / "clean"
+from city import CITY, CLEAN, DATA, SA2_FILE, SHARED
 # Reviewed 26 Nov 2026 (data/boundaries/sa2_to_suburb_review.csv). An override needs census residents (2023 SA1 counts,
 # split by where rating units sit) to disagree with the rating-unit pick AND council address labels to agree with the
 # residents. Address labels alone never decide.
@@ -28,14 +26,16 @@ EXCLUDED = {  # sa2_code: reason; kept in the lookup with no suburb
     119301: "Water SA2: 3 census residents in 2023 (84 in 2018, likely living on boats); 30 units spread over 17 suburbs "
             "(largest 16.7%), so no suburb represents it",
 }
+if CITY != "auckland":  # the reviews above are Auckland's; other cities use the plain most-units rule
+    OVERRIDES, EXCLUDED = {}, {}
 
 
 def load_layers():
     # NZTM (metres); make_valid repairs the few self-intersecting polygons in both files
-    sa2 = gpd.read_file(DATA / "boundaries" / "auckland_sa2_2023.geojson").to_crs(2193)
+    sa2 = gpd.read_file(SA2_FILE).to_crs(2193)
     sa2 = sa2.rename(columns={"SA22023_V1_00": "sa2_code", "SA22023_V1_00_NAME": "sa2_name"})[["sa2_code", "sa2_name", "geometry"]]
     sa2["sa2_code"] = sa2.sa2_code.astype(int)
-    sub = gpd.read_file(DATA / "boundaries" / "auckland_suburbs_linz.geojson").to_crs(2193)
+    sub = gpd.read_file(DATA / "boundaries" / f"{CITY}_suburbs_linz.geojson").to_crs(2193)
     sub = sub.rename(columns={"id": "suburb_id", "name": "suburb_name", "type": "suburb_type"})[
         ["suburb_id", "suburb_name", "suburb_type", "population_estimate", "geometry"]]
     sa2["geometry"], sub["geometry"] = sa2.make_valid(), sub.make_valid()
@@ -44,7 +44,8 @@ def load_layers():
 
 def unit_pieces(sa2, sub):
     """Rating units per SA2 x suburb piece. Units stand in for where people live (land area put Waiake in Torbay)."""
-    cv = pd.read_csv(DATA / "property_prices" / "auckland_cv_2021_2024.csv", usecols=["lon", "lat"]).dropna()
+    import build_master as bm
+    cv = bm.load_cv()[["lon", "lat"]].dropna()
     pts = gpd.GeoDataFrame(geometry=gpd.points_from_xy(cv.lon, cv.lat), crs=4326).to_crs(2193)
     pts = gpd.sjoin(pts, sa2[["sa2_code", "geometry"]], predicate="within").drop(columns="index_right")
     pts = gpd.sjoin(pts, sub[["suburb_id", "geometry"]], predicate="within")
@@ -79,7 +80,10 @@ def sa2_to_suburb(sa2, sub, units):
     out["suburbs_overlapped"] = out.suburbs_overlapped.fillna(0).astype(int)
     out["straddles_suburbs"] = ~out.unmapped & (out.match_pct < 60)
 
-    rv = pd.read_csv(DATA / "boundaries" / "sa2_to_suburb_review.csv", encoding="utf-8-sig")
+    if CITY == "auckland":
+        rv = pd.read_csv(DATA / "boundaries" / "sa2_to_suburb_review.csv", encoding="utf-8-sig")
+    else:  # reviewed for Auckland only
+        rv = pd.DataFrame(columns=["sa2_code", "boundary_confidence", "suggested_suburb"])
     out = out.merge(rv[["sa2_code", "boundary_confidence"]], on="sa2_code", how="left")
     out["boundary_confidence"] = out.boundary_confidence.fillna("not reviewed (60%+ of units in one suburb)")
     out["override_reason"] = out.sa2_code.map({c: r for c, (_, _, r) in OVERRIDES.items()})
@@ -184,8 +188,8 @@ def core_figures(mem):
     out.loc[one.index, "nzdep2023_approx"] = one
 
     # capital values: a true median of the rating units inside the suburb's SA2s (not an average of SA2 medians)
-    sa2 = gpd.read_file(DATA / "boundaries" / "auckland_sa2_2023.geojson").rename(columns={"SA22023_V1_00": "sa2_code"})
-    cv = pd.read_csv(DATA / "property_prices" / "auckland_cv_2021_2024.csv", usecols=["CV", "LCV", "LLV", "lon", "lat"])
+    sa2 = gpd.read_file(SA2_FILE).rename(columns={"SA22023_V1_00": "sa2_code"})
+    cv = bm.load_cv()
     cv = pd.DataFrame(bm.by_sa2(bm.points(cv, "lon", "lat"), sa2).drop(columns="geometry"))
     cv = mem.merge(cv.assign(sa2_code=cv.sa2_code.astype(int)), on="sa2_code").groupby("suburb_id")
     out["rating_units"] = cv.size()
@@ -231,7 +235,7 @@ def load_rent_by_type():
     """Raw MBIE quarterly rows for every dwelling type x bedrooms (build_master keeps ALL x ALL only)."""
     cols = ["TimeFrame", "Location Id", "Dwelling Type", "Number Of Beds", "Median Rent", "Active Bonds", "Total Bonds",
             "Closed Bonds", "Lower Quartile Rent", "Upper Quartile Rent"]
-    r = pd.concat([pd.read_csv(DATA / "rental" / f, usecols=cols, dtype=str)
+    r = pd.concat([pd.read_csv(SHARED / "rental" / f, usecols=cols, dtype=str)
                    for f in ["mbie_quarterly_sa2_1993_2019.zip", "mbie_quarterly_sa2_2020_2026.csv"]])
     r = r[pd.to_numeric(r["Location Id"], errors="coerce") > 0]
     num = {c: pd.to_numeric(r[c], errors="coerce") for c in cols[4:]}
@@ -345,6 +349,8 @@ def screen(prof):
     measures = [("gross_yield_pct", "value", True), ("rent_cagr_10y_pct", "growth", True),
                 ("pop_change_2018_2023_pct", "growth", True), ("crime_per_1000_residents", "risk", False),
                 ("rent_volatility", "risk", False), ("cv_change_2021_2024_pct", "risk", True), ("bonds_in_suburb", "risk", True)]
+    allcols = [c for c, _, _ in measures]
+    measures = [x for x in measures if u[x[0]].notna().any()]  # no CV change where only one valuation is published (Christchurch)
     cols = [c for c, _, _ in measures]
     u["missing_inputs"] = u[cols].isna().apply(lambda r: ", ".join(r.index[r]), axis=1)
     ok = (u.missing_inputs == "") & ~u.is_new_development
@@ -361,7 +367,7 @@ def screen(prof):
     res["not_ranked_reason"] = np.select([res.ranked, res.missing_inputs != ""], ["", "missing: " + res.missing_inputs],
                                          "new development: rent history comes from rent areas shared with other suburbs")
     keep = ["suburb_id", "suburb_name", "area_type", "median_cv_2024", "median_rent_weekly", "rent_3bed_house", "lodged_3bed_house_4q",
-            "flag_verify_3bed_house", *cols, "rent_change_2y_pa", *[f"s_{c}" for c in cols], "value_score", "growth_score",
+            "flag_verify_3bed_house", *allcols, "rent_change_2y_pa", *[f"s_{c}" for c in cols], "value_score", "growth_score",
             "risk_score", "risk_tier", "score_Balanced", "score_Income-focused", "score_Cautious", "rank_Balanced",
             "rank_Income-focused", "rank_Cautious", "flag_shared_rent_area", "is_new_development", "flag_rapid_growth",
             "ranked", "missing_inputs", "not_ranked_reason"]
@@ -395,7 +401,7 @@ def forecast(prof):
 def premium(prof, rq, mem):
     """File 6 gap: bond median rent (Oct-Dec 2022, Jan-Mar 2023) / census median rent paid - 1. The suburb census median is
     the weighted mean of SA2 medians (approximate). Landlord-sector shares from summed census counts."""
-    h = pd.read_csv(DATA / "census" / "census_2013_2018_2023_households_sa2.csv",
+    h = pd.read_csv(SHARED / "census" / "census_2013_2018_2023_households_sa2.csv",
                     usecols=["SA22023_V1_00", "VAR_4_163", "VAR_4_164", "VAR_4_165", "VAR_4_167", "VAR_4_171"]).replace(-999, np.nan)
     h["sa2_code"] = h.SA22023_V1_00.astype(int)
     sec = {"VAR_4_163": "private", "VAR_4_164": "council", "VAR_4_165": "kainga_ora", "VAR_4_167": "community", "VAR_4_171": "stated"}
@@ -442,7 +448,7 @@ def map_file(sub, subs):
     m["geometry"] = m.simplify(25, preserve_topology=True)
     m["suburb_id"] = m.suburb_id.astype(int)
     assert len(m) == len(subs), "every suburb row has a polygon"
-    m.to_crs(4326).to_file(DATA / "boundaries" / "auckland_suburbs_map.geojson", driver="GeoJSON", COORDINATE_PRECISION=5)
+    m.to_crs(4326).to_file(DATA / "boundaries" / f"{CITY}_suburbs_map.geojson", driver="GeoJSON", COORDINATE_PRECISION=5)
 
 
 def analysis_map(sa2, subs):
@@ -454,7 +460,7 @@ def analysis_map(sa2, subs):
     a["geometry"] = a.simplify(25, preserve_topology=True)
     a["suburb_id"] = a.suburb_id.astype(int)
     assert len(a) == len(subs)
-    a.to_crs(4326).to_file(DATA / "boundaries" / "auckland_suburbs_analysis_map.geojson", driver="GeoJSON", COORDINATE_PRECISION=5)
+    a.to_crs(4326).to_file(DATA / "boundaries" / f"{CITY}_suburbs_analysis_map.geojson", driver="GeoJSON", COORDINATE_PRECISION=5)
 
 
 def linz_facilities(sub, subs):
@@ -478,7 +484,7 @@ def linz_facilities(sub, subs):
     counts = [c for _, _, c in facilities.load_points().values()]
     out[counts] = out[counts].fillna(0).astype(int)
     # Islamic schools: the two named in File 3 (MoE directory ids 544 and 471)
-    s = pd.read_csv(DATA / "amenities" / "schools_directory.csv", usecols=["School_Id", "Latitude", "Longitude"]).set_index("School_Id")
+    s = pd.read_csv(SHARED / "amenities" / "schools_directory.csv", usecols=["School_Id", "Latitude", "Longitude"]).set_index("School_Id")
     isl = gpd.GeoSeries(gpd.points_from_xy(s.Longitude, s.Latitude), index=s.index, crs=4326).to_crs(2193)
     pts = centre.set_index("suburb_id").geometry
     out["km_to_al_madinah_coed"], out["km_to_zayed_college_girls"] = (pts.distance(isl[544]) / 1000).round(1), (pts.distance(isl[471]) / 1000).round(1)

@@ -1,0 +1,22 @@
+kind,osm_id,name,amenity,shop,healthcare,healthcare:speciality,diet:halal,cuisine,lat,lon
+butcher,5427830129,Maihan Supermarket and Halal Meat,,supermarket,,,yes,,-43.549455,172.636306
+eatery,5912757840,Taste of Egypt,fast_food,,,,yes,kebab,-43.498671,172.609212
+eatery,9094081104,Mainland Turkish Food,fast_food,,,,yes,turkish,-43.508673,172.652176
+butcher,10003587617,Mafco Halal Meat Market,,butcher,,,yes,,-43.538283,172.555035
+shop,10613418505,Global Fresh,,supermarket,,,yes,,-43.539755,172.576221
+eatery,10673339810,Dosa Kitchen,fast_food,,,,yes,indian;chicken;curry;noodle,-43.533987,172.634107
+eatery,10705779608,Hapsun Souvlaki,fast_food,,,,yes,arab,-43.489932,172.568831
+eatery,10736627183,Aminah's Bread & Butter Bakery,fast_food,,,,yes,asian,-43.488999,172.567703
+eatery,11118471396,Two Fat Indians,restaurant,,,,yes,curry;chicken;indian;juice;seafood,-43.533622,172.634439
+eatery,12523108603,Best Turkish Food Co,restaurant,,,,yes,turkish,-43.53216,172.637404
+eatery,12523108604,The Kiwi Kebab,fast_food,,,,yes,mediterranean,-43.563701,172.58861
+eatery,12523110002,Dubbba Deluxe,restaurant,,,,yes,arab,-43.538818,172.642321
+eatery,12523110103,Zak's Kebabs,fast_food,,,,yes,kebab,-43.534103,172.638461
+eatery,12523110702,Indian Paradise,restaurant,,,,yes,fine_dining;indian,-43.521534,172.656542
+eatery,12523110802,Authentic Turkish Doner Kebabs,restaurant,,,,yes,turkish,-43.490772,172.548152
+shop,12523111501,Bake and Beans,,bakery,,,yes,,-43.544802,172.609952
+eatery,12523111601,Flaming Pizza,fast_food,,,,yes,,-43.498388,172.608938
+eatery,101123130,Mashawe,restaurant,,,,yes,lebanese;kebab,-43.52973,172.638572
+eatery,235061485,AFG Restaurant,restaurant,,,,yes,asian,-43.5433,172.612571
+eatery,1018404192,Dubba Dubba,fast_food,,,,yes,moroccan,-43.530588,172.574364
+eatery,1239218142,Indo Tempeh,fast_food,,,,yes,indonesian,-43.534031,172.633937

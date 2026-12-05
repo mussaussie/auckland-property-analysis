@@ -1,15 +1,13 @@
-"""Build the cleaned Auckland dataset: one row per SA2 (2023 boundaries) plus a rent time series.
+"""Build the cleaned dataset for one city (city.py): one row per SA2 (2023 boundaries) plus a rent time series.
 
-Run after download_data.py:  python build_master.py
+Run after download_data.py:  python build_master.py   (CITY=christchurch python build_master.py for another city)
 """
 import zipfile
-from pathlib import Path
 
 import geopandas as gpd
 import pandas as pd
 
-DATA = Path(__file__).parent / "data"
-CLEAN = DATA / "clean"
+from city import CFG, CITY, CLEAN, DATA, SA2_FILE, SHARED
 
 # Stats NZ column code -> our name (see data/census/*_fields.csv for the full dictionary)
 CENSUS = {
@@ -45,10 +43,27 @@ def by_sa2(pts, sa2):
     return gpd.sjoin(pts, sa2[["sa2_code", "geometry"]], predicate="within").drop(columns="index_right")
 
 
+def read_stops():
+    """Public transport stops (GTFS stops.txt columns): Auckland Transport's feed, else OpenStreetMap stops (download_data.osm_stops)."""
+    if CITY == "auckland":
+        with zipfile.ZipFile(DATA / "amenities" / "at_gtfs.zip").open("stops.txt") as f:
+            return pd.read_csv(f, usecols=["stop_lat", "stop_lon", "location_type"])
+    return pd.read_csv(DATA / "amenities" / f"{CITY}_stops.csv")
+
+
+def load_cv():
+    """Rating units with CV (2021), LCV and LLV (latest capital and land value), lon, lat."""
+    if CITY == "auckland":
+        return pd.read_csv(DATA / "property_prices" / "auckland_cv_2021_2024.csv", usecols=["CV", "LCV", "LLV", "lon", "lat"])
+    # current revaluation only (Christchurch: 2025), so no 2021 value; the *_2024 columns hold the latest values
+    cv = pd.read_csv(DATA / "property_prices" / f"{CITY}_cv.csv", usecols=["CapitalValue", "LandValue", "lon", "lat"])
+    return cv.rename(columns={"CapitalValue": "LCV", "LandValue": "LLV"}).assign(CV=float("nan"))
+
+
 def load_rent():
     cols = ["TimeFrame", "Location Id", "Dwelling Type", "Number Of Beds", "Median Rent", "Active Bonds", "Total Bonds"]
-    old = pd.read_csv(DATA / "rental" / "mbie_quarterly_sa2_1993_2019.zip", usecols=cols, dtype=str)
-    new = pd.read_csv(DATA / "rental" / "mbie_quarterly_sa2_2020_2026.csv", usecols=cols, dtype=str)
+    old = pd.read_csv(SHARED / "rental" / "mbie_quarterly_sa2_1993_2019.zip", usecols=cols, dtype=str)
+    new = pd.read_csv(SHARED / "rental" / "mbie_quarterly_sa2_2020_2026.csv", usecols=cols, dtype=str)
     r = pd.concat([old, new])
     r = r[(r["Dwelling Type"] == "ALL") & (r["Number Of Beds"] == "ALL")]
     r = r[pd.to_numeric(r["Location Id"], errors="coerce") > 0]  # drops the national (-99) and unknown rows
@@ -65,7 +80,7 @@ def census_counts():
     """Census columns by SA2 code (str); negative values are Stats NZ suppression codes, not counts."""
     out = []
     for table, names in CENSUS.items():
-        c = pd.read_csv(DATA / "census" / f"census_2013_2018_2023_{table}_sa2.csv",
+        c = pd.read_csv(SHARED / "census" / f"census_2013_2018_2023_{table}_sa2.csv",
                         usecols=["SA22023_V1_00", *names], dtype={"SA22023_V1_00": str})
         c = c.dropna(subset=["SA22023_V1_00"]).set_index("SA22023_V1_00").rename(columns=names)
         out.append(c.where(c >= 0))
@@ -94,8 +109,8 @@ def census_shares(m):
 
 
 def main():
-    CLEAN.mkdir(exist_ok=True)
-    sa2 = gpd.read_file(DATA / "boundaries" / "auckland_sa2_2023.geojson").rename(
+    CLEAN.mkdir(parents=True, exist_ok=True)
+    sa2 = gpd.read_file(SA2_FILE).rename(
         columns={"SA22023_V1_00": "sa2_code", "SA22023_V1_00_NAME": "sa2_name", "LAND_AREA_SQ_KM": "land_area_sq_km"})
     sa2["sa2_code"] = sa2["sa2_code"].astype(str)
     centre = sa2.representative_point()
@@ -104,8 +119,7 @@ def main():
     m = census_shares(m.join(census_counts()))
 
     # --- capital values: every rating unit, as the source has no residential/commercial flag
-    cv = pd.read_csv(DATA / "property_prices" / "auckland_cv_2021_2024.csv",
-                     usecols=["CV", "LV", "LCV", "LLV", "lon", "lat"])
+    cv = load_cv()
     g = by_sa2(points(cv, "lon", "lat"), sa2).groupby("sa2_code")
     m = m.join(pd.DataFrame({
         "rating_units": g.size(), "median_cv_2021": g["CV"].median(), "median_cv_2024": g["LCV"].median(),
@@ -114,7 +128,7 @@ def main():
     m["land_share_of_cv_pct"] = 100 * m["median_land_value_2024"] / m["median_cv_2024"]
 
     # --- rent: MBIE publishes on 2018 SA2 codes, so each 2023 SA2 takes the 2018 SA2 its centre sits in
-    old = gpd.read_file(DATA / "boundaries" / "nz_sa2_2018.geojson")[["SA22018_V1_00", "geometry"]]
+    old = gpd.read_file(SHARED / "boundaries" / "nz_sa2_2018.geojson")[["SA22018_V1_00", "geometry"]]
     link = gpd.sjoin(gpd.GeoDataFrame(sa2[["sa2_code"]], geometry=centre, crs=4326), old, predicate="within")
     link = link[["sa2_code"]].assign(sa2_2018=link["SA22018_V1_00"].astype(str))
     # rent_source_sa2 = the MBIE (2018) SA2 the rent comes from: SA2s sharing it share one rent figure and bond count
@@ -132,11 +146,12 @@ def main():
     m["gross_yield_pct"] = 100 * m["median_rent_weekly"] * 52 / m["median_cv_2024"]
 
     # --- crime: latest 12 months, by type
-    crime = pd.read_csv(DATA / "crime" / "police_victimisations_auckland_meshblock.csv")
+    crime = pd.read_csv(DATA / "crime" / f"police_victimisations_{CITY}_meshblock.csv")
     months = sorted(crime.loc[crime["victimisations"] > 0, "year_month"].unique())[-12:]
     crime = crime[crime["year_month"].isin(months)]
     placed = by_sa2(points(crime, "lon", "lat"), sa2)
-    assert placed["victimisations"].sum() > 0.95 * crime["victimisations"].sum(), "crime points fell outside SA2s"
+    # Auckland: region = city, so nearly every point lands in an SA2. Elsewhere the police region is wider than the city.
+    assert CITY != "auckland" or placed["victimisations"].sum() > 0.95 * crime["victimisations"].sum(), "crime points fell outside SA2s"
     t = placed.pivot_table(index="sa2_code", columns="anzsoc_division", values="victimisations", aggfunc="sum")
     t.columns = ["crime_" + c.split(",")[0].lower().replace(" ", "_") for c in t.columns]
     m = m.join(t)
@@ -147,16 +162,18 @@ def main():
     m["crime_per_1000_residents"] = 1000 * m["crime_total"] / m["population_2023"].where(m["population_2023"] >= 100)
 
     # --- amenities
-    schools = pd.read_csv(DATA / "amenities" / "schools_directory.csv", usecols=["Latitude", "Longitude"])
-    with zipfile.ZipFile(DATA / "amenities" / "at_gtfs.zip").open("stops.txt") as f:
-        stops = pd.read_csv(f, usecols=["stop_lat", "stop_lon", "location_type"])
+    schools = pd.read_csv(SHARED / "amenities" / "schools_directory.csv", usecols=["Latitude", "Longitude"])
+    stops = read_stops()
     stops = stops[stops["location_type"] != 1]  # 1 = parent station, which would double count its platforms
     m["schools"] = by_sa2(points(schools, "Longitude", "Latitude"), sa2).groupby("sa2_code").size()
     m["pt_stops"] = by_sa2(points(stops, "stop_lon", "stop_lat"), sa2).groupby("sa2_code").size()
     m[["schools", "pt_stops"]] = m[["schools", "pt_stops"]].fillna(0).astype(int)
 
     assert len(m) == len(sa2) and m.index.is_unique
-    assert m["median_cv_2024"].notna().sum() > 500 and m["median_rent_weekly"].notna().sum() > 400
+    if CITY == "auckland":
+        assert m["median_cv_2024"].notna().sum() > 500 and m["median_rent_weekly"].notna().sum() > 400
+    else:  # most SA2s have valuations (where published) and a rent
+        assert (not CFG["cv"] or m["median_cv_2024"].notna().mean() > 0.8) and m["median_rent_weekly"].notna().mean() > 0.6
     m.round(2).to_csv(CLEAN / "master_dataset_by_sa2.csv")
     print(m.notna().sum().to_string())
     print(m.describe().T[["min", "50%", "max"]].round(1).to_string())

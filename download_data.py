@@ -1,16 +1,16 @@
-"""Download the free raw datasets for the Auckland property dashboard into data/.
+"""Download the free raw datasets for one city's property dashboard (city.py: data/ for Auckland, data/cities/<city>/).
 
 Run: python download_data.py   (re-running skips files that already exist)
+     CITY=christchurch python download_data.py   (national files are shared from data/, see city.py)
 """
 import csv
 import time
-from pathlib import Path
 
 import geopandas as gpd
 import pandas as pd
 import requests
 
-DATA = Path(__file__).parent / "data"
+from city import CFG, CITY, DATA, SA2_FILE, SHARED
 STATSNZ = "https://services2.arcgis.com/vKb0s8tBIA3bdocZ/arcgis/rest/services"
 AKL = "https://services1.arcgis.com/n4yPwebTjJCmXB6W/arcgis/rest/services"
 CKAN = "https://catalogue.data.govt.nz/api/3/action/package_show?id="
@@ -102,44 +102,57 @@ def read_layer(name):
 
 
 def boundaries():
-    out = DATA / "boundaries" / "auckland_sa2_2023.geojson"
+    out = SA2_FILE
     if out.exists():
         return print("skip", out.name)
     out.parent.mkdir(parents=True, exist_ok=True)
-    # 2018 SA2s are needed to map MBIE rents (published on older SA2 codes) onto 2023 SA2s
-    read_layer("Statistical_Area_2_2018").to_file(out.with_name("nz_sa2_2018.geojson"), driver="GeoJSON")
-    sa2 = read_layer("Statistical_Area_2_2023")
-    sa2.to_file(out.with_name("nz_sa2_2023.geojson"), driver="GeoJSON")
-    rc = read_layer("Regional_Council_2023")
-    akl = rc[rc.filter(like="NAME").iloc[:, 0].str.contains("Auckland")].geometry.iloc[0]
+    nat = SHARED / "boundaries"
+    # 2018 SA2s are needed to map MBIE rents (published on older SA2 codes) onto 2023 SA2s; national files, shared by all cities
+    if not (nat / "nz_sa2_2023.geojson").exists():
+        nat.mkdir(parents=True, exist_ok=True)
+        read_layer("Statistical_Area_2_2018").to_file(nat / "nz_sa2_2018.geojson", driver="GeoJSON")
+        read_layer("Statistical_Area_2_2023").to_file(nat / "nz_sa2_2023.geojson", driver="GeoJSON")
+    sa2 = gpd.read_file(nat / "nz_sa2_2023.geojson")
+    if CITY == "auckland":  # the Auckland region (one council)
+        rc = read_layer("Regional_Council_2023")
+        area = rc[rc.filter(like="NAME").iloc[:, 0].str.contains("Auckland")].geometry.iloc[0]
+    else:  # the city's territorial authorities
+        ta = read_layer("Territorial_Authority_2023")
+        area = ta[ta["TA2023_V1_00_NAME"].isin(CFG["tas"])].union_all()
     sa2 = sa2[sa2.geometry.notna()]
-    sa2 = sa2[sa2.representative_point().within(akl)]
-    assert 500 < len(sa2) < 700, len(sa2)  # Auckland has roughly 600 SA2s
+    sa2 = sa2[sa2.representative_point().within(area)]
+    assert len(sa2) > 10 and (CITY != "auckland" or 500 < len(sa2) < 700), len(sa2)  # Auckland has roughly 600 SA2s
     sa2.to_file(out, driver="GeoJSON")
     print("ok  ", out.name, len(sa2), "SA2s")
 
 
 def suburbs():
-    """LINZ NZ Suburbs and Localities (CC BY 4.0), Auckland suburbs, rural localities and islands; bays and lakes are water."""
-    out = DATA / "boundaries" / "auckland_suburbs_linz.geojson"
+    """LINZ NZ Suburbs and Localities (CC BY 4.0) in the city: suburbs, rural localities and islands; bays and lakes are water."""
+    out = DATA / "boundaries" / f"{CITY}_suburbs_linz.geojson"
     if out.exists():
         return print("skip", out.name)
     url = ("https://services.arcgis.com/xdsHIIxuCWByZiCB/arcgis/rest/services/LINZ_NZ_Suburbs_and_Localities/FeatureServer/0/query"
            # LIKE: border suburbs (Pukekohe, Waiuku) are tagged "Auckland, Waikato District"
-           "?where=territorial_authority_ascii+like+%27%25Auckland%25%27+and+type+in+(%27Suburb%27,%27Locality%27,%27Island%27)"
+           f"?where=territorial_authority_ascii+like+%27%25{CFG['linz_ta'].replace(' ', '+')}%25%27+and+type+in+(%27Suburb%27,%27Locality%27,%27Island%27)"
            "&outFields=id,name,name_ascii,additional_name,type,major_name,population_estimate&outSR=4326&f=geojson")
     g = gpd.read_file(url)
-    assert 250 < len(g) < 2000, len(g)  # under the 2,000 page limit, so one request is the whole set
+    assert 10 < len(g) < 2000, len(g)  # under the 2,000 page limit, so one request is the whole set
     g.to_file(out, driver="GeoJSON")
     print("ok  ", out.name, len(g), dict(g["type"].value_counts()))  # g.type is the geometry type
 
 
+def city_bbox():
+    """The city's SA2 extent (lon/lat), to read only its part of the OpenStreetMap extract."""
+    return tuple(gpd.read_file(SA2_FILE).total_bounds)
+
+
 def sa1_population():
     """2023 census residents by SA1 (Stats NZ, coast-clipped layer); evidence for the SA2 -> suburb review."""
-    out = DATA / "census" / "sa1_2023_population_auckland.geojson"
+    out = DATA / "census" / f"sa1_2023_population_{CITY}.geojson"
     if out.exists():
         return print("skip", out.name)
-    x0, y0, x1, y1 = gpd.read_file(DATA / "boundaries" / "auckland_sa2_2023.geojson").total_bounds
+    out.parent.mkdir(parents=True, exist_ok=True)
+    x0, y0, x1, y1 = gpd.read_file(SA2_FILE).total_bounds
     q = (f"{STATSNZ}/2023_Census_totals_by_topic_for_individuals_by_SA1/FeatureServer/0/query?where=1%3D1"
          f"&geometry={x0},{y0},{x1},{y1}&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects"
          "&outFields=SA12023_V1_00,VAR_1_3&outSR=4326&orderByFields=OBJECTID&f=geojson")  # VAR_1_3 = 2023 residents
@@ -155,8 +168,9 @@ def sa1_population():
 
 
 def crime():
-    """Police victimisations for the Auckland region by month, crime type and meshblock (Tableau CSV export)."""
-    out = DATA / "crime" / "police_victimisations_auckland_meshblock.csv"
+    """Police victimisations for the city's region by month, crime type and meshblock (Tableau CSV export).
+    The region (e.g. Canterbury) is wider than the city; build_master keeps only meshblocks inside the city's SA2s."""
+    out = DATA / "crime" / f"police_victimisations_{CITY}_meshblock.csv"
     if out.exists():
         return print("skip", out.name)
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -172,7 +186,7 @@ def crime():
             for div in divisions:
                 for attempt in range(4):
                     r = requests.get(url, timeout=120, headers={"User-Agent": "Mozilla/5.0"}, params={
-                        ":showVizHome": "no", "Region": "Auckland Region", "Year Month": month,
+                        ":showVizHome": "no", "Region": CFG["region"], "Year Month": month,
                         # Tableau splits filter values on commas unless they are escaped
                         "ANZSOC Division": div.replace(",", "\\,"),
                         "Select Level of Detail for Map": "4"})  # 4 = meshblock
@@ -186,7 +200,7 @@ def crime():
                     w.writerow([month[:7], div, row["Map Detail Name"], row["Latitude (generated)"],
                                 row["Longitude (generated)"], n])
             print("  ", month[:7], total, flush=True)
-    assert total > 100000, total  # Auckland records roughly 100k victimisations a year
+    assert total > (100000 if CITY == "auckland" else 1000), total  # Auckland records roughly 100k victimisations a year
     tmp.rename(out)
     print("ok  ", out.name, total, "victimisations")
 
@@ -194,22 +208,23 @@ def crime():
 def osm_amenities():
     """Auckland GP practices and halal food places from the Geofabrik NZ OpenStreetMap extract (ODbL)."""
     am = DATA / "amenities"
-    gp_out, halal_out = am / "gp_clinics_auckland.csv", am / "halal_shops_auckland.csv"
+    am.mkdir(parents=True, exist_ok=True)
+    gp_out, halal_out = am / f"gp_clinics_{CITY}.csv", am / f"halal_shops_{CITY}.csv"
     if gp_out.exists() and halal_out.exists():
         return print("skip", gp_out.name, halal_out.name)
     import re
     import numpy as np
     import pyogrio  # GDAL's OSM driver reads .pbf directly; no extra package needed
-    pbf = am / "osm" / "new-zealand-latest.osm.pbf"
+    pbf = SHARED / "amenities" / "osm" / "new-zealand-latest.osm.pbf"
     where = "other_tags LIKE '%doctor%' OR other_tags LIKE '%halal%' OR other_tags LIKE '%clinic%' OR name LIKE '%halal%'"
     parts = []
     for layer, extra in [("points", ""), ("multipolygons", " OR amenity IN ('doctors','clinic')")]:
-        g = pyogrio.read_dataframe(pbf, layer=layer, bbox=(174.1, -37.4, 175.6, -36.0), where=where + extra)
+        g = pyogrio.read_dataframe(pbf, layer=layer, bbox=city_bbox(), where=where + extra)
         g["osm_id"] = g.filter(regex="^osm_(way_)?id$").bfill(axis=1).iloc[:, 0]
         g["geometry"] = g.to_crs(2193).representative_point().to_crs(4326)  # buildings -> one point
         parts.append(g)
     g = pd.concat(parts, ignore_index=True)
-    sa2 = gpd.read_file(DATA / "boundaries" / "auckland_sa2_2023.geojson")[["geometry"]].to_crs(4326)
+    sa2 = gpd.read_file(SA2_FILE)[["geometry"]].to_crs(4326)
     g = g[g.index.isin(gpd.sjoin(g, sa2, predicate="within").index)].copy()  # inside an Auckland SA2 (no union: polygons are simplified)
     tag = lambda k: g.other_tags.str.extract(r'"' + re.escape(k) + r'"=>"([^"]*)"')[0]
     for k in ["amenity", "shop", "healthcare", "healthcare:speciality", "diet:halal", "cuisine"]:
@@ -239,11 +254,12 @@ def osm_amenities():
 def osm_parks():
     """Auckland public playgrounds and parks from the same OpenStreetMap extract (ODbL). Slow: ~3 min to scan the pbf."""
     am = DATA / "amenities"
-    pg_out, park_out = am / "playgrounds_auckland.csv", am / "parks_auckland.csv"
+    am.mkdir(parents=True, exist_ok=True)
+    pg_out, park_out = am / f"playgrounds_{CITY}.csv", am / f"parks_{CITY}.csv"
     if pg_out.exists() and park_out.exists():
         return print("skip", pg_out.name, park_out.name)
     import pyogrio
-    pbf, bbox = am / "osm" / "new-zealand-latest.osm.pbf", (174.1, -37.4, 175.6, -36.0)
+    pbf, bbox = SHARED / "amenities" / "osm" / "new-zealand-latest.osm.pbf", city_bbox()
     pts = pyogrio.read_dataframe(pbf, layer="points", bbox=bbox, where="other_tags LIKE '%\"leisure\"=>\"playground\"%' OR other_tags LIKE '%\"leisure\"=>\"park\"%'")
     pts["leisure"] = pts.other_tags.str.extract(r'"leisure"=>"([^"]*)"')[0]
     polys = pyogrio.read_dataframe(pbf, layer="multipolygons", bbox=bbox, where="leisure IN ('playground','park')")
@@ -259,7 +275,7 @@ def osm_parks():
     # Most playgrounds have no name: label them by the park they sit in
     inside = gpd.sjoin(gpd.GeoDataFrame(play[[]], geometry=play.representative_point()), parks[["name", "area_ha", "geometry"]], predicate="within")
     play["park_name"] = inside.sort_values("area_ha").groupby(level=0)["name"].first()  # smallest enclosing park
-    sa2 = gpd.read_file(DATA / "boundaries" / "auckland_sa2_2023.geojson")[["geometry"]].to_crs(2193)
+    sa2 = gpd.read_file(SA2_FILE)[["geometry"]].to_crs(2193)
     out = []
     for d in (play, parks):
         d = d.assign(geometry=d.representative_point())
@@ -275,11 +291,12 @@ def osm_parks():
 def osm_shops():
     """Auckland supermarkets of the main chains and shopping centres, same OpenStreetMap extract (ODbL)."""
     am = DATA / "amenities"
-    sm_out, mall_out = am / "supermarkets_auckland.csv", am / "shopping_centres_auckland.csv"
+    am.mkdir(parents=True, exist_ok=True)
+    sm_out, mall_out = am / f"supermarkets_{CITY}.csv", am / f"shopping_centres_{CITY}.csv"
     if sm_out.exists() and mall_out.exists():
         return print("skip", sm_out.name, mall_out.name)
     import pyogrio
-    pbf, bbox = am / "osm" / "new-zealand-latest.osm.pbf", (174.1, -37.4, 175.6, -36.0)
+    pbf, bbox = SHARED / "amenities" / "osm" / "new-zealand-latest.osm.pbf", city_bbox()
     pts = pyogrio.read_dataframe(pbf, layer="points", bbox=bbox, where="other_tags LIKE '%\"shop\"=>\"supermarket\"%' OR other_tags LIKE '%\"shop\"=>\"mall\"%'")
     pts["shop"] = pts.other_tags.str.extract(r'"shop"=>"([^"]*)"')[0]
     polys = pyogrio.read_dataframe(pbf, layer="multipolygons", bbox=bbox, where="shop IN ('supermarket','mall')")
@@ -289,7 +306,7 @@ def osm_shops():
     g["branch"] = g.other_tags.str.extract(r'"branch"=>"([^"]*)"')[0]
     g["site_ha"] = (g.area / 1e4).round(2)  # 0 for points
     g = g.assign(geometry=g.representative_point())  # buildings -> one point
-    sa2 = gpd.read_file(DATA / "boundaries" / "auckland_sa2_2023.geojson")[["geometry"]].to_crs(2193)
+    sa2 = gpd.read_file(SA2_FILE)[["geometry"]].to_crs(2193)
     g = g[g.index.isin(gpd.sjoin(g, sa2, predicate="within").index)].to_crs(4326)
     g["lat"], g["lon"] = g.geometry.y.round(6), g.geometry.x.round(6)
     # Main chains by brand tag, else by name. Countdown was renamed Woolworths (2023-24); old tags still say Countdown.
@@ -315,15 +332,16 @@ def osm_shops():
 
 
 def osm_mosques():
-    """Auckland Muslim places of worship from the same OpenStreetMap extract (ODbL), cleaned for review.
+    """The city's Muslim places of worship from the same OpenStreetMap extract (ODbL), cleaned for review.
     Writes every candidate with keep/drop and the reason; File 3 should only use it after the user has reviewed the list."""
     am = DATA / "amenities"
+    am.mkdir(parents=True, exist_ok=True)
     out = am / "mosques_osm_candidates.csv"
     if out.exists():
         return print("skip", out.name)
     import re
     import pyogrio
-    pbf, bbox = am / "osm" / "new-zealand-latest.osm.pbf", (174.1, -37.4, 175.6, -36.0)
+    pbf, bbox = SHARED / "amenities" / "osm" / "new-zealand-latest.osm.pbf", city_bbox()
     where = "other_tags LIKE '%\"religion\"=>\"muslim\"%'"
     parts = []
     for layer in ("points", "multipolygons"):
@@ -339,7 +357,7 @@ def osm_mosques():
         g[k] = tag(k)
     g = g[g.amenity.eq("place_of_worship") | g.building.eq("mosque")].to_crs(2193)
     g = g.assign(geometry=g.representative_point())
-    sa2 = gpd.read_file(DATA / "boundaries" / "auckland_sa2_2023.geojson")[["geometry"]].to_crs(2193)
+    sa2 = gpd.read_file(SA2_FILE)[["geometry"]].to_crs(2193)
     g = g[g.index.isin(gpd.sjoin(g, sa2, predicate="within").index)].copy()
     g["address"] = (g["addr:housenumber"].fillna("") + " " + g["addr:street"].fillna("") + ", " + g["addr:suburb"].fillna("")).str.strip(" ,")
     g["status"], g["reason"] = "keep", ""
@@ -350,13 +368,14 @@ def osm_mosques():
     g.loc[inst, ["status", "reason"]] = ["drop", "institutional prayer room (name/operator)"]
 
     # Within ~100 m of a verified mosque: the same site, already counted
-    v = pd.read_csv(am / "mosques_verified.csv").query("status == 'verified'")
-    v = gpd.GeoDataFrame(v, geometry=gpd.points_from_xy(v.lon, v.lat), crs=4326).to_crs(2193)
-    hit = gpd.sjoin_nearest(g[["geometry"]], v[["name", "geometry"]], max_distance=100, distance_col="m")
-    hit = hit[~hit.index.duplicated()]
-    dup_v = g.index.isin(hit.index) & g.status.eq("keep")
-    g.loc[dup_v, "status"] = "drop"
-    g.loc[dup_v, "reason"] = "same site as verified: " + hit.loc[g.index[dup_v], "name"]
+    if (am / "mosques_verified.csv").exists():  # Auckland only: the user's verified list
+        v = pd.read_csv(am / "mosques_verified.csv").query("status == 'verified'")
+        v = gpd.GeoDataFrame(v, geometry=gpd.points_from_xy(v.lon, v.lat), crs=4326).to_crs(2193)
+        hit = gpd.sjoin_nearest(g[["geometry"]], v[["name", "geometry"]], max_distance=100, distance_col="m")
+        hit = hit[~hit.index.duplicated()]
+        dup_v = g.index.isin(hit.index) & g.status.eq("keep")
+        g.loc[dup_v, "status"] = "drop"
+        g.loc[dup_v, "reason"] = "same site as verified: " + hit.loc[g.index[dup_v], "name"]
 
     # Point + building of one site: keep one per ~100 m (prefer the building, then a named feature)
     g = g.sort_values(["mapped_as", "name"], na_position="last")  # 'building/area' sorts before 'point'
@@ -377,37 +396,78 @@ def osm_mosques():
     print("ok  ", out.name, len(g), dict(g.status.value_counts()))
 
 
+def arcgis_points(layer, path, oid, fields):
+    """Page through a point layer (fields + lon/lat) into a CSV; for councils whose layer is not keyed on OBJECTID."""
+    if path.exists():
+        return print("skip", path.name)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    rows, offset = [], 0
+    while True:
+        d = get_json(layer + "/query", {"where": "1=1", "outFields": ",".join(fields), "returnGeometry": "true", "outSR": 4326,
+                                        "orderByFields": oid, "resultOffset": offset, "resultRecordCount": 2000, "f": "json"})
+        rows += [{**f["attributes"], "lon": f["geometry"]["x"], "lat": f["geometry"]["y"]} for f in d["features"] if f.get("geometry")]
+        offset += len(d["features"])
+        if not d["features"] or not d.get("exceededTransferLimit"):
+            break
+    pd.DataFrame(rows).to_csv(path, index=False)
+    print("ok  ", path.name, len(rows), "rows")
+
+
+def osm_stops():
+    """Bus and train stops from the OpenStreetMap extract (ODbL), for cities without an Auckland Transport GTFS feed.
+    Same columns as GTFS stops.txt; location_type 0 = a stop or platform."""
+    out = DATA / "amenities" / f"{CITY}_stops.csv"
+    if out.exists():
+        return print("skip", out.name)
+    import pyogrio
+    pbf = SHARED / "amenities" / "osm" / "new-zealand-latest.osm.pbf"
+    g = pyogrio.read_dataframe(pbf, layer="points", bbox=city_bbox(), where=(
+        "highway = 'bus_stop' OR other_tags LIKE '%\"public_transport\"=>\"platform\"%' OR other_tags LIKE '%\"railway\"=>\"halt\"%'"))
+    g = g[g.index.isin(gpd.sjoin(g, gpd.read_file(SA2_FILE)[["geometry"]], predicate="within").index)]
+    pd.DataFrame({"stop_lat": g.geometry.y.round(6), "stop_lon": g.geometry.x.round(6), "location_type": 0}).drop_duplicates().to_csv(out, index=False)
+    print("ok  ", out.name, len(g), "stops")
+
+
 if __name__ == "__main__":
+    nat = SHARED  # national files, downloaded once and shared by every city
     crime()
-    download(TENANCY + "detailed-quarterly-tenancy-q1-2020q3-november-2026.csv", DATA / "rental" / "mbie_quarterly_sa2_2020_2026.csv")
-    download(TENANCY + "detailed-quarterly-tenancy-93-to-19.zip", DATA / "rental" / "mbie_quarterly_sa2_1993_2019.zip")
-    download(TENANCY + "detailed-monthly-tla-tenancy-november-2026.csv", DATA / "rental" / "mbie_monthly_ta.csv")
+    download(TENANCY + "detailed-quarterly-tenancy-q1-2020q3-november-2026.csv", nat / "rental" / "mbie_quarterly_sa2_2020_2026.csv")
+    download(TENANCY + "detailed-quarterly-tenancy-93-to-19.zip", nat / "rental" / "mbie_quarterly_sa2_1993_2019.zip")
+    download(TENANCY + "detailed-monthly-tla-tenancy-november-2026.csv", nat / "rental" / "mbie_monthly_ta.csv")
 
-    download("https://gtfs.at.govt.nz/gtfs.zip", DATA / "amenities" / "at_gtfs.zip")
-    download(ckan_url("c1923d33-e781-46c9-9ea1-d9b850082be4", "Schools Directory"), DATA / "amenities" / "schools_directory.csv")
+    download(ckan_url("c1923d33-e781-46c9-9ea1-d9b850082be4", "Schools Directory"), nat / "amenities" / "schools_directory.csv")
 
-    download(ckan_url("urban-development", "NPS UD data catalogue"), DATA / "property_prices" / "hud_ta_sales_rents.zip")
+    download(ckan_url("urban-development", "NPS UD data catalogue"), nat / "property_prices" / "hud_ta_sales_rents.zip")
 
     # manual: NZDep2023 by SA2 (University of Otago, CC BY 4.0); the server refuses scripts (403), so save it from a browser:
     # https://otago.ac.nz/__data/assets/text_file/0023/593141/NZDep2023_WgtAvSA2-text.txt -> data/census/nzdep2023_sa2.txt
-    if not (DATA / "census" / "nzdep2023_sa2.txt").exists():
+    if not (nat / "census" / "nzdep2023_sa2.txt").exists():
         print("MISSING data/census/nzdep2023_sa2.txt: download it by hand (see comment above)")
 
     boundaries()
     suburbs()
     sa1_population()
 
-    # OpenStreetMap NZ extract (~400 MB, ODbL); osm_amenities() keeps Auckland GP practices and halal food places
-    download("https://download.geofabrik.de/australia-oceania/new-zealand-latest.osm.pbf", DATA / "amenities" / "osm" / "new-zealand-latest.osm.pbf")
+    # OpenStreetMap NZ extract (~400 MB, ODbL); the osm_* functions keep the city's GPs, halal food, parks and shops
+    download("https://download.geofabrik.de/australia-oceania/new-zealand-latest.osm.pbf", nat / "amenities" / "osm" / "new-zealand-latest.osm.pbf")
     osm_amenities()
     osm_parks()
     osm_shops()
 
     census = STATSNZ + "/2023_Census_totals_by_topic_for_{}_by_SA2/FeatureServer/{}"
-    # layer 3 = individuals part 2; its coast-clipped twin (layer 2) is published empty
+    # layer 3 = individuals part 2; its coast-clipped twin (layer 2) is published empty. National tables: every city shares them.
     for topic, layer in [("individuals", 0), ("individuals", 3), ("households", 0), ("dwellings", 0)]:
         suffix = "_part2" if layer == 3 else ""
-        arcgis_table(census.format(topic, layer), DATA / "census" / f"census_2013_2018_2023_{topic}{suffix}_sa2.csv")
+        arcgis_table(census.format(topic, layer), nat / "census" / f"census_2013_2018_2023_{topic}{suffix}_sa2.csv")
 
-    # slowest step: ~624k rating units at 2,000 per request
-    arcgis_table(AKL + "/AGOL_RateAccountInfo1_gdb/FeatureServer/0", DATA / "property_prices" / "auckland_cv_2021_2024.csv", centroid=True)
+    if CITY == "auckland":
+        download("https://gtfs.at.govt.nz/gtfs.zip", DATA / "amenities" / "at_gtfs.zip")
+        # slowest step: ~624k rating units at 2,000 per request
+        arcgis_table(AKL + "/AGOL_RateAccountInfo1_gdb/FeatureServer/0", DATA / "property_prices" / "auckland_cv_2021_2024.csv", centroid=True)
+    else:
+        osm_stops()
+        osm_mosques()  # unreviewed OpenStreetMap list (Auckland's was reviewed by hand)
+    if CFG["cv"] == "christchurch":  # Christchurch City Council VDH current rating values (CC BY 4.0): 2025 revaluation
+        arcgis_points("https://gis.ccc.govt.nz/server/rest/services/OpenData/Property/FeatureServer/21",
+                      DATA / "property_prices" / "christchurch_cv.csv", "drvVDHCurrentRatingUnitValueID",
+                      ["ValuationReference", "CapitalValue", "LandValue", "ImprovementsValue"])

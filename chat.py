@@ -15,6 +15,7 @@ import numpy as np
 import pandas as pd
 from pydantic import BaseModel, Field
 
+import city
 from search import rent_period, rental_search, with_home_rent
 
 MODEL = "gemini-3.5-flash-lite"  # free tier about 500 requests/day (Nov 2026); Flash is about 20/day. One request per question.
@@ -62,7 +63,7 @@ def over_limit(used_session, used_today):
         return (f"You have used {SESSION_LIMIT} AI requests in this session (retries count), the limit that protects the shared free AI quota. "
                 "Reload the page later, or use the manual filters:")
     if used_today >= DAILY_LIMIT:
-        return "Ask Auckland has reached its daily AI request limit (shared free AI quota). It resets tomorrow; the manual filters give the same results:"
+        return f"Ask {city.NAME} has reached its daily AI request limit (shared free AI quota). It resets tomorrow; the manual filters give the same results:"
 
 
 EXTRAS = Literal["muslim", "mosque", "halal", "park", "playground", "supermarket", "deprivation"]
@@ -121,7 +122,7 @@ def gemini_extract(client, question, prefs, history):
     talk = "\n".join(f"{who}: {text}" for who, text in history[-6:])
     prompt = f"Current preferences: {json.dumps(prefs)}\nRecent conversation:\n{talk or '(none)'}\nNew message: {question}"
     resp = client.models.generate_content(model=MODEL, contents=prompt, config=types.GenerateContentConfig(
-        system_instruction=SYSTEM, response_mime_type="application/json", response_schema=Ask, temperature=0))
+        system_instruction=SYSTEM.replace("Auckland", city.NAME), response_mime_type="application/json", response_schema=Ask, temperature=0))
     return resp.parsed if isinstance(resp.parsed, Ask) else Ask.model_validate_json(resp.text)
 
 
@@ -313,14 +314,14 @@ def never_say():
 
 
 def fact_sheet(data, rows):
-    """Plain-text facts for the named areas plus Auckland medians (analysis-ready, independently represented areas)."""
+    """Plain-text facts for the named areas plus city-wide medians (analysis-ready, independently represented areas)."""
     from crime_context import CRIME_NOTE, crime_explanation, crime_parts
     from search import _sa2_rows
     s = data["sa2"]
     akl = s[s["analysis_ready"] & s["independent"]]
     period, rm = rent_period(data), data["rent_m"].tail(3)
     lines = [f"Geography: {'LINZ suburbs (figures from the Stats NZ SA2 areas assigned to each)' if unit(data) == 'suburb' else 'Stats NZ SA2 areas'}.",
-             f"Auckland-wide typical rent: ${rm['median_rent'].mean():,.0f}/wk, average of MBIE monthly medians, "
+             f"{city.NAME}-wide typical rent: ${rm['median_rent'].mean():,.0f}/wk, average of MBIE monthly medians, "
              f"{rm['month'].iloc[0]:%b}-{rm['month'].iloc[-1]:%b %Y}."]
     if unit(data) == "suburb":
         sa2 = data.setdefault("_sa2_by_code", _sa2_rows().set_index("sa2_code"))
@@ -330,7 +331,7 @@ def fact_sheet(data, rows):
             v = r.get(col)
             if pd.isna(v):
                 continue
-            a = f" (median of Auckland {unit(data)}s: {fmt.format(akl[col].median())})" if cmp else ""
+            a = f" (median of {city.NAME} {unit(data)}s: {fmt.format(akl[col].median())})" if cmp else ""
             lines.append(f"- {label.format(period=period)}: {fmt.format(v)}{a}")
         if pd.notna(r.get("median_rent_weekly")):
             lines.append("- Rent sample check: " + ("fails (fewer than 30 new bonds or a jumpy price)"
@@ -361,7 +362,7 @@ def gemini_explain(client, question, facts, history):
     talk = "\n".join(f"{who}: {text}" for who, text in history[-6:])
     prompt = f"FACTS:\n{facts}\n\nRecent conversation:\n{talk or '(none)'}\n\nQuestion: {question}"
     resp = client.models.generate_content(model=MODEL, contents=prompt, config=types.GenerateContentConfig(
-        system_instruction=EXPLAIN_SYSTEM, temperature=0.3))
+        system_instruction=EXPLAIN_SYSTEM.replace("Auckland", city.NAME), temperature=0.3))
     return resp.text.strip()
 
 
@@ -401,8 +402,8 @@ def answer(data, ask, prefs):
         return reply("Please give " + " and ".join(bad) + ".", prefs)
     if ask.intent == "other":
         return reply("I can only answer from this project's data: rents by area and home type, recorded crime, schools, GPs, shops, "
-                     "parks, census communities and mapped mosques and halal food in each Auckland area. Try a budget search (\"3-bed houses under $650 a week\") or ask about an area (\"crime and schools "
-                     "in Avondale Central\"). House sale prices exist only Auckland-wide here, never by suburb.", p)
+                     f"parks, census communities and mapped mosques and halal food in each {city.NAME} area. Try a budget search (\"3-bed houses under $650 a week\") or ask about an area (\"crime and schools "
+                     f"in Avondale Central\"). House sale prices exist only {city.NAME}-wide here, never by suburb.", p)
     if ask.intent == "clarify":
         return reply(ask.question or "What weekly rent budget, home type and number of bedrooms should I search for?", p)
 
@@ -447,8 +448,8 @@ def answer(data, ask, prefs):
                 assumed.append("Left out by the search rules (crime hotspot, apartment or inner-city area, or not analysis-ready): "
                                + ", ".join(left_out) + ". Ask about the area directly to see its figures.")
         if unknown:
-            assumed.append(f"Couldn't match {', '.join(unknown)} to an Auckland area name"
-                           + (", so it was left out." if in_area else ", so this searches all of Auckland. Try a suburb name."))
+            assumed.append(f"Couldn't match {', '.join(unknown)} to an area name in {city.NAME}"
+                           + (", so it was left out." if in_area else f", so this searches all of {city.NAME}. Try a suburb name."))
         m, fb = res["matches"], res["fallbacks"]
         fails = (res["under"]["check"] == "verify").sum()
         apt_in = p.get("include_apt", dwelling != "House")  # rental_search's own default
@@ -494,7 +495,7 @@ def answer(data, ask, prefs):
             split += [a] if len(hits) > 1 else []
             found += [h for h in hits if h not in found]
     if not found:
-        return reply(("I couldn't find " + ", ".join(f'"{a}"' for a in missing) + " among Auckland's areas. Check the spelling or try a "
+        return reply(("I couldn't find " + ", ".join(f'"{a}"' for a in missing) + f" among {city.NAME}'s areas. Check the spelling or try a "
                       "nearby suburb name.") if missing else "Which area should I look up?", p)
     sa2 = data["sa2"]
     rows = with_home_rent(sa2[sa2["sa2_name"].isin(found)], data, dwelling, beds).set_index("sa2_name").loc[found].reset_index()

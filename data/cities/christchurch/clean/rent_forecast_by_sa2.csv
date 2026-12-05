@@ -1,0 +1,155 @@
+sa2_code,sa2_name,rent_source_sa2,rent_now,forecast_rent_y1,y1_low,y1_high,change_y1_pct,forecast_rent_y2,y2_low,y2_high,change_y2_pct,lodged_4q,flag_thin_sample,flag_borrowed_rent,is_new_development,analysis_ready,model,year1_period,year2_period
+333100,Banks Peninsula South,333100,500.0,494.0,431.1,568.9,-1.2,491.1,403.2,573.5,-1.8,6.0,True,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+316600,Yaldhurst,316600,667.0,659.0,618.2,715.3,-1.2,655.1,588.3,746.7,-1.8,45.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+329001,Kennedys Bush,329000,719.5,710.8,666.8,771.6,-1.2,706.7,634.6,805.5,-1.8,132.0,False,True,False,False,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+318401,Marshland,318400,669.8,661.7,620.7,718.2,-1.2,657.8,590.7,749.8,-1.8,75.0,False,True,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+316800,Clearwater,316800,352.5,348.3,326.7,378.0,-1.2,346.2,310.9,394.6,-1.8,30.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+330000,Westmorland,330000,730.0,721.2,629.4,830.7,-1.2,717.0,588.6,837.3,-1.8,27.0,True,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+332501,Lyttelton,332500,608.8,601.4,564.2,652.8,-1.2,597.9,536.9,681.5,-1.8,87.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+331900,Heathcote Valley,331900,650.0,642.2,602.4,697.1,-1.2,638.4,573.3,727.7,-1.8,36.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+317301,Belfast East,317300,620.2,612.8,574.8,665.2,-1.2,609.2,547.0,694.4,-1.8,42.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+324501,Halswell West,324500,697.5,689.1,646.4,748.0,-1.2,685.1,615.2,780.9,-1.8,144.0,False,True,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+332901,Diamond Harbour,332900,470.0,464.3,405.2,534.8,-1.2,461.6,379.0,539.1,-1.8,6.0,True,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+325000,Hillmorton,325000,593.8,586.6,550.3,636.7,-1.2,583.2,523.7,664.7,-1.8,78.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+324502,Halswell South West,324500,697.5,689.1,646.4,748.0,-1.2,685.1,615.2,780.9,-1.8,144.0,False,True,True,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+331700,South New Brighton,331700,572.8,565.9,530.8,614.2,-1.2,562.5,505.1,641.2,-1.8,66.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+332700,Sumner,332700,617.0,609.6,571.8,661.7,-1.2,606.0,544.2,690.7,-1.8,96.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+321302,Prestons Park,321300,729.5,720.7,676.1,782.3,-1.2,716.5,643.4,816.7,-1.8,69.0,False,True,True,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+316900,Belfast West,316900,611.2,603.9,566.5,655.5,-1.2,600.3,539.1,684.3,-1.8,48.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+332400,Clifton Hill,332400,761.2,752.1,705.5,816.4,-1.2,747.7,671.4,852.2,-1.8,33.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+322300,Sockburn South,322300,308.0,304.3,265.6,350.5,-1.2,302.5,248.3,353.3,-1.8,6.0,True,False,False,False,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+332000,Mount Pleasant,332000,682.0,673.8,632.1,731.4,-1.2,669.8,601.5,763.5,-1.8,63.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+324001,Burwood North,324000,654.8,646.9,606.8,702.1,-1.2,643.1,577.5,733.0,-1.8,42.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+329002,Halswell South East,329000,719.5,710.8,666.8,771.6,-1.2,706.7,634.6,805.5,-1.8,132.0,False,True,True,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+331500,Woolston South,331500,600.0,592.8,517.3,682.7,-1.2,589.3,483.8,688.2,-1.8,6.0,True,False,False,False,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+330300,Cashmere West,330300,670.0,661.9,621.0,718.5,-1.2,658.0,590.9,750.1,-1.8,45.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+331300,Cashmere East,331300,662.0,654.0,613.5,709.9,-1.2,650.2,583.9,741.1,-1.8,57.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+331801,Brookhaven-Ferrymead,331800,600.8,593.5,518.0,683.6,-1.2,590.0,484.4,689.0,-1.8,24.0,True,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+321701,Mairehau North,321700,277.0,273.7,256.7,297.1,-1.2,272.1,244.3,310.1,-1.8,126.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+327301,Halswell North,327300,712.5,703.9,660.3,764.1,-1.2,699.8,628.4,797.7,-1.8,81.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+327200,North Beach,327200,580.0,573.0,537.5,622.0,-1.2,569.7,511.5,649.3,-1.8,78.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+328300,Rawhiti,328300,599.0,591.8,555.1,642.4,-1.2,588.3,528.3,670.6,-1.8,57.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+323500,Middleton,323500,347.5,343.3,322.1,372.7,-1.2,341.3,306.5,389.0,-1.8,33.0,False,False,False,False,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+317501,Burnside West,317500,665.0,657.0,573.4,756.7,-1.2,653.1,536.2,762.7,-1.8,6.0,True,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+321600,Waitikiri,321600,773.0,763.7,666.5,879.6,-1.2,759.2,623.3,886.6,-1.8,9.0,True,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+332100,Redcliffs,332100,665.8,657.7,617.0,713.9,-1.2,653.9,587.2,745.3,-1.8,57.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+317900,Casebrook,317900,598.2,591.1,554.5,641.6,-1.2,587.6,527.6,669.8,-1.8,81.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+327700,Hoon Hay East,327700,587.0,579.9,544.0,629.5,-1.2,576.5,517.7,657.2,-1.8,66.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+325100,Parklands,325100,616.2,608.8,571.1,660.9,-1.2,605.3,543.5,689.9,-1.8,60.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+320501,Northcote (Christchurch City),320500,566.2,559.4,524.8,607.2,-1.2,556.1,499.4,633.9,-1.8,105.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+318200,Islington,318200,555.0,548.3,478.5,631.5,-1.2,545.1,447.5,636.6,-1.8,24.0,True,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+330200,New Brighton,330200,523.2,517.0,484.9,561.1,-1.2,513.9,461.5,585.8,-1.8,174.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+324300,Oaklands West,324300,670.8,662.7,621.6,719.3,-1.2,658.8,591.6,750.9,-1.8,63.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+324600,Shirley East,324600,572.5,565.6,530.6,613.9,-1.2,562.3,504.9,640.9,-1.8,60.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+319800,Riccarton Racecourse,319800,562.0,555.2,520.9,602.7,-1.2,552.0,495.7,629.2,-1.8,81.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+325400,Aidanfield,325400,745.0,736.0,690.5,798.9,-1.2,731.7,657.1,834.0,-1.8,54.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+331400,Hillsborough (Christchurch City),331400,615.8,608.3,570.7,660.3,-1.2,604.8,543.1,689.3,-1.8,36.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+326701,Hoon Hay West,326700,581.2,574.3,538.7,623.3,-1.2,570.9,512.6,650.7,-1.8,36.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+323400,Shirley West,323400,560.0,553.3,519.0,600.5,-1.2,550.0,493.9,626.9,-1.8,87.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+328400,Wainoni,328400,526.2,519.9,487.7,564.3,-1.2,516.9,464.1,589.2,-1.8,60.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+322900,Awatea South,322900,705.0,696.5,653.4,756.0,-1.2,692.4,621.8,789.3,-1.8,72.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+328001,Halswell South,328000,627.5,620.0,581.6,672.9,-1.2,616.3,553.4,702.5,-1.8,45.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+317600,Regents Park,317600,709.0,700.5,611.3,806.8,-1.2,696.4,571.7,813.2,-1.8,15.0,True,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+317400,Northwood,317400,677.5,669.4,627.9,726.5,-1.2,665.4,597.5,758.5,-1.8,42.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+321301,Prestons,321300,729.5,720.7,676.1,782.3,-1.2,716.5,643.4,816.7,-1.8,69.0,False,True,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+321400,Strowan,321400,635.0,627.4,588.5,681.0,-1.2,623.7,560.1,710.9,-1.8,90.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+328600,Aranui,328600,545.0,538.4,505.1,584.5,-1.2,535.3,480.7,610.1,-1.8,39.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+323100,Mairehau South,323100,623.8,616.2,578.1,668.9,-1.2,612.6,550.1,698.3,-1.8,105.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+317800,Bishopdale North,317800,585.5,578.5,542.6,627.9,-1.2,575.1,516.4,655.5,-1.8,90.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+331200,Huntsbury,331200,669.5,661.4,620.5,718.0,-1.2,657.6,590.5,749.5,-1.8,36.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+319600,Redwood East,319600,592.5,585.4,549.1,635.4,-1.2,581.9,522.6,663.3,-1.8,69.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+319200,Burnside,319200,632.5,624.9,586.2,678.3,-1.2,621.2,557.8,708.1,-1.8,117.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+318501,Avonhead North,317700,625.0,617.5,579.2,670.2,-1.2,613.9,551.2,699.7,-1.8,51.0,False,True,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+318300,Burnside Park,318300,663.2,655.3,614.7,711.3,-1.2,651.4,585.0,742.5,-1.8,96.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+320600,Jellie Park,320600,678.8,670.6,629.1,727.9,-1.2,666.6,598.6,759.9,-1.8,96.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+330100,Woolston North,330100,500.0,494.0,463.4,536.2,-1.2,491.1,441.0,559.8,-1.8,135.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+331100,Woolston East,331100,528.2,521.9,489.6,566.5,-1.2,518.8,465.9,591.4,-1.8,90.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+322400,Deans Bush,322400,693.5,685.2,642.7,743.7,-1.2,681.1,611.6,776.4,-1.8,72.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+327100,Christchurch Central-South,327100,502.5,496.5,465.7,538.9,-1.2,493.5,443.2,562.6,-1.8,162.0,False,False,False,False,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+327500,Avondale (Christchurch City),327500,617.5,610.1,572.3,662.2,-1.2,606.5,544.6,691.3,-1.8,30.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+319300,Hei Hei,319300,586.2,579.2,543.3,628.7,-1.2,575.8,517.1,656.3,-1.8,84.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+330400,Bromley South,330400,521.2,515.0,483.1,559.0,-1.2,512.0,459.7,583.6,-1.8,36.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+321000,Sockburn North,321000,583.2,576.2,540.6,625.5,-1.2,572.8,514.4,653.0,-1.8,138.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+320200,Ilam North,320200,670.0,661.9,621.0,718.5,-1.2,658.0,590.9,750.1,-1.8,237.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+329100,Somerfield East,329100,570.0,563.1,528.3,611.3,-1.2,559.8,502.7,638.1,-1.8,159.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+321200,Ilam University,321200,748.2,739.3,693.5,802.4,-1.2,734.9,659.9,837.7,-1.8,144.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+327600,Spreydon North,327600,545.2,538.7,505.3,584.7,-1.2,535.5,480.9,610.4,-1.8,294.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+328100,Sydenham Central,328100,475.8,470.0,440.9,510.2,-1.2,467.3,419.6,532.6,-1.8,42.0,False,False,False,False,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+325601,Burwood South,325600,577.5,570.6,535.2,619.3,-1.2,567.2,509.3,646.5,-1.8,51.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+329200,Somerfield West,329200,621.2,613.8,575.8,666.2,-1.2,610.2,547.9,695.5,-1.8,66.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+325900,Richmond North (Christchurch City),325900,537.5,531.0,498.2,576.4,-1.2,527.9,474.1,601.7,-1.8,87.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+318600,Redwood North,318600,618.3,610.9,533.1,703.6,-1.2,607.3,498.6,709.2,-1.8,27.0,True,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+318000,Bishopdale West,318000,612.5,605.1,567.7,656.8,-1.2,601.6,540.2,685.7,-1.8,75.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+322600,Holmwood,322600,757.5,748.4,702.0,812.3,-1.2,744.0,668.1,848.0,-1.8,54.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+323700,Queenspark,323700,612.5,605.1,567.7,656.8,-1.2,601.6,540.2,685.7,-1.8,33.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+328800,Lancaster Park,328800,359.3,355.0,333.0,385.3,-1.2,352.9,316.9,402.3,-1.8,39.0,False,False,False,False,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+323000,Merivale,323000,552.5,545.9,512.1,592.5,-1.2,542.6,487.3,618.5,-1.8,246.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+319900,Bryndwr North,319900,600.0,592.8,556.1,643.4,-1.2,589.3,529.2,671.7,-1.8,135.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+326301,Oaklands East,326300,637.5,629.8,590.8,683.7,-1.2,626.1,562.3,713.7,-1.8,84.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+330800,St Martins,330800,615.8,608.3,570.7,660.3,-1.2,604.8,543.1,689.3,-1.8,63.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+318901,Avonhead West,318900,658.2,650.3,610.1,705.9,-1.2,646.5,580.6,736.9,-1.8,33.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+326900,Spreydon West,326900,552.5,545.9,512.1,592.5,-1.2,542.6,487.3,618.5,-1.8,207.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+319700,Avonhead South,319700,567.0,560.2,525.5,608.0,-1.2,556.9,500.1,634.8,-1.8,96.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+320100,Papanui West,320100,579.0,572.0,536.6,620.9,-1.2,568.7,510.7,648.2,-1.8,111.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+318700,Broomfield,318700,663.2,655.3,614.7,711.3,-1.2,651.4,585.0,742.5,-1.8,33.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+322100,Malvern,322100,595.2,588.1,551.7,638.3,-1.2,584.6,525.0,666.4,-1.8,138.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+322200,Rutland,322200,631.5,623.9,585.3,677.2,-1.2,620.2,557.0,707.0,-1.8,126.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+318402,Burlington-Oakbridge,318400,669.8,661.7,620.7,718.2,-1.2,657.8,590.7,749.8,-1.8,75.0,False,True,True,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+328900,Phillipstown,328900,481.5,475.7,446.3,516.4,-1.2,472.9,424.7,539.1,-1.8,345.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+321101,Hornby South,321100,550.8,544.1,510.4,590.6,-1.2,540.9,485.7,616.6,-1.8,111.0,False,True,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+321500,Fendalton,321500,647.5,639.7,600.1,694.4,-1.2,635.9,571.1,724.9,-1.8,45.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+329300,Linwood East,329300,508.5,502.4,471.3,545.3,-1.2,499.4,448.5,569.3,-1.8,63.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+320700,Ilam South,320700,662.5,654.5,614.0,710.5,-1.2,650.7,584.3,741.7,-1.8,207.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+320800,Bryndwr South,320800,617.5,610.1,572.3,662.2,-1.2,606.5,544.6,691.3,-1.8,75.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+329800,Bexley,329800,520.0,513.7,448.3,591.7,-1.2,510.7,419.3,596.4,-1.8,21.0,True,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+318100,Templeton,318100,620.0,612.5,534.6,705.5,-1.2,608.9,499.9,711.1,-1.8,9.0,True,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+330600,Beckenham,330600,633.8,626.1,587.4,679.6,-1.2,622.4,558.9,709.5,-1.8,42.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+330500,Ensors,330500,550.0,543.4,509.7,589.8,-1.2,540.2,485.1,615.7,-1.8,57.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+328500,Linwood North,328500,515.0,508.8,477.3,552.3,-1.2,505.8,454.2,576.6,-1.8,195.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+321800,Bush Inn,321800,602.8,595.5,558.6,646.4,-1.2,592.0,531.6,674.8,-1.8,288.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+322700,Wharenui,322700,617.5,610.1,572.3,662.2,-1.2,606.5,544.6,691.3,-1.8,222.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+319500,Avonhead East,319500,647.5,639.7,600.1,694.4,-1.2,635.9,571.1,724.9,-1.8,102.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+320900,Papanui East,320900,605.8,598.5,561.4,649.6,-1.2,594.9,534.3,678.2,-1.8,93.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+326500,Dallington,326500,520.0,513.7,481.9,557.6,-1.2,510.7,458.6,582.2,-1.8,72.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+318800,Redwood West,318800,562.5,555.7,521.3,603.2,-1.2,552.5,496.1,629.7,-1.8,42.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+330900,Opawa,330900,557.0,550.3,480.3,633.8,-1.2,547.1,449.1,638.9,-1.8,27.0,True,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+327800,Avonside,327800,521.2,515.0,449.4,593.1,-1.2,512.0,420.3,597.8,-1.8,24.0,True,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+326800,Richmond South (Christchurch City),326800,507.5,501.4,470.3,544.2,-1.2,498.4,447.6,568.2,-1.8,276.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+329500,Hoon Hay South,329500,630.0,622.4,583.9,675.6,-1.2,618.8,555.6,705.3,-1.8,51.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+321102,Branston,321100,550.8,544.1,510.4,590.6,-1.2,540.9,485.7,616.6,-1.8,111.0,False,True,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+325800,Christchurch Central-North,325800,497.0,491.0,460.6,533.0,-1.2,488.1,438.3,556.4,-1.8,456.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+322500,Wigram North,322500,650.8,642.9,603.1,697.9,-1.2,639.1,573.9,728.5,-1.8,45.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+317701,Russley,317700,625.0,617.5,579.2,670.2,-1.2,613.9,551.2,699.7,-1.8,51.0,False,True,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+320300,Hornby West,320300,562.5,555.7,521.3,603.2,-1.2,552.5,496.1,629.7,-1.8,72.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+328200,Spreydon South,328200,557.5,550.8,516.7,597.9,-1.2,547.6,491.7,624.1,-1.8,156.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+326600,Christchurch Central,326600,569.0,562.2,490.6,647.5,-1.2,558.8,458.8,652.6,-1.8,15.0,True,False,False,False,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+327000,Christchurch Central-East,327000,496.0,490.0,459.7,531.9,-1.2,487.2,437.5,555.3,-1.8,537.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+319000,Bishopdale South,319000,585.0,578.0,542.2,627.3,-1.2,574.6,516.0,654.9,-1.8,60.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+325700,Christchurch Central-West,325700,531.2,524.9,492.4,569.7,-1.2,521.8,468.5,594.7,-1.8,189.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+323900,St Albans West,323900,545.8,539.2,505.8,585.3,-1.2,536.0,481.3,611.0,-1.8,240.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+324800,St Albans East,324800,558.8,552.0,517.8,599.2,-1.2,548.8,492.8,625.5,-1.8,327.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+327902,Linwood Central,327900,453.8,448.3,420.5,486.6,-1.2,445.7,400.2,508.0,-1.8,576.0,False,True,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+323800,St Albans North,323800,557.5,550.8,516.7,597.9,-1.2,547.6,491.7,624.1,-1.8,189.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+323300,Riccarton West,323300,601.2,594.0,557.2,644.8,-1.2,590.5,530.3,673.1,-1.8,426.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+319400,Papanui North,319400,549.0,542.4,508.8,588.7,-1.2,539.2,484.2,614.6,-1.8,42.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+329900,Waltham,329900,490.0,484.1,454.1,525.5,-1.2,481.3,432.2,548.6,-1.8,210.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+325302,Edgeware South,325300,523.2,517.0,484.9,561.1,-1.2,513.9,461.5,585.8,-1.8,483.0,False,True,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+321901,Awatea North,321900,348.2,344.1,322.8,373.5,-1.2,342.0,307.1,389.9,-1.8,102.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+327400,Addington East,327400,523.8,517.5,485.4,561.7,-1.2,514.4,461.9,586.4,-1.8,276.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+329700,Sydenham South,329700,532.8,526.3,493.7,571.3,-1.2,523.2,469.9,596.4,-1.8,186.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+326100,Addington West,326100,477.5,471.8,442.5,512.1,-1.2,469.0,421.1,534.6,-1.8,288.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+323200,Mona Vale,323200,565.8,558.9,524.3,606.7,-1.2,555.7,499.0,633.4,-1.8,99.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+324400,Riccarton South,324400,542.0,535.5,502.3,581.2,-1.2,532.3,478.0,606.8,-1.8,342.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+322000,Upper Riccarton,322000,668.2,660.2,619.3,716.6,-1.2,656.3,589.4,748.1,-1.8,72.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+331000,Woolston West,331000,559.3,552.6,482.3,636.5,-1.2,549.4,451.0,641.5,-1.8,27.0,True,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+328700,Sydenham West,328700,532.5,526.1,493.5,571.0,-1.2,523.0,469.6,596.1,-1.8,81.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+329400,Sydenham North,329400,522.5,516.2,484.2,560.3,-1.2,513.2,460.8,585.0,-1.8,162.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+322800,Wigram West,322800,687.5,679.2,637.2,737.3,-1.2,675.2,606.4,769.7,-1.8,30.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+326400,Addington North,326400,545.8,539.2,470.6,621.0,-1.2,536.0,440.0,625.9,-1.8,27.0,True,False,False,False,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+325301,Edgeware North,325300,523.2,517.0,484.9,561.1,-1.2,513.9,461.5,585.8,-1.8,483.0,False,True,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+327901,Stanmore,327900,453.8,448.3,420.5,486.6,-1.2,445.7,400.2,508.0,-1.8,576.0,False,True,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+324700,Broken Run,324700,800.0,790.4,689.8,910.3,-1.2,785.7,645.0,917.6,-1.8,6.0,True,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+323600,Wigram South,323600,673.5,665.4,624.2,722.3,-1.2,661.5,594.0,754.0,-1.8,42.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+329600,Charleston (Christchurch City),329600,490.8,484.8,454.8,526.3,-1.2,482.0,432.8,549.4,-1.8,138.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+324100,Wigram East,324100,690.0,681.7,594.9,785.1,-1.2,677.7,556.4,791.4,-1.8,24.0,True,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+325200,Riccarton East,325200,591.2,584.1,548.0,634.1,-1.2,580.7,521.5,661.9,-1.8,99.0,False,False,False,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028

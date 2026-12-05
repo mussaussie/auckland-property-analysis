@@ -1,0 +1,691 @@
+suburb_id,dwelling,beds,rent,quarters,rent_min_quarter,rent_max_quarter,lodged_bonds_4q,lodged_bonds_4q_in_suburb,rent_areas,active_bonds_in_suburb,flag_thin_sample,flag_unstable_rent,rent_note,suburb_name
+3.0,ALL,1,404.62892499657204,4,341.05882352941177,450.3030303030303,336,336.0,3,621.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Addington
+3.0,ALL,2,497.21915584415586,4,474.2857142857143,513.0909090909091,93,93.0,2,447.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Addington
+3.0,ALL,3,593.3809523809524,4,571.4285714285714,613.3333333333334,78,78.0,2,327.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Addington
+3.0,ALL,4,622.5,2,445.0,800.0,15,15.0,1,45.0,True,True,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Addington
+3.0,ALL,ALL,502.2089015151515,4,490.0,515.625,591,591.0,3,1662.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Addington
+3.0,Apartment,ALL,464.3333333333333,3,405.0,508.0,27,27.0,1,54.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Addington
+3.0,Boarding House,1,219.33333333333334,3,190.0,240.0,36,36.0,1,45.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Addington
+3.0,Boarding House,ALL,219.33333333333334,3,190.0,240.0,36,36.0,1,45.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Addington
+3.0,Flat,2,460.0,1,460.0,460.0,6,6.0,1,108.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Addington
+3.0,Flat,ALL,422.5,2,385.0,460.0,12,12.0,1,159.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Addington
+3.0,House,1,522.7572198275863,4,506.5,529.6,240,240.0,3,249.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Addington
+3.0,House,2,508.14583333333337,4,488.0,521.25,63,63.0,2,273.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Addington
+3.0,House,3,591.5238095238095,4,571.4285714285714,615.3333333333334,69,69.0,2,276.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Addington
+3.0,House,4,622.5,2,445.0,800.0,15,15.0,1,45.0,True,True,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Addington
+3.0,House,ALL,532.9920044863529,4,518.9375,539.8484848484849,444,444.0,3,1056.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Addington
+3.0,Room,1,241.33333333333334,3,236.0,250.0,30,30.0,1,258.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Addington
+3.0,Room,ALL,241.33333333333334,3,236.0,250.0,30,30.0,1,258.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Addington
+39.0,ALL,1,550.0,1,550.0,550.0,12,12.0,2,33.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Aranui
+39.0,ALL,3,558.3333333333334,3,550.0,575.0,18,18.0,1,81.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Aranui
+39.0,ALL,ALL,535.8333333333333,4,503.3333333333333,550.0,60,60.0,2,354.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Aranui
+39.0,House,1,550.0,1,550.0,550.0,12,12.0,2,21.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Aranui
+39.0,House,3,558.3333333333334,3,550.0,575.0,18,18.0,1,78.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Aranui
+39.0,House,ALL,538.3333333333333,4,503.3333333333333,550.0,60,60.0,2,330.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Aranui
+72.0,ALL,1,635.0,2,600.0,670.0,12,12.0,1,15.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Avondale
+72.0,ALL,ALL,617.5,4,590.0,660.0,30,30.0,1,153.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Avondale
+72.0,House,1,600.0,1,600.0,600.0,6,6.0,1,12.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Avondale
+72.0,House,ALL,620.0,4,590.0,670.0,27,27.0,1,147.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Avondale
+73.0,ALL,1,604.4539549744497,4,567.1428571428571,647.672962754942,75,71.0347853304815,3,87.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Avonhead
+73.0,ALL,2,498.75,4,480.0,510.0,30,26.034785330481505,2,87.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Avonhead
+73.0,ALL,3,603.903257084401,4,596.659120587344,612.5,60,52.06957066096301,4,149.45220929625958,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Avonhead
+73.0,ALL,4,650.0,1,650.0,650.0,6,6.0,1,57.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Avonhead
+73.0,ALL,5+,1600.0,1,1600.0,1600.0,6,6.0,1,18.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Avonhead
+73.0,ALL,ALL,616.6468064624634,4,580.7726929225872,654.7853230358724,282,248.2956753090928,4,741.0783452449266,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Avonhead
+73.0,House,1,632.934862383343,4,600.0,667.0,72,68.0347853304815,3,69.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Avonhead
+73.0,House,2,525.0,1,525.0,525.0,6,6.0,1,24.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Avonhead
+73.0,House,3,601.037814709305,3,581.3935759132577,612.5,48,40.06957066096301,3,145.4348166310188,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Avonhead
+73.0,House,4,650.0,1,650.0,650.0,6,6.0,1,54.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Avonhead
+73.0,House,5+,1600.0,1,1600.0,1600.0,6,6.0,1,18.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Avonhead
+73.0,House,ALL,632.9100797517741,4,606.4826344978812,658.2164770729084,252,220.27828264385204,4,567.9392039230006,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Avonhead
+74.0,ALL,1,475.0,1,475.0,475.0,6,6.0,1,21.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Avonside
+74.0,ALL,ALL,521.25,4,475.0,560.0,24,24.0,1,123.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Avonside
+74.0,House,1,475.0,1,475.0,475.0,6,6.0,1,12.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Avonside
+74.0,House,ALL,545.0,3,500.0,575.0,18,18.0,1,105.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Avonside
+107.0,ALL,1,599.0,2,578.0,620.0,18,18.0,1,33.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Beckenham
+107.0,ALL,ALL,633.75,4,620.0,660.0,42,42.0,1,132.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Beckenham
+107.0,House,1,590.0,2,560.0,620.0,15,15.0,1,24.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Beckenham
+107.0,House,ALL,640.75,4,613.0,705.0,42,42.0,1,111.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Beckenham
+110.0,ALL,1,606.1666666666666,3,567.5,632.0,42,42.0,2,51.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Belfast
+110.0,ALL,ALL,615.1392857142857,4,606.5,625.7142857142857,90,90.0,2,351.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Belfast
+110.0,House,1,618.0,3,585.0,650.0,33,33.0,2,18.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Belfast
+110.0,House,ALL,626.6919642857142,4,612.1428571428571,644.0,75,75.0,2,318.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Belfast
+128.0,ALL,1,585.9090909090909,4,568.0,617.0,90,90.0,3,117.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Bishopdale
+128.0,ALL,2,535.0,1,535.0,535.0,12,12.0,2,90.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Bishopdale
+128.0,ALL,3,600.0833333333334,4,590.0,604.5,75,75.0,3,390.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Bishopdale
+128.0,ALL,ALL,597.2760629892982,4,592.2222222222222,609.2941176470588,225,225.0,3,774.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Bishopdale
+128.0,House,1,601.125,4,592.5,617.0,78,78.0,3,93.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Bishopdale
+128.0,House,2,520.0,1,520.0,520.0,6,6.0,1,39.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Bishopdale
+128.0,House,3,607.0833333333334,4,602.5,618.0,72,72.0,3,381.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Bishopdale
+128.0,House,ALL,600.1780842771891,4,592.6086956521739,609.2941176470588,207,207.0,3,702.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Bishopdale
+166.0,ALL,1,630.0,1,630.0,630.0,6,6.0,1,12.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Broomfield
+166.0,ALL,ALL,663.25,4,600.0,763.0,33,33.0,1,114.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Broomfield
+166.0,House,1,630.0,1,630.0,630.0,6,6.0,1,12.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Broomfield
+166.0,House,ALL,663.25,4,600.0,763.0,33,33.0,1,108.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Broomfield
+173.0,ALL,1,599.76875,4,559.375,643.4,87,87.0,2,120.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Bryndwr
+173.0,ALL,2,520.0,1,520.0,520.0,6,6.0,1,51.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Bryndwr
+173.0,ALL,3,609.0714285714286,4,580.7142857142857,635.0,72,72.0,2,177.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Bryndwr
+173.0,ALL,5+,883.0,1,883.0,883.0,6,6.0,1,24.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Bryndwr
+173.0,ALL,ALL,608.4802631578948,4,588.421052631579,638.0,210,210.0,2,639.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Bryndwr
+173.0,House,1,602.5104166666666,4,559.375,646.6666666666666,81,81.0,2,81.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Bryndwr
+173.0,House,2,520.0,1,520.0,520.0,6,6.0,1,39.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Bryndwr
+173.0,House,3,606.8214285714286,4,580.7142857142857,635.0,72,72.0,2,171.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Bryndwr
+173.0,House,5+,883.0,1,883.0,883.0,6,6.0,1,24.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Bryndwr
+173.0,House,ALL,610.7638888888889,4,590.2222222222222,643.3333333333334,198,198.0,2,555.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Bryndwr
+181.0,ALL,1,632.1166666666667,4,590.0,655.8,87,87.0,2,99.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Burnside
+181.0,ALL,2,525.0,1,525.0,525.0,6,6.0,1,45.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Burnside
+181.0,ALL,3,628.1190476190476,4,613.3333333333334,638.0,69,69.0,2,288.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Burnside
+181.0,ALL,4,729.0,2,700.0,758.0,21,21.0,2,57.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Burnside
+181.0,ALL,ALL,646.6286231884058,4,636.6666666666666,665.3478260869565,219,219.0,3,624.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Burnside
+181.0,House,1,653.8214285714286,4,650.0,659.8,75,75.0,2,78.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Burnside
+181.0,House,3,628.6190476190476,4,613.3333333333334,640.0,66,66.0,2,285.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Burnside
+181.0,House,4,729.0,2,700.0,758.0,21,21.0,2,57.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Burnside
+181.0,House,ALL,652.047619047619,4,640.7142857142857,667.4761904761905,204,204.0,3,573.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Burnside
+184.0,ALL,1,593.1666666666666,3,558.0,611.5,30,30.0,2,24.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Burwood
+184.0,ALL,3,660.0,3,640.0,675.0,18,18.0,1,66.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Burwood
+184.0,ALL,4,650.0,1,650.0,650.0,6,6.0,1,36.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Burwood
+184.0,ALL,ALL,612.0044642857142,4,602.75,628.125,93,93.0,2,387.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Burwood
+184.0,House,1,610.75,2,610.0,611.5,24,24.0,2,27.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Burwood
+184.0,House,3,660.0,3,640.0,675.0,18,18.0,1,63.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Burwood
+184.0,House,4,650.0,1,650.0,650.0,6,6.0,1,36.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Burwood
+184.0,House,ALL,617.9330357142858,4,610.0,631.875,90,90.0,2,363.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Burwood
+200.0,ALL,1,626.3333333333334,3,580.0,650.0,36,36.0,2,33.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Casebrook
+200.0,ALL,2,500.0,1,500.0,500.0,6,6.0,1,51.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Casebrook
+200.0,ALL,3,617.5,2,600.0,635.0,18,18.0,1,138.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Casebrook
+200.0,ALL,4,750.0,1,750.0,750.0,6,6.0,1,33.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Casebrook
+200.0,ALL,ALL,613.8686868686868,4,580.0,650.0,96,96.0,2,276.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Casebrook
+200.0,House,1,626.3333333333334,3,580.0,650.0,36,36.0,2,33.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Casebrook
+200.0,House,3,617.5,2,600.0,635.0,18,18.0,1,126.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Casebrook
+200.0,House,4,750.0,1,750.0,750.0,6,6.0,1,33.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Casebrook
+200.0,House,ALL,615.3527777777778,4,580.0,650.0,90,90.0,2,246.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Casebrook
+201.0,ALL,1,635.0,3,620.0,650.0,24,24.0,1,33.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Cashmere
+201.0,ALL,3,697.5,2,670.0,725.0,12,12.0,1,42.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Cashmere
+201.0,ALL,4,950.0,1,950.0,950.0,6,6.0,1,33.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Cashmere
+201.0,ALL,ALL,670.5729166666666,4,610.0,747.5,102,102.0,2,294.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Cashmere
+201.0,House,1,673.3333333333334,3,650.0,700.0,18,18.0,1,21.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Cashmere
+201.0,House,3,670.0,1,670.0,670.0,6,6.0,1,36.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Cashmere
+201.0,House,4,900.0,1,900.0,900.0,6,6.0,1,30.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Cashmere
+201.0,House,ALL,685.9577922077922,4,625.0,754.5454545454545,81,81.0,2,129.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Cashmere
+202.0,ALL,1,491.6666666666667,3,395.0,590.0,24,24.0,1,39.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Cass Bay
+202.0,ALL,2,546.0,3,475.0,600.0,24,24.0,1,69.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Cass Bay
+202.0,ALL,3,640.75,4,623.0,675.0,33,33.0,1,78.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Cass Bay
+202.0,ALL,ALL,608.75,4,595.0,620.0,87,87.0,1,210.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Cass Bay
+202.0,House,1,630.0,1,630.0,630.0,9,9.0,1,24.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Cass Bay
+202.0,House,2,585.0,1,585.0,585.0,9,9.0,1,54.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Cass Bay
+202.0,House,3,642.75,4,623.0,683.0,30,30.0,1,72.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Cass Bay
+202.0,House,ALL,627.5,4,600.0,660.0,72,72.0,1,177.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Cass Bay
+261.0,ALL,1,491.6666666666667,3,395.0,590.0,24,24.0,1,39.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Corsair Bay
+261.0,ALL,2,546.0,3,475.0,600.0,24,24.0,1,69.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Corsair Bay
+261.0,ALL,3,640.75,4,623.0,675.0,33,33.0,1,78.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Corsair Bay
+261.0,ALL,ALL,608.75,4,595.0,620.0,87,87.0,1,210.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Corsair Bay
+261.0,House,1,630.0,1,630.0,630.0,9,9.0,1,24.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Corsair Bay
+261.0,House,2,585.0,1,585.0,585.0,9,9.0,1,54.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Corsair Bay
+261.0,House,3,642.75,4,623.0,683.0,30,30.0,1,72.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Corsair Bay
+261.0,House,ALL,627.5,4,600.0,660.0,72,72.0,1,177.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Corsair Bay
+278.0,ALL,1,513.5,4,499.0,520.0,48,48.0,1,57.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Dallington
+278.0,ALL,2,530.0,1,530.0,530.0,6,6.0,1,48.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Dallington
+278.0,ALL,ALL,520.0,4,520.0,520.0,72,72.0,1,267.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Dallington
+278.0,House,1,517.5,4,510.0,520.0,42,42.0,1,48.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Dallington
+278.0,House,ALL,524.5,4,520.0,535.0,66,66.0,1,240.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Dallington
+289.0,ALL,ALL,470.0,1,470.0,470.0,6,6.0,1,57.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Diamond Harbour
+332.0,ALL,1,517.5,4,470.0,550.0,240,240.0,1,366.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Edgeware
+332.0,ALL,2,485.75,4,480.0,493.0,150,150.0,1,675.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Edgeware
+332.0,ALL,3,642.0,4,600.0,680.0,69,69.0,1,228.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Edgeware
+332.0,ALL,4,770.0,1,770.0,770.0,6,6.0,1,45.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Edgeware
+332.0,ALL,ALL,523.25,4,515.0,530.0,483,483.0,1,1419.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Edgeware
+332.0,Apartment,2,455.25,4,440.0,473.0,33,33.0,1,81.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Edgeware
+332.0,Apartment,ALL,458.25,4,440.0,473.0,45,45.0,1,108.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Edgeware
+332.0,Flat,1,440.0,1,440.0,440.0,6,6.0,1,111.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Edgeware
+332.0,Flat,2,436.5,2,423.0,450.0,18,18.0,1,303.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Edgeware
+332.0,Flat,ALL,450.0,3,435.0,465.0,33,33.0,1,399.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Edgeware
+332.0,House,1,523.75,4,495.0,550.0,228,228.0,1,240.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Edgeware
+332.0,House,2,507.5,4,500.0,520.0,93,93.0,1,315.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Edgeware
+332.0,House,3,645.0,4,600.0,680.0,63,63.0,1,195.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Edgeware
+332.0,House,4,770.0,1,770.0,770.0,6,6.0,1,39.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Edgeware
+332.0,House,ALL,544.0,4,540.0,549.0,405,405.0,1,894.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Edgeware
+375.0,ALL,1,640.75,4,445.0,823.0,48,48.0,2,39.0,False,True,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Fendalton
+375.0,ALL,3,635.0,2,620.0,650.0,12,12.0,1,42.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Fendalton
+375.0,ALL,4,970.0,3,820.0,1100.0,18,18.0,1,63.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Fendalton
+375.0,ALL,ALL,671.6677489177489,4,589.3333333333334,735.9090909090909,117,117.0,2,330.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Fendalton
+375.0,House,1,641.5,4,445.0,823.0,48,48.0,2,30.0,False,True,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Fendalton
+375.0,House,3,635.0,2,620.0,650.0,12,12.0,1,39.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Fendalton
+375.0,House,4,970.0,3,820.0,1100.0,18,18.0,1,63.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Fendalton
+375.0,House,ALL,702.7314102564103,4,589.3333333333334,781.5,105,105.0,2,264.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Fendalton
+490.0,ALL,1,688.273166891588,4,681.9230769230769,692.0,225,225.0,5,195.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Halswell
+490.0,ALL,2,510.0,1,510.0,510.0,6,6.0,1,15.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Halswell
+490.0,ALL,3,663.1753663003662,4,633.7142857142857,683.8333333333334,102,102.0,5,381.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Halswell
+490.0,ALL,4,735.8333333333334,4,720.0,743.3333333333334,42,42.0,3,174.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Halswell
+490.0,ALL,ALL,686.352707856598,4,681.6,695.6666666666666,549,549.0,6,1341.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Halswell
+490.0,House,1,689.4969713285772,4,682.0869565217391,697.0588235294117,213,213.0,5,186.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Halswell
+490.0,House,3,663.1753663003662,4,633.7142857142857,683.8333333333334,102,102.0,5,375.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Halswell
+490.0,House,4,735.8333333333334,4,720.0,743.3333333333334,42,42.0,3,174.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Halswell
+490.0,House,ALL,687.8418539454763,4,683.265306122449,698.7931034482758,540,540.0,6,1317.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Halswell
+519.0,ALL,1,655.0,1,655.0,655.0,6,6.0,1,18.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Heathcote Valley
+519.0,ALL,3,650.0,1,650.0,650.0,6,6.0,1,42.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Heathcote Valley
+519.0,ALL,ALL,650.0,4,590.0,750.0,36,36.0,1,105.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Heathcote Valley
+519.0,House,1,689.0,1,689.0,689.0,6,6.0,1,12.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Heathcote Valley
+519.0,House,ALL,653.75,4,595.0,750.0,30,30.0,1,96.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Heathcote Valley
+523.0,ALL,1,559.5,4,533.0,595.0,42,42.0,1,51.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Hei Hei
+523.0,ALL,3,606.6666666666666,3,580.0,650.0,18,18.0,1,117.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Hei Hei
+523.0,ALL,ALL,586.25,4,560.0,620.0,84,84.0,1,273.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Hei Hei
+523.0,House,1,562.0,4,533.0,595.0,42,42.0,1,48.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Hei Hei
+523.0,House,3,606.6666666666666,3,580.0,650.0,18,18.0,1,108.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Hei Hei
+523.0,House,ALL,588.75,4,570.0,620.0,81,81.0,1,252.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Hei Hei
+546.0,ALL,1,612.5,2,570.0,655.0,12,12.0,1,21.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Hillsborough
+546.0,ALL,3,615.0,1,615.0,615.0,6,6.0,1,60.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Hillsborough
+546.0,ALL,ALL,615.75,4,593.0,655.0,36,36.0,1,120.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Hillsborough
+546.0,House,1,612.5,2,570.0,655.0,12,12.0,1,15.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Hillsborough
+546.0,House,3,615.0,1,615.0,615.0,6,6.0,1,57.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Hillsborough
+546.0,House,ALL,620.75,4,593.0,655.0,33,33.0,1,105.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Hillsborough
+566.0,ALL,1,605.0,2,600.0,610.0,15,15.0,1,27.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Hoon Hay
+566.0,ALL,2,525.0,1,525.0,525.0,6,6.0,1,36.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Hoon Hay
+566.0,ALL,3,631.625,4,590.0,655.0,66,66.0,3,198.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Hoon Hay
+566.0,ALL,ALL,600.842032967033,4,582.1428571428571,618.5714285714286,153,153.0,3,531.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Hoon Hay
+566.0,House,1,605.0,2,600.0,610.0,15,15.0,1,24.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Hoon Hay
+566.0,House,2,525.0,1,525.0,525.0,6,6.0,1,27.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Hoon Hay
+566.0,House,3,631.625,4,590.0,655.0,66,66.0,3,198.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Hoon Hay
+566.0,House,ALL,607.3534798534798,4,589.2857142857143,624.4615384615385,147,147.0,3,471.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Hoon Hay
+569.0,ALL,1,572.1904761904761,4,555.0,586.4285714285714,84,84.0,2,111.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Hornby
+569.0,ALL,2,480.0,2,480.0,480.0,12,12.0,1,108.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Hornby
+569.0,ALL,3,577.2916666666666,4,560.0,602.5,51,51.0,2,216.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Hornby
+569.0,ALL,ALL,555.3172268907563,4,542.8571428571429,564.4117647058823,183,183.0,2,654.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Hornby
+569.0,House,1,588.6309523809524,4,577.8571428571429,596.6666666666666,75,75.0,2,81.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Hornby
+569.0,House,3,574.7916666666666,4,550.0,602.5,51,51.0,2,207.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Hornby
+569.0,House,ALL,575.1258116883116,4,552.0833333333334,588.1818181818181,156,156.0,2,543.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Hornby
+598.0,ALL,1,669.2597199474717,4,580.2631578947369,865.3448275862069,312,312.0,4,375.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Ilam
+598.0,ALL,2,495.8333333333333,3,490.0,499.5,24,24.0,2,42.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Ilam
+598.0,ALL,3,641.4930555555555,4,623.75,650.0,81,81.0,4,138.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Ilam
+598.0,ALL,4,772.8214285714286,4,735.0,814.2857142857143,84,84.0,3,105.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Ilam
+598.0,ALL,5+,859.3925925925927,3,240.0,1187.7777777777778,90,90.0,4,57.0,False,True,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Ilam
+598.0,ALL,ALL,685.4527101645256,4,568.0882352941177,848.7777777777778,684,684.0,4,1542.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Ilam
+598.0,Boarding House,1,250.0,1,250.0,250.0,6,6.0,1,9.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Ilam
+598.0,Boarding House,ALL,250.0,1,250.0,250.0,6,6.0,1,9.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Ilam
+598.0,Flat,ALL,632.0,1,632.0,632.0,6,6.0,1,39.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Ilam
+598.0,House,1,689.2032585470085,4,594.375,881.1538461538462,273,273.0,4,270.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Ilam
+598.0,House,2,500.0,1,500.0,500.0,6,6.0,1,33.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Ilam
+598.0,House,3,643.6805555555555,4,632.5,650.0,81,81.0,4,132.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Ilam
+598.0,House,4,774.6538461538462,4,735.0,821.6153846153846,81,81.0,3,102.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Ilam
+598.0,House,5+,861.3425925925926,3,240.0,1187.7777777777778,84,84.0,4,57.0,False,True,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Ilam
+598.0,House,ALL,714.853694259962,4,598.2258064516129,881.8875,609,609.0,4,1302.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Ilam
+598.0,Room,1,190.66666666666666,3,173.0,210.0,18,18.0,1,21.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Ilam
+598.0,Room,ALL,211.0,3,173.0,250.0,24,24.0,1,21.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Ilam
+611.0,ALL,1,495.0,1,495.0,495.0,6,6.0,1,9.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Islington
+611.0,ALL,ALL,555.0,3,520.0,595.0,24,24.0,1,90.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Islington
+611.0,House,1,495.0,1,495.0,495.0,6,6.0,1,9.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Islington
+611.0,House,ALL,556.0,3,523.0,595.0,24,24.0,1,72.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Islington
+756.0,ALL,1,445.78400242028835,4,421.8076923076923,471.0,450,450.0,3,705.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Linwood
+756.0,ALL,2,462.32399441990236,4,431.7826086956522,475.45454545454544,234,234.0,3,933.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Linwood
+756.0,ALL,3,541.925,4,520.2,556.5,66,66.0,2,312.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Linwood
+756.0,ALL,ALL,472.2168601011622,4,461.2837837837838,479.09090909090907,834,834.0,3,2343.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Linwood
+756.0,Apartment,1,338.75,4,325.0,365.0,33,33.0,1,42.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Linwood
+756.0,Apartment,2,476.0,3,473.0,480.0,27,27.0,1,90.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Linwood
+756.0,Apartment,ALL,414.1666666666667,4,375.0,461.6666666666667,75,75.0,2,177.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Linwood
+756.0,Flat,1,350.0,2,340.0,360.0,12,12.0,1,144.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Linwood
+756.0,Flat,2,437.5,4,420.0,450.0,48,48.0,1,399.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Linwood
+756.0,Flat,ALL,419.0,4,413.0,423.0,72,72.0,1,579.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Linwood
+756.0,House,1,473.44775807803387,4,464.2857142857143,479.8837209302326,393,393.0,3,381.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Linwood
+756.0,House,2,474.1845238095238,4,457.07142857142856,488.0,141,141.0,3,384.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Linwood
+756.0,House,3,557.2607142857142,4,554.4,560.0,60,60.0,2,255.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Linwood
+756.0,House,ALL,489.53258794625384,4,482.1311475409836,493.7068965517241,663,663.0,3,1368.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Linwood
+781.0,ALL,1,491.6666666666667,3,395.0,590.0,24,24.0,1,39.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Lyttelton
+781.0,ALL,2,546.0,3,475.0,600.0,24,24.0,1,69.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Lyttelton
+781.0,ALL,3,640.75,4,623.0,675.0,33,33.0,1,78.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Lyttelton
+781.0,ALL,ALL,608.75,4,595.0,620.0,87,87.0,1,210.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Lyttelton
+781.0,House,1,630.0,1,630.0,630.0,9,9.0,1,24.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Lyttelton
+781.0,House,2,585.0,1,585.0,585.0,9,9.0,1,54.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Lyttelton
+781.0,House,3,642.75,4,623.0,683.0,30,30.0,1,72.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Lyttelton
+781.0,House,ALL,627.5,4,600.0,660.0,72,72.0,1,177.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Lyttelton
+798.0,ALL,1,364.67316017316017,4,330.45454545454544,414.6666666666667,141,141.0,2,135.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Mairehau
+798.0,ALL,3,647.75,4,600.0,695.0,42,42.0,2,123.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Mairehau
+798.0,ALL,ALL,434.4345238095238,4,401.0,460.9047619047619,231,231.0,2,549.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Mairehau
+798.0,House,1,360.37271062271066,4,331.0,414.6666666666667,129,129.0,2,108.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Mairehau
+798.0,House,3,612.6666666666666,3,600.0,635.0,36,36.0,2,126.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Mairehau
+798.0,House,ALL,423.625313283208,4,373.3333333333333,460.9047619047619,213,213.0,2,495.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Mairehau
+865.0,ALL,1,696.6071428571429,4,680.0,717.5,57,57.0,2,57.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Marshland
+865.0,ALL,2,450.0,1,450.0,450.0,6,6.0,1,27.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Marshland
+865.0,ALL,3,740.0,1,740.0,740.0,9,9.0,1,33.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Marshland
+865.0,ALL,4,725.0,1,725.0,725.0,9,9.0,1,54.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Marshland
+865.0,ALL,ALL,697.760101010101,4,682.2222222222222,713.8181818181819,144,144.0,2,348.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Marshland
+865.0,House,1,696.6071428571429,4,680.0,717.5,57,57.0,2,57.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Marshland
+865.0,House,3,740.0,1,740.0,740.0,9,9.0,1,33.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Marshland
+865.0,House,4,725.0,1,725.0,725.0,9,9.0,1,51.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Marshland
+865.0,House,ALL,701.6704545454545,4,692.5,714.1818181818181,141,141.0,2,339.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Marshland
+919.0,ALL,1,547.6785714285714,4,515.0,585.7142857142857,126,126.0,2,147.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Merivale
+919.0,ALL,2,532.5,4,495.0,580.0,78,78.0,1,333.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Merivale
+919.0,ALL,3,697.5,4,630.0,750.0,33,33.0,1,96.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Merivale
+919.0,ALL,4,1000.0,1,1000.0,1000.0,6,6.0,1,24.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Merivale
+919.0,ALL,ALL,589.0,4,564.0,613.8,300,300.0,2,768.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Merivale
+919.0,Apartment,1,440.0,1,440.0,440.0,9,9.0,1,27.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Merivale
+919.0,Apartment,2,534.3333333333334,3,483.0,580.0,21,21.0,1,78.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Merivale
+919.0,Apartment,ALL,514.5,4,478.0,550.0,42,42.0,1,117.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Merivale
+919.0,Flat,2,540.0,1,540.0,540.0,18,18.0,1,150.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Merivale
+919.0,Flat,ALL,550.0,1,550.0,550.0,18,18.0,1,195.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Merivale
+919.0,House,1,563.75,4,520.0,625.0,108,108.0,2,99.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Merivale
+919.0,House,2,536.5,4,500.0,593.0,30,30.0,1,129.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Merivale
+919.0,House,3,746.0,3,725.0,763.0,21,21.0,1,75.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Merivale
+919.0,House,4,1000.0,1,1000.0,1000.0,6,6.0,1,21.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Merivale
+919.0,House,ALL,625.9601449275362,4,585.0,666.6666666666666,225,225.0,2,462.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Merivale
+927.0,ALL,1,195.0,2,190.0,200.0,18,18.0,1,60.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Middleton
+927.0,ALL,5+,210.0,1,210.0,210.0,9,9.0,1,15.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Middleton
+927.0,ALL,ALL,347.5,2,200.0,495.0,33,33.0,1,108.0,False,True,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Middleton
+927.0,House,5+,210.0,1,210.0,210.0,9,9.0,1,15.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Middleton
+927.0,House,ALL,379.0,2,210.0,548.0,15,15.0,1,42.0,True,True,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Middleton
+927.0,Room,1,200.0,1,200.0,200.0,12,12.0,1,51.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Middleton
+927.0,Room,ALL,200.0,1,200.0,200.0,12,12.0,1,51.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Middleton
+1011.0,ALL,1,532.7875,4,510.0,567.0,111,111.0,2,150.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,New Brighton
+1011.0,ALL,2,501.25,4,440.0,560.0,48,48.0,1,162.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,New Brighton
+1011.0,ALL,3,627.0,3,596.0,650.0,30,30.0,2,96.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,New Brighton
+1011.0,ALL,ALL,541.0394736842105,4,508.0,575.0,231,231.0,2,690.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,New Brighton
+1011.0,Flat,ALL,420.0,1,420.0,420.0,6,6.0,1,78.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,New Brighton
+1011.0,House,1,544.5208333333334,4,513.75,566.0,105,105.0,2,117.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,New Brighton
+1011.0,House,2,505.75,4,458.0,550.0,39,39.0,1,108.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,New Brighton
+1011.0,House,3,626.6666666666666,3,590.0,650.0,27,27.0,2,90.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,New Brighton
+1011.0,House,ALL,550.5073099415205,4,524.4736842105264,578.0,210,210.0,2,570.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,New Brighton
+1053.0,ALL,1,571.25,4,530.0,620.0,42,42.0,1,54.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,North New Brighton
+1053.0,ALL,3,665.0,2,650.0,680.0,18,18.0,1,135.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,North New Brighton
+1053.0,ALL,ALL,580.0,4,560.0,620.0,78,78.0,1,297.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,North New Brighton
+1053.0,House,1,571.25,4,530.0,620.0,42,42.0,1,51.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,North New Brighton
+1053.0,House,3,650.0,1,650.0,650.0,12,12.0,1,123.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,North New Brighton
+1053.0,House,ALL,580.0,4,560.0,620.0,78,78.0,1,270.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,North New Brighton
+1060.0,ALL,1,542.5892857142858,4,500.0,572.5,69,69.0,2,84.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Northcote
+1060.0,ALL,2,516.6666666666666,3,500.0,550.0,24,24.0,1,66.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Northcote
+1060.0,ALL,3,598.75,4,575.0,620.0,30,30.0,1,60.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Northcote
+1060.0,ALL,ALL,561.5795454545455,4,547.8181818181819,581.0,147,147.0,2,453.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Northcote
+1060.0,House,1,577.2333333333333,3,559.2,600.0,51,51.0,2,66.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Northcote
+1060.0,House,2,525.0,2,500.0,550.0,15,15.0,1,45.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Northcote
+1060.0,House,3,598.75,4,575.0,620.0,30,30.0,1,57.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Northcote
+1060.0,House,ALL,570.9003496503497,4,555.9090909090909,595.0,138,138.0,2,384.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Northcote
+1066.0,ALL,1,456.6666666666667,3,420.0,500.0,33,33.0,2,33.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Northwood
+1066.0,ALL,3,625.0,1,625.0,625.0,6,6.0,1,48.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Northwood
+1066.0,ALL,ALL,548.1428571428571,4,515.0,608.5714285714286,72,72.0,2,177.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Northwood
+1066.0,House,1,448.3333333333333,3,440.0,455.0,33,33.0,2,33.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Northwood
+1066.0,House,ALL,585.4642857142858,4,530.0,680.0,60,60.0,2,168.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Northwood
+1114.0,ALL,ALL,557.0,4,535.0,593.0,27,27.0,1,84.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Opawa
+1114.0,House,ALL,570.0,4,535.0,610.0,24,24.0,1,75.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Opawa
+1198.0,ALL,1,594.2124542124543,4,558.3333333333334,614.2307692307693,102,102.0,2,150.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Papanui
+1198.0,ALL,2,555.0,2,520.0,590.0,15,15.0,1,81.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Papanui
+1198.0,ALL,3,646.6190476190476,3,604.8571428571429,690.0,39,39.0,2,75.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Papanui
+1198.0,ALL,ALL,590.443030653557,4,574.2307692307693,604.8571428571429,204,204.0,2,609.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Papanui
+1198.0,House,1,606.540404040404,3,580.4545454545455,622.5,87,87.0,2,105.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Papanui
+1198.0,House,2,590.0,1,590.0,590.0,9,9.0,1,54.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Papanui
+1198.0,House,3,645.8888888888888,3,602.6666666666666,690.0,36,36.0,2,69.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Papanui
+1198.0,House,ALL,601.6182200152789,4,587.3636363636364,612.4285714285714,189,189.0,2,501.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Papanui
+1218.0,ALL,1,614.8333333333334,3,575.0,639.5,27,27.0,2,39.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Parklands
+1218.0,ALL,3,606.6666666666666,3,585.0,620.0,24,24.0,1,117.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Parklands
+1218.0,ALL,ALL,627.75,4,586.6666666666666,679.3333333333334,102,102.0,3,378.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Parklands
+1218.0,House,1,618.0,3,575.0,649.0,21,21.0,1,15.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Parklands
+1218.0,House,3,606.6666666666666,3,585.0,620.0,24,24.0,1,114.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Parklands
+1218.0,House,ALL,625.4732142857142,4,586.6666666666666,679.3333333333334,99,99.0,3,345.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Parklands
+1240.0,ALL,ALL,500.0,1,500.0,500.0,6,6.0,1,42.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Peraki
+1240.0,House,ALL,500.0,1,500.0,500.0,6,6.0,1,36.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Peraki
+1243.0,ALL,1,468.75,4,450.0,490.0,213,213.0,1,330.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Phillipstown
+1243.0,ALL,2,481.5,4,450.0,508.0,69,69.0,1,378.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Phillipstown
+1243.0,ALL,3,573.25,4,543.0,620.0,48,48.0,1,210.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Phillipstown
+1243.0,ALL,ALL,481.5,4,450.0,499.0,345,345.0,1,1053.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Phillipstown
+1243.0,Apartment,1,403.0,1,403.0,403.0,9,9.0,1,36.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Phillipstown
+1243.0,Apartment,2,445.0,2,430.0,460.0,15,15.0,1,81.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Phillipstown
+1243.0,Apartment,ALL,419.5,4,400.0,433.0,36,36.0,1,132.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Phillipstown
+1243.0,Flat,ALL,397.5,2,397.0,398.0,12,12.0,1,243.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Phillipstown
+1243.0,House,1,483.25,4,465.0,500.0,183,183.0,1,195.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Phillipstown
+1243.0,House,2,502.5,4,495.0,520.0,42,42.0,1,159.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Phillipstown
+1243.0,House,3,565.75,4,543.0,620.0,48,48.0,1,186.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Phillipstown
+1243.0,House,ALL,495.0,4,480.0,510.0,282,282.0,1,663.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Phillipstown
+1373.0,ALL,1,491.6666666666667,3,395.0,590.0,24,24.0,1,39.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Te Rāpaki-o-Te Rakiwhakaputa
+1373.0,ALL,2,546.0,3,475.0,600.0,24,24.0,1,69.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Te Rāpaki-o-Te Rakiwhakaputa
+1373.0,ALL,3,640.75,4,623.0,675.0,33,33.0,1,78.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Te Rāpaki-o-Te Rakiwhakaputa
+1373.0,ALL,ALL,608.75,4,595.0,620.0,87,87.0,1,210.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Te Rāpaki-o-Te Rakiwhakaputa
+1373.0,House,1,630.0,1,630.0,630.0,9,9.0,1,24.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Te Rāpaki-o-Te Rakiwhakaputa
+1373.0,House,2,585.0,1,585.0,585.0,9,9.0,1,54.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Te Rāpaki-o-Te Rakiwhakaputa
+1373.0,House,3,642.75,4,623.0,683.0,30,30.0,1,72.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Te Rāpaki-o-Te Rakiwhakaputa
+1373.0,House,ALL,627.5,4,600.0,660.0,72,72.0,1,177.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Te Rāpaki-o-Te Rakiwhakaputa
+1383.0,ALL,1,775.0,2,500.0,1050.0,12,12.0,1,21.0,True,True,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Redcliffs
+1383.0,ALL,2,630.0,2,610.0,650.0,12,12.0,1,54.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Redcliffs
+1383.0,ALL,3,700.0,1,700.0,700.0,6,6.0,1,45.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Redcliffs
+1383.0,ALL,4,800.0,1,800.0,800.0,6,6.0,1,24.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Redcliffs
+1383.0,ALL,ALL,665.75,4,650.0,700.0,57,57.0,1,150.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Redcliffs
+1383.0,House,1,1050.0,1,1050.0,1050.0,6,6.0,1,15.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Redcliffs
+1383.0,House,2,610.0,1,610.0,610.0,6,6.0,1,42.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Redcliffs
+1383.0,House,3,700.0,1,700.0,700.0,6,6.0,1,42.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Redcliffs
+1383.0,House,4,800.0,1,800.0,800.0,6,6.0,1,24.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Redcliffs
+1383.0,House,ALL,690.75,4,650.0,800.0,51,51.0,1,126.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Redcliffs
+1385.0,ALL,1,589.25,4,565.0,630.0,48,48.0,2,48.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Redwood
+1385.0,ALL,3,597.8571428571429,4,581.4285714285714,625.0,42,42.0,3,60.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Redwood
+1385.0,ALL,ALL,590.1442307692307,4,585.0,593.0769230769231,138,138.0,3,450.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Redwood
+1385.0,House,1,590.25,4,565.0,630.0,48,48.0,2,45.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Redwood
+1385.0,House,3,588.8095238095239,3,581.4285714285714,600.0,36,36.0,3,108.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Redwood
+1385.0,House,ALL,593.1508595571096,4,583.125,606.8181818181819,132,132.0,3,393.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Redwood
+1394.0,ALL,1,569.9817384544614,4,531.2820512820513,682.1363636363636,495,495.0,4,669.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Riccarton
+1394.0,ALL,2,515.86875,4,503.35,532.0,150,150.0,4,540.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Riccarton
+1394.0,ALL,3,607.3971861471862,4,574.2857142857143,633.6363636363636,99,99.0,4,291.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Riccarton
+1394.0,ALL,4,682.9166666666666,3,585.0,735.0,54,54.0,2,102.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Riccarton
+1394.0,ALL,5,1025.0,1,1025.0,1025.0,6,6.0,1,36.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Riccarton
+1394.0,ALL,5+,1071.0,2,990.0,1152.0,54,54.0,2,111.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Riccarton
+1394.0,ALL,ALL,582.3627756487215,4,540.2830188679245,670.5932203389831,966,966.0,4,2391.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Riccarton
+1394.0,Apartment,2,505.0,1,505.0,505.0,6,6.0,1,30.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Riccarton
+1394.0,Apartment,ALL,471.5,2,438.0,505.0,12,12.0,1,51.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Riccarton
+1394.0,Boarding House,1,285.0,3,275.0,290.0,30,30.0,1,45.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Riccarton
+1394.0,Boarding House,ALL,285.0,3,275.0,290.0,30,30.0,1,45.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Riccarton
+1394.0,Flat,2,497.5,2,480.0,515.0,24,24.0,2,195.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Riccarton
+1394.0,Flat,3,600.0,1,600.0,600.0,6,6.0,1,33.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Riccarton
+1394.0,Flat,ALL,596.75,2,486.0,707.5,45,45.0,2,339.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Riccarton
+1394.0,House,1,597.907326007326,4,550.6666666666666,704.2857142857143,396,396.0,4,399.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Riccarton
+1394.0,House,2,523.9642857142858,4,509.85714285714283,545.0,78,78.0,3,276.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Riccarton
+1394.0,House,3,603.4821428571429,4,548.0,681.4285714285714,72,72.0,4,162.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Riccarton
+1394.0,House,4,737.0,2,735.0,739.0,42,42.0,2,108.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Riccarton
+1394.0,House,5,1025.0,1,1025.0,1025.0,6,6.0,1,33.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Riccarton
+1394.0,House,5+,1078.8461538461538,2,1000.0,1157.6923076923076,54,54.0,2,108.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Riccarton
+1394.0,House,ALL,609.0196386133176,4,555.3571428571429,715.483870967742,774,774.0,4,1629.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Riccarton
+1394.0,Room,1,259.5,4,193.0,295.0,45,45.0,1,96.0,False,True,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Riccarton
+1394.0,Room,ALL,259.5,4,193.0,295.0,45,45.0,1,96.0,False,True,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Riccarton
+1396.0,ALL,1,494.98333333333335,4,461.6,517.6666666666666,198,198.0,2,255.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Richmond
+1396.0,ALL,2,509.1388888888889,4,500.0,520.0,96,96.0,2,333.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Richmond
+1396.0,ALL,3,573.0,4,550.0,595.0,36,36.0,2,117.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Richmond
+1396.0,ALL,ALL,514.3245112730407,4,500.35714285714283,525.6060606060606,363,363.0,2,1068.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Richmond
+1396.0,Apartment,2,520.0,1,520.0,520.0,6,6.0,1,39.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Richmond
+1396.0,Apartment,ALL,480.0,3,420.0,520.0,21,21.0,1,63.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Richmond
+1396.0,Flat,1,350.0,1,350.0,350.0,6,6.0,1,48.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Richmond
+1396.0,Flat,2,434.0,2,420.0,448.0,15,15.0,1,126.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Richmond
+1396.0,Flat,ALL,431.5,2,420.0,443.0,24,24.0,1,183.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Richmond
+1396.0,House,1,505.969298245614,4,497.0,519.3333333333334,171,171.0,2,180.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Richmond
+1396.0,House,2,527.5,4,500.0,545.0,60,60.0,1,177.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Richmond
+1396.0,House,3,592.6666666666666,3,560.0,648.0,24,24.0,2,96.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Richmond
+1396.0,House,ALL,517.6472469410456,4,509.0,528.7096774193549,300,300.0,2,780.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Richmond
+1457.0,ALL,1,720.0,1,720.0,720.0,6,3.965214669518495,1,11.895644008555484,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Russley
+1457.0,ALL,2,480.0,1,480.0,480.0,6,3.965214669518495,1,25.773895351870216,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Russley
+1457.0,ALL,3,632.5,2,630.0,635.0,12,7.93042933903699,1,51.54779070374043,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Russley
+1457.0,ALL,ALL,625.0,4,575.0,675.0,51,33.70432469090721,1,122.92165475507335,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Russley
+1457.0,House,1,720.0,1,720.0,720.0,6,3.965214669518495,1,5.947822004277742,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Russley
+1457.0,House,3,640.0,2,630.0,650.0,12,7.93042933903699,1,49.56518336898119,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Russley
+1457.0,House,ALL,628.25,4,585.0,678.0,48,31.721717356147956,1,107.06079607699937,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Russley
+1488.0,ALL,1,551.9583333333334,4,523.3333333333334,610.0,63,63.0,2,75.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Shirley
+1488.0,ALL,3,577.5,4,550.0,600.0,27,27.0,1,132.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Shirley
+1488.0,ALL,4,700.0,1,700.0,700.0,6,6.0,1,21.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Shirley
+1488.0,ALL,ALL,564.5082417582418,4,538.4615384615385,585.7142857142857,147,147.0,2,453.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Shirley
+1488.0,House,1,562.9375,4,524.5,610.0,57,57.0,2,66.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Shirley
+1488.0,House,3,577.5,4,550.0,600.0,24,24.0,1,129.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Shirley
+1488.0,House,4,700.0,1,700.0,700.0,6,6.0,1,21.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Shirley
+1488.0,House,ALL,568.1994047619047,4,540.4166666666666,585.7142857142857,135,135.0,2,408.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Shirley
+1497.0,ALL,1,568.0,4,510.0,597.0,84,84.0,2,96.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Sockburn
+1497.0,ALL,2,480.0,1,480.0,480.0,15,15.0,2,156.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Sockburn
+1497.0,ALL,3,578.8333333333334,4,553.3333333333334,600.0,48,48.0,2,72.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Sockburn
+1497.0,ALL,4,694.0,2,660.0,728.0,12,12.0,1,60.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Sockburn
+1497.0,ALL,5+,1005.0,2,950.0,1060.0,15,15.0,1,42.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Sockburn
+1497.0,ALL,ALL,576.3403038847117,4,555.7142857142857,599.1052631578947,219,219.0,2,657.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Sockburn
+1497.0,Flat,ALL,550.0,1,550.0,550.0,6,6.0,1,51.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Sockburn
+1497.0,House,1,643.8035714285714,4,552.5,755.0,57,57.0,2,66.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Sockburn
+1497.0,House,3,579.25,4,550.0,600.0,42,42.0,2,69.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Sockburn
+1497.0,House,4,660.0,1,660.0,660.0,6,6.0,1,54.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Sockburn
+1497.0,House,5+,1005.0,2,950.0,1060.0,15,15.0,1,42.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Sockburn
+1497.0,House,ALL,603.759375,4,583.6,642.1875,189,189.0,2,549.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Sockburn
+1497.0,Room,1,180.0,1,180.0,180.0,6,6.0,1,12.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Sockburn
+1497.0,Room,ALL,180.0,1,180.0,180.0,6,6.0,1,12.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Sockburn
+1499.0,ALL,1,556.5909090909091,4,540.0,586.3636363636364,81,81.0,2,72.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Somerfield
+1499.0,ALL,2,540.5,4,515.0,560.0,48,48.0,2,75.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Somerfield
+1499.0,ALL,3,661.75,4,649.0,680.0,48,48.0,2,144.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Somerfield
+1499.0,ALL,ALL,584.7985197368421,4,572.6315789473684,597.8125,225,225.0,2,648.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Somerfield
+1499.0,House,1,557.5284090909091,4,540.0,586.3636363636364,81,81.0,2,69.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Somerfield
+1499.0,House,2,550.0,3,540.0,560.0,27,27.0,1,84.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Somerfield
+1499.0,House,3,656.875,4,647.5,670.0,42,42.0,2,138.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Somerfield
+1499.0,House,ALL,594.5738636363636,4,584.5454545454545,613.3333333333334,204,204.0,2,561.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Somerfield
+1503.0,ALL,1,548.3333333333334,3,460.0,650.0,21,21.0,1,33.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,South New Brighton
+1503.0,ALL,2,500.0,1,500.0,500.0,6,6.0,1,69.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,South New Brighton
+1503.0,ALL,3,600.0,1,600.0,600.0,6,6.0,1,84.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,South New Brighton
+1503.0,ALL,ALL,572.75,4,488.0,640.0,66,66.0,1,210.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,South New Brighton
+1503.0,House,1,550.0,3,450.0,650.0,18,18.0,1,24.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,South New Brighton
+1503.0,House,2,520.0,1,520.0,520.0,6,6.0,1,42.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,South New Brighton
+1503.0,House,3,600.0,1,600.0,600.0,6,6.0,1,78.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,South New Brighton
+1503.0,House,ALL,573.25,4,475.0,650.0,57,57.0,1,171.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,South New Brighton
+1509.0,ALL,1,548.3333333333334,3,460.0,650.0,21,21.0,1,33.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Southshore
+1509.0,ALL,2,500.0,1,500.0,500.0,6,6.0,1,69.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Southshore
+1509.0,ALL,3,600.0,1,600.0,600.0,6,6.0,1,84.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Southshore
+1509.0,ALL,ALL,572.75,4,488.0,640.0,66,66.0,1,210.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Southshore
+1509.0,House,1,550.0,3,450.0,650.0,18,18.0,1,24.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Southshore
+1509.0,House,2,520.0,1,520.0,520.0,6,6.0,1,42.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Southshore
+1509.0,House,3,600.0,1,600.0,600.0,6,6.0,1,78.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Southshore
+1509.0,House,ALL,573.25,4,475.0,650.0,57,57.0,1,171.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Southshore
+1513.0,ALL,1,542.0913852407755,4,522.1666666666666,556.0769230769231,363,363.0,3,429.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Spreydon
+1513.0,ALL,2,536.9325396825398,4,520.6666666666666,546.7857142857143,147,147.0,3,390.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Spreydon
+1513.0,ALL,3,616.6800595238095,4,596.125,637.5,84,84.0,3,270.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Spreydon
+1513.0,ALL,4,360.0,1,360.0,360.0,6,6.0,1,39.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Spreydon
+1513.0,ALL,ALL,549.6629657228018,4,538.4,557.5245901639345,657,657.0,3,1500.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Spreydon
+1513.0,Apartment,2,561.5,2,543.0,580.0,12,12.0,1,12.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Spreydon
+1513.0,Apartment,ALL,561.5,2,543.0,580.0,12,12.0,1,15.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Spreydon
+1513.0,Flat,ALL,387.5,2,340.0,435.0,12,12.0,1,54.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Spreydon
+1513.0,House,1,547.9761513157895,4,534.0625,562.9736842105264,345,345.0,3,363.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Spreydon
+1513.0,House,2,535.8888888888889,4,520.0,552.2222222222222,108,108.0,3,234.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Spreydon
+1513.0,House,3,617.1488095238095,4,598.0,637.5,84,84.0,3,255.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Spreydon
+1513.0,House,4,360.0,1,360.0,360.0,6,6.0,1,36.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Spreydon
+1513.0,House,ALL,551.9759803921569,4,539.8039215686274,566.0,603,603.0,3,1320.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Spreydon
+1513.0,Room,1,160.0,1,160.0,160.0,6,6.0,1,15.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Spreydon
+1513.0,Room,ALL,160.0,1,160.0,160.0,6,6.0,1,15.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Spreydon
+1522.0,ALL,1,548.4258442045284,4,527.28,570.7894736842105,507,507.0,5,762.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,St Albans
+1522.0,ALL,2,510.91893115942025,4,504.25,519.875,246,246.0,5,912.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,St Albans
+1522.0,ALL,3,670.4048295454545,4,648.4375,690.0,141,141.0,4,258.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,St Albans
+1522.0,ALL,4,742.5,2,730.0,755.0,15,15.0,1,39.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,St Albans
+1522.0,ALL,ALL,568.7480759434417,4,542.7386363636364,581.2112676056338,1020,1020.0,5,2649.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,St Albans
+1522.0,Apartment,2,475.75,2,470.0,481.5,18,18.0,2,123.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,St Albans
+1522.0,Apartment,ALL,475.3125,4,450.0,495.0,66,66.0,3,153.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,St Albans
+1522.0,Flat,1,388.0,1,388.0,388.0,6,6.0,1,99.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,St Albans
+1522.0,Flat,2,466.5,2,450.0,483.0,24,24.0,2,165.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,St Albans
+1522.0,Flat,ALL,462.67045454545456,4,422.5,495.0,60,60.0,3,255.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,St Albans
+1522.0,House,1,561.0850554058102,4,544.0,579.4444444444445,471,471.0,5,480.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,St Albans
+1522.0,House,2,531.72907239819,4,510.0,547.6470588235294,147,147.0,5,399.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,St Albans
+1522.0,House,3,673.791826923077,4,642.6923076923077,706.875,123,123.0,4,216.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,St Albans
+1522.0,House,4,742.5,2,730.0,755.0,15,15.0,1,39.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,St Albans
+1522.0,House,ALL,595.4566830738706,4,561.1805555555555,633.6923076923077,855,855.0,5,1734.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,St Albans
+1527.0,ALL,1,585.0,1,585.0,585.0,9,9.0,1,15.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Saint Martins
+1527.0,ALL,2,520.0,1,520.0,520.0,6,6.0,1,51.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Saint Martins
+1527.0,ALL,3,692.5,2,690.0,695.0,18,18.0,1,51.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Saint Martins
+1527.0,ALL,ALL,615.75,4,545.0,660.0,63,63.0,1,159.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Saint Martins
+1527.0,House,1,585.0,1,585.0,585.0,6,6.0,1,12.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Saint Martins
+1527.0,House,2,535.0,1,535.0,535.0,6,6.0,1,33.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Saint Martins
+1527.0,House,3,681.5,2,673.0,690.0,15,15.0,1,51.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Saint Martins
+1527.0,House,ALL,624.5,4,578.0,660.0,54,54.0,1,132.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Saint Martins
+1544.0,ALL,1,645.25,4,570.0,703.0,42,42.0,1,54.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Strowan
+1544.0,ALL,2,512.5,2,480.0,545.0,12,12.0,1,75.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Strowan
+1544.0,ALL,3,685.0,2,650.0,720.0,12,12.0,1,87.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Strowan
+1544.0,ALL,ALL,635.0,4,560.0,680.0,90,90.0,1,264.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Strowan
+1544.0,House,1,656.5,4,575.0,703.0,42,42.0,1,45.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Strowan
+1544.0,House,2,545.0,1,545.0,545.0,6,6.0,1,54.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Strowan
+1544.0,House,3,685.0,2,650.0,720.0,12,12.0,1,81.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Strowan
+1544.0,House,ALL,645.0,4,580.0,680.0,84,84.0,1,228.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Strowan
+1553.0,ALL,1,515.6481900452488,4,510.7692307692308,520.0,213,213.0,4,291.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Sydenham
+1553.0,ALL,2,501.5595238095238,4,481.07142857142856,513.0,111,111.0,3,537.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Sydenham
+1553.0,ALL,3,589.5541666666667,4,569.8,615.75,84,84.0,3,252.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Sydenham
+1553.0,ALL,ALL,524.1354843073593,4,518.7142857142857,530.6458333333334,471,471.0,4,1410.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Sydenham
+1553.0,Apartment,2,450.0,1,450.0,450.0,6,6.0,1,30.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Sydenham
+1553.0,Apartment,ALL,501.5,2,468.0,535.0,12,12.0,1,39.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Sydenham
+1553.0,Flat,2,458.0,1,458.0,458.0,9,9.0,1,141.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Sydenham
+1553.0,Flat,ALL,468.0,1,468.0,468.0,12,12.0,1,183.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Sydenham
+1553.0,House,1,520.992513368984,4,512.2,538.1818181818181,204,204.0,4,210.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Sydenham
+1553.0,House,2,510.125,4,491.0,520.0,39,39.0,2,117.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Sydenham
+1553.0,House,3,587.5877976190476,4,562.0,613.1428571428571,78,78.0,3,228.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Sydenham
+1553.0,House,ALL,531.1410256410256,4,526.3846153846154,539.0,378,378.0,4,894.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Sydenham
+1656.0,ALL,3,600.0,1,600.0,600.0,6,6.0,1,36.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Templeton
+1656.0,ALL,ALL,620.0,1,620.0,620.0,9,9.0,1,78.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Templeton
+1656.0,House,3,600.0,1,600.0,600.0,6,6.0,1,36.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Templeton
+1656.0,House,ALL,620.0,1,620.0,620.0,9,9.0,1,75.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Templeton
+1754.0,ALL,1,516.5604707792207,4,390.625,852.0454545454545,261,261.0,3,366.0,False,True,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Upper Riccarton
+1754.0,ALL,2,495.6,4,485.0,510.0,42,42.0,2,93.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Upper Riccarton
+1754.0,ALL,3,619.4285714285714,3,584.2857142857143,684.0,57,57.0,3,111.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Upper Riccarton
+1754.0,ALL,4,729.3571428571429,2,708.7142857142857,750.0,39,39.0,3,171.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Upper Riccarton
+1754.0,ALL,5+,1228.142857142857,2,1184.2857142857142,1272.0,108,108.0,3,234.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Upper Riccarton
+1754.0,ALL,ALL,614.997623997624,4,502.5,837.2432432432432,582,582.0,3,1413.0,False,True,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Upper Riccarton
+1754.0,Apartment,ALL,510.0,1,510.0,510.0,6,6.0,1,24.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Upper Riccarton
+1754.0,Boarding House,1,300.0,1,300.0,300.0,12,12.0,1,18.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Upper Riccarton
+1754.0,Boarding House,ALL,300.0,1,300.0,300.0,12,12.0,1,24.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Upper Riccarton
+1754.0,Flat,ALL,550.0,1,550.0,550.0,6,6.0,1,63.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Upper Riccarton
+1754.0,House,1,577.8510101010102,4,355.0,933.3333333333334,198,198.0,3,180.0,False,True,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Upper Riccarton
+1754.0,House,2,515.0,1,515.0,515.0,6,6.0,1,87.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Upper Riccarton
+1754.0,House,3,621.5714285714286,3,590.0,684.0,57,57.0,3,111.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Upper Riccarton
+1754.0,House,4,741.1666666666667,2,724.3333333333334,758.0,33,33.0,3,153.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Upper Riccarton
+1754.0,House,5+,1228.142857142857,2,1184.2857142857142,1272.0,108,108.0,3,228.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Upper Riccarton
+1754.0,House,ALL,656.3299737998648,4,525.8333333333334,899.375,471,471.0,3,1092.0,False,True,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Upper Riccarton
+1754.0,Room,1,210.0,1,210.0,210.0,6,6.0,1,36.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Upper Riccarton
+1754.0,Room,ALL,275.0,1,275.0,275.0,12,12.0,2,111.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Upper Riccarton
+1816.0,ALL,1,562.5,4,515.0,585.0,30,30.0,1,42.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Wainoni
+1816.0,ALL,3,600.0,1,600.0,600.0,6,6.0,1,102.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Wainoni
+1816.0,ALL,ALL,526.25,4,400.0,585.0,60,60.0,1,237.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Wainoni
+1816.0,House,1,577.0,4,570.0,585.0,30,30.0,1,27.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Wainoni
+1816.0,House,3,598.0,1,598.0,598.0,6,6.0,1,99.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Wainoni
+1816.0,House,ALL,542.0,4,458.0,585.0,54,54.0,1,201.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Wainoni
+1878.0,ALL,1,475.2063991575842,4,445.5263157894737,494.88235294117646,228,228.0,3,297.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Waltham
+1878.0,ALL,2,476.125,4,458.0,489.0,69,69.0,2,345.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Waltham
+1878.0,ALL,3,586.6666666666666,3,560.0,600.0,30,30.0,2,150.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Waltham
+1878.0,ALL,ALL,477.7008430669955,4,459.3103448275862,506.15384615384613,387,387.0,3,1071.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Waltham
+1878.0,Flat,1,290.0,1,290.0,290.0,9,9.0,1,24.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Waltham
+1878.0,Flat,ALL,375.0,2,310.0,440.0,24,24.0,2,108.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Waltham
+1878.0,House,1,483.05422794117646,4,453.52941176470586,509.9375,198,198.0,3,201.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Waltham
+1878.0,House,2,461.5,2,430.0,493.0,12,12.0,1,69.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Waltham
+1878.0,House,3,586.6666666666666,3,560.0,600.0,30,30.0,2,132.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Waltham
+1878.0,House,ALL,491.34749215254124,4,473.741935483871,514.2857142857143,315,315.0,3,672.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Waltham
+1913.0,ALL,1,750.0,2,695.0,805.0,15,15.0,1,15.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Westmorland
+1913.0,ALL,ALL,730.0,3,700.0,760.0,27,27.0,1,66.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Westmorland
+1913.0,House,1,775.0,2,700.0,850.0,12,12.0,1,12.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Westmorland
+1913.0,House,ALL,767.5,2,730.0,805.0,18,18.0,1,63.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Westmorland
+1943.0,ALL,1,397.0909090909091,4,245.0,491.3636363636364,102,102.0,3,153.0,False,True,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Wigram
+1943.0,ALL,2,510.0,1,510.0,510.0,6,6.0,1,42.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Wigram
+1943.0,ALL,3,646.3888888888888,3,600.0,676.6666666666666,36,36.0,3,117.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Wigram
+1943.0,ALL,4,793.0,1,793.0,793.0,6,6.0,1,18.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Wigram
+1943.0,ALL,ALL,576.1926406926407,4,505.53333333333336,640.2857142857143,327,327.0,7,747.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Wigram
+1943.0,Apartment,2,510.0,1,510.0,510.0,6,6.0,1,24.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Wigram
+1943.0,Apartment,ALL,517.5,2,515.0,520.0,12,12.0,1,30.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Wigram
+1943.0,Boarding House,1,245.0,4,245.0,245.0,51,51.0,1,87.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Wigram
+1943.0,Boarding House,ALL,245.0,4,245.0,245.0,51,51.0,1,90.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Wigram
+1943.0,House,1,719.4444444444445,3,673.3333333333334,750.0,39,39.0,3,24.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Wigram
+1943.0,House,3,674.5833333333333,2,672.5,676.6666666666666,30,30.0,3,111.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Wigram
+1943.0,House,4,793.0,1,793.0,793.0,6,6.0,1,18.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Wigram
+1943.0,House,ALL,690.7327141382868,4,669.1764705882352,713.421052631579,240,240.0,7,582.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Wigram
+1973.0,ALL,1,507.85102479757086,4,480.0,518.9473684210526,150,150.0,4,132.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Woolston
+1973.0,ALL,2,501.45,4,485.0,510.8,33,33.0,2,165.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Woolston
+1973.0,ALL,3,573.8055555555555,4,520.2222222222222,650.0,45,45.0,4,81.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Woolston
+1973.0,ALL,ALL,527.679936461388,4,519.2258064516129,536.4333333333333,339,339.0,5,999.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Woolston
+1973.0,Flat,ALL,495.0,1,495.0,495.0,6,6.0,1,57.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Woolston
+1973.0,House,1,524.6470588235294,3,519.0,529.9411764705883,132,132.0,4,99.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Woolston
+1973.0,House,2,510.1666666666667,3,500.0,518.0,24,24.0,2,102.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Woolston
+1973.0,House,3,573.9444444444445,4,535.7777777777778,650.0,45,45.0,4,78.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Woolston
+1973.0,House,ALL,533.2825961538462,4,519.6153846153846,546.64,279,279.0,5,822.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Woolston
+1978.0,ALL,1,630.0,3,620.0,650.0,18,18.0,1,27.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Yaldhurst
+1978.0,ALL,3,630.0,1,630.0,630.0,6,6.0,1,33.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Yaldhurst
+1978.0,ALL,ALL,667.0,4,645.0,693.0,45,45.0,1,132.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Yaldhurst
+1978.0,House,1,670.0,1,670.0,670.0,6,6.0,1,18.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Yaldhurst
+1978.0,House,3,630.0,1,630.0,630.0,6,6.0,1,33.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Yaldhurst
+1978.0,House,ALL,668.75,4,645.0,695.0,39,39.0,1,120.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Yaldhurst
+2068.0,ALL,ALL,500.0,1,500.0,500.0,6,6.0,1,42.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Ataahua
+2068.0,House,ALL,500.0,1,500.0,500.0,6,6.0,1,36.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Ataahua
+2081.0,ALL,1,477.60045752932,4,444.55555555555554,499.27710843373495,861,861.0,5,1230.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Christchurch Central
+2081.0,ALL,2,541.5740879560219,4,517.5862068965517,563.0869565217391,288,288.0,4,849.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Christchurch Central
+2081.0,ALL,3,630.125,4,583.0,710.0,93,93.0,4,213.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Christchurch Central
+2081.0,ALL,ALL,503.345831043956,4,496.52,507.99107142857144,1359,1359.0,5,2817.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Christchurch Central
+2081.0,Apartment,1,441.65,4,434.0,449.0,120,120.0,4,276.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Christchurch Central
+2081.0,Apartment,2,555.7589285714286,4,534.2857142857143,576.75,159,159.0,4,387.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Christchurch Central
+2081.0,Apartment,3,615.0,2,530.0,700.0,15,15.0,1,24.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Christchurch Central
+2081.0,Apartment,ALL,514.0869047619047,4,510.2142857142857,517.4666666666667,333,333.0,4,774.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Christchurch Central
+2081.0,Boarding House,1,260.0,1,260.0,260.0,9,9.0,1,15.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Christchurch Central
+2081.0,Boarding House,ALL,247.5,2,245.0,250.0,15,15.0,1,24.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Christchurch Central
+2081.0,Flat,1,370.0,2,335.0,405.0,21,21.0,2,57.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Christchurch Central
+2081.0,Flat,2,458.625,1,458.625,458.625,24,24.0,3,210.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Christchurch Central
+2081.0,Flat,ALL,407.20588235294116,4,380.0,438.8235294117647,69,69.0,4,147.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Christchurch Central
+2081.0,House,1,496.04689118071474,4,491.8888888888889,502.04545454545456,642,642.0,5,639.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Christchurch Central
+2081.0,House,2,539.9880952380952,4,520.2857142857143,582.6666666666666,78,78.0,2,228.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Christchurch Central
+2081.0,House,3,602.6666666666666,3,598.0,610.0,36,36.0,2,54.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Christchurch Central
+2081.0,House,ALL,516.1266955470999,4,509.21176470588233,527.8125,879,879.0,5,1470.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Christchurch Central
+2081.0,Room,1,280.0,3,270.0,290.0,21,21.0,1,63.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Christchurch Central
+2081.0,Room,ALL,280.0,3,270.0,290.0,21,21.0,1,63.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Christchurch Central
+2127.0,ALL,ALL,500.0,1,500.0,500.0,6,6.0,1,42.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Te Oka
+2127.0,House,ALL,500.0,1,500.0,500.0,6,6.0,1,36.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Te Oka
+2160.0,ALL,ALL,500.0,1,500.0,500.0,6,6.0,1,42.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Gebbies Valley
+2160.0,House,ALL,500.0,1,500.0,500.0,6,6.0,1,36.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Gebbies Valley
+2354.0,ALL,ALL,500.0,1,500.0,500.0,6,6.0,1,42.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Little River
+2354.0,House,ALL,500.0,1,500.0,500.0,6,6.0,1,36.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Little River
+2426.0,ALL,ALL,500.0,1,500.0,500.0,6,6.0,1,42.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Okuti Valley
+2426.0,House,ALL,500.0,1,500.0,500.0,6,6.0,1,36.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Okuti Valley
+2450.0,ALL,ALL,500.0,1,500.0,500.0,6,6.0,1,42.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Prices Valley
+2450.0,House,ALL,500.0,1,500.0,500.0,6,6.0,1,36.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Prices Valley
+6566.0,ALL,1,483.3333333333333,3,400.0,550.0,21,21.0,1,24.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Bromley
+6566.0,ALL,ALL,521.25,4,445.0,580.0,36,36.0,1,141.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Bromley
+6566.0,House,1,483.3333333333333,3,400.0,550.0,21,21.0,1,21.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Bromley
+6566.0,House,ALL,521.25,4,445.0,580.0,36,36.0,1,120.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Bromley
+6567.0,ALL,1,450.3333333333333,3,315.0,673.0,21,21.0,1,30.0,True,True,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Mount Pleasant
+6567.0,ALL,2,505.0,1,505.0,505.0,6,6.0,1,33.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Mount Pleasant
+6567.0,ALL,3,760.0,1,760.0,760.0,6,6.0,1,45.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Mount Pleasant
+6567.0,ALL,4,695.0,1,695.0,695.0,6,6.0,1,36.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Mount Pleasant
+6567.0,ALL,ALL,682.0,4,570.0,748.0,63,63.0,1,144.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Mount Pleasant
+6567.0,House,1,673.0,1,673.0,673.0,9,9.0,1,18.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Mount Pleasant
+6567.0,House,2,505.0,1,505.0,505.0,6,6.0,1,21.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Mount Pleasant
+6567.0,House,3,755.0,1,755.0,755.0,6,6.0,1,42.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Mount Pleasant
+6567.0,House,4,695.0,1,695.0,695.0,6,6.0,1,36.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Mount Pleasant
+6567.0,House,ALL,737.0,4,700.0,750.0,51,51.0,1,120.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Mount Pleasant
+6568.0,ALL,1,532.0,4,445.0,638.0,36,36.0,1,51.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Sumner
+6568.0,ALL,2,575.0,3,525.0,625.0,21,21.0,1,75.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Sumner
+6568.0,ALL,3,746.6666666666666,3,710.0,805.0,24,24.0,1,87.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Sumner
+6568.0,ALL,ALL,617.0,4,550.0,688.0,96,96.0,1,249.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Sumner
+6568.0,Apartment,ALL,625.0,1,625.0,625.0,6,6.0,1,24.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Sumner
+6568.0,House,1,587.0,4,515.0,675.0,30,30.0,1,30.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Sumner
+6568.0,House,2,580.0,1,580.0,580.0,6,6.0,1,51.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Sumner
+6568.0,House,3,746.6666666666666,3,710.0,805.0,24,24.0,1,81.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Sumner
+6568.0,House,ALL,647.5,4,540.0,700.0,78,78.0,1,195.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Sumner
+8703.0,ALL,1,750.0,2,695.0,805.0,15,15.0,1,15.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Cracroft
+8703.0,ALL,ALL,730.0,3,700.0,760.0,27,27.0,1,66.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Cracroft
+8703.0,House,1,775.0,2,700.0,850.0,12,12.0,1,12.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Cracroft
+8703.0,House,ALL,767.5,2,730.0,805.0,18,18.0,1,63.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Cracroft
+8755.0,ALL,1,637.5,2,625.0,650.0,15,15.0,1,30.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Hillmorton
+8755.0,ALL,2,462.5,2,460.0,465.0,12,12.0,1,69.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Hillmorton
+8755.0,ALL,3,597.5,4,585.0,615.0,30,30.0,1,126.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Hillmorton
+8755.0,ALL,ALL,593.75,4,590.0,600.0,78,78.0,1,279.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Hillmorton
+8755.0,House,1,637.5,2,625.0,650.0,15,15.0,1,27.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Hillmorton
+8755.0,House,3,591.25,4,580.0,600.0,27,27.0,1,123.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Hillmorton
+8755.0,House,ALL,604.5,4,590.0,620.0,66,66.0,1,234.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Hillmorton
+8756.0,ALL,1,720.0,1,720.0,720.0,6,6.0,1,15.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Moncks Bay
+8756.0,ALL,4,950.0,1,950.0,950.0,6,6.0,1,24.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Moncks Bay
+8756.0,ALL,ALL,761.25,4,735.0,820.0,33,33.0,1,87.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Moncks Bay
+8756.0,House,1,760.0,1,760.0,760.0,6,6.0,1,9.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Moncks Bay
+8756.0,House,4,950.0,1,950.0,950.0,6,6.0,1,24.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Moncks Bay
+8756.0,House,ALL,781.25,4,735.0,900.0,30,30.0,1,75.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Moncks Bay
+8771.0,ALL,1,720.0,1,720.0,720.0,6,6.0,1,15.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Clifton
+8771.0,ALL,4,950.0,1,950.0,950.0,6,6.0,1,24.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Clifton
+8771.0,ALL,ALL,761.25,4,735.0,820.0,33,33.0,1,87.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Clifton
+8771.0,House,1,760.0,1,760.0,760.0,6,6.0,1,9.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Clifton
+8771.0,House,4,950.0,1,950.0,950.0,6,6.0,1,24.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Clifton
+8771.0,House,ALL,781.25,4,735.0,900.0,30,30.0,1,75.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Clifton
+8772.0,ALL,1,720.0,1,720.0,720.0,6,6.0,1,15.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Richmond Hill
+8772.0,ALL,4,950.0,1,950.0,950.0,6,6.0,1,24.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Richmond Hill
+8772.0,ALL,ALL,761.25,4,735.0,820.0,33,33.0,1,87.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Richmond Hill
+8772.0,House,1,760.0,1,760.0,760.0,6,6.0,1,9.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Richmond Hill
+8772.0,House,4,950.0,1,950.0,950.0,6,6.0,1,24.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Richmond Hill
+8772.0,House,ALL,781.25,4,735.0,900.0,30,30.0,1,75.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Richmond Hill
+8830.0,ALL,1,713.75,4,700.0,730.0,66,23.570872711031722,1,22.499469405984826,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Lansdowne
+8830.0,ALL,3,692.6666666666666,3,650.0,725.0,21,7.499823135328274,1,21.42806610093793,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Lansdowne
+8830.0,ALL,4,740.0,2,740.0,740.0,12,4.285613220187585,1,21.42806610093793,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Lansdowne
+8830.0,ALL,ALL,719.5,4,700.0,730.0,132,47.14174542206344,1,92.14068423403309,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Lansdowne
+8830.0,House,1,713.75,4,700.0,730.0,66,23.570872711031722,1,22.499469405984826,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Lansdowne
+8830.0,House,3,692.6666666666666,3,650.0,725.0,21,7.499823135328274,1,21.42806610093793,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Lansdowne
+8830.0,House,4,740.0,2,740.0,740.0,12,4.285613220187585,1,21.42806610093793,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Lansdowne
+8830.0,House,ALL,720.0,4,700.0,730.0,132,47.14174542206344,1,91.06928092898619,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Lansdowne
+8840.0,ALL,1,450.0,1,450.0,450.0,6,6.0,1,15.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Huntsbury
+8840.0,ALL,ALL,669.5,4,528.0,850.0,36,36.0,1,108.0,False,True,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Huntsbury
+8840.0,House,ALL,743.25,4,623.0,950.0,30,30.0,1,87.0,False,True,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Huntsbury
+8931.0,ALL,1,532.0,4,445.0,638.0,36,36.0,1,51.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Te Onepoto / Taylors Mistake
+8931.0,ALL,2,575.0,3,525.0,625.0,21,21.0,1,75.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Te Onepoto / Taylors Mistake
+8931.0,ALL,3,746.6666666666666,3,710.0,805.0,24,24.0,1,87.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Te Onepoto / Taylors Mistake
+8931.0,ALL,ALL,617.0,4,550.0,688.0,96,96.0,1,249.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Te Onepoto / Taylors Mistake
+8931.0,Apartment,ALL,625.0,1,625.0,625.0,6,6.0,1,24.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Te Onepoto / Taylors Mistake
+8931.0,House,1,587.0,4,515.0,675.0,30,30.0,1,30.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Te Onepoto / Taylors Mistake
+8931.0,House,2,580.0,1,580.0,580.0,6,6.0,1,51.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Te Onepoto / Taylors Mistake
+8931.0,House,3,746.6666666666666,3,710.0,805.0,24,24.0,1,81.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Te Onepoto / Taylors Mistake
+8931.0,House,ALL,647.5,4,540.0,700.0,78,78.0,1,195.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Te Onepoto / Taylors Mistake
+8932.0,ALL,1,532.0,4,445.0,638.0,36,36.0,1,51.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Scarborough
+8932.0,ALL,2,575.0,3,525.0,625.0,21,21.0,1,75.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Scarborough
+8932.0,ALL,3,746.6666666666666,3,710.0,805.0,24,24.0,1,87.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Scarborough
+8932.0,ALL,ALL,617.0,4,550.0,688.0,96,96.0,1,249.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Scarborough
+8932.0,Apartment,ALL,625.0,1,625.0,625.0,6,6.0,1,24.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Scarborough
+8932.0,House,1,587.0,4,515.0,675.0,30,30.0,1,30.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Scarborough
+8932.0,House,2,580.0,1,580.0,580.0,6,6.0,1,51.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Scarborough
+8932.0,House,3,746.6666666666666,3,710.0,805.0,24,24.0,1,81.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Scarborough
+8932.0,House,ALL,647.5,4,540.0,700.0,78,78.0,1,195.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Scarborough
+8958.0,ALL,1,765.0,3,695.0,850.0,21,21.0,1,21.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Aidanfield
+8958.0,ALL,3,665.0,1,665.0,665.0,6,6.0,1,33.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Aidanfield
+8958.0,ALL,ALL,745.0,4,695.0,795.0,54,54.0,1,126.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Aidanfield
+8958.0,House,1,766.6666666666666,3,700.0,850.0,21,21.0,1,21.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Aidanfield
+8958.0,House,3,665.0,1,665.0,665.0,6,6.0,1,33.0,True,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Aidanfield
+8958.0,House,ALL,746.25,4,700.0,795.0,51,51.0,1,123.0,False,False,Approximate: lodgement-weighted mean of MBIE rent-area medians; MBIE publishes no suburb median.,Aidanfield

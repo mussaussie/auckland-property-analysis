@@ -467,11 +467,27 @@ chat says it isn't set up and every other page works.
 
 ```bash
 pip install -r requirements-analysis.txt
-python download_data.py
-python build_master.py
+python build_city.py auckland
 ```
 
-Then run the notebooks in order, 01 to 08, `python living.py`, and `python build_suburbs.py` for the suburb files. Some source
+`build_city.py` runs `download_data.py`, `build_master.py`, the notebooks (01, 02, 03, 05, 04, 06, 07, 08: File 4 reads File 5's
+`rent_market_by_sa2.csv`), `living.py` and `build_suburbs.py`, each with the `CITY` environment variable set. Downloads that
+already exist are skipped.
+
+**Other cities.** `city.py` lists the cities (now Auckland and Christchurch) with their Stats NZ, Police and LINZ names, valuation
+source and dashboard wording. `python build_city.py christchurch` writes everything to `data/cities/christchurch/` (national files
+in `data/` are shared). The dashboard's **City** picker (sidebar) switches city per visitor (`city.use()`, kept per thread, so
+visitors never share it); `?city=christchurch` in the link opens a city directly. Differences from Auckland:
+- Valuations: Christchurch City Council's open layer has the current (2025) revaluation only, so there is no CV change; the
+  investment screen ranks on the other six measures and the Overview shows the median CV instead.
+- Public transport stops come from OpenStreetMap (no GTFS step); mosques and GP practices are the unreviewed OpenStreetMap lists
+  (Auckland's were reviewed by hand); the Al-Madinah and Zayed distances are blank (both schools are in Māngere).
+- Suburbs use the plain most-rating-units rule (Auckland's reviewed overrides and exclusions do not apply).
+- The census city median rent is the one rebuilt from the rent bands (File 6), not a published figure.
+- Schools and police records cover the whole region, so both are clipped to the city's SA2s.
+- The Story page (Auckland's charts and findings) is hidden.
+
+Some source
 links carry a date in the file name and may need updating; the NZDep2023 file is a manual download (see `download_data.py`).
 `python review_evidence.py` regenerates the evidence behind the 50 reviewed SA2-to-suburb decisions and reports any difference
 from `data/boundaries/sa2_to_suburb_review.csv`.

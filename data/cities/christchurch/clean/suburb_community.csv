@@ -1,0 +1,1681 @@
+suburb_id,group,group_type,count_2013,count_2018,count_2023,pct_2013,pct_2018,pct_2023,lq_2023,is_hub,share_change_pp_2013_2023
+3.0,Asian,ethnicity,942.0,1611.0,1659.0,20.16,29.41,29.14,1.7,False,8.97
+3.0,Born in Asia,birthplace,774.0,1377.0,1362.0,16.7,25.52,24.14,1.89,False,7.44
+3.0,Born in Middle East/Africa,birthplace,84.0,102.0,129.0,1.81,1.89,2.29,1.14,False,0.47
+3.0,Born in Pacific Is.,birthplace,138.0,147.0,153.0,2.98,2.72,2.71,1.5,False,-0.27
+3.0,Buddhist,religion,66.0,57.0,87.0,1.47,1.04,1.53,1.49,False,0.06
+3.0,Christian,religion,2040.0,2313.0,2001.0,45.29,42.22,35.14,1.11,False,-10.16
+3.0,European,ethnicity,3276.0,3333.0,3489.0,70.12,60.84,61.27,0.81,False,-8.85
+3.0,Hindu,religion,87.0,228.0,213.0,1.93,4.16,3.74,1.77,False,1.81
+3.0,MELAA,ethnicity,105.0,138.0,177.0,2.25,2.52,3.11,1.64,False,0.86
+3.0,Muslim,religion,132.0,111.0,135.0,2.93,2.03,2.37,1.82,False,-0.56
+3.0,Māori,ethnicity,450.0,573.0,672.0,9.63,10.46,11.8,1.05,False,2.17
+3.0,No religion,religion,1956.0,2181.0,2637.0,43.43,39.81,46.3,0.84,False,2.88
+3.0,Pacific,ethnicity,207.0,246.0,273.0,4.43,4.49,4.79,1.12,False,0.36
+3.0,Samoan speakers,language,54.0,66.0,96.0,1.18,1.23,1.74,1.34,False,0.57
+10.0,Asian,ethnicity,3.0,90.0,36.0,0.5,11.9,5.66,0.33,False,5.16
+10.0,Born in Asia,birthplace,3.0,75.0,30.0,0.51,10.41,4.81,0.38,False,4.29
+10.0,Born in Middle East/Africa,birthplace,6.0,6.0,6.0,1.03,0.83,0.96,0.48,False,-0.06
+10.0,Born in Pacific Is.,birthplace,0.0,6.0,9.0,0.0,0.83,1.44,0.8,False,1.44
+10.0,Buddhist,religion,3.0,12.0,9.0,0.52,1.59,1.42,1.38,False,0.9
+10.0,Christian,religion,330.0,264.0,240.0,56.98,34.91,37.73,1.19,False,-19.25
+10.0,European,ethnicity,561.0,624.0,570.0,94.44,82.51,89.62,1.18,False,-4.82
+10.0,Hindu,religion,0.0,12.0,12.0,0.0,1.59,1.89,0.89,False,1.89
+10.0,MELAA,ethnicity,3.0,9.0,3.0,0.5,1.19,0.47,0.25,False,-0.03
+10.0,Muslim,religion,0.0,36.0,0.0,0.0,4.76,0.0,0.0,False,0.0
+10.0,Māori,ethnicity,54.0,45.0,57.0,9.09,5.95,8.96,0.8,False,-0.13
+10.0,No religion,religion,231.0,336.0,312.0,39.89,44.44,49.05,0.89,False,9.17
+10.0,Pacific,ethnicity,6.0,6.0,9.0,1.01,0.79,1.42,0.33,False,0.4
+10.0,Samoan speakers,language,0.0,0.0,0.0,,,,,False,
+39.0,Asian,ethnicity,171.0,291.0,447.0,3.16,4.31,6.44,0.38,False,3.28
+39.0,Born in Asia,birthplace,84.0,159.0,264.0,1.56,2.39,3.85,0.3,False,2.28
+39.0,Born in Middle East/Africa,birthplace,21.0,33.0,48.0,0.39,0.5,0.7,0.35,False,0.31
+39.0,Born in Pacific Is.,birthplace,357.0,405.0,378.0,6.65,6.08,5.51,3.04,True,-1.14
+39.0,Buddhist,religion,33.0,18.0,30.0,0.63,0.27,0.43,0.42,False,-0.2
+39.0,Christian,religion,2187.0,2151.0,1959.0,42.06,31.83,28.25,0.89,False,-13.81
+39.0,European,ethnicity,4029.0,4701.0,4803.0,74.48,69.61,69.25,0.91,False,-5.23
+39.0,Hindu,religion,39.0,45.0,54.0,0.75,0.67,0.78,0.37,False,0.03
+39.0,MELAA,ethnicity,6.0,27.0,45.0,0.11,0.4,0.65,0.34,False,0.54
+39.0,Muslim,religion,21.0,15.0,24.0,0.4,0.22,0.35,0.27,False,-0.06
+39.0,Māori,ethnicity,1164.0,1890.0,2115.0,21.52,27.99,30.49,2.71,True,8.98
+39.0,No religion,religion,2607.0,3657.0,4071.0,50.14,54.11,58.71,1.07,False,8.57
+39.0,Pacific,ethnicity,777.0,1071.0,1116.0,14.36,15.86,16.09,3.76,True,1.73
+39.0,Samoan speakers,language,456.0,573.0,495.0,8.51,8.48,7.14,5.48,True,-1.37
+72.0,Asian,ethnicity,87.0,126.0,162.0,3.92,5.31,6.59,0.38,False,2.67
+72.0,Born in Asia,birthplace,63.0,84.0,117.0,2.86,3.57,4.8,0.38,False,1.94
+72.0,Born in Middle East/Africa,birthplace,15.0,18.0,21.0,0.68,0.76,0.86,0.43,False,0.18
+72.0,Born in Pacific Is.,birthplace,30.0,51.0,45.0,1.36,2.16,1.85,1.02,False,0.48
+72.0,Buddhist,religion,12.0,12.0,12.0,0.55,0.51,0.49,0.48,False,-0.07
+72.0,Christian,religion,1011.0,783.0,651.0,46.71,32.99,26.47,0.84,False,-20.23
+72.0,European,ethnicity,1983.0,2004.0,2034.0,89.4,84.45,82.78,1.09,False,-6.62
+72.0,Hindu,religion,15.0,30.0,33.0,0.69,1.26,1.34,0.64,False,0.65
+72.0,MELAA,ethnicity,12.0,18.0,30.0,0.54,0.76,1.22,0.64,False,0.68
+72.0,Muslim,religion,0.0,6.0,15.0,0.0,0.25,0.61,0.47,False,0.61
+72.0,Māori,ethnicity,246.0,369.0,444.0,11.09,15.55,18.07,1.61,False,6.98
+72.0,No religion,religion,1017.0,1278.0,1518.0,46.99,53.85,61.73,1.12,False,14.75
+72.0,Pacific,ethnicity,72.0,126.0,198.0,3.25,5.31,8.06,1.88,False,4.81
+72.0,Samoan speakers,language,24.0,57.0,54.0,1.09,2.4,2.2,1.69,False,1.11
+73.0,Asian,ethnicity,1833.0,2622.0,3003.0,21.14,27.9,30.24,1.76,False,9.1
+73.0,Born in Asia,birthplace,1389.0,2016.0,2250.0,16.14,21.65,22.8,1.79,False,6.66
+73.0,Born in Middle East/Africa,birthplace,258.0,324.0,342.0,3.0,3.48,3.46,1.73,False,0.47
+73.0,Born in Pacific Is.,birthplace,78.0,159.0,171.0,0.91,1.71,1.73,0.96,False,0.83
+73.0,Buddhist,religion,210.0,141.0,189.0,2.46,1.5,1.9,1.86,False,-0.56
+73.0,Christian,religion,4575.0,3804.0,3630.0,53.68,40.48,36.55,1.16,False,-17.13
+73.0,European,ethnicity,6534.0,6336.0,6471.0,75.35,67.43,65.16,0.86,False,-10.19
+73.0,Hindu,religion,60.0,120.0,177.0,0.7,1.28,1.78,0.84,False,1.08
+73.0,MELAA,ethnicity,111.0,237.0,243.0,1.28,2.52,2.45,1.29,False,1.17
+73.0,Muslim,religion,75.0,123.0,177.0,0.88,1.31,1.78,1.37,False,0.9
+73.0,Māori,ethnicity,345.0,492.0,618.0,3.98,5.24,6.22,0.55,False,2.24
+73.0,No religion,religion,3354.0,4542.0,5019.0,39.35,48.33,50.53,0.92,False,11.18
+73.0,Pacific,ethnicity,132.0,243.0,318.0,1.52,2.59,3.2,0.75,False,1.68
+73.0,Samoan speakers,language,24.0,78.0,81.0,0.28,0.83,0.82,0.63,False,0.54
+74.0,Asian,ethnicity,60.0,117.0,171.0,3.83,7.0,9.95,0.58,False,6.12
+74.0,Born in Asia,birthplace,39.0,78.0,126.0,2.5,4.75,7.42,0.58,False,4.92
+74.0,Born in Middle East/Africa,birthplace,21.0,27.0,21.0,1.35,1.64,1.24,0.62,False,-0.11
+74.0,Born in Pacific Is.,birthplace,27.0,57.0,69.0,1.73,3.47,4.06,2.24,False,2.33
+74.0,Buddhist,religion,12.0,9.0,9.0,0.79,0.54,0.52,0.51,False,-0.27
+74.0,Christian,religion,675.0,552.0,540.0,44.62,33.03,31.41,0.99,False,-13.22
+74.0,European,ethnicity,1323.0,1293.0,1257.0,84.47,77.38,73.12,0.96,False,-11.36
+74.0,Hindu,religion,24.0,15.0,18.0,1.59,0.9,1.05,0.5,False,-0.54
+74.0,MELAA,ethnicity,27.0,27.0,30.0,1.72,1.62,1.74,0.92,False,0.02
+74.0,Muslim,religion,9.0,24.0,27.0,0.6,1.44,1.57,1.2,False,0.98
+74.0,Māori,ethnicity,273.0,324.0,366.0,17.43,19.39,21.29,1.89,False,3.86
+74.0,No religion,religion,708.0,873.0,954.0,46.81,52.23,55.49,1.01,False,8.68
+74.0,Pacific,ethnicity,51.0,135.0,213.0,3.26,8.08,12.39,2.89,False,9.13
+74.0,Samoan speakers,language,21.0,51.0,90.0,1.35,3.05,5.24,4.02,False,3.88
+107.0,Asian,ethnicity,45.0,81.0,75.0,1.88,3.37,3.17,0.18,False,1.29
+107.0,Born in Asia,birthplace,30.0,54.0,54.0,1.26,2.25,2.29,0.18,False,1.03
+107.0,Born in Middle East/Africa,birthplace,18.0,33.0,39.0,0.76,1.38,1.65,0.82,False,0.9
+107.0,Born in Pacific Is.,birthplace,3.0,6.0,3.0,0.13,0.25,0.13,0.07,False,0.0
+107.0,Buddhist,religion,21.0,9.0,9.0,0.89,0.37,0.38,0.37,False,-0.51
+107.0,Christian,religion,951.0,717.0,576.0,40.21,29.84,24.29,0.77,False,-15.93
+107.0,European,ethnicity,2274.0,2244.0,2208.0,94.94,93.36,93.23,1.23,False,-1.71
+107.0,Hindu,religion,12.0,18.0,6.0,0.51,0.75,0.25,0.12,False,-0.25
+107.0,MELAA,ethnicity,12.0,33.0,54.0,0.5,1.37,2.28,1.2,False,1.78
+107.0,Muslim,religion,3.0,6.0,0.0,0.13,0.25,0.0,0.0,False,-0.13
+107.0,Māori,ethnicity,129.0,150.0,195.0,5.39,6.24,8.23,0.73,False,2.85
+107.0,No religion,religion,1281.0,1482.0,1626.0,54.17,61.67,68.56,1.25,False,14.4
+107.0,Pacific,ethnicity,18.0,21.0,18.0,0.75,0.87,0.76,0.18,False,0.01
+107.0,Samoan speakers,language,9.0,3.0,0.0,0.38,0.12,,,False,
+110.0,Asian,ethnicity,162.0,273.0,570.0,4.29,6.46,12.21,0.71,False,7.92
+110.0,Born in Asia,birthplace,114.0,210.0,399.0,3.04,5.02,8.57,0.67,False,5.53
+110.0,Born in Middle East/Africa,birthplace,57.0,81.0,81.0,1.52,1.94,1.74,0.87,False,0.22
+110.0,Born in Pacific Is.,birthplace,24.0,36.0,63.0,0.64,0.86,1.35,0.75,False,0.71
+110.0,Buddhist,religion,24.0,30.0,48.0,0.65,0.71,1.03,1.01,False,0.38
+110.0,Christian,religion,1731.0,1410.0,1464.0,46.96,33.38,31.36,0.99,False,-15.6
+110.0,European,ethnicity,3408.0,3663.0,3816.0,90.27,86.71,81.73,1.08,False,-8.53
+110.0,Hindu,religion,18.0,45.0,105.0,0.49,1.07,2.25,1.06,False,1.76
+110.0,MELAA,ethnicity,15.0,60.0,75.0,0.4,1.42,1.61,0.85,False,1.21
+110.0,Muslim,religion,15.0,18.0,39.0,0.41,0.43,0.84,0.64,False,0.43
+110.0,Māori,ethnicity,342.0,498.0,567.0,9.06,11.79,12.14,1.08,False,3.09
+110.0,No religion,religion,1767.0,2301.0,2580.0,47.94,54.47,55.26,1.01,False,7.32
+110.0,Pacific,ethnicity,81.0,105.0,156.0,2.15,2.49,3.34,0.78,False,1.2
+110.0,Samoan speakers,language,30.0,24.0,36.0,0.8,0.57,0.77,0.59,False,-0.03
+121.0,Asian,ethnicity,78.0,9.0,6.0,6.91,9.09,7.41,0.43,False,0.49
+121.0,Born in Asia,birthplace,54.0,6.0,6.0,4.85,6.45,7.41,0.58,False,2.56
+121.0,Born in Middle East/Africa,birthplace,12.0,3.0,0.0,1.08,3.23,0.0,0.0,False,-1.08
+121.0,Born in Pacific Is.,birthplace,15.0,3.0,3.0,1.35,3.23,3.7,2.05,False,2.36
+121.0,Buddhist,religion,12.0,0.0,0.0,1.08,0.0,0.0,0.0,False,-1.08
+121.0,Christian,religion,531.0,30.0,27.0,47.97,30.3,33.33,1.06,False,-14.63
+121.0,European,ethnicity,987.0,78.0,69.0,87.5,78.78,85.18,1.12,False,-2.32
+121.0,Hindu,religion,9.0,0.0,3.0,0.81,0.0,3.7,1.75,False,2.89
+121.0,MELAA,ethnicity,3.0,3.0,0.0,0.27,3.03,0.0,0.0,False,-0.27
+121.0,Muslim,religion,3.0,0.0,3.0,0.27,0.0,3.7,2.84,False,3.43
+121.0,Māori,ethnicity,90.0,27.0,18.0,7.98,27.27,22.22,1.98,False,14.24
+121.0,No religion,religion,495.0,57.0,42.0,44.72,57.58,51.85,0.94,False,7.14
+121.0,Pacific,ethnicity,30.0,3.0,9.0,2.66,3.03,11.11,2.59,False,8.45
+121.0,Samoan speakers,language,6.0,3.0,3.0,0.53,3.03,3.7,2.84,False,3.17
+128.0,Asian,ethnicity,822.0,1218.0,1527.0,9.33,13.09,16.45,0.96,False,7.11
+128.0,Born in Asia,birthplace,621.0,933.0,1113.0,7.1,10.1,12.04,0.94,False,4.94
+128.0,Born in Middle East/Africa,birthplace,189.0,195.0,201.0,2.16,2.11,2.17,1.08,False,0.01
+128.0,Born in Pacific Is.,birthplace,75.0,153.0,153.0,0.86,1.66,1.66,0.91,False,0.8
+128.0,Buddhist,religion,138.0,93.0,108.0,1.6,1.0,1.16,1.14,False,-0.44
+128.0,Christian,religion,4341.0,3564.0,3129.0,50.46,38.28,33.69,1.07,False,-16.77
+128.0,European,ethnicity,7488.0,7428.0,7104.0,85.0,79.81,76.51,1.01,False,-8.49
+128.0,Hindu,religion,42.0,75.0,96.0,0.49,0.81,1.03,0.49,False,0.55
+128.0,MELAA,ethnicity,108.0,120.0,156.0,1.23,1.29,1.68,0.89,False,0.45
+128.0,Muslim,religion,81.0,81.0,129.0,0.94,0.87,1.39,1.06,False,0.45
+128.0,Māori,ethnicity,684.0,828.0,1014.0,7.76,8.9,10.92,0.97,False,3.16
+128.0,No religion,religion,3699.0,4641.0,4974.0,43.0,49.85,53.55,0.98,False,10.55
+128.0,Pacific,ethnicity,219.0,396.0,381.0,2.49,4.25,4.1,0.96,False,1.62
+128.0,Samoan speakers,language,57.0,126.0,150.0,0.65,1.35,1.62,1.24,False,0.96
+146.0,Asian,ethnicity,9.0,18.0,51.0,0.88,1.66,4.79,0.28,False,3.91
+146.0,Born in Asia,birthplace,9.0,12.0,39.0,0.88,1.11,3.68,0.29,False,2.8
+146.0,Born in Middle East/Africa,birthplace,12.0,15.0,12.0,1.17,1.39,1.13,0.56,False,-0.04
+146.0,Born in Pacific Is.,birthplace,3.0,6.0,3.0,0.29,0.56,0.28,0.16,False,-0.01
+146.0,Buddhist,religion,3.0,6.0,6.0,0.3,0.55,0.56,0.55,False,0.26
+146.0,Christian,religion,420.0,324.0,294.0,42.14,29.81,27.59,0.87,False,-14.55
+146.0,European,ethnicity,942.0,993.0,972.0,91.69,91.41,91.21,1.2,False,-0.48
+146.0,Hindu,religion,3.0,0.0,3.0,0.3,0.0,0.28,0.13,False,-0.02
+146.0,MELAA,ethnicity,3.0,12.0,6.0,0.29,1.1,0.56,0.3,False,0.27
+146.0,Muslim,religion,6.0,6.0,6.0,0.6,0.55,0.56,0.43,False,-0.04
+146.0,Māori,ethnicity,123.0,123.0,114.0,11.97,11.32,10.7,0.95,False,-1.27
+146.0,No religion,religion,513.0,639.0,645.0,51.47,58.79,60.52,1.1,False,9.05
+146.0,Pacific,ethnicity,12.0,21.0,12.0,1.17,1.93,1.13,0.26,False,-0.04
+146.0,Samoan speakers,language,3.0,3.0,3.0,0.29,0.28,0.28,0.22,False,-0.01
+163.0,Asian,ethnicity,30.0,39.0,33.0,2.74,5.3,4.33,0.25,False,1.59
+163.0,Born in Asia,birthplace,18.0,30.0,24.0,1.65,4.08,3.16,0.25,False,1.51
+163.0,Born in Middle East/Africa,birthplace,6.0,6.0,3.0,0.55,0.82,0.4,0.2,False,-0.16
+163.0,Born in Pacific Is.,birthplace,3.0,6.0,6.0,0.28,0.82,0.79,0.44,False,0.52
+163.0,Buddhist,religion,3.0,3.0,3.0,0.28,0.41,0.39,0.39,False,0.12
+163.0,Christian,religion,426.0,237.0,228.0,39.44,32.23,29.92,0.95,False,-9.52
+163.0,European,ethnicity,1023.0,657.0,678.0,93.42,89.35,88.97,1.17,False,-4.46
+163.0,Hindu,religion,0.0,3.0,3.0,0.0,0.41,0.39,0.19,False,0.39
+163.0,MELAA,ethnicity,0.0,3.0,0.0,0.0,0.41,0.0,0.0,False,0.0
+163.0,Muslim,religion,3.0,0.0,0.0,0.28,0.0,0.0,0.0,False,-0.28
+163.0,Māori,ethnicity,102.0,87.0,120.0,9.32,11.83,15.75,1.4,False,6.43
+163.0,No religion,religion,609.0,411.0,477.0,56.39,55.9,62.6,1.14,False,6.21
+163.0,Pacific,ethnicity,12.0,21.0,27.0,1.1,2.86,3.54,0.83,False,2.45
+163.0,Samoan speakers,language,0.0,0.0,3.0,,,0.39,0.3,False,
+166.0,Asian,ethnicity,237.0,597.0,723.0,12.32,23.22,25.91,1.51,False,13.59
+166.0,Born in Asia,birthplace,180.0,432.0,525.0,9.43,16.98,18.92,1.48,False,9.48
+166.0,Born in Middle East/Africa,birthplace,33.0,45.0,84.0,1.73,1.77,3.03,1.51,False,1.3
+166.0,Born in Pacific Is.,birthplace,48.0,96.0,111.0,2.52,3.77,4.0,2.21,False,1.48
+166.0,Buddhist,religion,39.0,30.0,51.0,2.09,1.17,1.83,1.79,False,-0.26
+166.0,Christian,religion,945.0,1044.0,939.0,50.61,40.61,33.65,1.07,False,-16.96
+166.0,European,ethnicity,1473.0,1665.0,1728.0,76.6,64.76,61.93,0.82,False,-14.66
+166.0,Hindu,religion,9.0,42.0,87.0,0.48,1.63,3.12,1.48,False,2.64
+166.0,MELAA,ethnicity,24.0,30.0,72.0,1.25,1.17,2.58,1.36,False,1.33
+166.0,Muslim,religion,30.0,66.0,72.0,1.61,2.57,2.58,1.98,False,0.97
+166.0,Māori,ethnicity,216.0,342.0,396.0,11.23,13.3,14.19,1.26,False,2.96
+166.0,No religion,religion,786.0,1173.0,1365.0,42.09,45.62,48.92,0.89,False,6.83
+166.0,Pacific,ethnicity,129.0,195.0,237.0,6.71,7.58,8.49,1.98,False,1.79
+166.0,Samoan speakers,language,60.0,102.0,75.0,3.14,3.97,2.69,2.06,False,-0.45
+173.0,Asian,ethnicity,834.0,1179.0,1215.0,14.15,18.78,19.51,1.14,False,5.36
+173.0,Born in Asia,birthplace,687.0,966.0,927.0,11.71,15.53,14.97,1.17,False,3.26
+173.0,Born in Middle East/Africa,birthplace,150.0,159.0,156.0,2.56,2.56,2.52,1.26,False,-0.04
+173.0,Born in Pacific Is.,birthplace,114.0,114.0,111.0,1.94,1.83,1.79,0.99,False,-0.15
+173.0,Buddhist,religion,108.0,81.0,84.0,1.88,1.29,1.35,1.32,False,-0.54
+173.0,Christian,religion,2790.0,2520.0,2064.0,48.66,40.12,33.13,1.05,False,-15.54
+173.0,European,ethnicity,4548.0,4632.0,4455.0,77.18,73.77,71.53,0.94,False,-5.65
+173.0,Hindu,religion,90.0,99.0,105.0,1.57,1.58,1.69,0.8,False,0.12
+173.0,MELAA,ethnicity,102.0,126.0,165.0,1.73,2.01,2.65,1.4,False,0.92
+173.0,Muslim,religion,102.0,141.0,102.0,1.78,2.25,1.64,1.25,False,-0.14
+173.0,Māori,ethnicity,579.0,654.0,813.0,9.83,10.42,13.05,1.16,False,3.23
+173.0,No religion,religion,2385.0,2895.0,3321.0,41.6,46.09,53.3,0.97,False,11.7
+173.0,Pacific,ethnicity,240.0,285.0,297.0,4.07,4.54,4.77,1.11,False,0.7
+173.0,Samoan speakers,language,81.0,96.0,81.0,1.38,1.53,1.3,1.0,False,-0.08
+181.0,Asian,ethnicity,1245.0,1896.0,2157.0,17.54,24.58,27.38,1.6,False,9.84
+181.0,Born in Asia,birthplace,1008.0,1497.0,1599.0,14.28,19.64,20.43,1.6,False,6.14
+181.0,Born in Middle East/Africa,birthplace,219.0,177.0,237.0,3.1,2.32,3.03,1.51,False,-0.08
+181.0,Born in Pacific Is.,birthplace,54.0,93.0,96.0,0.77,1.22,1.23,0.68,False,0.46
+181.0,Buddhist,religion,153.0,153.0,162.0,2.2,1.98,2.06,2.01,False,-0.14
+181.0,Christian,religion,3654.0,3015.0,2661.0,52.46,39.09,33.77,1.07,False,-18.68
+181.0,European,ethnicity,5514.0,5412.0,5334.0,77.68,70.16,67.7,0.89,False,-9.98
+181.0,Hindu,religion,60.0,111.0,147.0,0.86,1.44,1.87,0.88,False,1.0
+181.0,MELAA,ethnicity,84.0,108.0,153.0,1.18,1.4,1.94,1.03,False,0.76
+181.0,Muslim,religion,114.0,126.0,144.0,1.64,1.63,1.83,1.4,False,0.19
+181.0,Māori,ethnicity,399.0,552.0,687.0,5.62,7.16,8.72,0.78,False,3.1
+181.0,No religion,religion,2724.0,3696.0,4086.0,39.11,47.91,51.86,0.95,False,12.75
+181.0,Pacific,ethnicity,129.0,222.0,261.0,1.82,2.88,3.31,0.77,False,1.5
+181.0,Samoan speakers,language,33.0,45.0,72.0,0.47,0.58,0.91,0.7,False,0.45
+184.0,Asian,ethnicity,309.0,321.0,405.0,4.7,5.57,6.55,0.38,False,1.85
+184.0,Born in Asia,birthplace,219.0,225.0,276.0,3.36,3.94,4.49,0.35,False,1.13
+184.0,Born in Middle East/Africa,birthplace,63.0,78.0,84.0,0.97,1.36,1.37,0.68,False,0.4
+184.0,Born in Pacific Is.,birthplace,36.0,66.0,87.0,0.55,1.15,1.41,0.78,False,0.86
+184.0,Buddhist,religion,48.0,24.0,24.0,0.75,0.42,0.39,0.38,False,-0.36
+184.0,Christian,religion,3090.0,1968.0,1722.0,47.99,34.14,27.85,0.88,False,-20.14
+184.0,European,ethnicity,5916.0,5040.0,5358.0,89.95,87.5,86.7,1.14,False,-3.26
+184.0,Hindu,religion,30.0,39.0,63.0,0.47,0.68,1.02,0.48,False,0.55
+184.0,MELAA,ethnicity,27.0,54.0,75.0,0.41,0.94,1.21,0.64,False,0.8
+184.0,Muslim,religion,15.0,30.0,39.0,0.23,0.52,0.63,0.48,False,0.4
+184.0,Māori,ethnicity,546.0,735.0,918.0,8.3,12.76,14.85,1.32,False,6.55
+184.0,No religion,religion,3042.0,3192.0,3795.0,47.24,55.38,61.37,1.12,False,14.12
+184.0,Pacific,ethnicity,123.0,198.0,276.0,1.87,3.44,4.47,1.04,False,2.6
+184.0,Samoan speakers,language,33.0,51.0,75.0,0.51,0.89,1.21,0.93,False,0.71
+200.0,Asian,ethnicity,381.0,555.0,702.0,7.84,10.55,11.54,0.67,False,3.69
+200.0,Born in Asia,birthplace,261.0,390.0,474.0,5.42,7.47,7.81,0.61,False,2.38
+200.0,Born in Middle East/Africa,birthplace,69.0,87.0,126.0,1.43,1.67,2.08,1.03,False,0.64
+200.0,Born in Pacific Is.,birthplace,42.0,63.0,84.0,0.87,1.21,1.38,0.76,False,0.51
+200.0,Buddhist,religion,51.0,30.0,36.0,1.08,0.57,0.59,0.58,False,-0.48
+200.0,Christian,religion,2586.0,2115.0,2472.0,54.55,40.18,40.62,1.29,False,-13.93
+200.0,European,ethnicity,4245.0,4509.0,5112.0,87.4,85.68,84.02,1.11,False,-3.38
+200.0,Hindu,religion,18.0,42.0,72.0,0.38,0.8,1.18,0.56,False,0.8
+200.0,MELAA,ethnicity,30.0,48.0,75.0,0.62,0.91,1.23,0.65,False,0.61
+200.0,Muslim,religion,45.0,45.0,51.0,0.95,0.85,0.84,0.64,False,-0.11
+200.0,Māori,ethnicity,288.0,429.0,540.0,5.93,8.15,8.87,0.79,False,2.95
+200.0,No religion,religion,1899.0,2601.0,2973.0,40.06,49.41,48.85,0.89,False,8.79
+200.0,Pacific,ethnicity,105.0,132.0,198.0,2.16,2.51,3.25,0.76,False,1.09
+200.0,Samoan speakers,language,36.0,48.0,42.0,0.75,0.91,0.69,0.53,False,-0.06
+201.0,Asian,ethnicity,225.0,339.0,405.0,3.79,5.25,6.03,0.35,False,2.24
+201.0,Born in Asia,birthplace,171.0,246.0,273.0,2.91,3.84,4.08,0.32,False,1.18
+201.0,Born in Middle East/Africa,birthplace,81.0,123.0,135.0,1.38,1.92,2.02,1.01,False,0.64
+201.0,Born in Pacific Is.,birthplace,15.0,24.0,27.0,0.25,0.37,0.4,0.22,False,0.15
+201.0,Buddhist,religion,63.0,63.0,42.0,1.08,0.98,0.63,0.61,False,-0.45
+201.0,Christian,religion,2949.0,2232.0,1992.0,50.39,34.58,29.65,0.94,False,-20.75
+201.0,European,ethnicity,5574.0,5961.0,6150.0,94.0,92.35,91.57,1.21,False,-2.43
+201.0,Hindu,religion,24.0,21.0,36.0,0.41,0.33,0.54,0.25,False,0.13
+201.0,MELAA,ethnicity,39.0,69.0,84.0,0.66,1.07,1.25,0.66,False,0.59
+201.0,Muslim,religion,12.0,30.0,36.0,0.21,0.46,0.54,0.41,False,0.33
+201.0,Māori,ethnicity,213.0,282.0,357.0,3.59,4.37,5.32,0.47,False,1.72
+201.0,No religion,religion,2604.0,3606.0,4143.0,44.5,55.86,61.66,1.12,False,17.16
+201.0,Pacific,ethnicity,27.0,51.0,72.0,0.46,0.79,1.07,0.25,False,0.62
+201.0,Samoan speakers,language,12.0,9.0,9.0,0.2,0.14,0.13,0.1,False,-0.07
+202.0,Asian,ethnicity,63.0,99.0,102.0,2.44,3.32,3.27,0.19,False,0.82
+202.0,Born in Asia,birthplace,39.0,60.0,57.0,1.52,2.04,1.84,0.14,False,0.32
+202.0,Born in Middle East/Africa,birthplace,39.0,39.0,45.0,1.52,1.32,1.45,0.72,False,-0.07
+202.0,Born in Pacific Is.,birthplace,6.0,12.0,9.0,0.23,0.41,0.29,0.16,False,0.06
+202.0,Buddhist,religion,27.0,33.0,15.0,1.07,1.11,0.48,0.47,False,-0.59
+202.0,Christian,religion,900.0,660.0,579.0,35.78,22.13,18.53,0.59,False,-17.25
+202.0,European,ethnicity,2400.0,2763.0,2880.0,93.07,92.65,92.21,1.22,False,-0.85
+202.0,Hindu,religion,12.0,9.0,3.0,0.48,0.3,0.1,0.05,False,-0.38
+202.0,MELAA,ethnicity,9.0,24.0,36.0,0.35,0.8,1.15,0.61,False,0.8
+202.0,Muslim,religion,6.0,9.0,6.0,0.24,0.3,0.19,0.15,False,-0.05
+202.0,Māori,ethnicity,204.0,300.0,360.0,7.91,10.06,11.53,1.02,False,3.62
+202.0,No religion,religion,1446.0,1971.0,2217.0,57.48,66.1,70.94,1.29,False,13.47
+202.0,Pacific,ethnicity,24.0,30.0,54.0,0.93,1.01,1.73,0.4,False,0.8
+202.0,Samoan speakers,language,3.0,0.0,3.0,0.12,,0.1,0.07,False,-0.02
+224.0,Asian,ethnicity,0.0,12.0,15.0,0.0,6.78,9.8,0.57,False,9.8
+224.0,Born in Asia,birthplace,0.0,12.0,9.0,0.0,7.02,6.52,0.51,False,6.52
+224.0,Born in Middle East/Africa,birthplace,6.0,3.0,0.0,4.08,1.75,0.0,0.0,False,-4.08
+224.0,Born in Pacific Is.,birthplace,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,0.0
+224.0,Buddhist,religion,0.0,0.0,3.0,0.0,0.0,1.96,1.92,False,1.96
+224.0,Christian,religion,78.0,66.0,54.0,54.17,37.29,35.29,1.12,False,-18.87
+224.0,European,ethnicity,144.0,144.0,129.0,96.0,81.36,84.31,1.11,False,-11.69
+224.0,Hindu,religion,0.0,0.0,6.0,0.0,0.0,3.92,1.86,False,3.92
+224.0,MELAA,ethnicity,0.0,3.0,0.0,0.0,1.69,0.0,0.0,False,0.0
+224.0,Muslim,religion,0.0,6.0,0.0,0.0,3.39,0.0,0.0,False,0.0
+224.0,Māori,ethnicity,12.0,30.0,24.0,8.0,16.95,15.69,1.39,False,7.69
+224.0,No religion,religion,60.0,84.0,72.0,41.67,47.46,47.06,0.86,False,5.39
+224.0,Pacific,ethnicity,0.0,0.0,3.0,0.0,0.0,1.96,0.46,False,1.96
+224.0,Samoan speakers,language,0.0,0.0,0.0,,,,,False,
+261.0,Asian,ethnicity,63.0,99.0,102.0,2.44,3.32,3.27,0.19,False,0.82
+261.0,Born in Asia,birthplace,39.0,60.0,57.0,1.52,2.04,1.84,0.14,False,0.32
+261.0,Born in Middle East/Africa,birthplace,39.0,39.0,45.0,1.52,1.32,1.45,0.72,False,-0.07
+261.0,Born in Pacific Is.,birthplace,6.0,12.0,9.0,0.23,0.41,0.29,0.16,False,0.06
+261.0,Buddhist,religion,27.0,33.0,15.0,1.07,1.11,0.48,0.47,False,-0.59
+261.0,Christian,religion,900.0,660.0,579.0,35.78,22.13,18.53,0.59,False,-17.25
+261.0,European,ethnicity,2400.0,2763.0,2880.0,93.07,92.65,92.21,1.22,False,-0.85
+261.0,Hindu,religion,12.0,9.0,3.0,0.48,0.3,0.1,0.05,False,-0.38
+261.0,MELAA,ethnicity,9.0,24.0,36.0,0.35,0.8,1.15,0.61,False,0.8
+261.0,Muslim,religion,6.0,9.0,6.0,0.24,0.3,0.19,0.15,False,-0.05
+261.0,Māori,ethnicity,204.0,300.0,360.0,7.91,10.06,11.53,1.02,False,3.62
+261.0,No religion,religion,1446.0,1971.0,2217.0,57.48,66.1,70.94,1.29,False,13.47
+261.0,Pacific,ethnicity,24.0,30.0,54.0,0.93,1.01,1.73,0.4,False,0.8
+261.0,Samoan speakers,language,3.0,0.0,3.0,0.12,,0.1,0.07,False,-0.02
+263.0,Asian,ethnicity,6.0,15.0,15.0,2.7,7.58,7.25,0.42,False,4.54
+263.0,Born in Asia,birthplace,6.0,9.0,12.0,2.7,4.54,5.88,0.46,False,3.18
+263.0,Born in Middle East/Africa,birthplace,3.0,9.0,3.0,1.35,4.54,1.47,0.73,False,0.12
+263.0,Born in Pacific Is.,birthplace,0.0,0.0,3.0,0.0,0.0,1.47,0.81,False,1.47
+263.0,Buddhist,religion,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,0.0
+263.0,Christian,religion,120.0,102.0,75.0,54.79,51.51,36.22,1.15,False,-18.57
+263.0,European,ethnicity,213.0,174.0,186.0,95.95,87.87,89.85,1.18,False,-6.1
+263.0,Hindu,religion,0.0,0.0,3.0,0.0,0.0,1.45,0.69,False,1.45
+263.0,MELAA,ethnicity,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,0.0
+263.0,Muslim,religion,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,0.0
+263.0,Māori,ethnicity,15.0,9.0,12.0,6.76,4.54,5.8,0.52,False,-0.96
+263.0,No religion,religion,84.0,84.0,105.0,38.36,42.42,50.72,0.92,False,12.36
+263.0,Pacific,ethnicity,0.0,0.0,6.0,0.0,0.0,2.9,0.68,False,2.9
+263.0,Samoan speakers,language,0.0,0.0,0.0,,,,,False,
+278.0,Asian,ethnicity,135.0,189.0,216.0,6.36,8.0,8.9,0.52,False,2.53
+278.0,Born in Asia,birthplace,108.0,141.0,147.0,5.14,6.05,6.08,0.48,False,0.94
+278.0,Born in Middle East/Africa,birthplace,18.0,39.0,54.0,0.86,1.67,2.23,1.11,False,1.38
+278.0,Born in Pacific Is.,birthplace,30.0,54.0,57.0,1.43,2.32,2.36,1.3,False,0.93
+278.0,Buddhist,religion,18.0,15.0,9.0,0.87,0.64,0.37,0.36,False,-0.5
+278.0,Christian,religion,1023.0,861.0,750.0,49.56,36.45,30.9,0.98,False,-18.66
+278.0,European,ethnicity,1812.0,1920.0,1947.0,85.43,81.32,80.22,1.06,False,-5.21
+278.0,Hindu,religion,18.0,9.0,15.0,0.87,0.38,0.62,0.29,False,-0.25
+278.0,MELAA,ethnicity,24.0,36.0,54.0,1.13,1.52,2.22,1.18,False,1.09
+278.0,Muslim,religion,24.0,30.0,33.0,1.16,1.27,1.36,1.04,False,0.2
+278.0,Māori,ethnicity,195.0,333.0,372.0,9.19,14.1,15.33,1.36,False,6.13
+278.0,No religion,religion,894.0,1176.0,1350.0,43.31,49.78,55.62,1.01,False,12.31
+278.0,Pacific,ethnicity,51.0,141.0,162.0,2.4,5.97,6.67,1.56,False,4.27
+278.0,Samoan speakers,language,18.0,54.0,48.0,0.86,2.29,1.98,1.52,False,1.12
+289.0,Asian,ethnicity,24.0,24.0,24.0,1.86,1.53,1.49,0.09,False,-0.36
+289.0,Born in Asia,birthplace,18.0,18.0,21.0,1.4,1.17,1.31,0.1,False,-0.09
+289.0,Born in Middle East/Africa,birthplace,12.0,15.0,21.0,0.93,0.97,1.31,0.65,False,0.37
+289.0,Born in Pacific Is.,birthplace,3.0,3.0,3.0,0.23,0.19,0.19,0.1,False,-0.05
+289.0,Buddhist,religion,9.0,12.0,12.0,0.71,0.77,0.75,0.73,False,0.04
+289.0,Christian,religion,534.0,444.0,402.0,42.01,28.34,24.99,0.79,False,-17.02
+289.0,European,ethnicity,1233.0,1497.0,1533.0,95.35,95.59,95.33,1.26,False,-0.02
+289.0,Hindu,religion,3.0,0.0,0.0,0.24,0.0,0.0,0.0,False,-0.24
+289.0,MELAA,ethnicity,3.0,3.0,9.0,0.23,0.19,0.56,0.3,False,0.33
+289.0,Muslim,religion,3.0,0.0,3.0,0.24,0.0,0.19,0.14,False,-0.05
+289.0,Māori,ethnicity,69.0,105.0,111.0,5.34,6.7,6.9,0.61,False,1.57
+289.0,No religion,religion,666.0,957.0,1038.0,52.39,61.09,64.53,1.18,False,12.14
+289.0,Pacific,ethnicity,6.0,27.0,27.0,0.46,1.72,1.68,0.39,False,1.22
+289.0,Samoan speakers,language,3.0,3.0,6.0,0.23,0.19,0.37,0.29,False,0.14
+318.0,Asian,ethnicity,12.0,18.0,33.0,1.65,2.47,4.06,0.24,False,2.41
+318.0,Born in Asia,birthplace,12.0,12.0,15.0,1.65,1.67,1.9,0.15,False,0.25
+318.0,Born in Middle East/Africa,birthplace,9.0,6.0,15.0,1.23,0.84,1.9,0.95,False,0.67
+318.0,Born in Pacific Is.,birthplace,0.0,0.0,6.0,0.0,0.0,0.76,0.42,False,0.76
+318.0,Buddhist,religion,6.0,6.0,3.0,0.84,0.82,0.37,0.36,False,-0.47
+318.0,Christian,religion,354.0,291.0,264.0,49.79,39.92,32.47,1.03,False,-17.32
+318.0,European,ethnicity,684.0,684.0,744.0,93.82,93.82,91.51,1.21,False,-2.31
+318.0,Hindu,religion,0.0,0.0,3.0,0.0,0.0,0.37,0.17,False,0.37
+318.0,MELAA,ethnicity,9.0,3.0,9.0,1.23,0.41,1.11,0.58,False,-0.13
+318.0,Muslim,religion,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,0.0
+318.0,Māori,ethnicity,42.0,48.0,66.0,5.76,6.58,8.12,0.72,False,2.36
+318.0,No religion,religion,324.0,360.0,468.0,45.57,49.38,57.56,1.05,False,11.99
+318.0,Pacific,ethnicity,9.0,9.0,6.0,1.23,1.23,0.74,0.17,False,-0.5
+318.0,Samoan speakers,language,0.0,0.0,0.0,,,,,False,
+332.0,Asian,ethnicity,489.0,954.0,1008.0,13.08,23.11,22.88,1.34,False,9.81
+332.0,Born in Asia,birthplace,381.0,768.0,786.0,10.23,18.95,17.99,1.41,False,7.76
+332.0,Born in Middle East/Africa,birthplace,72.0,99.0,90.0,1.93,2.44,2.06,1.03,False,0.13
+332.0,Born in Pacific Is.,birthplace,69.0,72.0,51.0,1.85,1.78,1.17,0.64,False,-0.69
+332.0,Buddhist,religion,69.0,57.0,63.0,1.91,1.38,1.43,1.4,False,-0.48
+332.0,Christian,religion,1482.0,1227.0,1128.0,40.96,29.72,25.61,0.81,False,-15.35
+332.0,European,ethnicity,2991.0,2847.0,3102.0,80.0,68.96,70.43,0.93,False,-9.58
+332.0,Hindu,religion,111.0,279.0,231.0,3.07,6.76,5.24,2.48,False,2.18
+332.0,MELAA,ethnicity,60.0,129.0,126.0,1.6,3.12,2.86,1.51,False,1.26
+332.0,Muslim,religion,33.0,54.0,75.0,0.91,1.31,1.7,1.3,False,0.79
+332.0,Māori,ethnicity,354.0,363.0,450.0,9.47,8.79,10.22,0.91,False,0.75
+332.0,No religion,religion,1758.0,2049.0,2394.0,48.58,49.63,54.35,0.99,False,5.77
+332.0,Pacific,ethnicity,126.0,108.0,147.0,3.37,2.62,3.34,0.78,False,-0.03
+332.0,Samoan speakers,language,33.0,27.0,30.0,0.89,0.65,0.68,0.52,False,-0.21
+375.0,Asian,ethnicity,414.0,633.0,834.0,9.32,14.02,17.9,1.04,False,8.58
+375.0,Born in Asia,birthplace,324.0,498.0,606.0,7.31,11.12,13.06,1.02,False,5.75
+375.0,Born in Middle East/Africa,birthplace,60.0,60.0,93.0,1.35,1.34,2.0,1.0,False,0.65
+375.0,Born in Pacific Is.,birthplace,18.0,24.0,42.0,0.41,0.54,0.9,0.5,False,0.5
+375.0,Buddhist,religion,33.0,24.0,54.0,0.75,0.53,1.16,1.13,False,0.41
+375.0,Christian,religion,2610.0,2025.0,1716.0,59.3,44.83,36.82,1.17,False,-22.47
+375.0,European,ethnicity,3930.0,3801.0,3687.0,88.44,84.18,79.13,1.04,False,-9.31
+375.0,Hindu,religion,36.0,51.0,60.0,0.82,1.13,1.29,0.61,False,0.47
+375.0,MELAA,ethnicity,24.0,36.0,96.0,0.54,0.8,2.06,1.09,False,1.52
+375.0,Muslim,religion,30.0,30.0,75.0,0.68,0.66,1.61,1.23,False,0.93
+375.0,Māori,ethnicity,117.0,177.0,252.0,2.63,3.92,5.41,0.48,False,2.78
+375.0,No religion,religion,1599.0,2094.0,2451.0,36.33,46.35,52.6,0.96,False,16.27
+375.0,Pacific,ethnicity,57.0,54.0,84.0,1.28,1.2,1.8,0.42,False,0.52
+375.0,Samoan speakers,language,6.0,0.0,21.0,0.3,,0.45,0.35,False,0.15
+400.0,Asian,ethnicity,12.0,18.0,33.0,1.65,2.47,4.06,0.24,False,2.41
+400.0,Born in Asia,birthplace,12.0,12.0,15.0,1.65,1.67,1.9,0.15,False,0.25
+400.0,Born in Middle East/Africa,birthplace,9.0,6.0,15.0,1.23,0.84,1.9,0.95,False,0.67
+400.0,Born in Pacific Is.,birthplace,0.0,0.0,6.0,0.0,0.0,0.76,0.42,False,0.76
+400.0,Buddhist,religion,6.0,6.0,3.0,0.84,0.82,0.37,0.36,False,-0.47
+400.0,Christian,religion,354.0,291.0,264.0,49.79,39.92,32.47,1.03,False,-17.32
+400.0,European,ethnicity,684.0,684.0,744.0,93.82,93.82,91.51,1.21,False,-2.31
+400.0,Hindu,religion,0.0,0.0,3.0,0.0,0.0,0.37,0.17,False,0.37
+400.0,MELAA,ethnicity,9.0,3.0,9.0,1.23,0.41,1.11,0.58,False,-0.13
+400.0,Muslim,religion,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,0.0
+400.0,Māori,ethnicity,42.0,48.0,66.0,5.76,6.58,8.12,0.72,False,2.36
+400.0,No religion,religion,324.0,360.0,468.0,45.57,49.38,57.56,1.05,False,11.99
+400.0,Pacific,ethnicity,9.0,9.0,6.0,1.23,1.23,0.74,0.17,False,-0.5
+400.0,Samoan speakers,language,0.0,0.0,0.0,,,,,False,
+453.0,Asian,ethnicity,3.0,0.0,12.0,0.54,0.0,2.08,0.12,False,1.55
+453.0,Born in Asia,birthplace,6.0,3.0,3.0,1.08,0.56,0.52,0.04,False,-0.55
+453.0,Born in Middle East/Africa,birthplace,0.0,0.0,3.0,0.0,0.0,0.52,0.26,False,0.52
+453.0,Born in Pacific Is.,birthplace,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,0.0
+453.0,Buddhist,religion,3.0,3.0,6.0,0.54,0.55,1.04,1.02,False,0.5
+453.0,Christian,religion,291.0,216.0,171.0,52.67,39.53,29.69,0.94,False,-22.98
+453.0,European,ethnicity,528.0,516.0,534.0,94.62,94.43,92.69,1.22,False,-1.93
+453.0,Hindu,religion,3.0,0.0,0.0,0.54,0.0,0.0,0.0,False,-0.54
+453.0,MELAA,ethnicity,0.0,3.0,3.0,0.0,0.55,0.52,0.28,False,0.52
+453.0,Muslim,religion,0.0,3.0,3.0,0.0,0.55,0.52,0.4,False,0.52
+453.0,Māori,ethnicity,63.0,66.0,90.0,11.29,12.08,15.62,1.39,False,4.33
+453.0,No religion,religion,219.0,285.0,330.0,39.64,52.16,57.29,1.04,False,17.65
+453.0,Pacific,ethnicity,0.0,3.0,6.0,0.0,0.55,1.04,0.24,False,1.04
+453.0,Samoan speakers,language,0.0,0.0,0.0,,,,,False,
+455.0,Asian,ethnicity,6.0,18.0,18.0,0.76,2.08,2.04,0.12,False,1.28
+455.0,Born in Asia,birthplace,6.0,15.0,15.0,0.76,1.74,1.71,0.13,False,0.95
+455.0,Born in Middle East/Africa,birthplace,9.0,15.0,15.0,1.14,1.74,1.71,0.85,False,0.57
+455.0,Born in Pacific Is.,birthplace,0.0,3.0,3.0,0.0,0.35,0.34,0.19,False,0.34
+455.0,Buddhist,religion,9.0,3.0,0.0,1.17,0.35,0.0,0.0,False,-1.17
+455.0,Christian,religion,306.0,246.0,228.0,39.68,28.45,25.84,0.82,False,-13.84
+455.0,European,ethnicity,759.0,828.0,849.0,96.52,95.82,96.22,1.27,False,-0.3
+455.0,Hindu,religion,3.0,0.0,3.0,0.39,0.0,0.34,0.16,False,-0.05
+455.0,MELAA,ethnicity,0.0,9.0,15.0,0.0,1.04,1.7,0.9,False,1.7
+455.0,Muslim,religion,3.0,3.0,0.0,0.39,0.35,0.0,0.0,False,-0.39
+455.0,Māori,ethnicity,33.0,33.0,48.0,4.2,3.82,5.44,0.48,False,1.24
+455.0,No religion,religion,429.0,528.0,576.0,55.63,61.07,65.28,1.19,False,9.65
+455.0,Pacific,ethnicity,6.0,12.0,9.0,0.76,1.39,1.02,0.24,False,0.26
+455.0,Samoan speakers,language,0.0,0.0,6.0,,,0.68,0.52,False,
+490.0,Asian,ethnicity,534.0,2082.0,3894.0,5.06,14.12,21.25,1.24,False,16.19
+490.0,Born in Asia,birthplace,387.0,1464.0,2703.0,3.69,10.0,14.8,1.16,False,11.11
+490.0,Born in Middle East/Africa,birthplace,141.0,291.0,489.0,1.35,1.99,2.68,1.34,False,1.33
+490.0,Born in Pacific Is.,birthplace,57.0,156.0,240.0,0.54,1.07,1.31,0.73,False,0.77
+490.0,Buddhist,religion,51.0,87.0,138.0,0.49,0.59,0.75,0.74,False,0.26
+490.0,Christian,religion,5370.0,5508.0,5850.0,51.82,37.34,31.93,1.01,False,-19.89
+490.0,European,ethnicity,9576.0,12093.0,13707.0,90.73,82.01,74.81,0.99,False,-15.92
+490.0,Hindu,religion,51.0,234.0,576.0,0.49,1.59,3.14,1.49,False,2.65
+490.0,MELAA,ethnicity,54.0,174.0,354.0,0.51,1.18,1.93,1.02,False,1.42
+490.0,Muslim,religion,39.0,129.0,285.0,0.38,0.87,1.56,1.19,False,1.18
+490.0,Māori,ethnicity,624.0,999.0,1314.0,5.91,6.77,7.17,0.64,False,1.26
+490.0,No religion,religion,4545.0,7590.0,9939.0,43.86,51.45,54.24,0.99,False,10.38
+490.0,Pacific,ethnicity,120.0,309.0,450.0,1.14,2.1,2.46,0.57,False,1.32
+490.0,Samoan speakers,language,30.0,78.0,96.0,0.44,0.55,0.55,0.42,False,0.11
+501.0,Asian,ethnicity,159.0,207.0,225.0,10.45,13.24,15.24,0.89,False,4.79
+501.0,Born in Asia,birthplace,123.0,156.0,159.0,8.15,10.07,10.97,0.86,False,2.81
+501.0,Born in Middle East/Africa,birthplace,36.0,27.0,30.0,2.39,1.74,2.07,1.03,False,-0.32
+501.0,Born in Pacific Is.,birthplace,6.0,12.0,9.0,0.4,0.77,0.62,0.34,False,0.22
+501.0,Buddhist,religion,15.0,21.0,21.0,0.99,1.34,1.42,1.39,False,0.43
+501.0,Christian,religion,924.0,747.0,627.0,61.29,47.79,42.46,1.34,False,-18.82
+501.0,European,ethnicity,1305.0,1299.0,1209.0,85.79,83.1,81.91,1.08,False,-3.88
+501.0,Hindu,religion,0.0,6.0,15.0,0.0,0.38,1.02,0.48,False,1.02
+501.0,MELAA,ethnicity,15.0,27.0,18.0,0.99,1.73,1.22,0.64,False,0.23
+501.0,Muslim,religion,3.0,6.0,3.0,0.2,0.38,0.2,0.16,False,0.0
+501.0,Māori,ethnicity,72.0,78.0,99.0,4.73,4.99,6.71,0.6,False,1.97
+501.0,No religion,religion,519.0,681.0,690.0,34.42,43.57,46.73,0.85,False,12.31
+501.0,Pacific,ethnicity,21.0,21.0,18.0,1.38,1.34,1.22,0.28,False,-0.16
+501.0,Samoan speakers,language,0.0,6.0,6.0,,0.43,0.45,0.35,False,
+519.0,Asian,ethnicity,39.0,51.0,90.0,1.91,2.29,3.78,0.22,False,1.88
+519.0,Born in Asia,birthplace,24.0,36.0,63.0,1.18,1.62,2.67,0.21,False,1.49
+519.0,Born in Middle East/Africa,birthplace,30.0,33.0,54.0,1.48,1.49,2.29,1.14,False,0.81
+519.0,Born in Pacific Is.,birthplace,6.0,9.0,18.0,0.3,0.41,0.76,0.42,False,0.47
+519.0,Buddhist,religion,15.0,3.0,9.0,0.74,0.13,0.38,0.37,False,-0.37
+519.0,Christian,religion,852.0,672.0,672.0,42.32,30.13,28.22,0.89,False,-14.09
+519.0,European,ethnicity,1896.0,2097.0,2217.0,92.66,94.08,93.18,1.23,False,0.52
+519.0,Hindu,religion,3.0,6.0,12.0,0.15,0.27,0.5,0.24,False,0.36
+519.0,MELAA,ethnicity,12.0,18.0,18.0,0.59,0.81,0.76,0.4,False,0.17
+519.0,Muslim,religion,9.0,12.0,9.0,0.45,0.54,0.38,0.29,False,-0.07
+519.0,Māori,ethnicity,132.0,153.0,207.0,6.45,6.86,8.7,0.77,False,2.25
+519.0,No religion,religion,1062.0,1317.0,1449.0,52.75,59.05,60.86,1.11,False,8.11
+519.0,Pacific,ethnicity,51.0,39.0,33.0,2.49,1.75,1.39,0.32,False,-1.11
+519.0,Samoan speakers,language,33.0,12.0,6.0,1.62,0.54,0.25,0.19,False,-1.37
+523.0,Asian,ethnicity,360.0,633.0,798.0,11.27,18.24,23.27,1.36,False,12.0
+523.0,Born in Asia,birthplace,273.0,492.0,621.0,8.61,14.33,18.27,1.43,False,9.66
+523.0,Born in Middle East/Africa,birthplace,51.0,60.0,54.0,1.61,1.75,1.59,0.79,False,-0.02
+523.0,Born in Pacific Is.,birthplace,132.0,159.0,162.0,4.16,4.63,4.77,2.63,False,0.6
+523.0,Buddhist,religion,51.0,30.0,42.0,1.65,0.86,1.22,1.2,False,-0.42
+523.0,Christian,religion,1329.0,1233.0,1206.0,42.97,35.51,35.17,1.11,False,-7.8
+523.0,European,ethnicity,2436.0,2352.0,2148.0,76.24,67.76,62.64,0.83,False,-13.6
+523.0,Hindu,religion,33.0,63.0,102.0,1.07,1.81,2.97,1.41,False,1.91
+523.0,MELAA,ethnicity,27.0,60.0,72.0,0.84,1.73,2.1,1.11,False,1.25
+523.0,Muslim,religion,15.0,36.0,48.0,0.48,1.04,1.4,1.07,False,0.91
+523.0,Māori,ethnicity,492.0,501.0,513.0,15.4,14.43,14.96,1.33,False,-0.44
+523.0,No religion,religion,1509.0,1713.0,1713.0,48.79,49.33,49.96,0.91,False,1.17
+523.0,Pacific,ethnicity,270.0,333.0,285.0,8.45,9.59,8.31,1.94,False,-0.14
+523.0,Samoan speakers,language,96.0,117.0,120.0,3.06,3.37,3.5,2.69,False,0.44
+531.0,Asian,ethnicity,3.0,0.0,12.0,0.54,0.0,2.08,0.12,False,1.55
+531.0,Born in Asia,birthplace,6.0,3.0,3.0,1.08,0.56,0.52,0.04,False,-0.55
+531.0,Born in Middle East/Africa,birthplace,0.0,0.0,3.0,0.0,0.0,0.52,0.26,False,0.52
+531.0,Born in Pacific Is.,birthplace,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,0.0
+531.0,Buddhist,religion,3.0,3.0,6.0,0.54,0.55,1.04,1.02,False,0.5
+531.0,Christian,religion,291.0,216.0,171.0,52.67,39.53,29.69,0.94,False,-22.98
+531.0,European,ethnicity,528.0,516.0,534.0,94.62,94.43,92.69,1.22,False,-1.93
+531.0,Hindu,religion,3.0,0.0,0.0,0.54,0.0,0.0,0.0,False,-0.54
+531.0,MELAA,ethnicity,0.0,3.0,3.0,0.0,0.55,0.52,0.28,False,0.52
+531.0,Muslim,religion,0.0,3.0,3.0,0.0,0.55,0.52,0.4,False,0.52
+531.0,Māori,ethnicity,63.0,66.0,90.0,11.29,12.08,15.62,1.39,False,4.33
+531.0,No religion,religion,219.0,285.0,330.0,39.64,52.16,57.29,1.04,False,17.65
+531.0,Pacific,ethnicity,0.0,3.0,6.0,0.0,0.55,1.04,0.24,False,1.04
+531.0,Samoan speakers,language,0.0,0.0,0.0,,,,,False,
+546.0,Asian,ethnicity,69.0,111.0,117.0,3.19,4.68,4.94,0.29,False,1.74
+546.0,Born in Asia,birthplace,48.0,81.0,66.0,2.24,3.43,2.79,0.22,False,0.55
+546.0,Born in Middle East/Africa,birthplace,18.0,27.0,30.0,0.84,1.14,1.27,0.63,False,0.43
+546.0,Born in Pacific Is.,birthplace,9.0,15.0,18.0,0.42,0.64,0.76,0.42,False,0.34
+546.0,Buddhist,religion,18.0,15.0,15.0,0.85,0.63,0.63,0.62,False,-0.22
+546.0,Christian,religion,987.0,777.0,642.0,46.65,32.76,27.07,0.86,False,-19.58
+546.0,European,ethnicity,2013.0,2145.0,2163.0,93.18,90.5,91.26,1.2,False,-1.92
+546.0,Hindu,religion,15.0,9.0,6.0,0.71,0.38,0.25,0.12,False,-0.46
+546.0,MELAA,ethnicity,9.0,21.0,42.0,0.42,0.89,1.77,0.94,False,1.36
+546.0,Muslim,religion,3.0,6.0,3.0,0.14,0.25,0.13,0.1,False,-0.02
+546.0,Māori,ethnicity,144.0,210.0,225.0,6.67,8.86,9.49,0.84,False,2.83
+546.0,No religion,religion,1011.0,1320.0,1467.0,47.79,55.66,61.86,1.13,False,14.07
+546.0,Pacific,ethnicity,27.0,51.0,78.0,1.25,2.15,3.29,0.77,False,2.04
+546.0,Samoan speakers,language,9.0,6.0,21.0,0.42,0.25,0.89,0.68,False,0.47
+566.0,Asian,ethnicity,534.0,768.0,1035.0,6.5,8.77,11.47,0.67,False,4.96
+566.0,Born in Asia,birthplace,330.0,495.0,687.0,4.07,5.7,7.66,0.6,False,3.58
+566.0,Born in Middle East/Africa,birthplace,84.0,138.0,168.0,1.04,1.59,1.87,0.93,False,0.84
+566.0,Born in Pacific Is.,birthplace,306.0,378.0,300.0,3.77,4.35,3.34,1.85,False,-0.43
+566.0,Buddhist,religion,81.0,51.0,57.0,1.02,0.58,0.63,0.62,False,-0.39
+566.0,Christian,religion,3837.0,3312.0,2958.0,48.36,37.8,32.75,1.04,False,-15.61
+566.0,European,ethnicity,6846.0,6930.0,7035.0,83.34,79.16,77.93,1.03,False,-5.41
+566.0,Hindu,religion,78.0,87.0,138.0,0.98,0.99,1.53,0.72,False,0.54
+566.0,MELAA,ethnicity,57.0,126.0,138.0,0.69,1.44,1.53,0.81,False,0.83
+566.0,Muslim,religion,111.0,105.0,102.0,1.4,1.2,1.13,0.87,False,-0.27
+566.0,Māori,ethnicity,807.0,993.0,1206.0,9.82,11.34,13.36,1.19,False,3.54
+566.0,No religion,religion,3522.0,4344.0,4929.0,44.39,49.58,54.58,0.99,False,10.19
+566.0,Pacific,ethnicity,576.0,795.0,717.0,7.01,9.08,7.94,1.85,False,0.93
+566.0,Samoan speakers,language,276.0,336.0,282.0,3.41,3.84,3.12,2.4,False,-0.29
+569.0,Asian,ethnicity,771.0,1596.0,1959.0,11.05,20.96,25.17,1.47,False,14.13
+569.0,Born in Asia,birthplace,567.0,1269.0,1500.0,8.18,16.84,19.41,1.52,False,11.23
+569.0,Born in Middle East/Africa,birthplace,69.0,102.0,111.0,1.0,1.35,1.44,0.72,False,0.44
+569.0,Born in Pacific Is.,birthplace,180.0,273.0,267.0,2.6,3.62,3.45,1.91,False,0.86
+569.0,Buddhist,religion,87.0,90.0,108.0,1.29,1.18,1.39,1.36,False,0.1
+569.0,Christian,religion,2892.0,2781.0,2694.0,42.73,36.52,34.62,1.1,False,-8.11
+569.0,European,ethnicity,5520.0,5253.0,5037.0,79.08,68.99,64.72,0.85,False,-14.36
+569.0,Hindu,religion,72.0,189.0,198.0,1.06,2.48,2.54,1.2,False,1.48
+569.0,MELAA,ethnicity,51.0,81.0,96.0,0.73,1.06,1.23,0.65,False,0.5
+569.0,Muslim,religion,45.0,90.0,111.0,0.66,1.18,1.43,1.09,False,0.76
+569.0,Māori,ethnicity,987.0,960.0,1128.0,14.14,12.61,14.49,1.29,False,0.35
+569.0,No religion,religion,3408.0,3741.0,3861.0,50.35,49.12,49.61,0.9,False,-0.74
+569.0,Pacific,ethnicity,336.0,447.0,552.0,4.81,5.87,7.09,1.66,False,2.28
+569.0,Samoan speakers,language,114.0,126.0,195.0,1.68,1.68,2.55,1.95,False,0.87
+570.0,Asian,ethnicity,12.0,27.0,60.0,3.6,7.89,16.95,0.99,False,13.35
+570.0,Born in Asia,birthplace,9.0,21.0,51.0,2.73,6.14,14.41,1.13,False,11.68
+570.0,Born in Middle East/Africa,birthplace,3.0,0.0,0.0,0.91,0.0,0.0,0.0,False,-0.91
+570.0,Born in Pacific Is.,birthplace,3.0,18.0,12.0,0.91,5.26,3.39,1.87,False,2.48
+570.0,Buddhist,religion,3.0,3.0,0.0,0.93,0.88,0.0,0.0,False,-0.93
+570.0,Christian,religion,150.0,111.0,141.0,46.3,32.45,39.81,1.26,False,-6.49
+570.0,European,ethnicity,291.0,273.0,252.0,87.39,79.82,71.18,0.94,False,-16.2
+570.0,Hindu,religion,0.0,0.0,3.0,0.0,0.0,0.85,0.4,False,0.85
+570.0,MELAA,ethnicity,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,0.0
+570.0,Muslim,religion,3.0,3.0,6.0,0.93,0.88,1.69,1.3,False,0.77
+570.0,Māori,ethnicity,54.0,39.0,48.0,16.22,11.4,13.56,1.21,False,-2.66
+570.0,No religion,religion,153.0,201.0,174.0,47.22,58.76,49.13,0.9,False,1.9
+570.0,Pacific,ethnicity,6.0,27.0,21.0,1.8,7.89,5.93,1.38,False,4.13
+570.0,Samoan speakers,language,0.0,12.0,9.0,,3.51,2.54,1.95,False,
+598.0,Asian,ethnicity,2427.0,3348.0,3615.0,20.93,27.07,27.12,1.58,False,6.19
+598.0,Born in Asia,birthplace,1917.0,2652.0,2799.0,16.6,21.63,21.12,1.66,False,4.52
+598.0,Born in Middle East/Africa,birthplace,285.0,339.0,333.0,2.47,2.77,2.51,1.25,False,0.04
+598.0,Born in Pacific Is.,birthplace,105.0,126.0,195.0,0.91,1.03,1.47,0.81,False,0.56
+598.0,Buddhist,religion,291.0,225.0,225.0,2.57,1.82,1.69,1.65,False,-0.88
+598.0,Christian,religion,5658.0,4614.0,4014.0,49.92,37.31,30.11,0.95,False,-19.81
+598.0,European,ethnicity,8823.0,8601.0,9252.0,76.09,69.55,69.41,0.91,False,-6.69
+598.0,Hindu,religion,162.0,213.0,222.0,1.43,1.72,1.67,0.79,False,0.24
+598.0,MELAA,ethnicity,141.0,249.0,261.0,1.22,2.01,1.96,1.03,False,0.74
+598.0,Muslim,religion,150.0,240.0,225.0,1.32,1.94,1.69,1.29,False,0.36
+598.0,Māori,ethnicity,486.0,693.0,885.0,4.19,5.6,6.64,0.59,False,2.45
+598.0,No religion,religion,4728.0,6150.0,7590.0,41.72,49.72,56.94,1.04,False,15.22
+598.0,Pacific,ethnicity,162.0,255.0,438.0,1.4,2.06,3.29,0.77,False,1.89
+598.0,Samoan speakers,language,21.0,39.0,93.0,0.24,0.32,0.7,0.54,False,0.45
+611.0,Asian,ethnicity,60.0,144.0,168.0,6.84,14.86,17.5,1.02,False,10.66
+611.0,Born in Asia,birthplace,42.0,123.0,132.0,4.83,12.77,13.79,1.08,False,8.97
+611.0,Born in Middle East/Africa,birthplace,3.0,9.0,12.0,0.34,0.93,1.25,0.63,False,0.91
+611.0,Born in Pacific Is.,birthplace,18.0,30.0,42.0,2.07,3.12,4.39,2.42,False,2.32
+611.0,Buddhist,religion,6.0,0.0,3.0,0.7,0.0,0.31,0.31,False,-0.39
+611.0,Christian,religion,369.0,360.0,333.0,43.3,37.14,34.63,1.1,False,-8.66
+611.0,European,ethnicity,723.0,705.0,666.0,82.42,72.73,69.38,0.91,False,-13.05
+611.0,Hindu,religion,3.0,12.0,21.0,0.35,1.24,2.18,1.03,False,1.83
+611.0,MELAA,ethnicity,3.0,6.0,9.0,0.34,0.62,0.94,0.5,False,0.6
+611.0,Muslim,religion,3.0,3.0,6.0,0.35,0.31,0.62,0.48,False,0.27
+611.0,Māori,ethnicity,120.0,162.0,168.0,13.68,16.71,17.5,1.56,False,3.82
+611.0,No religion,religion,435.0,489.0,498.0,51.04,50.45,51.79,0.94,False,0.75
+611.0,Pacific,ethnicity,42.0,63.0,84.0,4.79,6.5,8.75,2.04,False,3.96
+611.0,Samoan speakers,language,6.0,15.0,27.0,0.68,1.55,2.81,2.16,False,2.13
+633.0,Asian,ethnicity,9.0,18.0,51.0,0.88,1.66,4.79,0.28,False,3.91
+633.0,Born in Asia,birthplace,9.0,12.0,39.0,0.88,1.11,3.68,0.29,False,2.8
+633.0,Born in Middle East/Africa,birthplace,12.0,15.0,12.0,1.17,1.39,1.13,0.56,False,-0.04
+633.0,Born in Pacific Is.,birthplace,3.0,6.0,3.0,0.29,0.56,0.28,0.16,False,-0.01
+633.0,Buddhist,religion,3.0,6.0,6.0,0.3,0.55,0.56,0.55,False,0.26
+633.0,Christian,religion,420.0,324.0,294.0,42.14,29.81,27.59,0.87,False,-14.55
+633.0,European,ethnicity,942.0,993.0,972.0,91.69,91.41,91.21,1.2,False,-0.48
+633.0,Hindu,religion,3.0,0.0,3.0,0.3,0.0,0.28,0.13,False,-0.02
+633.0,MELAA,ethnicity,3.0,12.0,6.0,0.29,1.1,0.56,0.3,False,0.27
+633.0,Muslim,religion,6.0,6.0,6.0,0.6,0.55,0.56,0.43,False,-0.04
+633.0,Māori,ethnicity,123.0,123.0,114.0,11.97,11.32,10.7,0.95,False,-1.27
+633.0,No religion,religion,513.0,639.0,645.0,51.47,58.79,60.52,1.1,False,9.05
+633.0,Pacific,ethnicity,12.0,21.0,12.0,1.17,1.93,1.13,0.26,False,-0.04
+633.0,Samoan speakers,language,3.0,3.0,3.0,0.29,0.28,0.28,0.22,False,-0.01
+636.0,Asian,ethnicity,30.0,39.0,33.0,2.74,5.3,4.33,0.25,False,1.59
+636.0,Born in Asia,birthplace,18.0,30.0,24.0,1.65,4.08,3.16,0.25,False,1.51
+636.0,Born in Middle East/Africa,birthplace,6.0,6.0,3.0,0.55,0.82,0.4,0.2,False,-0.16
+636.0,Born in Pacific Is.,birthplace,3.0,6.0,6.0,0.28,0.82,0.79,0.44,False,0.52
+636.0,Buddhist,religion,3.0,3.0,3.0,0.28,0.41,0.39,0.39,False,0.12
+636.0,Christian,religion,426.0,237.0,228.0,39.44,32.23,29.92,0.95,False,-9.52
+636.0,European,ethnicity,1023.0,657.0,678.0,93.42,89.35,88.97,1.17,False,-4.46
+636.0,Hindu,religion,0.0,3.0,3.0,0.0,0.41,0.39,0.19,False,0.39
+636.0,MELAA,ethnicity,0.0,3.0,0.0,0.0,0.41,0.0,0.0,False,0.0
+636.0,Muslim,religion,3.0,0.0,0.0,0.28,0.0,0.0,0.0,False,-0.28
+636.0,Māori,ethnicity,102.0,87.0,120.0,9.32,11.83,15.75,1.4,False,6.43
+636.0,No religion,religion,609.0,411.0,477.0,56.39,55.9,62.6,1.14,False,6.21
+636.0,Pacific,ethnicity,12.0,21.0,27.0,1.1,2.86,3.54,0.83,False,2.45
+636.0,Samoan speakers,language,0.0,0.0,3.0,,,0.39,0.3,False,
+676.0,Asian,ethnicity,3.0,6.0,6.0,4.0,8.33,7.69,0.45,False,3.69
+676.0,Born in Asia,birthplace,3.0,3.0,3.0,4.0,4.17,3.85,0.3,False,-0.15
+676.0,Born in Middle East/Africa,birthplace,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,0.0
+676.0,Born in Pacific Is.,birthplace,0.0,0.0,3.0,0.0,0.0,3.85,2.12,False,3.85
+676.0,Buddhist,religion,0.0,3.0,0.0,0.0,4.17,0.0,0.0,False,0.0
+676.0,Christian,religion,27.0,15.0,21.0,37.5,20.83,26.92,0.85,False,-10.58
+676.0,European,ethnicity,66.0,69.0,75.0,88.0,95.83,96.15,1.27,False,8.15
+676.0,Hindu,religion,0.0,3.0,0.0,0.0,4.17,0.0,0.0,False,0.0
+676.0,MELAA,ethnicity,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,0.0
+676.0,Muslim,religion,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,0.0
+676.0,Māori,ethnicity,0.0,0.0,3.0,0.0,0.0,3.85,0.34,False,3.85
+676.0,No religion,religion,39.0,42.0,51.0,54.17,58.33,65.38,1.19,False,11.22
+676.0,Pacific,ethnicity,0.0,0.0,3.0,0.0,0.0,3.85,0.9,False,3.85
+676.0,Samoan speakers,language,0.0,0.0,0.0,,,,,False,
+756.0,Asian,ethnicity,873.0,2088.0,2124.0,11.13,21.33,21.34,1.25,False,10.21
+756.0,Born in Asia,birthplace,585.0,1623.0,1542.0,7.5,16.81,15.67,1.23,False,8.17
+756.0,Born in Middle East/Africa,birthplace,126.0,132.0,141.0,1.61,1.37,1.43,0.71,False,-0.18
+756.0,Born in Pacific Is.,birthplace,354.0,447.0,477.0,4.54,4.63,4.85,2.68,True,0.31
+756.0,Buddhist,religion,99.0,120.0,111.0,1.31,1.23,1.11,1.09,False,-0.2
+756.0,Christian,religion,2916.0,3132.0,2850.0,38.72,32.0,28.63,0.91,False,-10.09
+756.0,European,ethnicity,5886.0,6312.0,6456.0,75.05,64.49,64.85,0.85,False,-10.19
+756.0,Hindu,religion,237.0,579.0,525.0,3.15,5.92,5.27,2.5,True,2.13
+756.0,MELAA,ethnicity,177.0,210.0,201.0,2.26,2.15,2.02,1.07,False,-0.24
+756.0,Muslim,religion,138.0,174.0,219.0,1.83,1.78,2.2,1.69,False,0.37
+756.0,Māori,ethnicity,1116.0,1656.0,1776.0,14.23,16.92,17.84,1.59,False,3.61
+756.0,No religion,religion,3654.0,4488.0,5058.0,48.52,45.86,50.81,0.93,False,2.29
+756.0,Pacific,ethnicity,495.0,678.0,834.0,6.31,6.93,8.38,1.96,False,2.07
+756.0,Samoan speakers,language,252.0,264.0,300.0,3.24,2.7,3.01,2.31,True,-0.23
+762.0,Asian,ethnicity,3.0,0.0,12.0,0.54,0.0,2.08,0.12,False,1.55
+762.0,Born in Asia,birthplace,6.0,3.0,3.0,1.08,0.56,0.52,0.04,False,-0.55
+762.0,Born in Middle East/Africa,birthplace,0.0,0.0,3.0,0.0,0.0,0.52,0.26,False,0.52
+762.0,Born in Pacific Is.,birthplace,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,0.0
+762.0,Buddhist,religion,3.0,3.0,6.0,0.54,0.55,1.04,1.02,False,0.5
+762.0,Christian,religion,291.0,216.0,171.0,52.67,39.53,29.69,0.94,False,-22.98
+762.0,European,ethnicity,528.0,516.0,534.0,94.62,94.43,92.69,1.22,False,-1.93
+762.0,Hindu,religion,3.0,0.0,0.0,0.54,0.0,0.0,0.0,False,-0.54
+762.0,MELAA,ethnicity,0.0,3.0,3.0,0.0,0.55,0.52,0.28,False,0.52
+762.0,Muslim,religion,0.0,3.0,3.0,0.0,0.55,0.52,0.4,False,0.52
+762.0,Māori,ethnicity,63.0,66.0,90.0,11.29,12.08,15.62,1.39,False,4.33
+762.0,No religion,religion,219.0,285.0,330.0,39.64,52.16,57.29,1.04,False,17.65
+762.0,Pacific,ethnicity,0.0,3.0,6.0,0.0,0.55,1.04,0.24,False,1.04
+762.0,Samoan speakers,language,0.0,0.0,0.0,,,,,False,
+781.0,Asian,ethnicity,63.0,99.0,102.0,2.44,3.32,3.27,0.19,False,0.82
+781.0,Born in Asia,birthplace,39.0,60.0,57.0,1.52,2.04,1.84,0.14,False,0.32
+781.0,Born in Middle East/Africa,birthplace,39.0,39.0,45.0,1.52,1.32,1.45,0.72,False,-0.07
+781.0,Born in Pacific Is.,birthplace,6.0,12.0,9.0,0.23,0.41,0.29,0.16,False,0.06
+781.0,Buddhist,religion,27.0,33.0,15.0,1.07,1.11,0.48,0.47,False,-0.59
+781.0,Christian,religion,900.0,660.0,579.0,35.78,22.13,18.53,0.59,False,-17.25
+781.0,European,ethnicity,2400.0,2763.0,2880.0,93.07,92.65,92.21,1.22,False,-0.85
+781.0,Hindu,religion,12.0,9.0,3.0,0.48,0.3,0.1,0.05,False,-0.38
+781.0,MELAA,ethnicity,9.0,24.0,36.0,0.35,0.8,1.15,0.61,False,0.8
+781.0,Muslim,religion,6.0,9.0,6.0,0.24,0.3,0.19,0.15,False,-0.05
+781.0,Māori,ethnicity,204.0,300.0,360.0,7.91,10.06,11.53,1.02,False,3.62
+781.0,No religion,religion,1446.0,1971.0,2217.0,57.48,66.1,70.94,1.29,False,13.47
+781.0,Pacific,ethnicity,24.0,30.0,54.0,0.93,1.01,1.73,0.4,False,0.8
+781.0,Samoan speakers,language,3.0,0.0,3.0,0.12,,0.1,0.07,False,-0.02
+798.0,Asian,ethnicity,411.0,576.0,630.0,6.51,8.39,9.27,0.54,False,2.77
+798.0,Born in Asia,birthplace,309.0,429.0,444.0,4.94,6.31,6.57,0.51,False,1.63
+798.0,Born in Middle East/Africa,birthplace,72.0,87.0,87.0,1.15,1.28,1.29,0.64,False,0.14
+798.0,Born in Pacific Is.,birthplace,60.0,81.0,99.0,0.96,1.19,1.46,0.81,False,0.5
+798.0,Buddhist,religion,51.0,36.0,39.0,0.83,0.52,0.57,0.56,False,-0.26
+798.0,Christian,religion,2925.0,2607.0,2259.0,47.58,37.95,33.24,1.05,False,-14.33
+798.0,European,ethnicity,5544.0,5817.0,5739.0,87.79,84.7,84.49,1.11,False,-3.3
+798.0,Hindu,religion,57.0,63.0,63.0,0.93,0.92,0.93,0.44,False,-0.0
+798.0,MELAA,ethnicity,66.0,108.0,87.0,1.05,1.57,1.28,0.68,False,0.24
+798.0,Muslim,religion,63.0,72.0,72.0,1.02,1.05,1.06,0.81,False,0.03
+798.0,Māori,ethnicity,540.0,708.0,855.0,8.55,10.31,12.59,1.12,False,4.04
+798.0,No religion,religion,2850.0,3531.0,3810.0,46.36,51.39,56.07,1.02,False,9.71
+798.0,Pacific,ethnicity,180.0,273.0,303.0,2.85,3.98,4.46,1.04,False,1.61
+798.0,Samoan speakers,language,69.0,87.0,105.0,1.1,1.27,1.55,1.19,False,0.45
+865.0,Asian,ethnicity,39.0,324.0,714.0,4.01,8.45,11.85,0.69,False,7.84
+865.0,Born in Asia,birthplace,21.0,240.0,471.0,2.83,6.3,7.85,0.62,False,5.02
+865.0,Born in Middle East/Africa,birthplace,15.0,90.0,111.0,2.02,2.36,1.85,0.92,False,-0.17
+865.0,Born in Pacific Is.,birthplace,6.0,9.0,39.0,0.81,0.24,0.65,0.36,False,-0.16
+865.0,Buddhist,religion,6.0,21.0,45.0,0.63,0.55,0.75,0.73,False,0.11
+865.0,Christian,religion,513.0,1509.0,2154.0,54.29,39.32,35.74,1.13,False,-18.54
+865.0,European,ethnicity,879.0,3369.0,5103.0,90.42,87.85,84.7,1.12,False,-5.73
+865.0,Hindu,religion,0.0,51.0,108.0,0.0,1.33,1.79,0.85,False,1.79
+865.0,MELAA,ethnicity,0.0,30.0,66.0,0.0,0.78,1.1,0.58,False,1.1
+865.0,Muslim,religion,0.0,9.0,30.0,0.0,0.23,0.5,0.38,False,0.5
+865.0,Māori,ethnicity,78.0,342.0,516.0,8.02,8.92,8.56,0.76,False,0.54
+865.0,No religion,religion,390.0,1962.0,3249.0,41.27,51.13,53.91,0.98,False,12.64
+865.0,Pacific,ethnicity,15.0,72.0,138.0,1.54,1.88,2.29,0.53,False,0.75
+865.0,Samoan speakers,language,0.0,15.0,24.0,,0.53,0.43,0.33,False,
+906.0,Asian,ethnicity,6.0,15.0,15.0,2.7,7.58,7.25,0.42,False,4.54
+906.0,Born in Asia,birthplace,6.0,9.0,12.0,2.7,4.54,5.88,0.46,False,3.18
+906.0,Born in Middle East/Africa,birthplace,3.0,9.0,3.0,1.35,4.54,1.47,0.73,False,0.12
+906.0,Born in Pacific Is.,birthplace,0.0,0.0,3.0,0.0,0.0,1.47,0.81,False,1.47
+906.0,Buddhist,religion,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,0.0
+906.0,Christian,religion,120.0,102.0,75.0,54.79,51.51,36.22,1.15,False,-18.57
+906.0,European,ethnicity,213.0,174.0,186.0,95.95,87.87,89.85,1.18,False,-6.1
+906.0,Hindu,religion,0.0,0.0,3.0,0.0,0.0,1.45,0.69,False,1.45
+906.0,MELAA,ethnicity,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,0.0
+906.0,Muslim,religion,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,0.0
+906.0,Māori,ethnicity,15.0,9.0,12.0,6.76,4.54,5.8,0.52,False,-0.96
+906.0,No religion,religion,84.0,84.0,105.0,38.36,42.42,50.72,0.92,False,12.36
+906.0,Pacific,ethnicity,0.0,0.0,6.0,0.0,0.0,2.9,0.68,False,2.9
+906.0,Samoan speakers,language,0.0,0.0,0.0,,,,,False,
+919.0,Asian,ethnicity,333.0,516.0,717.0,6.89,10.25,13.41,0.78,False,6.52
+919.0,Born in Asia,birthplace,291.0,411.0,570.0,6.05,8.26,10.72,0.84,False,4.67
+919.0,Born in Middle East/Africa,birthplace,66.0,72.0,99.0,1.37,1.45,1.86,0.93,False,0.49
+919.0,Born in Pacific Is.,birthplace,9.0,27.0,27.0,0.19,0.54,0.51,0.28,False,0.32
+919.0,Buddhist,religion,54.0,36.0,42.0,1.13,0.71,0.78,0.77,False,-0.35
+919.0,Christian,religion,2784.0,2184.0,1926.0,58.27,43.37,36.0,1.14,False,-22.27
+919.0,European,ethnicity,4362.0,4368.0,4479.0,90.22,86.76,83.77,1.1,False,-6.45
+919.0,Hindu,religion,21.0,42.0,66.0,0.44,0.83,1.23,0.58,False,0.79
+919.0,MELAA,ethnicity,51.0,90.0,90.0,1.05,1.79,1.68,0.89,False,0.63
+919.0,Muslim,religion,18.0,30.0,24.0,0.38,0.6,0.45,0.34,False,0.07
+919.0,Māori,ethnicity,168.0,237.0,264.0,3.47,4.71,4.94,0.44,False,1.46
+919.0,No religion,religion,1737.0,2346.0,2895.0,36.36,46.58,54.11,0.99,False,17.75
+919.0,Pacific,ethnicity,36.0,63.0,84.0,0.74,1.25,1.57,0.37,False,0.83
+919.0,Samoan speakers,language,3.0,12.0,15.0,0.11,0.24,0.28,0.22,False,0.17
+927.0,Asian,ethnicity,51.0,54.0,69.0,25.37,28.57,33.82,1.97,False,8.45
+927.0,Born in Asia,birthplace,48.0,48.0,63.0,24.24,26.23,31.82,2.49,False,7.57
+927.0,Born in Middle East/Africa,birthplace,3.0,6.0,9.0,1.52,3.28,4.54,2.27,False,3.03
+927.0,Born in Pacific Is.,birthplace,12.0,15.0,3.0,6.06,8.2,1.52,0.84,False,-4.54
+927.0,Buddhist,religion,18.0,3.0,0.0,9.52,1.59,0.0,0.0,False,-9.52
+927.0,Christian,religion,57.0,57.0,45.0,30.15,30.15,22.06,0.7,False,-8.09
+927.0,European,ethnicity,123.0,105.0,120.0,61.19,55.54,58.82,0.78,False,-2.37
+927.0,Hindu,religion,12.0,21.0,9.0,6.35,11.11,4.41,2.09,False,-1.94
+927.0,MELAA,ethnicity,0.0,3.0,6.0,0.0,1.59,2.94,1.55,False,2.94
+927.0,Muslim,religion,3.0,3.0,21.0,1.59,1.59,10.29,7.89,False,8.71
+927.0,Māori,ethnicity,9.0,9.0,18.0,4.48,4.76,8.82,0.78,False,4.35
+927.0,No religion,religion,93.0,84.0,108.0,49.2,44.44,52.94,0.96,False,3.74
+927.0,Pacific,ethnicity,24.0,21.0,3.0,11.94,11.11,1.47,0.34,False,-10.47
+927.0,Samoan speakers,language,9.0,6.0,0.0,4.54,3.18,,,False,
+1011.0,Asian,ethnicity,141.0,210.0,273.0,2.54,3.44,4.42,0.26,False,1.88
+1011.0,Born in Asia,birthplace,84.0,132.0,174.0,1.53,2.18,2.83,0.22,False,1.3
+1011.0,Born in Middle East/Africa,birthplace,51.0,51.0,90.0,0.93,0.84,1.46,0.73,False,0.54
+1011.0,Born in Pacific Is.,birthplace,51.0,63.0,78.0,0.93,1.04,1.27,0.7,False,0.34
+1011.0,Buddhist,religion,36.0,30.0,18.0,0.67,0.49,0.29,0.28,False,-0.38
+1011.0,Christian,religion,2121.0,1650.0,1497.0,39.72,27.03,24.19,0.77,False,-15.53
+1011.0,European,ethnicity,4980.0,5409.0,5439.0,89.72,88.68,88.0,1.16,False,-1.72
+1011.0,Hindu,religion,33.0,27.0,42.0,0.62,0.44,0.68,0.32,False,0.06
+1011.0,MELAA,ethnicity,42.0,51.0,69.0,0.76,0.84,1.12,0.59,False,0.36
+1011.0,Muslim,religion,15.0,21.0,12.0,0.28,0.34,0.19,0.15,False,-0.09
+1011.0,Māori,ethnicity,639.0,864.0,1032.0,11.51,14.17,16.7,1.48,False,5.19
+1011.0,No religion,religion,2832.0,3642.0,3948.0,53.03,59.66,63.8,1.16,False,10.77
+1011.0,Pacific,ethnicity,168.0,243.0,309.0,3.03,3.98,5.0,1.17,False,1.97
+1011.0,Samoan speakers,language,36.0,69.0,69.0,0.65,1.13,1.12,0.86,False,0.46
+1053.0,Asian,ethnicity,54.0,99.0,150.0,1.43,2.43,3.66,0.21,False,2.23
+1053.0,Born in Asia,birthplace,33.0,60.0,87.0,0.88,1.49,2.13,0.17,False,1.25
+1053.0,Born in Middle East/Africa,birthplace,39.0,48.0,51.0,1.04,1.19,1.25,0.62,False,0.21
+1053.0,Born in Pacific Is.,birthplace,33.0,45.0,39.0,0.88,1.11,0.95,0.53,False,0.08
+1053.0,Buddhist,religion,18.0,9.0,15.0,0.49,0.22,0.36,0.36,False,-0.13
+1053.0,Christian,religion,1392.0,1179.0,1059.0,37.97,28.95,25.77,0.82,False,-12.2
+1053.0,European,ethnicity,3432.0,3639.0,3663.0,90.76,89.39,89.31,1.18,False,-1.45
+1053.0,Hindu,religion,0.0,12.0,6.0,0.0,0.29,0.15,0.07,False,0.15
+1053.0,MELAA,ethnicity,18.0,21.0,42.0,0.48,0.52,1.02,0.54,False,0.55
+1053.0,Muslim,religion,6.0,3.0,3.0,0.16,0.07,0.07,0.06,False,-0.09
+1053.0,Māori,ethnicity,495.0,630.0,699.0,13.09,15.48,17.04,1.52,False,3.95
+1053.0,No religion,religion,2070.0,2460.0,2598.0,56.46,60.41,63.22,1.15,False,6.75
+1053.0,Pacific,ethnicity,108.0,150.0,165.0,2.86,3.68,4.02,0.94,False,1.17
+1053.0,Samoan speakers,language,27.0,33.0,27.0,0.72,0.81,0.66,0.5,False,-0.06
+1060.0,Asian,ethnicity,573.0,897.0,1074.0,12.98,19.54,23.29,1.36,False,10.31
+1060.0,Born in Asia,birthplace,447.0,720.0,849.0,10.31,15.91,18.52,1.45,False,8.21
+1060.0,Born in Middle East/Africa,birthplace,99.0,108.0,99.0,2.28,2.39,2.16,1.08,False,-0.12
+1060.0,Born in Pacific Is.,birthplace,108.0,87.0,87.0,2.49,1.92,1.9,1.05,False,-0.59
+1060.0,Buddhist,religion,45.0,39.0,45.0,1.08,0.85,0.98,0.95,False,-0.1
+1060.0,Christian,religion,2193.0,1992.0,1773.0,52.39,43.39,38.44,1.22,False,-13.95
+1060.0,European,ethnicity,3411.0,3261.0,3120.0,77.28,71.04,67.66,0.89,False,-9.62
+1060.0,Hindu,religion,39.0,78.0,123.0,0.93,1.7,2.67,1.26,False,1.74
+1060.0,MELAA,ethnicity,69.0,105.0,99.0,1.56,2.29,2.15,1.13,False,0.58
+1060.0,Muslim,religion,72.0,54.0,75.0,1.72,1.18,1.63,1.25,False,-0.09
+1060.0,Māori,ethnicity,438.0,510.0,585.0,9.92,11.11,12.69,1.13,False,2.76
+1060.0,No religion,religion,1629.0,2049.0,2184.0,38.92,44.63,47.35,0.86,False,8.44
+1060.0,Pacific,ethnicity,183.0,186.0,231.0,4.15,4.05,5.01,1.17,False,0.86
+1060.0,Samoan speakers,language,69.0,57.0,60.0,1.61,1.24,1.3,1.0,False,-0.3
+1066.0,Asian,ethnicity,453.0,585.0,678.0,11.02,13.71,15.81,0.92,False,4.79
+1066.0,Born in Asia,birthplace,342.0,414.0,474.0,8.37,9.75,11.1,0.87,False,2.73
+1066.0,Born in Middle East/Africa,birthplace,75.0,135.0,132.0,1.83,3.18,3.09,1.54,False,1.26
+1066.0,Born in Pacific Is.,birthplace,15.0,18.0,21.0,0.37,0.42,0.49,0.27,False,0.12
+1066.0,Buddhist,religion,39.0,33.0,33.0,0.96,0.77,0.77,0.75,False,-0.19
+1066.0,Christian,religion,2457.0,2061.0,1824.0,60.45,48.31,42.55,1.35,False,-17.9
+1066.0,European,ethnicity,3543.0,3564.0,3510.0,86.2,83.53,81.86,1.08,False,-4.35
+1066.0,Hindu,religion,18.0,33.0,39.0,0.44,0.77,0.91,0.43,False,0.47
+1066.0,MELAA,ethnicity,45.0,57.0,66.0,1.09,1.34,1.54,0.81,False,0.44
+1066.0,Muslim,religion,39.0,57.0,81.0,0.96,1.34,1.89,1.45,False,0.93
+1066.0,Māori,ethnicity,162.0,198.0,219.0,3.94,4.64,5.11,0.45,False,1.17
+1066.0,No religion,religion,1389.0,1776.0,1986.0,34.17,41.63,46.33,0.84,False,12.15
+1066.0,Pacific,ethnicity,24.0,33.0,54.0,0.58,0.77,1.26,0.29,False,0.68
+1066.0,Samoan speakers,language,6.0,9.0,6.0,0.17,0.25,0.17,0.13,False,0.0
+1089.0,Asian,ethnicity,3.0,0.0,12.0,0.54,0.0,2.08,0.12,False,1.55
+1089.0,Born in Asia,birthplace,6.0,3.0,3.0,1.08,0.56,0.52,0.04,False,-0.55
+1089.0,Born in Middle East/Africa,birthplace,0.0,0.0,3.0,0.0,0.0,0.52,0.26,False,0.52
+1089.0,Born in Pacific Is.,birthplace,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,0.0
+1089.0,Buddhist,religion,3.0,3.0,6.0,0.54,0.55,1.04,1.02,False,0.5
+1089.0,Christian,religion,291.0,216.0,171.0,52.67,39.53,29.69,0.94,False,-22.98
+1089.0,European,ethnicity,528.0,516.0,534.0,94.62,94.43,92.69,1.22,False,-1.93
+1089.0,Hindu,religion,3.0,0.0,0.0,0.54,0.0,0.0,0.0,False,-0.54
+1089.0,MELAA,ethnicity,0.0,3.0,3.0,0.0,0.55,0.52,0.28,False,0.52
+1089.0,Muslim,religion,0.0,3.0,3.0,0.0,0.55,0.52,0.4,False,0.52
+1089.0,Māori,ethnicity,63.0,66.0,90.0,11.29,12.08,15.62,1.39,False,4.33
+1089.0,No religion,religion,219.0,285.0,330.0,39.64,52.16,57.29,1.04,False,17.65
+1089.0,Pacific,ethnicity,0.0,3.0,6.0,0.0,0.55,1.04,0.24,False,1.04
+1089.0,Samoan speakers,language,0.0,0.0,0.0,,,,,False,
+1114.0,Asian,ethnicity,30.0,69.0,60.0,2.38,5.05,4.29,0.25,False,1.91
+1114.0,Born in Asia,birthplace,15.0,51.0,57.0,1.2,3.79,4.1,0.32,False,2.9
+1114.0,Born in Middle East/Africa,birthplace,9.0,9.0,18.0,0.72,0.67,1.3,0.65,False,0.58
+1114.0,Born in Pacific Is.,birthplace,9.0,9.0,12.0,0.72,0.67,0.86,0.48,False,0.14
+1114.0,Buddhist,religion,12.0,15.0,12.0,0.98,1.1,0.86,0.84,False,-0.12
+1114.0,Christian,religion,594.0,516.0,450.0,48.29,37.8,32.17,1.02,False,-16.12
+1114.0,European,ethnicity,1173.0,1239.0,1251.0,93.06,90.76,89.48,1.18,False,-3.58
+1114.0,Hindu,religion,15.0,12.0,6.0,1.22,0.88,0.43,0.2,False,-0.79
+1114.0,MELAA,ethnicity,6.0,12.0,15.0,0.48,0.88,1.07,0.57,False,0.6
+1114.0,Muslim,religion,3.0,0.0,0.0,0.24,0.0,0.0,0.0,False,-0.24
+1114.0,Māori,ethnicity,54.0,90.0,156.0,4.28,6.59,11.16,0.99,False,6.87
+1114.0,No religion,religion,549.0,720.0,822.0,44.63,52.74,58.77,1.07,False,14.14
+1114.0,Pacific,ethnicity,12.0,18.0,21.0,0.95,1.32,1.5,0.35,False,0.55
+1114.0,Samoan speakers,language,0.0,9.0,6.0,,0.66,0.43,0.33,False,
+1198.0,Asian,ethnicity,462.0,783.0,873.0,8.77,14.45,16.17,0.94,False,7.4
+1198.0,Born in Asia,birthplace,354.0,648.0,639.0,6.86,12.05,11.91,0.93,False,5.05
+1198.0,Born in Middle East/Africa,birthplace,78.0,102.0,93.0,1.51,1.9,1.73,0.86,False,0.22
+1198.0,Born in Pacific Is.,birthplace,78.0,75.0,87.0,1.51,1.39,1.62,0.9,False,0.11
+1198.0,Buddhist,religion,66.0,51.0,60.0,1.3,0.94,1.11,1.09,False,-0.18
+1198.0,Christian,religion,2877.0,2430.0,2058.0,56.49,44.84,38.13,1.21,False,-18.36
+1198.0,European,ethnicity,4569.0,4413.0,4290.0,86.77,81.45,79.48,1.05,False,-7.29
+1198.0,Hindu,religion,30.0,78.0,135.0,0.59,1.44,2.5,1.18,False,1.91
+1198.0,MELAA,ethnicity,60.0,54.0,87.0,1.14,1.0,1.61,0.85,False,0.47
+1198.0,Muslim,religion,18.0,39.0,54.0,0.35,0.72,1.0,0.77,False,0.65
+1198.0,Māori,ethnicity,291.0,327.0,429.0,5.53,6.04,7.95,0.71,False,2.42
+1198.0,No religion,religion,1971.0,2403.0,2718.0,38.7,44.34,50.36,0.92,False,11.66
+1198.0,Pacific,ethnicity,138.0,114.0,147.0,2.62,2.1,2.72,0.64,False,0.1
+1198.0,Samoan speakers,language,21.0,12.0,27.0,0.41,0.23,0.51,0.39,False,0.11
+1218.0,Asian,ethnicity,399.0,438.0,471.0,4.21,4.28,4.65,0.27,False,0.44
+1218.0,Born in Asia,birthplace,237.0,249.0,261.0,2.52,2.45,2.58,0.2,False,0.07
+1218.0,Born in Middle East/Africa,birthplace,120.0,135.0,165.0,1.27,1.33,1.63,0.81,False,0.36
+1218.0,Born in Pacific Is.,birthplace,81.0,123.0,90.0,0.86,1.21,0.89,0.49,False,0.03
+1218.0,Buddhist,religion,57.0,39.0,36.0,0.61,0.38,0.36,0.35,False,-0.26
+1218.0,Christian,religion,4068.0,3336.0,2763.0,43.65,32.57,27.25,0.86,False,-16.4
+1218.0,European,ethnicity,8562.0,9192.0,9027.0,90.29,89.74,89.04,1.17,False,-1.25
+1218.0,Hindu,religion,48.0,63.0,42.0,0.52,0.61,0.41,0.2,False,-0.1
+1218.0,MELAA,ethnicity,57.0,60.0,84.0,0.6,0.59,0.83,0.44,False,0.23
+1218.0,Muslim,religion,39.0,33.0,33.0,0.42,0.32,0.33,0.25,False,-0.09
+1218.0,Māori,ethnicity,873.0,1278.0,1509.0,9.21,12.48,14.88,1.32,False,5.68
+1218.0,No religion,religion,4797.0,5907.0,6375.0,51.47,57.66,62.87,1.15,False,11.4
+1218.0,Pacific,ethnicity,201.0,336.0,468.0,2.12,3.28,4.62,1.08,False,2.5
+1218.0,Samoan speakers,language,51.0,90.0,99.0,0.54,0.88,0.98,0.75,False,0.44
+1240.0,Asian,ethnicity,18.0,24.0,33.0,1.69,2.06,2.56,0.15,False,0.87
+1240.0,Born in Asia,birthplace,6.0,12.0,21.0,0.56,1.03,1.64,0.13,False,1.08
+1240.0,Born in Middle East/Africa,birthplace,15.0,21.0,21.0,1.41,1.81,1.64,0.82,False,0.24
+1240.0,Born in Pacific Is.,birthplace,3.0,3.0,9.0,0.28,0.26,0.7,0.39,False,0.42
+1240.0,Buddhist,religion,12.0,3.0,6.0,1.16,0.26,0.47,0.46,False,-0.7
+1240.0,Christian,religion,426.0,369.0,372.0,41.25,31.61,28.89,0.91,False,-12.36
+1240.0,European,ethnicity,996.0,1089.0,1203.0,93.46,93.29,93.43,1.23,False,-0.02
+1240.0,Hindu,religion,6.0,0.0,0.0,0.58,0.0,0.0,0.0,False,-0.58
+1240.0,MELAA,ethnicity,0.0,9.0,12.0,0.0,0.77,0.93,0.49,False,0.93
+1240.0,Muslim,religion,0.0,0.0,3.0,0.0,0.0,0.23,0.18,False,0.23
+1240.0,Māori,ethnicity,99.0,117.0,129.0,9.29,10.02,10.02,0.89,False,0.73
+1240.0,No religion,religion,528.0,633.0,750.0,51.13,54.23,58.25,1.06,False,7.12
+1240.0,Pacific,ethnicity,6.0,12.0,15.0,0.56,1.03,1.16,0.27,False,0.6
+1240.0,Samoan speakers,language,3.0,3.0,3.0,0.28,0.26,0.23,0.18,False,-0.05
+1243.0,Asian,ethnicity,336.0,930.0,990.0,10.78,23.17,24.19,1.41,False,13.41
+1243.0,Born in Asia,birthplace,225.0,720.0,741.0,7.24,18.24,18.32,1.44,False,11.08
+1243.0,Born in Middle East/Africa,birthplace,45.0,45.0,45.0,1.45,1.14,1.11,0.55,False,-0.34
+1243.0,Born in Pacific Is.,birthplace,135.0,216.0,183.0,4.35,5.47,4.53,2.5,False,0.18
+1243.0,Buddhist,religion,21.0,27.0,24.0,0.7,0.67,0.59,0.57,False,-0.12
+1243.0,Christian,religion,1125.0,1305.0,1248.0,37.64,32.51,30.5,0.97,False,-7.14
+1243.0,European,ethnicity,2367.0,2481.0,2490.0,75.94,61.81,60.85,0.8,False,-15.09
+1243.0,Hindu,religion,99.0,228.0,243.0,3.31,5.68,5.94,2.81,False,2.63
+1243.0,MELAA,ethnicity,48.0,102.0,84.0,1.54,2.54,2.05,1.08,False,0.51
+1243.0,Muslim,religion,24.0,60.0,54.0,0.8,1.49,1.32,1.01,False,0.52
+1243.0,Māori,ethnicity,573.0,642.0,732.0,18.38,15.99,17.89,1.59,False,-0.49
+1243.0,No religion,religion,1536.0,1887.0,2007.0,51.39,47.01,49.04,0.89,False,-2.35
+1243.0,Pacific,ethnicity,210.0,330.0,357.0,6.74,8.22,8.72,2.04,True,1.99
+1243.0,Samoan speakers,language,69.0,129.0,117.0,2.23,3.21,2.86,2.19,False,0.63
+1373.0,Asian,ethnicity,63.0,99.0,102.0,2.44,3.32,3.27,0.19,False,0.82
+1373.0,Born in Asia,birthplace,39.0,60.0,57.0,1.52,2.04,1.84,0.14,False,0.32
+1373.0,Born in Middle East/Africa,birthplace,39.0,39.0,45.0,1.52,1.32,1.45,0.72,False,-0.07
+1373.0,Born in Pacific Is.,birthplace,6.0,12.0,9.0,0.23,0.41,0.29,0.16,False,0.06
+1373.0,Buddhist,religion,27.0,33.0,15.0,1.07,1.11,0.48,0.47,False,-0.59
+1373.0,Christian,religion,900.0,660.0,579.0,35.78,22.13,18.53,0.59,False,-17.25
+1373.0,European,ethnicity,2400.0,2763.0,2880.0,93.07,92.65,92.21,1.22,False,-0.85
+1373.0,Hindu,religion,12.0,9.0,3.0,0.48,0.3,0.1,0.05,False,-0.38
+1373.0,MELAA,ethnicity,9.0,24.0,36.0,0.35,0.8,1.15,0.61,False,0.8
+1373.0,Muslim,religion,6.0,9.0,6.0,0.24,0.3,0.19,0.15,False,-0.05
+1373.0,Māori,ethnicity,204.0,300.0,360.0,7.91,10.06,11.53,1.02,False,3.62
+1373.0,No religion,religion,1446.0,1971.0,2217.0,57.48,66.1,70.94,1.29,False,13.47
+1373.0,Pacific,ethnicity,24.0,30.0,54.0,0.93,1.01,1.73,0.4,False,0.8
+1373.0,Samoan speakers,language,3.0,0.0,3.0,0.12,,0.1,0.07,False,-0.02
+1383.0,Asian,ethnicity,60.0,84.0,99.0,3.51,4.26,4.81,0.28,False,1.29
+1383.0,Born in Asia,birthplace,36.0,51.0,60.0,2.11,2.61,2.92,0.23,False,0.81
+1383.0,Born in Middle East/Africa,birthplace,33.0,36.0,45.0,1.94,1.84,2.19,1.09,False,0.25
+1383.0,Born in Pacific Is.,birthplace,3.0,3.0,3.0,0.18,0.15,0.15,0.08,False,-0.03
+1383.0,Buddhist,religion,21.0,15.0,15.0,1.26,0.76,0.73,0.71,False,-0.53
+1383.0,Christian,religion,846.0,699.0,645.0,50.76,35.45,31.34,0.99,False,-19.42
+1383.0,European,ethnicity,1614.0,1836.0,1902.0,94.51,93.13,92.35,1.22,False,-2.16
+1383.0,Hindu,religion,3.0,15.0,6.0,0.18,0.76,0.29,0.14,False,0.11
+1383.0,MELAA,ethnicity,15.0,36.0,39.0,0.88,1.83,1.89,1.0,False,1.02
+1383.0,Muslim,religion,3.0,21.0,15.0,0.18,1.06,0.73,0.56,False,0.55
+1383.0,Māori,ethnicity,90.0,144.0,144.0,5.27,7.3,6.99,0.62,False,1.72
+1383.0,No religion,religion,747.0,1071.0,1209.0,44.82,54.32,58.75,1.07,False,13.93
+1383.0,Pacific,ethnicity,9.0,15.0,9.0,0.53,0.76,0.44,0.1,False,-0.09
+1383.0,Samoan speakers,language,3.0,3.0,3.0,0.18,0.15,0.15,0.11,False,-0.03
+1385.0,Asian,ethnicity,495.0,750.0,972.0,6.29,9.16,12.03,0.7,False,5.74
+1385.0,Born in Asia,birthplace,348.0,543.0,663.0,4.46,6.69,8.26,0.65,False,3.8
+1385.0,Born in Middle East/Africa,birthplace,111.0,111.0,135.0,1.42,1.37,1.68,0.84,False,0.26
+1385.0,Born in Pacific Is.,birthplace,87.0,111.0,123.0,1.11,1.37,1.53,0.85,False,0.42
+1385.0,Buddhist,religion,84.0,60.0,54.0,1.1,0.73,0.67,0.65,False,-0.43
+1385.0,Christian,religion,3828.0,3039.0,2661.0,49.99,37.12,32.93,1.04,False,-17.05
+1385.0,European,ethnicity,6822.0,6828.0,6558.0,86.71,83.41,81.2,1.07,False,-5.51
+1385.0,Hindu,religion,30.0,84.0,126.0,0.39,1.03,1.56,0.74,False,1.17
+1385.0,MELAA,ethnicity,75.0,90.0,111.0,0.95,1.1,1.37,0.73,False,0.42
+1385.0,Muslim,religion,21.0,69.0,42.0,0.27,0.84,0.52,0.4,False,0.25
+1385.0,Māori,ethnicity,801.0,972.0,1032.0,10.18,11.87,12.78,1.14,False,2.6
+1385.0,No religion,religion,3390.0,4218.0,4413.0,44.27,51.52,54.61,1.0,False,10.35
+1385.0,Pacific,ethnicity,210.0,258.0,300.0,2.67,3.15,3.71,0.87,False,1.05
+1385.0,Samoan speakers,language,69.0,99.0,93.0,0.88,1.21,1.15,0.88,False,0.27
+1394.0,Asian,ethnicity,2016.0,3612.0,3867.0,26.3,39.05,38.69,2.26,True,12.39
+1394.0,Born in Asia,birthplace,1656.0,3051.0,3159.0,21.66,33.64,31.93,2.5,True,10.26
+1394.0,Born in Middle East/Africa,birthplace,225.0,246.0,336.0,2.94,2.71,3.4,1.69,False,0.45
+1394.0,Born in Pacific Is.,birthplace,147.0,198.0,201.0,1.92,2.18,2.03,1.12,False,0.11
+1394.0,Buddhist,religion,213.0,180.0,222.0,2.86,1.95,2.22,2.17,False,-0.64
+1394.0,Christian,religion,3294.0,3276.0,3228.0,44.2,35.42,32.3,1.02,False,-11.9
+1394.0,European,ethnicity,5091.0,4947.0,5322.0,66.41,53.48,53.25,0.7,False,-13.16
+1394.0,Hindu,religion,174.0,450.0,531.0,2.33,4.87,5.31,2.51,True,2.98
+1394.0,MELAA,ethnicity,198.0,303.0,417.0,2.58,3.28,4.17,2.2,True,1.59
+1394.0,Muslim,religion,138.0,348.0,399.0,1.85,3.76,3.99,3.06,True,2.14
+1394.0,Māori,ethnicity,507.0,699.0,921.0,6.61,7.56,9.22,0.82,False,2.6
+1394.0,No religion,religion,3312.0,4152.0,4701.0,44.44,44.89,47.04,0.86,False,2.6
+1394.0,Pacific,ethnicity,264.0,324.0,378.0,3.44,3.5,3.78,0.88,False,0.34
+1394.0,Samoan speakers,language,117.0,111.0,102.0,1.53,1.37,1.03,0.79,False,-0.51
+1396.0,Asian,ethnicity,315.0,678.0,816.0,7.77,15.73,17.09,1.0,False,9.31
+1396.0,Born in Asia,birthplace,207.0,561.0,618.0,5.13,13.14,13.02,1.02,False,7.89
+1396.0,Born in Middle East/Africa,birthplace,54.0,69.0,96.0,1.34,1.62,2.02,1.01,False,0.68
+1396.0,Born in Pacific Is.,birthplace,69.0,66.0,81.0,1.71,1.55,1.71,0.94,False,-0.0
+1396.0,Buddhist,religion,45.0,42.0,54.0,1.15,0.97,1.13,1.11,False,-0.02
+1396.0,Christian,religion,1581.0,1323.0,1248.0,40.37,30.68,26.12,0.83,False,-14.25
+1396.0,European,ethnicity,3462.0,3255.0,3555.0,85.43,75.5,74.43,0.98,False,-11.0
+1396.0,Hindu,religion,48.0,147.0,171.0,1.23,3.41,3.58,1.69,False,2.35
+1396.0,MELAA,ethnicity,42.0,75.0,114.0,1.04,1.74,2.39,1.26,False,1.35
+1396.0,Muslim,religion,21.0,63.0,93.0,0.54,1.46,1.95,1.49,False,1.41
+1396.0,Māori,ethnicity,501.0,552.0,651.0,12.36,12.8,13.63,1.21,False,1.27
+1396.0,No religion,religion,2013.0,2220.0,2670.0,51.4,51.48,55.89,1.02,False,4.49
+1396.0,Pacific,ethnicity,141.0,174.0,228.0,3.48,4.04,4.77,1.11,False,1.29
+1396.0,Samoan speakers,language,15.0,33.0,54.0,0.37,0.77,1.13,0.87,False,0.76
+1419.0,Asian,ethnicity,12.0,18.0,33.0,1.65,2.47,4.06,0.24,False,2.41
+1419.0,Born in Asia,birthplace,12.0,12.0,15.0,1.65,1.67,1.9,0.15,False,0.25
+1419.0,Born in Middle East/Africa,birthplace,9.0,6.0,15.0,1.23,0.84,1.9,0.95,False,0.67
+1419.0,Born in Pacific Is.,birthplace,0.0,0.0,6.0,0.0,0.0,0.76,0.42,False,0.76
+1419.0,Buddhist,religion,6.0,6.0,3.0,0.84,0.82,0.37,0.36,False,-0.47
+1419.0,Christian,religion,354.0,291.0,264.0,49.79,39.92,32.47,1.03,False,-17.32
+1419.0,European,ethnicity,684.0,684.0,744.0,93.82,93.82,91.51,1.21,False,-2.31
+1419.0,Hindu,religion,0.0,0.0,3.0,0.0,0.0,0.37,0.17,False,0.37
+1419.0,MELAA,ethnicity,9.0,3.0,9.0,1.23,0.41,1.11,0.58,False,-0.13
+1419.0,Muslim,religion,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,0.0
+1419.0,Māori,ethnicity,42.0,48.0,66.0,5.76,6.58,8.12,0.72,False,2.36
+1419.0,No religion,religion,324.0,360.0,468.0,45.57,49.38,57.56,1.05,False,11.99
+1419.0,Pacific,ethnicity,9.0,9.0,6.0,1.23,1.23,0.74,0.17,False,-0.5
+1419.0,Samoan speakers,language,0.0,0.0,0.0,,,,,False,
+1457.0,Asian,ethnicity,315.0,483.0,516.0,13.98,20.61,22.19,1.3,False,8.22
+1457.0,Born in Asia,birthplace,225.0,357.0,363.0,10.09,15.39,15.63,1.23,False,5.54
+1457.0,Born in Middle East/Africa,birthplace,60.0,60.0,51.0,2.69,2.59,2.2,1.1,False,-0.5
+1457.0,Born in Pacific Is.,birthplace,21.0,39.0,69.0,0.94,1.68,2.97,1.64,False,2.03
+1457.0,Buddhist,religion,33.0,24.0,18.0,1.49,1.02,0.77,0.76,False,-0.71
+1457.0,Christian,religion,1167.0,927.0,828.0,52.55,39.55,35.6,1.13,False,-16.95
+1457.0,European,ethnicity,1824.0,1731.0,1620.0,80.93,73.88,69.67,0.92,False,-11.26
+1457.0,Hindu,religion,21.0,57.0,63.0,0.95,2.43,2.71,1.28,False,1.76
+1457.0,MELAA,ethnicity,36.0,39.0,69.0,1.6,1.66,2.97,1.57,False,1.37
+1457.0,Muslim,religion,27.0,30.0,33.0,1.22,1.28,1.42,1.09,False,0.2
+1457.0,Māori,ethnicity,150.0,192.0,195.0,6.66,8.19,8.39,0.75,False,1.73
+1457.0,No religion,religion,909.0,1098.0,1170.0,40.93,46.85,50.31,0.92,False,9.38
+1457.0,Pacific,ethnicity,27.0,84.0,126.0,1.2,3.58,5.42,1.26,False,4.22
+1457.0,Samoan speakers,language,9.0,15.0,45.0,0.4,0.64,1.93,1.49,False,1.53
+1488.0,Asian,ethnicity,576.0,738.0,846.0,9.26,10.77,12.3,0.72,False,3.04
+1488.0,Born in Asia,birthplace,414.0,528.0,606.0,6.71,7.78,8.86,0.69,False,2.15
+1488.0,Born in Middle East/Africa,birthplace,84.0,78.0,96.0,1.36,1.15,1.4,0.7,False,0.04
+1488.0,Born in Pacific Is.,birthplace,102.0,150.0,144.0,1.65,2.21,2.11,1.16,False,0.45
+1488.0,Buddhist,religion,69.0,54.0,45.0,1.15,0.79,0.65,0.64,False,-0.49
+1488.0,Christian,religion,2865.0,2589.0,2271.0,47.69,37.78,33.0,1.04,False,-14.69
+1488.0,European,ethnicity,5217.0,5487.0,5385.0,83.85,80.07,78.28,1.03,False,-5.57
+1488.0,Hindu,religion,60.0,63.0,108.0,1.0,0.92,1.57,0.74,False,0.57
+1488.0,MELAA,ethnicity,66.0,102.0,153.0,1.06,1.49,2.22,1.17,False,1.16
+1488.0,Muslim,religion,72.0,81.0,72.0,1.2,1.18,1.05,0.8,False,-0.15
+1488.0,Māori,ethnicity,609.0,900.0,1047.0,9.79,13.13,15.22,1.35,False,5.43
+1488.0,No religion,religion,2715.0,3414.0,3648.0,45.19,49.82,53.01,0.97,False,7.81
+1488.0,Pacific,ethnicity,234.0,348.0,414.0,3.76,5.08,6.02,1.4,False,2.26
+1488.0,Samoan speakers,language,78.0,126.0,135.0,1.27,1.84,1.96,1.51,False,0.69
+1497.0,Asian,ethnicity,879.0,1494.0,1983.0,18.03,28.57,32.21,1.88,False,14.18
+1497.0,Born in Asia,birthplace,711.0,1248.0,1566.0,14.74,24.09,25.7,2.01,True,10.96
+1497.0,Born in Middle East/Africa,birthplace,102.0,111.0,171.0,2.11,2.14,2.81,1.4,False,0.69
+1497.0,Born in Pacific Is.,birthplace,72.0,165.0,180.0,1.49,3.18,2.95,1.63,False,1.46
+1497.0,Buddhist,religion,102.0,69.0,90.0,2.18,1.32,1.46,1.43,False,-0.72
+1497.0,Christian,religion,2439.0,2334.0,2475.0,52.08,44.64,40.19,1.27,False,-11.88
+1497.0,European,ethnicity,3693.0,3318.0,3702.0,75.75,63.45,60.13,0.79,False,-15.62
+1497.0,Hindu,religion,78.0,135.0,186.0,1.67,2.58,3.02,1.43,False,1.36
+1497.0,MELAA,ethnicity,69.0,90.0,165.0,1.42,1.72,2.68,1.42,False,1.26
+1497.0,Muslim,religion,45.0,69.0,144.0,0.96,1.32,2.34,1.79,False,1.38
+1497.0,Māori,ethnicity,318.0,357.0,483.0,6.52,6.83,7.85,0.7,False,1.32
+1497.0,No religion,religion,1836.0,2199.0,2715.0,39.2,42.05,44.09,0.8,False,4.89
+1497.0,Pacific,ethnicity,123.0,237.0,336.0,2.52,4.53,5.46,1.27,False,2.93
+1497.0,Samoan speakers,language,30.0,63.0,105.0,0.63,1.21,1.71,1.31,False,1.08
+1499.0,Asian,ethnicity,300.0,447.0,501.0,4.58,6.59,7.36,0.43,False,2.78
+1499.0,Born in Asia,birthplace,186.0,303.0,330.0,2.91,4.5,4.87,0.38,False,1.96
+1499.0,Born in Middle East/Africa,birthplace,72.0,111.0,138.0,1.13,1.65,2.04,1.02,False,0.91
+1499.0,Born in Pacific Is.,birthplace,54.0,54.0,63.0,0.85,0.8,0.93,0.51,False,0.08
+1499.0,Buddhist,religion,72.0,60.0,57.0,1.14,0.88,0.84,0.82,False,-0.31
+1499.0,Christian,religion,2934.0,2277.0,1908.0,46.55,33.56,28.01,0.89,False,-18.54
+1499.0,European,ethnicity,5991.0,6078.0,6021.0,91.38,89.58,88.41,1.17,False,-2.98
+1499.0,Hindu,religion,57.0,57.0,63.0,0.9,0.84,0.92,0.44,False,0.02
+1499.0,MELAA,ethnicity,42.0,84.0,135.0,0.64,1.24,1.98,1.05,False,1.34
+1499.0,Muslim,religion,24.0,36.0,42.0,0.38,0.53,0.62,0.47,False,0.24
+1499.0,Māori,ethnicity,429.0,540.0,609.0,6.54,7.96,8.94,0.8,False,2.4
+1499.0,No religion,religion,3030.0,3726.0,4245.0,48.07,54.91,62.31,1.14,False,14.23
+1499.0,Pacific,ethnicity,81.0,129.0,162.0,1.24,1.9,2.38,0.56,False,1.14
+1499.0,Samoan speakers,language,30.0,27.0,33.0,0.47,0.4,0.49,0.37,False,0.02
+1503.0,Asian,ethnicity,69.0,84.0,96.0,2.28,2.6,2.88,0.17,False,0.6
+1503.0,Born in Asia,birthplace,33.0,48.0,51.0,1.1,1.49,1.54,0.12,False,0.44
+1503.0,Born in Middle East/Africa,birthplace,18.0,27.0,36.0,0.6,0.84,1.09,0.54,False,0.49
+1503.0,Born in Pacific Is.,birthplace,9.0,21.0,21.0,0.3,0.65,0.63,0.35,False,0.34
+1503.0,Buddhist,religion,36.0,18.0,18.0,1.22,0.56,0.54,0.53,False,-0.68
+1503.0,Christian,religion,1143.0,852.0,738.0,38.86,26.32,22.14,0.7,False,-16.72
+1503.0,European,ethnicity,2847.0,2991.0,3048.0,94.27,92.47,91.57,1.21,False,-2.7
+1503.0,Hindu,religion,6.0,9.0,12.0,0.2,0.28,0.36,0.17,False,0.16
+1503.0,MELAA,ethnicity,18.0,24.0,24.0,0.6,0.74,0.72,0.38,False,0.12
+1503.0,Muslim,religion,9.0,6.0,6.0,0.31,0.19,0.18,0.14,False,-0.13
+1503.0,Māori,ethnicity,252.0,420.0,501.0,8.34,12.98,15.05,1.34,False,6.71
+1503.0,No religion,religion,1629.0,2013.0,2244.0,55.39,62.18,67.32,1.23,False,11.93
+1503.0,Pacific,ethnicity,21.0,102.0,117.0,0.7,3.15,3.51,0.82,False,2.82
+1503.0,Samoan speakers,language,6.0,15.0,15.0,0.2,0.46,0.45,0.35,False,0.25
+1509.0,Asian,ethnicity,69.0,84.0,96.0,2.28,2.6,2.88,0.17,False,0.6
+1509.0,Born in Asia,birthplace,33.0,48.0,51.0,1.1,1.49,1.54,0.12,False,0.44
+1509.0,Born in Middle East/Africa,birthplace,18.0,27.0,36.0,0.6,0.84,1.09,0.54,False,0.49
+1509.0,Born in Pacific Is.,birthplace,9.0,21.0,21.0,0.3,0.65,0.63,0.35,False,0.34
+1509.0,Buddhist,religion,36.0,18.0,18.0,1.22,0.56,0.54,0.53,False,-0.68
+1509.0,Christian,religion,1143.0,852.0,738.0,38.86,26.32,22.14,0.7,False,-16.72
+1509.0,European,ethnicity,2847.0,2991.0,3048.0,94.27,92.47,91.57,1.21,False,-2.7
+1509.0,Hindu,religion,6.0,9.0,12.0,0.2,0.28,0.36,0.17,False,0.16
+1509.0,MELAA,ethnicity,18.0,24.0,24.0,0.6,0.74,0.72,0.38,False,0.12
+1509.0,Muslim,religion,9.0,6.0,6.0,0.31,0.19,0.18,0.14,False,-0.13
+1509.0,Māori,ethnicity,252.0,420.0,501.0,8.34,12.98,15.05,1.34,False,6.71
+1509.0,No religion,religion,1629.0,2013.0,2244.0,55.39,62.18,67.32,1.23,False,11.93
+1509.0,Pacific,ethnicity,21.0,102.0,117.0,0.7,3.15,3.51,0.82,False,2.82
+1509.0,Samoan speakers,language,6.0,15.0,15.0,0.2,0.46,0.45,0.35,False,0.25
+1513.0,Asian,ethnicity,609.0,1044.0,1311.0,7.35,11.34,14.14,0.83,False,6.79
+1513.0,Born in Asia,birthplace,441.0,780.0,942.0,5.35,8.56,10.23,0.8,False,4.88
+1513.0,Born in Middle East/Africa,birthplace,99.0,111.0,177.0,1.2,1.22,1.92,0.96,False,0.72
+1513.0,Born in Pacific Is.,birthplace,105.0,165.0,147.0,1.27,1.81,1.6,0.88,False,0.32
+1513.0,Buddhist,religion,90.0,78.0,66.0,1.12,0.85,0.71,0.7,False,-0.41
+1513.0,Christian,religion,3825.0,3282.0,2874.0,47.5,35.64,30.98,0.98,False,-16.52
+1513.0,European,ethnicity,7125.0,7440.0,7329.0,85.95,80.78,79.03,1.04,False,-6.92
+1513.0,Hindu,religion,78.0,153.0,189.0,0.97,1.66,2.04,0.96,False,1.07
+1513.0,MELAA,ethnicity,84.0,123.0,228.0,1.01,1.34,2.46,1.3,False,1.45
+1513.0,Muslim,religion,42.0,72.0,126.0,0.52,0.78,1.36,1.04,False,0.84
+1513.0,Māori,ethnicity,837.0,1128.0,1158.0,10.1,12.25,12.49,1.11,False,2.39
+1513.0,No religion,religion,3720.0,4689.0,5127.0,46.2,50.91,55.27,1.01,False,9.07
+1513.0,Pacific,ethnicity,282.0,384.0,333.0,3.4,4.17,3.59,0.84,False,0.19
+1513.0,Samoan speakers,language,75.0,102.0,84.0,0.91,1.11,0.91,0.7,False,-0.0
+1522.0,Asian,ethnicity,912.0,1683.0,2028.0,7.44,12.81,14.5,0.85,False,7.06
+1522.0,Born in Asia,birthplace,705.0,1314.0,1497.0,5.79,10.1,10.77,0.84,False,4.99
+1522.0,Born in Middle East/Africa,birthplace,195.0,246.0,297.0,1.6,1.89,2.14,1.07,False,0.54
+1522.0,Born in Pacific Is.,birthplace,111.0,114.0,138.0,0.91,0.88,0.99,0.55,False,0.08
+1522.0,Buddhist,religion,153.0,159.0,156.0,1.28,1.21,1.12,1.09,False,-0.16
+1522.0,Christian,religion,5826.0,4815.0,4218.0,48.58,36.64,30.15,0.95,False,-18.43
+1522.0,European,ethnicity,10779.0,10890.0,11349.0,87.89,82.88,81.14,1.07,False,-6.75
+1522.0,Hindu,religion,141.0,294.0,309.0,1.18,2.24,2.21,1.05,False,1.03
+1522.0,MELAA,ethnicity,171.0,222.0,342.0,1.39,1.69,2.45,1.29,False,1.05
+1522.0,Muslim,religion,111.0,102.0,219.0,0.93,0.78,1.57,1.2,False,0.64
+1522.0,Māori,ethnicity,798.0,924.0,1281.0,6.51,7.03,9.16,0.81,False,2.65
+1522.0,No religion,religion,5382.0,6648.0,7929.0,44.88,50.59,56.68,1.03,False,11.81
+1522.0,Pacific,ethnicity,207.0,261.0,375.0,1.69,1.99,2.68,0.63,False,0.99
+1522.0,Samoan speakers,language,42.0,45.0,51.0,0.34,0.44,0.36,0.28,False,0.02
+1527.0,Asian,ethnicity,114.0,132.0,174.0,4.46,4.85,6.2,0.36,False,1.74
+1527.0,Born in Asia,birthplace,72.0,78.0,96.0,2.85,2.89,3.43,0.27,False,0.59
+1527.0,Born in Middle East/Africa,birthplace,30.0,48.0,27.0,1.19,1.78,0.97,0.48,False,-0.22
+1527.0,Born in Pacific Is.,birthplace,18.0,15.0,21.0,0.71,0.56,0.75,0.41,False,0.04
+1527.0,Buddhist,religion,24.0,12.0,15.0,0.96,0.44,0.53,0.52,False,-0.43
+1527.0,Christian,religion,1149.0,969.0,831.0,46.07,35.59,29.63,0.94,False,-16.44
+1527.0,European,ethnicity,2346.0,2442.0,2460.0,91.88,89.74,87.7,1.16,False,-4.19
+1527.0,Hindu,religion,21.0,15.0,15.0,0.84,0.55,0.53,0.25,False,-0.31
+1527.0,MELAA,ethnicity,12.0,48.0,72.0,0.47,1.76,2.57,1.36,False,2.1
+1527.0,Muslim,religion,9.0,0.0,9.0,0.36,0.0,0.32,0.25,False,-0.04
+1527.0,Māori,ethnicity,174.0,192.0,273.0,6.82,7.06,9.73,0.87,False,2.92
+1527.0,No religion,religion,1200.0,1488.0,1674.0,48.11,54.66,59.68,1.09,False,11.56
+1527.0,Pacific,ethnicity,33.0,66.0,111.0,1.29,2.43,3.96,0.92,False,2.66
+1527.0,Samoan speakers,language,12.0,15.0,45.0,0.48,0.55,1.6,1.23,False,1.13
+1544.0,Asian,ethnicity,144.0,204.0,294.0,4.35,5.81,8.26,0.48,False,3.91
+1544.0,Born in Asia,birthplace,123.0,177.0,225.0,3.75,5.08,6.34,0.5,False,2.59
+1544.0,Born in Middle East/Africa,birthplace,81.0,60.0,63.0,2.47,1.72,1.77,0.89,False,-0.69
+1544.0,Born in Pacific Is.,birthplace,21.0,24.0,30.0,0.64,0.69,0.84,0.47,False,0.2
+1544.0,Buddhist,religion,24.0,24.0,33.0,0.76,0.68,0.93,0.91,False,0.17
+1544.0,Christian,religion,1776.0,1554.0,1233.0,56.22,44.29,34.64,1.1,False,-21.58
+1544.0,European,ethnicity,3006.0,3204.0,3141.0,90.9,91.31,88.28,1.16,False,-2.62
+1544.0,Hindu,religion,6.0,3.0,21.0,0.19,0.09,0.59,0.28,False,0.4
+1544.0,MELAA,ethnicity,45.0,30.0,48.0,1.36,0.86,1.35,0.71,False,-0.01
+1544.0,Muslim,religion,18.0,9.0,18.0,0.57,0.26,0.51,0.39,False,-0.06
+1544.0,Māori,ethnicity,168.0,243.0,249.0,5.08,6.93,7.0,0.62,False,1.92
+1544.0,No religion,religion,1245.0,1713.0,2049.0,39.41,48.82,57.56,1.05,False,18.15
+1544.0,Pacific,ethnicity,42.0,48.0,66.0,1.27,1.37,1.85,0.43,False,0.58
+1544.0,Samoan speakers,language,9.0,9.0,15.0,0.27,0.26,0.42,0.32,False,0.15
+1545.0,Asian,ethnicity,9.0,18.0,51.0,0.88,1.66,4.79,0.28,False,3.91
+1545.0,Born in Asia,birthplace,9.0,12.0,39.0,0.88,1.11,3.68,0.29,False,2.8
+1545.0,Born in Middle East/Africa,birthplace,12.0,15.0,12.0,1.17,1.39,1.13,0.56,False,-0.04
+1545.0,Born in Pacific Is.,birthplace,3.0,6.0,3.0,0.29,0.56,0.28,0.16,False,-0.01
+1545.0,Buddhist,religion,3.0,6.0,6.0,0.3,0.55,0.56,0.55,False,0.26
+1545.0,Christian,religion,420.0,324.0,294.0,42.14,29.81,27.59,0.87,False,-14.55
+1545.0,European,ethnicity,942.0,993.0,972.0,91.69,91.41,91.21,1.2,False,-0.48
+1545.0,Hindu,religion,3.0,0.0,3.0,0.3,0.0,0.28,0.13,False,-0.02
+1545.0,MELAA,ethnicity,3.0,12.0,6.0,0.29,1.1,0.56,0.3,False,0.27
+1545.0,Muslim,religion,6.0,6.0,6.0,0.6,0.55,0.56,0.43,False,-0.04
+1545.0,Māori,ethnicity,123.0,123.0,114.0,11.97,11.32,10.7,0.95,False,-1.27
+1545.0,No religion,religion,513.0,639.0,645.0,51.47,58.79,60.52,1.1,False,9.05
+1545.0,Pacific,ethnicity,12.0,21.0,12.0,1.17,1.93,1.13,0.26,False,-0.04
+1545.0,Samoan speakers,language,3.0,3.0,3.0,0.29,0.28,0.28,0.22,False,-0.01
+1553.0,Asian,ethnicity,570.0,1095.0,1284.0,10.67,17.54,19.59,1.14,False,8.91
+1553.0,Born in Asia,birthplace,435.0,879.0,990.0,8.23,14.26,15.19,1.19,False,6.96
+1553.0,Born in Middle East/Africa,birthplace,93.0,108.0,147.0,1.76,1.75,2.26,1.13,False,0.5
+1553.0,Born in Pacific Is.,birthplace,126.0,162.0,123.0,2.38,2.63,1.89,1.04,False,-0.5
+1553.0,Buddhist,religion,69.0,84.0,84.0,1.33,1.35,1.28,1.25,False,-0.05
+1553.0,Christian,religion,2241.0,2187.0,1896.0,43.32,35.02,28.92,0.92,False,-14.4
+1553.0,European,ethnicity,4290.0,4623.0,4734.0,80.33,74.04,72.21,0.95,False,-8.12
+1553.0,Hindu,religion,93.0,231.0,255.0,1.8,3.7,3.89,1.84,False,2.09
+1553.0,MELAA,ethnicity,93.0,126.0,195.0,1.74,2.02,2.97,1.57,False,1.23
+1553.0,Muslim,religion,54.0,63.0,147.0,1.04,1.01,2.24,1.72,False,1.2
+1553.0,Māori,ethnicity,489.0,567.0,738.0,9.16,9.08,11.26,1.0,False,2.1
+1553.0,No religion,religion,2490.0,3069.0,3498.0,48.13,49.15,53.36,0.97,False,5.23
+1553.0,Pacific,ethnicity,228.0,273.0,282.0,4.27,4.37,4.3,1.0,False,0.03
+1553.0,Samoan speakers,language,69.0,93.0,87.0,1.33,1.49,1.33,1.02,False,-0.01
+1574.0,Asian,ethnicity,12.0,18.0,33.0,1.65,2.47,4.06,0.24,False,2.41
+1574.0,Born in Asia,birthplace,12.0,12.0,15.0,1.65,1.67,1.9,0.15,False,0.25
+1574.0,Born in Middle East/Africa,birthplace,9.0,6.0,15.0,1.23,0.84,1.9,0.95,False,0.67
+1574.0,Born in Pacific Is.,birthplace,0.0,0.0,6.0,0.0,0.0,0.76,0.42,False,0.76
+1574.0,Buddhist,religion,6.0,6.0,3.0,0.84,0.82,0.37,0.36,False,-0.47
+1574.0,Christian,religion,354.0,291.0,264.0,49.79,39.92,32.47,1.03,False,-17.32
+1574.0,European,ethnicity,684.0,684.0,744.0,93.82,93.82,91.51,1.21,False,-2.31
+1574.0,Hindu,religion,0.0,0.0,3.0,0.0,0.0,0.37,0.17,False,0.37
+1574.0,MELAA,ethnicity,9.0,3.0,9.0,1.23,0.41,1.11,0.58,False,-0.13
+1574.0,Muslim,religion,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,0.0
+1574.0,Māori,ethnicity,42.0,48.0,66.0,5.76,6.58,8.12,0.72,False,2.36
+1574.0,No religion,religion,324.0,360.0,468.0,45.57,49.38,57.56,1.05,False,11.99
+1574.0,Pacific,ethnicity,9.0,9.0,6.0,1.23,1.23,0.74,0.17,False,-0.5
+1574.0,Samoan speakers,language,0.0,0.0,0.0,,,,,False,
+1654.0,Asian,ethnicity,3.0,0.0,3.0,1.56,0.0,1.22,0.07,False,-0.34
+1654.0,Born in Asia,birthplace,3.0,0.0,3.0,1.56,0.0,1.25,0.1,False,-0.31
+1654.0,Born in Middle East/Africa,birthplace,0.0,3.0,0.0,0.0,1.32,0.0,0.0,False,0.0
+1654.0,Born in Pacific Is.,birthplace,3.0,0.0,0.0,1.56,0.0,0.0,0.0,False,-1.56
+1654.0,Buddhist,religion,3.0,3.0,3.0,1.67,1.28,1.22,1.19,False,-0.45
+1654.0,Christian,religion,87.0,78.0,66.0,48.33,33.33,26.83,0.85,False,-21.5
+1654.0,European,ethnicity,183.0,228.0,234.0,95.28,97.43,95.12,1.25,False,-0.16
+1654.0,Hindu,religion,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,0.0
+1654.0,MELAA,ethnicity,0.0,0.0,3.0,0.0,0.0,1.22,0.64,False,1.22
+1654.0,Muslim,religion,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,0.0
+1654.0,Māori,ethnicity,9.0,12.0,18.0,4.69,5.13,7.32,0.65,False,2.63
+1654.0,No religion,religion,78.0,135.0,153.0,43.33,57.69,62.19,1.13,False,18.86
+1654.0,Pacific,ethnicity,12.0,6.0,9.0,6.25,2.56,3.66,0.85,False,-2.59
+1654.0,Samoan speakers,language,0.0,0.0,0.0,,,,,False,
+1656.0,Asian,ethnicity,57.0,141.0,234.0,2.33,5.04,8.17,0.48,False,5.84
+1656.0,Born in Asia,birthplace,45.0,87.0,153.0,1.85,3.13,5.41,0.42,False,3.55
+1656.0,Born in Middle East/Africa,birthplace,18.0,54.0,42.0,0.74,1.95,1.48,0.74,False,0.74
+1656.0,Born in Pacific Is.,birthplace,15.0,36.0,45.0,0.62,1.3,1.59,0.88,False,0.97
+1656.0,Buddhist,religion,9.0,15.0,27.0,0.38,0.54,0.94,0.92,False,0.56
+1656.0,Christian,religion,1056.0,939.0,774.0,44.84,33.53,27.01,0.86,False,-17.83
+1656.0,European,ethnicity,2175.0,2340.0,2280.0,88.82,83.59,79.58,1.05,False,-9.24
+1656.0,Hindu,religion,3.0,36.0,45.0,0.13,1.29,1.57,0.74,False,1.44
+1656.0,MELAA,ethnicity,6.0,21.0,27.0,0.25,0.75,0.94,0.5,False,0.7
+1656.0,Muslim,religion,3.0,12.0,18.0,0.13,0.43,0.63,0.48,False,0.5
+1656.0,Māori,ethnicity,336.0,519.0,603.0,13.72,18.54,21.05,1.87,False,7.32
+1656.0,No religion,religion,1188.0,1542.0,1710.0,50.45,55.06,59.68,1.09,False,9.24
+1656.0,Pacific,ethnicity,42.0,93.0,144.0,1.72,3.32,5.03,1.17,False,3.31
+1656.0,Samoan speakers,language,12.0,21.0,30.0,0.5,0.75,1.05,0.8,False,0.55
+1754.0,Asian,ethnicity,1707.0,2640.0,2466.0,25.82,35.04,32.27,1.88,False,6.46
+1754.0,Born in Asia,birthplace,1407.0,2268.0,2052.0,21.38,30.59,27.09,2.12,True,5.7
+1754.0,Born in Middle East/Africa,birthplace,156.0,186.0,165.0,2.37,2.51,2.18,1.09,False,-0.19
+1754.0,Born in Pacific Is.,birthplace,225.0,213.0,168.0,3.42,2.87,2.22,1.22,False,-1.2
+1754.0,Buddhist,religion,162.0,123.0,114.0,2.54,1.63,1.49,1.46,False,-1.05
+1754.0,Christian,religion,2970.0,3018.0,2775.0,46.58,40.06,36.31,1.15,False,-10.27
+1754.0,European,ethnicity,4326.0,4263.0,4581.0,65.42,56.59,59.95,0.79,False,-5.47
+1754.0,Hindu,religion,144.0,267.0,252.0,2.26,3.54,3.3,1.56,False,1.04
+1754.0,MELAA,ethnicity,129.0,198.0,195.0,1.95,2.63,2.55,1.35,False,0.6
+1754.0,Muslim,religion,138.0,210.0,165.0,2.16,2.79,2.16,1.65,False,-0.01
+1754.0,Māori,ethnicity,447.0,567.0,705.0,6.76,7.53,9.23,0.82,False,2.47
+1754.0,No religion,religion,2757.0,3291.0,3672.0,43.24,43.68,48.05,0.88,False,4.81
+1754.0,Pacific,ethnicity,312.0,333.0,369.0,4.72,4.42,4.83,1.13,False,0.11
+1754.0,Samoan speakers,language,120.0,129.0,123.0,1.84,1.71,1.61,1.24,False,-0.23
+1803.0,Asian,ethnicity,15.0,21.0,21.0,1.24,1.61,1.62,0.09,False,0.39
+1803.0,Born in Asia,birthplace,12.0,15.0,9.0,0.99,1.15,0.7,0.05,False,-0.29
+1803.0,Born in Middle East/Africa,birthplace,12.0,21.0,30.0,0.99,1.61,2.33,1.16,False,1.34
+1803.0,Born in Pacific Is.,birthplace,12.0,9.0,3.0,0.99,0.69,0.23,0.13,False,-0.76
+1803.0,Buddhist,religion,6.0,3.0,3.0,0.5,0.23,0.23,0.23,False,-0.27
+1803.0,Christian,religion,612.0,516.0,441.0,51.0,39.39,34.1,1.08,False,-16.9
+1803.0,European,ethnicity,1143.0,1254.0,1230.0,94.31,95.87,95.12,1.25,False,0.81
+1803.0,Hindu,religion,0.0,3.0,3.0,0.0,0.23,0.23,0.11,False,0.23
+1803.0,MELAA,ethnicity,3.0,0.0,3.0,0.25,0.0,0.23,0.12,False,-0.02
+1803.0,Muslim,religion,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,0.0
+1803.0,Māori,ethnicity,102.0,114.0,126.0,8.42,8.72,9.74,0.87,False,1.33
+1803.0,No religion,religion,543.0,675.0,744.0,45.25,51.53,57.54,1.05,False,12.29
+1803.0,Pacific,ethnicity,27.0,33.0,33.0,2.23,2.52,2.55,0.6,False,0.32
+1803.0,Samoan speakers,language,3.0,3.0,6.0,0.25,0.23,0.46,0.36,False,0.22
+1816.0,Asian,ethnicity,144.0,219.0,312.0,5.8,7.82,10.88,0.63,False,5.08
+1816.0,Born in Asia,birthplace,78.0,129.0,207.0,3.18,4.65,7.28,0.57,False,4.09
+1816.0,Born in Middle East/Africa,birthplace,24.0,30.0,27.0,0.98,1.08,0.95,0.47,False,-0.03
+1816.0,Born in Pacific Is.,birthplace,63.0,111.0,93.0,2.57,4.0,3.27,1.8,False,0.7
+1816.0,Buddhist,religion,21.0,12.0,9.0,0.87,0.43,0.31,0.31,False,-0.56
+1816.0,Christian,religion,1050.0,927.0,822.0,43.7,33.11,28.65,0.91,False,-15.05
+1816.0,European,ethnicity,2073.0,2199.0,2169.0,83.45,78.54,75.61,1.0,False,-7.85
+1816.0,Hindu,religion,24.0,36.0,45.0,1.0,1.29,1.57,0.74,False,0.57
+1816.0,MELAA,ethnicity,18.0,39.0,42.0,0.72,1.39,1.46,0.77,False,0.74
+1816.0,Muslim,religion,24.0,21.0,27.0,1.0,0.75,0.94,0.72,False,-0.06
+1816.0,Māori,ethnicity,414.0,555.0,663.0,16.67,19.82,23.11,2.05,True,6.44
+1816.0,No religion,religion,1149.0,1485.0,1605.0,47.81,53.04,55.94,1.02,False,8.12
+1816.0,Pacific,ethnicity,156.0,267.0,261.0,6.28,9.54,9.1,2.12,False,2.82
+1816.0,Samoan speakers,language,75.0,132.0,93.0,3.04,4.72,3.24,2.49,False,0.2
+1817.0,Asian,ethnicity,12.0,18.0,33.0,1.65,2.47,4.06,0.24,False,2.41
+1817.0,Born in Asia,birthplace,12.0,12.0,15.0,1.65,1.67,1.9,0.15,False,0.25
+1817.0,Born in Middle East/Africa,birthplace,9.0,6.0,15.0,1.23,0.84,1.9,0.95,False,0.67
+1817.0,Born in Pacific Is.,birthplace,0.0,0.0,6.0,0.0,0.0,0.76,0.42,False,0.76
+1817.0,Buddhist,religion,6.0,6.0,3.0,0.84,0.82,0.37,0.36,False,-0.47
+1817.0,Christian,religion,354.0,291.0,264.0,49.79,39.92,32.47,1.03,False,-17.32
+1817.0,European,ethnicity,684.0,684.0,744.0,93.82,93.82,91.51,1.21,False,-2.31
+1817.0,Hindu,religion,0.0,0.0,3.0,0.0,0.0,0.37,0.17,False,0.37
+1817.0,MELAA,ethnicity,9.0,3.0,9.0,1.23,0.41,1.11,0.58,False,-0.13
+1817.0,Muslim,religion,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,0.0
+1817.0,Māori,ethnicity,42.0,48.0,66.0,5.76,6.58,8.12,0.72,False,2.36
+1817.0,No religion,religion,324.0,360.0,468.0,45.57,49.38,57.56,1.05,False,11.99
+1817.0,Pacific,ethnicity,9.0,9.0,6.0,1.23,1.23,0.74,0.17,False,-0.5
+1817.0,Samoan speakers,language,0.0,0.0,0.0,,,,,False,
+1878.0,Asian,ethnicity,237.0,687.0,915.0,7.96,19.18,23.34,1.36,False,15.37
+1878.0,Born in Asia,birthplace,186.0,555.0,723.0,6.29,15.69,18.58,1.46,False,12.29
+1878.0,Born in Middle East/Africa,birthplace,39.0,57.0,99.0,1.32,1.61,2.54,1.27,False,1.23
+1878.0,Born in Pacific Is.,birthplace,87.0,99.0,93.0,2.94,2.8,2.39,1.32,False,-0.55
+1878.0,Buddhist,religion,39.0,36.0,63.0,1.37,1.01,1.61,1.57,False,0.24
+1878.0,Christian,religion,1086.0,1131.0,1101.0,38.06,31.57,28.08,0.89,False,-9.98
+1878.0,European,ethnicity,2358.0,2457.0,2520.0,79.2,68.59,64.27,0.85,False,-14.94
+1878.0,Hindu,religion,39.0,150.0,177.0,1.37,4.19,4.51,2.14,False,3.15
+1878.0,MELAA,ethnicity,33.0,93.0,138.0,1.11,2.6,3.52,1.86,False,2.41
+1878.0,Muslim,religion,21.0,33.0,63.0,0.74,0.92,1.61,1.23,False,0.87
+1878.0,Māori,ethnicity,444.0,489.0,585.0,14.91,13.65,14.92,1.33,False,0.01
+1878.0,No religion,religion,1515.0,1791.0,2025.0,53.09,50.0,51.64,0.94,False,-1.45
+1878.0,Pacific,ethnicity,183.0,234.0,216.0,6.15,6.53,5.51,1.29,False,-0.64
+1878.0,Samoan speakers,language,81.0,87.0,69.0,2.74,2.43,1.76,1.35,False,-0.98
+1913.0,Asian,ethnicity,111.0,153.0,237.0,5.88,6.96,8.91,0.52,False,3.02
+1913.0,Born in Asia,birthplace,87.0,114.0,165.0,4.64,5.22,6.22,0.49,False,1.58
+1913.0,Born in Middle East/Africa,birthplace,12.0,36.0,39.0,0.64,1.65,1.47,0.73,False,0.83
+1913.0,Born in Pacific Is.,birthplace,3.0,6.0,15.0,0.16,0.27,0.57,0.31,False,0.41
+1913.0,Buddhist,religion,21.0,15.0,12.0,1.12,0.68,0.45,0.44,False,-0.67
+1913.0,Christian,religion,1044.0,909.0,834.0,55.85,41.36,31.32,0.99,False,-24.53
+1913.0,European,ethnicity,1719.0,1986.0,2358.0,91.09,90.36,88.6,1.17,False,-2.49
+1913.0,Hindu,religion,9.0,6.0,21.0,0.48,0.27,0.79,0.37,False,0.31
+1913.0,MELAA,ethnicity,3.0,12.0,15.0,0.16,0.55,0.56,0.3,False,0.4
+1913.0,Muslim,religion,6.0,15.0,18.0,0.32,0.68,0.68,0.52,False,0.36
+1913.0,Māori,ethnicity,78.0,114.0,156.0,4.13,5.19,5.86,0.52,False,1.73
+1913.0,No religion,religion,768.0,1125.0,1575.0,41.09,51.19,59.15,1.08,False,18.06
+1913.0,Pacific,ethnicity,3.0,15.0,33.0,0.16,0.68,1.24,0.29,False,1.08
+1913.0,Samoan speakers,language,0.0,3.0,3.0,,0.14,0.11,0.09,False,
+1943.0,Asian,ethnicity,714.0,3729.0,5055.0,25.13,46.25,49.54,2.89,True,24.41
+1943.0,Born in Asia,birthplace,585.0,2904.0,3705.0,20.66,36.29,36.47,2.86,True,15.82
+1943.0,Born in Middle East/Africa,birthplace,84.0,213.0,258.0,2.97,2.66,2.54,1.27,False,-0.43
+1943.0,Born in Pacific Is.,birthplace,45.0,102.0,189.0,1.59,1.27,1.86,1.03,False,0.27
+1943.0,Buddhist,religion,93.0,189.0,264.0,3.33,2.34,2.59,2.53,False,-0.75
+1943.0,Christian,religion,1311.0,2964.0,3549.0,46.98,36.77,34.78,1.1,False,-12.2
+1943.0,European,ethnicity,1953.0,3942.0,4710.0,68.73,48.89,46.15,0.61,False,-22.58
+1943.0,Hindu,religion,39.0,207.0,543.0,1.4,2.57,5.32,2.52,True,3.92
+1943.0,MELAA,ethnicity,33.0,156.0,231.0,1.16,1.93,2.26,1.2,False,1.1
+1943.0,Muslim,religion,33.0,156.0,303.0,1.18,1.94,2.97,2.28,True,1.79
+1943.0,Māori,ethnicity,231.0,486.0,612.0,8.13,6.03,6.0,0.53,False,-2.13
+1943.0,No religion,religion,1230.0,3990.0,4722.0,44.08,49.49,46.27,0.84,False,2.19
+1943.0,Pacific,ethnicity,87.0,135.0,249.0,3.06,1.67,2.44,0.57,False,-0.62
+1943.0,Samoan speakers,language,36.0,45.0,84.0,1.51,0.9,0.82,0.63,False,-0.68
+1973.0,Asian,ethnicity,672.0,1170.0,1335.0,6.26,9.99,11.35,0.66,False,5.09
+1973.0,Born in Asia,birthplace,387.0,813.0,921.0,3.65,7.02,7.88,0.62,False,4.22
+1973.0,Born in Middle East/Africa,birthplace,108.0,117.0,108.0,1.02,1.01,0.92,0.46,False,-0.1
+1973.0,Born in Pacific Is.,birthplace,384.0,450.0,366.0,3.62,3.88,3.13,1.73,False,-0.49
+1973.0,Buddhist,religion,114.0,72.0,99.0,1.1,0.61,0.84,0.82,False,-0.26
+1973.0,Christian,religion,4404.0,3912.0,3465.0,42.57,33.39,29.45,0.93,False,-13.12
+1973.0,European,ethnicity,8901.0,9129.0,9105.0,82.92,77.93,77.41,1.02,False,-5.51
+1973.0,Hindu,religion,156.0,210.0,192.0,1.51,1.79,1.63,0.77,False,0.12
+1973.0,MELAA,ethnicity,87.0,132.0,177.0,0.81,1.13,1.5,0.79,False,0.69
+1973.0,Muslim,religion,99.0,87.0,111.0,0.96,0.74,0.94,0.72,False,-0.01
+1973.0,Māori,ethnicity,1338.0,1737.0,2004.0,12.46,14.83,17.04,1.52,False,4.57
+1973.0,No religion,religion,5067.0,6198.0,6612.0,48.98,52.9,56.19,1.02,False,7.21
+1973.0,Pacific,ethnicity,741.0,876.0,921.0,6.9,7.48,7.83,1.83,False,0.93
+1973.0,Samoan speakers,language,324.0,381.0,333.0,3.07,3.25,2.83,2.17,True,-0.23
+1978.0,Asian,ethnicity,141.0,291.0,837.0,10.44,18.16,35.62,2.08,True,25.18
+1978.0,Born in Asia,birthplace,102.0,216.0,603.0,7.54,13.69,25.83,2.03,True,18.29
+1978.0,Born in Middle East/Africa,birthplace,48.0,48.0,69.0,3.55,3.04,2.96,1.47,False,-0.59
+1978.0,Born in Pacific Is.,birthplace,12.0,21.0,48.0,0.89,1.33,2.06,1.14,False,1.17
+1978.0,Buddhist,religion,15.0,21.0,42.0,1.12,1.31,1.79,1.75,False,0.67
+1978.0,Christian,religion,771.0,663.0,861.0,57.7,41.38,36.65,1.16,False,-21.04
+1978.0,European,ethnicity,1140.0,1224.0,1422.0,84.44,76.4,60.52,0.8,False,-23.91
+1978.0,Hindu,religion,9.0,21.0,138.0,0.67,1.31,5.87,2.78,False,5.2
+1978.0,MELAA,ethnicity,24.0,30.0,48.0,1.78,1.87,2.04,1.08,False,0.27
+1978.0,Muslim,religion,6.0,27.0,57.0,0.45,1.68,2.43,1.86,False,1.98
+1978.0,Māori,ethnicity,60.0,93.0,156.0,4.44,5.8,6.64,0.59,False,2.2
+1978.0,No religion,religion,510.0,753.0,1044.0,38.16,46.99,44.44,0.81,False,6.28
+1978.0,Pacific,ethnicity,21.0,30.0,45.0,1.56,1.87,1.92,0.45,False,0.36
+1978.0,Samoan speakers,language,9.0,12.0,18.0,0.67,0.75,0.77,0.59,False,0.1
+2068.0,Asian,ethnicity,18.0,24.0,33.0,1.69,2.06,2.56,0.15,False,0.87
+2068.0,Born in Asia,birthplace,6.0,12.0,21.0,0.56,1.03,1.64,0.13,False,1.08
+2068.0,Born in Middle East/Africa,birthplace,15.0,21.0,21.0,1.41,1.81,1.64,0.82,False,0.24
+2068.0,Born in Pacific Is.,birthplace,3.0,3.0,9.0,0.28,0.26,0.7,0.39,False,0.42
+2068.0,Buddhist,religion,12.0,3.0,6.0,1.16,0.26,0.47,0.46,False,-0.7
+2068.0,Christian,religion,426.0,369.0,372.0,41.25,31.61,28.89,0.91,False,-12.36
+2068.0,European,ethnicity,996.0,1089.0,1203.0,93.46,93.29,93.43,1.23,False,-0.02
+2068.0,Hindu,religion,6.0,0.0,0.0,0.58,0.0,0.0,0.0,False,-0.58
+2068.0,MELAA,ethnicity,0.0,9.0,12.0,0.0,0.77,0.93,0.49,False,0.93
+2068.0,Muslim,religion,0.0,0.0,3.0,0.0,0.0,0.23,0.18,False,0.23
+2068.0,Māori,ethnicity,99.0,117.0,129.0,9.29,10.02,10.02,0.89,False,0.73
+2068.0,No religion,religion,528.0,633.0,750.0,51.13,54.23,58.25,1.06,False,7.12
+2068.0,Pacific,ethnicity,6.0,12.0,15.0,0.56,1.03,1.16,0.27,False,0.6
+2068.0,Samoan speakers,language,3.0,3.0,3.0,0.28,0.26,0.23,0.18,False,-0.05
+2081.0,Asian,ethnicity,657.0,1194.0,1761.0,14.58,20.15,21.6,1.26,False,7.02
+2081.0,Born in Asia,birthplace,549.0,978.0,1437.0,12.22,16.84,17.78,1.39,False,5.56
+2081.0,Born in Middle East/Africa,birthplace,93.0,165.0,237.0,2.07,2.84,2.93,1.46,False,0.86
+2081.0,Born in Pacific Is.,birthplace,69.0,66.0,96.0,1.54,1.14,1.19,0.66,False,-0.35
+2081.0,Buddhist,religion,105.0,102.0,114.0,2.43,1.72,1.4,1.37,False,-1.03
+2081.0,Christian,religion,1845.0,1860.0,2076.0,42.64,31.39,25.47,0.81,False,-17.17
+2081.0,European,ethnicity,3513.0,4290.0,5790.0,77.95,72.4,71.02,0.94,False,-6.93
+2081.0,Hindu,religion,129.0,222.0,327.0,2.98,3.75,4.01,1.9,False,1.03
+2081.0,MELAA,ethnicity,102.0,225.0,354.0,2.26,3.8,4.34,2.29,True,2.08
+2081.0,Muslim,religion,75.0,111.0,156.0,1.73,1.87,1.91,1.47,False,0.18
+2081.0,Māori,ethnicity,321.0,408.0,807.0,7.12,6.89,9.9,0.88,False,2.78
+2081.0,No religion,religion,1965.0,3057.0,4686.0,45.41,51.59,57.49,1.05,False,12.07
+2081.0,Pacific,ethnicity,114.0,153.0,210.0,2.53,2.58,2.58,0.6,False,0.05
+2081.0,Samoan speakers,language,63.0,39.0,33.0,1.42,0.79,0.41,0.32,False,-1.01
+2127.0,Asian,ethnicity,18.0,24.0,33.0,1.69,2.06,2.56,0.15,False,0.87
+2127.0,Born in Asia,birthplace,6.0,12.0,21.0,0.56,1.03,1.64,0.13,False,1.08
+2127.0,Born in Middle East/Africa,birthplace,15.0,21.0,21.0,1.41,1.81,1.64,0.82,False,0.24
+2127.0,Born in Pacific Is.,birthplace,3.0,3.0,9.0,0.28,0.26,0.7,0.39,False,0.42
+2127.0,Buddhist,religion,12.0,3.0,6.0,1.16,0.26,0.47,0.46,False,-0.7
+2127.0,Christian,religion,426.0,369.0,372.0,41.25,31.61,28.89,0.91,False,-12.36
+2127.0,European,ethnicity,996.0,1089.0,1203.0,93.46,93.29,93.43,1.23,False,-0.02
+2127.0,Hindu,religion,6.0,0.0,0.0,0.58,0.0,0.0,0.0,False,-0.58
+2127.0,MELAA,ethnicity,0.0,9.0,12.0,0.0,0.77,0.93,0.49,False,0.93
+2127.0,Muslim,religion,0.0,0.0,3.0,0.0,0.0,0.23,0.18,False,0.23
+2127.0,Māori,ethnicity,99.0,117.0,129.0,9.29,10.02,10.02,0.89,False,0.73
+2127.0,No religion,religion,528.0,633.0,750.0,51.13,54.23,58.25,1.06,False,7.12
+2127.0,Pacific,ethnicity,6.0,12.0,15.0,0.56,1.03,1.16,0.27,False,0.6
+2127.0,Samoan speakers,language,3.0,3.0,3.0,0.28,0.26,0.23,0.18,False,-0.05
+2160.0,Asian,ethnicity,18.0,24.0,33.0,1.69,2.06,2.56,0.15,False,0.87
+2160.0,Born in Asia,birthplace,6.0,12.0,21.0,0.56,1.03,1.64,0.13,False,1.08
+2160.0,Born in Middle East/Africa,birthplace,15.0,21.0,21.0,1.41,1.81,1.64,0.82,False,0.24
+2160.0,Born in Pacific Is.,birthplace,3.0,3.0,9.0,0.28,0.26,0.7,0.39,False,0.42
+2160.0,Buddhist,religion,12.0,3.0,6.0,1.16,0.26,0.47,0.46,False,-0.7
+2160.0,Christian,religion,426.0,369.0,372.0,41.25,31.61,28.89,0.91,False,-12.36
+2160.0,European,ethnicity,996.0,1089.0,1203.0,93.46,93.29,93.43,1.23,False,-0.02
+2160.0,Hindu,religion,6.0,0.0,0.0,0.58,0.0,0.0,0.0,False,-0.58
+2160.0,MELAA,ethnicity,0.0,9.0,12.0,0.0,0.77,0.93,0.49,False,0.93
+2160.0,Muslim,religion,0.0,0.0,3.0,0.0,0.0,0.23,0.18,False,0.23
+2160.0,Māori,ethnicity,99.0,117.0,129.0,9.29,10.02,10.02,0.89,False,0.73
+2160.0,No religion,religion,528.0,633.0,750.0,51.13,54.23,58.25,1.06,False,7.12
+2160.0,Pacific,ethnicity,6.0,12.0,15.0,0.56,1.03,1.16,0.27,False,0.6
+2160.0,Samoan speakers,language,3.0,3.0,3.0,0.28,0.26,0.23,0.18,False,-0.05
+2354.0,Asian,ethnicity,18.0,24.0,33.0,1.69,2.06,2.56,0.15,False,0.87
+2354.0,Born in Asia,birthplace,6.0,12.0,21.0,0.56,1.03,1.64,0.13,False,1.08
+2354.0,Born in Middle East/Africa,birthplace,15.0,21.0,21.0,1.41,1.81,1.64,0.82,False,0.24
+2354.0,Born in Pacific Is.,birthplace,3.0,3.0,9.0,0.28,0.26,0.7,0.39,False,0.42
+2354.0,Buddhist,religion,12.0,3.0,6.0,1.16,0.26,0.47,0.46,False,-0.7
+2354.0,Christian,religion,426.0,369.0,372.0,41.25,31.61,28.89,0.91,False,-12.36
+2354.0,European,ethnicity,996.0,1089.0,1203.0,93.46,93.29,93.43,1.23,False,-0.02
+2354.0,Hindu,religion,6.0,0.0,0.0,0.58,0.0,0.0,0.0,False,-0.58
+2354.0,MELAA,ethnicity,0.0,9.0,12.0,0.0,0.77,0.93,0.49,False,0.93
+2354.0,Muslim,religion,0.0,0.0,3.0,0.0,0.0,0.23,0.18,False,0.23
+2354.0,Māori,ethnicity,99.0,117.0,129.0,9.29,10.02,10.02,0.89,False,0.73
+2354.0,No religion,religion,528.0,633.0,750.0,51.13,54.23,58.25,1.06,False,7.12
+2354.0,Pacific,ethnicity,6.0,12.0,15.0,0.56,1.03,1.16,0.27,False,0.6
+2354.0,Samoan speakers,language,3.0,3.0,3.0,0.28,0.26,0.23,0.18,False,-0.05
+2426.0,Asian,ethnicity,18.0,24.0,33.0,1.69,2.06,2.56,0.15,False,0.87
+2426.0,Born in Asia,birthplace,6.0,12.0,21.0,0.56,1.03,1.64,0.13,False,1.08
+2426.0,Born in Middle East/Africa,birthplace,15.0,21.0,21.0,1.41,1.81,1.64,0.82,False,0.24
+2426.0,Born in Pacific Is.,birthplace,3.0,3.0,9.0,0.28,0.26,0.7,0.39,False,0.42
+2426.0,Buddhist,religion,12.0,3.0,6.0,1.16,0.26,0.47,0.46,False,-0.7
+2426.0,Christian,religion,426.0,369.0,372.0,41.25,31.61,28.89,0.91,False,-12.36
+2426.0,European,ethnicity,996.0,1089.0,1203.0,93.46,93.29,93.43,1.23,False,-0.02
+2426.0,Hindu,religion,6.0,0.0,0.0,0.58,0.0,0.0,0.0,False,-0.58
+2426.0,MELAA,ethnicity,0.0,9.0,12.0,0.0,0.77,0.93,0.49,False,0.93
+2426.0,Muslim,religion,0.0,0.0,3.0,0.0,0.0,0.23,0.18,False,0.23
+2426.0,Māori,ethnicity,99.0,117.0,129.0,9.29,10.02,10.02,0.89,False,0.73
+2426.0,No religion,religion,528.0,633.0,750.0,51.13,54.23,58.25,1.06,False,7.12
+2426.0,Pacific,ethnicity,6.0,12.0,15.0,0.56,1.03,1.16,0.27,False,0.6
+2426.0,Samoan speakers,language,3.0,3.0,3.0,0.28,0.26,0.23,0.18,False,-0.05
+2450.0,Asian,ethnicity,18.0,24.0,33.0,1.69,2.06,2.56,0.15,False,0.87
+2450.0,Born in Asia,birthplace,6.0,12.0,21.0,0.56,1.03,1.64,0.13,False,1.08
+2450.0,Born in Middle East/Africa,birthplace,15.0,21.0,21.0,1.41,1.81,1.64,0.82,False,0.24
+2450.0,Born in Pacific Is.,birthplace,3.0,3.0,9.0,0.28,0.26,0.7,0.39,False,0.42
+2450.0,Buddhist,religion,12.0,3.0,6.0,1.16,0.26,0.47,0.46,False,-0.7
+2450.0,Christian,religion,426.0,369.0,372.0,41.25,31.61,28.89,0.91,False,-12.36
+2450.0,European,ethnicity,996.0,1089.0,1203.0,93.46,93.29,93.43,1.23,False,-0.02
+2450.0,Hindu,religion,6.0,0.0,0.0,0.58,0.0,0.0,0.0,False,-0.58
+2450.0,MELAA,ethnicity,0.0,9.0,12.0,0.0,0.77,0.93,0.49,False,0.93
+2450.0,Muslim,religion,0.0,0.0,3.0,0.0,0.0,0.23,0.18,False,0.23
+2450.0,Māori,ethnicity,99.0,117.0,129.0,9.29,10.02,10.02,0.89,False,0.73
+2450.0,No religion,religion,528.0,633.0,750.0,51.13,54.23,58.25,1.06,False,7.12
+2450.0,Pacific,ethnicity,6.0,12.0,15.0,0.56,1.03,1.16,0.27,False,0.6
+2450.0,Samoan speakers,language,3.0,3.0,3.0,0.28,0.26,0.23,0.18,False,-0.05
+4062.0,Asian,ethnicity,3.0,0.0,3.0,1.56,0.0,1.22,0.07,False,-0.34
+4062.0,Born in Asia,birthplace,3.0,0.0,3.0,1.56,0.0,1.25,0.1,False,-0.31
+4062.0,Born in Middle East/Africa,birthplace,0.0,3.0,0.0,0.0,1.32,0.0,0.0,False,0.0
+4062.0,Born in Pacific Is.,birthplace,3.0,0.0,0.0,1.56,0.0,0.0,0.0,False,-1.56
+4062.0,Buddhist,religion,3.0,3.0,3.0,1.67,1.28,1.22,1.19,False,-0.45
+4062.0,Christian,religion,87.0,78.0,66.0,48.33,33.33,26.83,0.85,False,-21.5
+4062.0,European,ethnicity,183.0,228.0,234.0,95.28,97.43,95.12,1.25,False,-0.16
+4062.0,Hindu,religion,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,0.0
+4062.0,MELAA,ethnicity,0.0,0.0,3.0,0.0,0.0,1.22,0.64,False,1.22
+4062.0,Muslim,religion,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,0.0
+4062.0,Māori,ethnicity,9.0,12.0,18.0,4.69,5.13,7.32,0.65,False,2.63
+4062.0,No religion,religion,78.0,135.0,153.0,43.33,57.69,62.19,1.13,False,18.86
+4062.0,Pacific,ethnicity,12.0,6.0,9.0,6.25,2.56,3.66,0.85,False,-2.59
+4062.0,Samoan speakers,language,0.0,0.0,0.0,,,,,False,
+4853.0,Asian,ethnicity,3.0,0.0,3.0,1.56,0.0,1.22,0.07,False,-0.34
+4853.0,Born in Asia,birthplace,3.0,0.0,3.0,1.56,0.0,1.25,0.1,False,-0.31
+4853.0,Born in Middle East/Africa,birthplace,0.0,3.0,0.0,0.0,1.32,0.0,0.0,False,0.0
+4853.0,Born in Pacific Is.,birthplace,3.0,0.0,0.0,1.56,0.0,0.0,0.0,False,-1.56
+4853.0,Buddhist,religion,3.0,3.0,3.0,1.67,1.28,1.22,1.19,False,-0.45
+4853.0,Christian,religion,87.0,78.0,66.0,48.33,33.33,26.83,0.85,False,-21.5
+4853.0,European,ethnicity,183.0,228.0,234.0,95.28,97.43,95.12,1.25,False,-0.16
+4853.0,Hindu,religion,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,0.0
+4853.0,MELAA,ethnicity,0.0,0.0,3.0,0.0,0.0,1.22,0.64,False,1.22
+4853.0,Muslim,religion,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,0.0
+4853.0,Māori,ethnicity,9.0,12.0,18.0,4.69,5.13,7.32,0.65,False,2.63
+4853.0,No religion,religion,78.0,135.0,153.0,43.33,57.69,62.19,1.13,False,18.86
+4853.0,Pacific,ethnicity,12.0,6.0,9.0,6.25,2.56,3.66,0.85,False,-2.59
+4853.0,Samoan speakers,language,0.0,0.0,0.0,,,,,False,
+6562.0,Asian,ethnicity,3.0,0.0,12.0,0.54,0.0,2.08,0.12,False,1.55
+6562.0,Born in Asia,birthplace,6.0,3.0,3.0,1.08,0.56,0.52,0.04,False,-0.55
+6562.0,Born in Middle East/Africa,birthplace,0.0,0.0,3.0,0.0,0.0,0.52,0.26,False,0.52
+6562.0,Born in Pacific Is.,birthplace,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,0.0
+6562.0,Buddhist,religion,3.0,3.0,6.0,0.54,0.55,1.04,1.02,False,0.5
+6562.0,Christian,religion,291.0,216.0,171.0,52.67,39.53,29.69,0.94,False,-22.98
+6562.0,European,ethnicity,528.0,516.0,534.0,94.62,94.43,92.69,1.22,False,-1.93
+6562.0,Hindu,religion,3.0,0.0,0.0,0.54,0.0,0.0,0.0,False,-0.54
+6562.0,MELAA,ethnicity,0.0,3.0,3.0,0.0,0.55,0.52,0.28,False,0.52
+6562.0,Muslim,religion,0.0,3.0,3.0,0.0,0.55,0.52,0.4,False,0.52
+6562.0,Māori,ethnicity,63.0,66.0,90.0,11.29,12.08,15.62,1.39,False,4.33
+6562.0,No religion,religion,219.0,285.0,330.0,39.64,52.16,57.29,1.04,False,17.65
+6562.0,Pacific,ethnicity,0.0,3.0,6.0,0.0,0.55,1.04,0.24,False,1.04
+6562.0,Samoan speakers,language,0.0,0.0,0.0,,,,,False,
+6563.0,Asian,ethnicity,3.0,0.0,12.0,0.54,0.0,2.08,0.12,False,1.55
+6563.0,Born in Asia,birthplace,6.0,3.0,3.0,1.08,0.56,0.52,0.04,False,-0.55
+6563.0,Born in Middle East/Africa,birthplace,0.0,0.0,3.0,0.0,0.0,0.52,0.26,False,0.52
+6563.0,Born in Pacific Is.,birthplace,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,0.0
+6563.0,Buddhist,religion,3.0,3.0,6.0,0.54,0.55,1.04,1.02,False,0.5
+6563.0,Christian,religion,291.0,216.0,171.0,52.67,39.53,29.69,0.94,False,-22.98
+6563.0,European,ethnicity,528.0,516.0,534.0,94.62,94.43,92.69,1.22,False,-1.93
+6563.0,Hindu,religion,3.0,0.0,0.0,0.54,0.0,0.0,0.0,False,-0.54
+6563.0,MELAA,ethnicity,0.0,3.0,3.0,0.0,0.55,0.52,0.28,False,0.52
+6563.0,Muslim,religion,0.0,3.0,3.0,0.0,0.55,0.52,0.4,False,0.52
+6563.0,Māori,ethnicity,63.0,66.0,90.0,11.29,12.08,15.62,1.39,False,4.33
+6563.0,No religion,religion,219.0,285.0,330.0,39.64,52.16,57.29,1.04,False,17.65
+6563.0,Pacific,ethnicity,0.0,3.0,6.0,0.0,0.55,1.04,0.24,False,1.04
+6563.0,Samoan speakers,language,0.0,0.0,0.0,,,,,False,
+6564.0,Asian,ethnicity,3.0,0.0,12.0,0.54,0.0,2.08,0.12,False,1.55
+6564.0,Born in Asia,birthplace,6.0,3.0,3.0,1.08,0.56,0.52,0.04,False,-0.55
+6564.0,Born in Middle East/Africa,birthplace,0.0,0.0,3.0,0.0,0.0,0.52,0.26,False,0.52
+6564.0,Born in Pacific Is.,birthplace,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,0.0
+6564.0,Buddhist,religion,3.0,3.0,6.0,0.54,0.55,1.04,1.02,False,0.5
+6564.0,Christian,religion,291.0,216.0,171.0,52.67,39.53,29.69,0.94,False,-22.98
+6564.0,European,ethnicity,528.0,516.0,534.0,94.62,94.43,92.69,1.22,False,-1.93
+6564.0,Hindu,religion,3.0,0.0,0.0,0.54,0.0,0.0,0.0,False,-0.54
+6564.0,MELAA,ethnicity,0.0,3.0,3.0,0.0,0.55,0.52,0.28,False,0.52
+6564.0,Muslim,religion,0.0,3.0,3.0,0.0,0.55,0.52,0.4,False,0.52
+6564.0,Māori,ethnicity,63.0,66.0,90.0,11.29,12.08,15.62,1.39,False,4.33
+6564.0,No religion,religion,219.0,285.0,330.0,39.64,52.16,57.29,1.04,False,17.65
+6564.0,Pacific,ethnicity,0.0,3.0,6.0,0.0,0.55,1.04,0.24,False,1.04
+6564.0,Samoan speakers,language,0.0,0.0,0.0,,,,,False,
+6565.0,Asian,ethnicity,3.0,0.0,12.0,0.54,0.0,2.08,0.12,False,1.55
+6565.0,Born in Asia,birthplace,6.0,3.0,3.0,1.08,0.56,0.52,0.04,False,-0.55
+6565.0,Born in Middle East/Africa,birthplace,0.0,0.0,3.0,0.0,0.0,0.52,0.26,False,0.52
+6565.0,Born in Pacific Is.,birthplace,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,0.0
+6565.0,Buddhist,religion,3.0,3.0,6.0,0.54,0.55,1.04,1.02,False,0.5
+6565.0,Christian,religion,291.0,216.0,171.0,52.67,39.53,29.69,0.94,False,-22.98
+6565.0,European,ethnicity,528.0,516.0,534.0,94.62,94.43,92.69,1.22,False,-1.93
+6565.0,Hindu,religion,3.0,0.0,0.0,0.54,0.0,0.0,0.0,False,-0.54
+6565.0,MELAA,ethnicity,0.0,3.0,3.0,0.0,0.55,0.52,0.28,False,0.52
+6565.0,Muslim,religion,0.0,3.0,3.0,0.0,0.55,0.52,0.4,False,0.52
+6565.0,Māori,ethnicity,63.0,66.0,90.0,11.29,12.08,15.62,1.39,False,4.33
+6565.0,No religion,religion,219.0,285.0,330.0,39.64,52.16,57.29,1.04,False,17.65
+6565.0,Pacific,ethnicity,0.0,3.0,6.0,0.0,0.55,1.04,0.24,False,1.04
+6565.0,Samoan speakers,language,0.0,0.0,0.0,,,,,False,
+6566.0,Asian,ethnicity,153.0,222.0,267.0,5.4,7.38,9.0,0.53,False,3.6
+6566.0,Born in Asia,birthplace,87.0,105.0,144.0,3.15,3.6,4.87,0.38,False,1.72
+6566.0,Born in Middle East/Africa,birthplace,30.0,39.0,45.0,1.09,1.34,1.52,0.76,False,0.44
+6566.0,Born in Pacific Is.,birthplace,132.0,171.0,150.0,4.78,5.86,5.08,2.8,False,0.29
+6566.0,Buddhist,religion,21.0,18.0,12.0,0.77,0.6,0.4,0.4,False,-0.36
+6566.0,Christian,religion,1119.0,876.0,792.0,40.84,29.12,26.68,0.84,False,-14.15
+6566.0,European,ethnicity,2205.0,2256.0,2178.0,77.77,75.05,73.4,0.97,False,-4.37
+6566.0,Hindu,religion,39.0,63.0,51.0,1.42,2.09,1.72,0.81,False,0.3
+6566.0,MELAA,ethnicity,27.0,36.0,60.0,0.95,1.2,2.02,1.07,False,1.07
+6566.0,Muslim,religion,27.0,51.0,39.0,0.99,1.7,1.31,1.01,False,0.33
+6566.0,Māori,ethnicity,480.0,585.0,663.0,16.93,19.46,22.34,1.99,False,5.41
+6566.0,No religion,religion,1374.0,1659.0,1752.0,50.14,55.16,59.03,1.08,False,8.89
+6566.0,Pacific,ethnicity,315.0,357.0,348.0,11.11,11.88,11.73,2.74,True,0.62
+6566.0,Samoan speakers,language,183.0,189.0,156.0,6.64,6.41,5.35,4.11,False,-1.3
+6567.0,Asian,ethnicity,81.0,129.0,144.0,2.75,3.62,3.69,0.22,False,0.93
+6567.0,Born in Asia,birthplace,51.0,72.0,84.0,1.75,2.03,2.16,0.17,False,0.41
+6567.0,Born in Middle East/Africa,birthplace,30.0,63.0,87.0,1.03,1.78,2.24,1.12,False,1.21
+6567.0,Born in Pacific Is.,birthplace,6.0,9.0,21.0,0.21,0.25,0.54,0.3,False,0.33
+6567.0,Buddhist,religion,24.0,24.0,21.0,0.82,0.67,0.54,0.53,False,-0.29
+6567.0,Christian,religion,1464.0,1188.0,1101.0,50.26,33.26,28.2,0.89,False,-22.07
+6567.0,European,ethnicity,2787.0,3351.0,3666.0,94.76,93.93,93.89,1.24,False,-0.87
+6567.0,Hindu,religion,12.0,18.0,18.0,0.41,0.5,0.46,0.22,False,0.05
+6567.0,MELAA,ethnicity,21.0,27.0,36.0,0.71,0.76,0.92,0.49,False,0.21
+6567.0,Muslim,religion,3.0,12.0,3.0,0.1,0.34,0.08,0.06,False,-0.03
+6567.0,Māori,ethnicity,111.0,174.0,249.0,3.77,4.88,6.38,0.57,False,2.6
+6567.0,No religion,religion,1326.0,2046.0,2433.0,45.53,57.29,62.31,1.14,False,16.79
+6567.0,Pacific,ethnicity,6.0,24.0,36.0,0.2,0.67,0.92,0.22,False,0.72
+6567.0,Samoan speakers,language,6.0,3.0,3.0,0.2,0.08,0.08,0.06,False,-0.13
+6568.0,Asian,ethnicity,54.0,75.0,87.0,1.65,2.13,2.55,0.15,False,0.9
+6568.0,Born in Asia,birthplace,30.0,45.0,45.0,0.92,1.29,1.32,0.1,False,0.4
+6568.0,Born in Middle East/Africa,birthplace,42.0,54.0,57.0,1.29,1.55,1.68,0.84,False,0.38
+6568.0,Born in Pacific Is.,birthplace,6.0,15.0,12.0,0.18,0.43,0.35,0.19,False,0.17
+6568.0,Buddhist,religion,30.0,18.0,18.0,0.93,0.51,0.53,0.52,False,-0.4
+6568.0,Christian,religion,1482.0,1179.0,993.0,46.04,33.5,29.11,0.92,False,-16.93
+6568.0,European,ethnicity,3156.0,3363.0,3261.0,96.65,95.55,95.57,1.26,False,-1.09
+6568.0,Hindu,religion,9.0,6.0,6.0,0.28,0.17,0.18,0.08,False,-0.1
+6568.0,MELAA,ethnicity,12.0,42.0,48.0,0.37,1.19,1.41,0.74,False,1.04
+6568.0,Muslim,religion,0.0,0.0,3.0,0.0,0.0,0.09,0.07,False,0.09
+6568.0,Māori,ethnicity,129.0,171.0,198.0,3.95,4.86,5.8,0.52,False,1.85
+6568.0,No religion,religion,1632.0,2028.0,2109.0,50.7,57.63,61.83,1.13,False,11.13
+6568.0,Pacific,ethnicity,24.0,21.0,36.0,0.74,0.6,1.06,0.25,False,0.32
+6568.0,Samoan speakers,language,0.0,6.0,12.0,,0.17,0.35,0.27,False,
+8703.0,Asian,ethnicity,111.0,153.0,237.0,5.88,6.96,8.91,0.52,False,3.02
+8703.0,Born in Asia,birthplace,87.0,114.0,165.0,4.64,5.22,6.22,0.49,False,1.58
+8703.0,Born in Middle East/Africa,birthplace,12.0,36.0,39.0,0.64,1.65,1.47,0.73,False,0.83
+8703.0,Born in Pacific Is.,birthplace,3.0,6.0,15.0,0.16,0.27,0.57,0.31,False,0.41
+8703.0,Buddhist,religion,21.0,15.0,12.0,1.12,0.68,0.45,0.44,False,-0.67
+8703.0,Christian,religion,1044.0,909.0,834.0,55.85,41.36,31.32,0.99,False,-24.53
+8703.0,European,ethnicity,1719.0,1986.0,2358.0,91.09,90.36,88.6,1.17,False,-2.49
+8703.0,Hindu,religion,9.0,6.0,21.0,0.48,0.27,0.79,0.37,False,0.31
+8703.0,MELAA,ethnicity,3.0,12.0,15.0,0.16,0.55,0.56,0.3,False,0.4
+8703.0,Muslim,religion,6.0,15.0,18.0,0.32,0.68,0.68,0.52,False,0.36
+8703.0,Māori,ethnicity,78.0,114.0,156.0,4.13,5.19,5.86,0.52,False,1.73
+8703.0,No religion,religion,768.0,1125.0,1575.0,41.09,51.19,59.15,1.08,False,18.06
+8703.0,Pacific,ethnicity,3.0,15.0,33.0,0.16,0.68,1.24,0.29,False,1.08
+8703.0,Samoan speakers,language,0.0,3.0,3.0,,0.14,0.11,0.09,False,
+8755.0,Asian,ethnicity,255.0,462.0,552.0,9.93,16.28,19.39,1.13,False,9.46
+8755.0,Born in Asia,birthplace,168.0,324.0,396.0,6.59,11.56,13.97,1.09,False,7.38
+8755.0,Born in Middle East/Africa,birthplace,45.0,51.0,60.0,1.76,1.82,2.12,1.06,False,0.35
+8755.0,Born in Pacific Is.,birthplace,63.0,66.0,72.0,2.47,2.36,2.54,1.4,False,0.07
+8755.0,Buddhist,religion,33.0,24.0,21.0,1.31,0.85,0.74,0.72,False,-0.58
+8755.0,Christian,religion,1215.0,1068.0,990.0,48.38,37.63,34.77,1.1,False,-13.61
+8755.0,European,ethnicity,2127.0,2187.0,2112.0,82.82,77.05,74.18,0.98,False,-8.64
+8755.0,Hindu,religion,51.0,78.0,57.0,2.03,2.75,2.0,0.95,False,-0.03
+8755.0,MELAA,ethnicity,39.0,54.0,39.0,1.52,1.9,1.37,0.72,False,-0.15
+8755.0,Muslim,religion,12.0,15.0,42.0,0.48,0.53,1.48,1.13,False,1.0
+8755.0,Māori,ethnicity,216.0,252.0,285.0,8.41,8.88,10.01,0.89,False,1.6
+8755.0,No religion,religion,1092.0,1401.0,1467.0,43.48,49.36,51.52,0.94,False,8.04
+8755.0,Pacific,ethnicity,81.0,108.0,144.0,3.15,3.8,5.06,1.18,False,1.9
+8755.0,Samoan speakers,language,33.0,39.0,45.0,1.28,1.37,1.58,1.21,False,0.3
+8756.0,Asian,ethnicity,33.0,48.0,57.0,2.3,2.91,3.03,0.18,False,0.73
+8756.0,Born in Asia,birthplace,21.0,24.0,33.0,1.47,1.46,1.77,0.14,False,0.3
+8756.0,Born in Middle East/Africa,birthplace,12.0,18.0,33.0,0.84,1.1,1.77,0.88,False,0.93
+8756.0,Born in Pacific Is.,birthplace,3.0,3.0,0.0,0.21,0.18,0.0,0.0,False,-0.21
+8756.0,Buddhist,religion,12.0,6.0,9.0,0.85,0.36,0.48,0.47,False,-0.38
+8756.0,Christian,religion,630.0,558.0,462.0,44.73,33.85,24.49,0.78,False,-20.24
+8756.0,European,ethnicity,1380.0,1584.0,1815.0,96.01,96.1,96.48,1.27,False,0.47
+8756.0,Hindu,religion,3.0,3.0,3.0,0.21,0.18,0.16,0.08,False,-0.05
+8756.0,MELAA,ethnicity,3.0,9.0,12.0,0.21,0.55,0.64,0.34,False,0.43
+8756.0,Muslim,religion,3.0,0.0,6.0,0.21,0.0,0.32,0.24,False,0.11
+8756.0,Māori,ethnicity,54.0,66.0,87.0,3.76,4.0,4.62,0.41,False,0.87
+8756.0,No religion,religion,732.0,951.0,1266.0,51.97,57.69,67.1,1.22,False,15.13
+8756.0,Pacific,ethnicity,6.0,6.0,12.0,0.42,0.36,0.64,0.15,False,0.22
+8756.0,Samoan speakers,language,0.0,0.0,0.0,,,,,False,
+8771.0,Asian,ethnicity,33.0,48.0,57.0,2.3,2.91,3.03,0.18,False,0.73
+8771.0,Born in Asia,birthplace,21.0,24.0,33.0,1.47,1.46,1.77,0.14,False,0.3
+8771.0,Born in Middle East/Africa,birthplace,12.0,18.0,33.0,0.84,1.1,1.77,0.88,False,0.93
+8771.0,Born in Pacific Is.,birthplace,3.0,3.0,0.0,0.21,0.18,0.0,0.0,False,-0.21
+8771.0,Buddhist,religion,12.0,6.0,9.0,0.85,0.36,0.48,0.47,False,-0.38
+8771.0,Christian,religion,630.0,558.0,462.0,44.73,33.85,24.49,0.78,False,-20.24
+8771.0,European,ethnicity,1380.0,1584.0,1815.0,96.01,96.1,96.48,1.27,False,0.47
+8771.0,Hindu,religion,3.0,3.0,3.0,0.21,0.18,0.16,0.08,False,-0.05
+8771.0,MELAA,ethnicity,3.0,9.0,12.0,0.21,0.55,0.64,0.34,False,0.43
+8771.0,Muslim,religion,3.0,0.0,6.0,0.21,0.0,0.32,0.24,False,0.11
+8771.0,Māori,ethnicity,54.0,66.0,87.0,3.76,4.0,4.62,0.41,False,0.87
+8771.0,No religion,religion,732.0,951.0,1266.0,51.97,57.69,67.1,1.22,False,15.13
+8771.0,Pacific,ethnicity,6.0,6.0,12.0,0.42,0.36,0.64,0.15,False,0.22
+8771.0,Samoan speakers,language,0.0,0.0,0.0,,,,,False,
+8772.0,Asian,ethnicity,33.0,48.0,57.0,2.3,2.91,3.03,0.18,False,0.73
+8772.0,Born in Asia,birthplace,21.0,24.0,33.0,1.47,1.46,1.77,0.14,False,0.3
+8772.0,Born in Middle East/Africa,birthplace,12.0,18.0,33.0,0.84,1.1,1.77,0.88,False,0.93
+8772.0,Born in Pacific Is.,birthplace,3.0,3.0,0.0,0.21,0.18,0.0,0.0,False,-0.21
+8772.0,Buddhist,religion,12.0,6.0,9.0,0.85,0.36,0.48,0.47,False,-0.38
+8772.0,Christian,religion,630.0,558.0,462.0,44.73,33.85,24.49,0.78,False,-20.24
+8772.0,European,ethnicity,1380.0,1584.0,1815.0,96.01,96.1,96.48,1.27,False,0.47
+8772.0,Hindu,religion,3.0,3.0,3.0,0.21,0.18,0.16,0.08,False,-0.05
+8772.0,MELAA,ethnicity,3.0,9.0,12.0,0.21,0.55,0.64,0.34,False,0.43
+8772.0,Muslim,religion,3.0,0.0,6.0,0.21,0.0,0.32,0.24,False,0.11
+8772.0,Māori,ethnicity,54.0,66.0,87.0,3.76,4.0,4.62,0.41,False,0.87
+8772.0,No religion,religion,732.0,951.0,1266.0,51.97,57.69,67.1,1.22,False,15.13
+8772.0,Pacific,ethnicity,6.0,6.0,12.0,0.42,0.36,0.64,0.15,False,0.22
+8772.0,Samoan speakers,language,0.0,0.0,0.0,,,,,False,
+8830.0,Asian,ethnicity,12.0,21.0,45.0,1.68,2.65,5.08,0.3,False,3.4
+8830.0,Born in Asia,birthplace,9.0,12.0,30.0,1.26,1.53,3.41,0.27,False,2.15
+8830.0,Born in Middle East/Africa,birthplace,9.0,12.0,18.0,1.26,1.53,2.05,1.02,False,0.79
+8830.0,Born in Pacific Is.,birthplace,3.0,3.0,3.0,0.42,0.38,0.34,0.19,False,-0.08
+8830.0,Buddhist,religion,6.0,3.0,3.0,0.85,0.38,0.34,0.33,False,-0.51
+8830.0,Christian,religion,357.0,330.0,327.0,50.4,41.67,36.95,1.17,False,-13.45
+8830.0,European,ethnicity,687.0,759.0,831.0,96.18,95.83,93.9,1.24,False,-2.28
+8830.0,Hindu,religion,3.0,6.0,0.0,0.42,0.76,0.0,0.0,False,-0.42
+8830.0,MELAA,ethnicity,6.0,6.0,15.0,0.84,0.76,1.69,0.9,False,0.85
+8830.0,Muslim,religion,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,0.0
+8830.0,Māori,ethnicity,24.0,18.0,27.0,3.36,2.27,3.05,0.27,False,-0.31
+8830.0,No religion,religion,318.0,405.0,486.0,44.89,51.14,54.92,1.0,False,10.02
+8830.0,Pacific,ethnicity,0.0,6.0,6.0,0.0,0.76,0.68,0.16,False,0.68
+8830.0,Samoan speakers,language,0.0,3.0,0.0,,0.38,,,False,
+8832.0,Asian,ethnicity,6.0,18.0,18.0,0.76,2.08,2.04,0.12,False,1.28
+8832.0,Born in Asia,birthplace,6.0,15.0,15.0,0.76,1.74,1.71,0.13,False,0.95
+8832.0,Born in Middle East/Africa,birthplace,9.0,15.0,15.0,1.14,1.74,1.71,0.85,False,0.57
+8832.0,Born in Pacific Is.,birthplace,0.0,3.0,3.0,0.0,0.35,0.34,0.19,False,0.34
+8832.0,Buddhist,religion,9.0,3.0,0.0,1.17,0.35,0.0,0.0,False,-1.17
+8832.0,Christian,religion,306.0,246.0,228.0,39.68,28.45,25.84,0.82,False,-13.84
+8832.0,European,ethnicity,759.0,828.0,849.0,96.52,95.82,96.22,1.27,False,-0.3
+8832.0,Hindu,religion,3.0,0.0,3.0,0.39,0.0,0.34,0.16,False,-0.05
+8832.0,MELAA,ethnicity,0.0,9.0,15.0,0.0,1.04,1.7,0.9,False,1.7
+8832.0,Muslim,religion,3.0,3.0,0.0,0.39,0.35,0.0,0.0,False,-0.39
+8832.0,Māori,ethnicity,33.0,33.0,48.0,4.2,3.82,5.44,0.48,False,1.24
+8832.0,No religion,religion,429.0,528.0,576.0,55.63,61.07,65.28,1.19,False,9.65
+8832.0,Pacific,ethnicity,6.0,12.0,9.0,0.76,1.39,1.02,0.24,False,0.26
+8832.0,Samoan speakers,language,0.0,0.0,6.0,,,0.68,0.52,False,
+8840.0,Asian,ethnicity,66.0,87.0,141.0,3.37,3.83,5.55,0.32,False,2.17
+8840.0,Born in Asia,birthplace,54.0,60.0,84.0,2.79,2.66,3.31,0.26,False,0.53
+8840.0,Born in Middle East/Africa,birthplace,30.0,30.0,45.0,1.55,1.33,1.78,0.89,False,0.23
+8840.0,Born in Pacific Is.,birthplace,3.0,6.0,6.0,0.15,0.27,0.24,0.13,False,0.08
+8840.0,Buddhist,religion,15.0,12.0,15.0,0.78,0.53,0.59,0.58,False,-0.19
+8840.0,Christian,religion,879.0,741.0,633.0,45.61,32.67,24.9,0.79,False,-20.71
+8840.0,European,ethnicity,1845.0,2136.0,2385.0,94.32,94.13,93.81,1.24,False,-0.51
+8840.0,Hindu,religion,9.0,6.0,15.0,0.47,0.26,0.59,0.28,False,0.12
+8840.0,MELAA,ethnicity,15.0,24.0,24.0,0.77,1.06,0.94,0.5,False,0.18
+8840.0,Muslim,religion,3.0,0.0,0.0,0.16,0.0,0.0,0.0,False,-0.16
+8840.0,Māori,ethnicity,78.0,105.0,168.0,3.99,4.63,6.61,0.59,False,2.62
+8840.0,No religion,religion,963.0,1335.0,1716.0,49.97,58.85,67.5,1.23,False,17.53
+8840.0,Pacific,ethnicity,6.0,15.0,18.0,0.31,0.66,0.71,0.17,False,0.4
+8840.0,Samoan speakers,language,0.0,0.0,0.0,,,,,False,
+8913.0,Asian,ethnicity,30.0,39.0,33.0,2.74,5.3,4.33,0.25,False,1.59
+8913.0,Born in Asia,birthplace,18.0,30.0,24.0,1.65,4.08,3.16,0.25,False,1.51
+8913.0,Born in Middle East/Africa,birthplace,6.0,6.0,3.0,0.55,0.82,0.4,0.2,False,-0.16
+8913.0,Born in Pacific Is.,birthplace,3.0,6.0,6.0,0.28,0.82,0.79,0.44,False,0.52
+8913.0,Buddhist,religion,3.0,3.0,3.0,0.28,0.41,0.39,0.39,False,0.12
+8913.0,Christian,religion,426.0,237.0,228.0,39.44,32.23,29.92,0.95,False,-9.52
+8913.0,European,ethnicity,1023.0,657.0,678.0,93.42,89.35,88.97,1.17,False,-4.46
+8913.0,Hindu,religion,0.0,3.0,3.0,0.0,0.41,0.39,0.19,False,0.39
+8913.0,MELAA,ethnicity,0.0,3.0,0.0,0.0,0.41,0.0,0.0,False,0.0
+8913.0,Muslim,religion,3.0,0.0,0.0,0.28,0.0,0.0,0.0,False,-0.28
+8913.0,Māori,ethnicity,102.0,87.0,120.0,9.32,11.83,15.75,1.4,False,6.43
+8913.0,No religion,religion,609.0,411.0,477.0,56.39,55.9,62.6,1.14,False,6.21
+8913.0,Pacific,ethnicity,12.0,21.0,27.0,1.1,2.86,3.54,0.83,False,2.45
+8913.0,Samoan speakers,language,0.0,0.0,3.0,,,0.39,0.3,False,
+8931.0,Asian,ethnicity,54.0,75.0,87.0,1.65,2.13,2.55,0.15,False,0.9
+8931.0,Born in Asia,birthplace,30.0,45.0,45.0,0.92,1.29,1.32,0.1,False,0.4
+8931.0,Born in Middle East/Africa,birthplace,42.0,54.0,57.0,1.29,1.55,1.68,0.84,False,0.38
+8931.0,Born in Pacific Is.,birthplace,6.0,15.0,12.0,0.18,0.43,0.35,0.19,False,0.17
+8931.0,Buddhist,religion,30.0,18.0,18.0,0.93,0.51,0.53,0.52,False,-0.4
+8931.0,Christian,religion,1482.0,1179.0,993.0,46.04,33.5,29.11,0.92,False,-16.93
+8931.0,European,ethnicity,3156.0,3363.0,3261.0,96.65,95.55,95.57,1.26,False,-1.09
+8931.0,Hindu,religion,9.0,6.0,6.0,0.28,0.17,0.18,0.08,False,-0.1
+8931.0,MELAA,ethnicity,12.0,42.0,48.0,0.37,1.19,1.41,0.74,False,1.04
+8931.0,Muslim,religion,0.0,0.0,3.0,0.0,0.0,0.09,0.07,False,0.09
+8931.0,Māori,ethnicity,129.0,171.0,198.0,3.95,4.86,5.8,0.52,False,1.85
+8931.0,No religion,religion,1632.0,2028.0,2109.0,50.7,57.63,61.83,1.13,False,11.13
+8931.0,Pacific,ethnicity,24.0,21.0,36.0,0.74,0.6,1.06,0.25,False,0.32
+8931.0,Samoan speakers,language,0.0,6.0,12.0,,0.17,0.35,0.27,False,
+8932.0,Asian,ethnicity,54.0,75.0,87.0,1.65,2.13,2.55,0.15,False,0.9
+8932.0,Born in Asia,birthplace,30.0,45.0,45.0,0.92,1.29,1.32,0.1,False,0.4
+8932.0,Born in Middle East/Africa,birthplace,42.0,54.0,57.0,1.29,1.55,1.68,0.84,False,0.38
+8932.0,Born in Pacific Is.,birthplace,6.0,15.0,12.0,0.18,0.43,0.35,0.19,False,0.17
+8932.0,Buddhist,religion,30.0,18.0,18.0,0.93,0.51,0.53,0.52,False,-0.4
+8932.0,Christian,religion,1482.0,1179.0,993.0,46.04,33.5,29.11,0.92,False,-16.93
+8932.0,European,ethnicity,3156.0,3363.0,3261.0,96.65,95.55,95.57,1.26,False,-1.09
+8932.0,Hindu,religion,9.0,6.0,6.0,0.28,0.17,0.18,0.08,False,-0.1
+8932.0,MELAA,ethnicity,12.0,42.0,48.0,0.37,1.19,1.41,0.74,False,1.04
+8932.0,Muslim,religion,0.0,0.0,3.0,0.0,0.0,0.09,0.07,False,0.09
+8932.0,Māori,ethnicity,129.0,171.0,198.0,3.95,4.86,5.8,0.52,False,1.85
+8932.0,No religion,religion,1632.0,2028.0,2109.0,50.7,57.63,61.83,1.13,False,11.13
+8932.0,Pacific,ethnicity,24.0,21.0,36.0,0.74,0.6,1.06,0.25,False,0.32
+8932.0,Samoan speakers,language,0.0,6.0,12.0,,0.17,0.35,0.27,False,
+8958.0,Asian,ethnicity,540.0,1290.0,1425.0,19.11,33.04,36.82,2.15,True,17.72
+8958.0,Born in Asia,birthplace,393.0,930.0,993.0,14.02,23.99,25.82,2.02,True,11.8
+8958.0,Born in Middle East/Africa,birthplace,72.0,105.0,75.0,2.57,2.71,1.95,0.97,False,-0.62
+8958.0,Born in Pacific Is.,birthplace,21.0,36.0,63.0,0.75,0.93,1.64,0.9,False,0.89
+8958.0,Buddhist,religion,45.0,60.0,51.0,1.64,1.54,1.32,1.29,False,-0.32
+8958.0,Christian,religion,1512.0,1713.0,1542.0,54.94,43.88,39.84,1.26,False,-15.1
+8958.0,European,ethnicity,2220.0,2499.0,2367.0,78.55,64.01,61.16,0.81,False,-17.39
+8958.0,Hindu,religion,36.0,60.0,75.0,1.31,1.54,1.94,0.92,False,0.63
+8958.0,MELAA,ethnicity,15.0,57.0,39.0,0.53,1.46,1.01,0.53,False,0.48
+8958.0,Muslim,religion,12.0,30.0,60.0,0.44,0.77,1.55,1.19,False,1.11
+8958.0,Māori,ethnicity,102.0,150.0,177.0,3.61,3.84,4.57,0.41,False,0.96
+8958.0,No religion,religion,1092.0,1818.0,1890.0,39.68,46.57,48.82,0.89,False,9.15
+8958.0,Pacific,ethnicity,18.0,45.0,75.0,0.64,1.15,1.94,0.45,False,1.3
+8958.0,Samoan speakers,language,9.0,18.0,36.0,0.32,0.46,0.93,0.71,False,0.61

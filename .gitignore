@@ -33,6 +33,12 @@ data/census/
 data/crime/
 data/property_prices/
 data/rental/
+# Other cities (python build_city.py <city>): the same split; their charts are in the executed notebooks
+data/cities/*/boundaries/*_suburbs_linz.geojson
+data/cities/*/census/
+data/cities/*/crime/
+data/cities/*/property_prices/
+data/cities/*/visualizations/
 
 # Private working notes (kept locally, not published)
 HANDOFF.md

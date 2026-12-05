@@ -1,0 +1,6 @@
+status,reason,osm_id,name,address,operator,denomination,mapped_as,lat,lon
+keep,,102298567,Al Noor Mosque,"101 Deans Avenue, Riccarton",,sunni,building/area,-43.532941,172.611725
+keep,,12508326803,Linwood Islam Centre - Masjid Al-Shuhada'a,223 Linwood Avenue,,,point,-43.532644,172.672449
+keep,,3702073524,Nawawi Centre,"201 Peterborough Street, Christchurch Central",,sunni,point,-43.525047,172.642221
+keep,,914921474,Rasol-O-Allah Islamic Center,,,,building/area,-43.490628,172.581224
+drop,institutional prayer room (name/operator),837271009,University of Canterbury Musalla,37 Creyke Road,,,building/area,-43.522176,172.586275

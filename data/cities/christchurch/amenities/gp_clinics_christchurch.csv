@@ -1,0 +1,56 @@
+osm_id,name,amenity,shop,healthcare,healthcare:speciality,diet:halal,cuisine,lat,lon
+2699333021,Queenspark Healthcare,doctors,,doctor,,,,-43.477837,172.695998
+2738838491,Belfast Medical Centre,doctors,,doctor,,,,-43.44544,172.633237
+2738840088,Parklands Medical Centre,doctors,,doctor,,,,-43.479875,172.695448
+2738843888,Travis Medical Centre,doctors,,doctor,,,,-43.49478,172.709682
+2740354101,Manuka Medical Centre,doctors,,doctor,,,,-43.49732,172.647394
+2740470409,Greers Road Medical Centre,doctors,,doctor,,,,-43.498535,172.586386
+2740470411,Papanui Medical Centre,doctors,,doctor,,,,-43.500314,172.611532
+2740470412,White Cross Shirley,doctors,,doctor,general,,,-43.507089,172.662413
+2740470414,St Albans Medical Centre,doctors,,doctor,,,,-43.509492,172.630407
+2740547516,North Avon Medical Centre,,,doctor,general,,,-43.517915,172.653947
+2740645898,Moorehouse Medical Centre,doctors,,doctor,,,,-43.540916,172.639725
+2740645931,Templeton Medical Centre,doctors,,doctor,,,,-43.553358,172.473041
+2740645938,Selwyn Street Medical Centre,doctors,,doctor,,,,-43.548307,172.62233
+2740645947,Barrington Medical Centre,doctors,,doctor,,,,-43.557109,172.620378
+2740758624,Ferrymead Medical Centre,doctors,,doctor,,,,-43.557713,172.705147
+2740758628,Mt Pleasant Medical Centre,doctors,,doctor,,,,-43.557914,172.72222
+2740758635,Cashmere Medical Practice,doctors,,doctor,general,,,-43.566903,172.629368
+2740758638,The Hoon Hay Medical Centre,doctors,,doctor,,,,-43.565997,172.604175
+2740758640,Halswell Medical Centre,doctors,,doctor,,,,-43.574426,172.568519
+3343416916,Casebrook Surgery,doctors,,doctor,,,,-43.473258,172.594276
+3732464102,Ferry Road Medical Centre,doctors,,doctor,,,,-43.541037,172.660314
+5047751690,Cashmere Health,doctors,,doctor,,,,-43.567175,172.635434
+5256824762,Bryndwr Medical Rooms,doctors,,doctor,general,,,-43.50907,172.590458
+5256867213,Kendal Medical Centre,doctors,,doctor,general,,,-43.497833,172.572719
+5256868875,Burnside Medical Centre,doctors,,doctor,,,,-43.49646,172.578834
+5260982189,,doctors,,doctor,,,,-43.545558,172.525827
+5862744823,Cashmere Health,doctors,,doctor,general,,,-43.566755,172.646878
+8806092388,ARA Health Centre,clinic,,clinic,,,,-43.538805,172.645082
+9195262978,Northwood Medical Centre,doctors,,doctor,,,,-43.475061,172.617424
+9195262981,Redwood Clinic,doctors,,doctor,,,,-43.47919,172.617101
+11036189710,WeCare Health Wigram,doctors,,doctor,,,,-43.551992,172.556906
+11098020011,Straven Medical,clinic,,clinic,,,,-43.528578,172.602372
+11349713102,Cashel Health Centre,clinic,,clinic,general,,,-43.532675,172.655486
+11414708460,Ilam Medical Centre,clinic,,clinic,general,,,-43.511961,172.580221
+13148984311,Piki Te Ora Health Centre,doctors,,doctor,,,,-43.532092,172.671572
+13282488033,The Christchurch Doctors,doctors,,doctor,general,,,-43.532256,172.637394
+13449329603,Ferrymead Medical Centre,doctors,,doctor,general,,,-43.556386,172.698416
+14330016601,Inspire Health medical practice,clinic,,clinic,,,,-43.518853,172.525209
+14260701,UC Health Centre,doctors,,doctor,,,,-43.525015,172.581231
+56658278,Christchurch South Medical Centre,doctors,,doctor,,,,-43.556296,172.636481
+320487311,Diamond Harbour Medical Centre,,,doctor,general,,,-43.626702,172.739926
+401315594,Sumner Health Centre,doctors,,doctor,,,,-43.568929,172.758413
+443763454,Waltham Health Centre,doctors,,doctor,,,,-43.550557,172.646459
+444212445,,doctors,,doctor,,,,-43.574431,172.568531
+452926601,Barrington Medical Centre,clinic,,clinic,,,,-43.557513,172.620236
+690622040,Saint Martins Medical Practice,clinic,,clinic,general,,,-43.559382,172.654334
+793403429,Burnside Medical Centre,doctors,,doctor,general;surgery,,,-43.496393,172.578963
+826366060,Doctors on Riccarton,doctors,,doctor,,,,-43.530691,172.592684
+915691855,Bishopdale Medical,doctors,,doctor,general,,,-43.490074,172.588061
+998010282,Beckford Health,doctors,,doctor,,,,-43.558376,172.65575
+1018404162,WeCareNow,doctors,,doctor,,,,-43.530551,172.575326
+1200332677,Livingstone Health Medical Centre,doctors,,doctor,general,,,-43.517226,172.570251
+1284761095,,doctors,,doctor,,,,-43.561929,172.739399
+1302254483,Hornby Medical Centre,doctors,,doctor,,,,-43.544396,172.528809
+1314543626,North Avon Medical Centre,doctors,,doctor,,,,-43.517933,172.653952

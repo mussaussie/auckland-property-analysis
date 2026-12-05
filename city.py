@@ -1,0 +1,65 @@
+"""Which city the pipeline and dashboard work on, and where its files live.
+
+Pipeline: set the city with an environment variable:  CITY=christchurch python build_master.py   (default: auckland).
+Dashboard: app.py calls city.use(<visitor's choice>) at the top of every run. The choice is kept per thread (Streamlit runs
+each visitor's script in its own thread), so two visitors on different cities never share it.
+Auckland keeps its original folders (data/, data/clean/); other cities live in data/cities/<city>/ with the same layout.
+National raw files (census, MBIE bonds, NZDep, schools, OpenStreetMap, HUD, SA2 boundaries) are downloaded once into data/
+and shared by every city (SHARED).
+"""
+import os
+import threading
+from pathlib import Path
+
+# tas: Stats NZ territorial authority names (2023), also MBIE's monthly-file and HUD names for the city-wide series.
+# region: NZ Police regional-council name. cv: rating valuation source (None = not published as open data).
+# Dashboard wording: cv_year and cv_source describe the valuation; default_* is the area shown first; sources is the footer.
+CITIES = {
+    "auckland": dict(name="Auckland", tas=["Auckland"], region="Auckland Region", linz_ta="Auckland", cv="auckland",
+                     cv_year="2024", cv_source="Auckland Council's valuation at 1 May 2024",
+                     default_suburb="Auckland Central", default_sa2="Queen Street",
+                     sources="Auckland Council valuations, NZ Police, HUD, MoE, Auckland Transport"),
+    "christchurch": dict(name="Christchurch", tas=["Christchurch City"], region="Canterbury Region",
+                         linz_ta="Christchurch City", cv="christchurch",
+                         cv_year="2025", cv_source="Christchurch City Council's rating valuation (2025 revaluation)",
+                         default_suburb="Christchurch Central", default_sa2="Christchurch Central",
+                         sources="Christchurch City Council valuations, NZ Police, HUD, MoE"),
+}
+
+ROOT = Path(__file__).parent
+SHARED = ROOT / "data"
+
+_DEFAULT = os.environ.get("CITY", "auckland").lower()
+if _DEFAULT not in CITIES:
+    raise SystemExit(f"Unknown CITY {_DEFAULT!r}; choose one of {', '.join(CITIES)}")
+_chosen = threading.local()
+
+
+def use(name):
+    """Set this thread's city (the dashboard's picker)."""
+    if name not in CITIES:
+        raise ValueError(f"Unknown city {name!r}")
+    _chosen.city = name
+
+
+def __getattr__(name):  # CITY, CFG, NAME, DATA, CLEAN, VIZ, SA2_FILE, N_SA2 follow this thread's city
+    c = getattr(_chosen, "city", _DEFAULT)
+    data = SHARED if c == "auckland" else SHARED / "cities" / c
+    sa2 = data / "boundaries" / f"{c}_sa2_2023.geojson"
+    if name == "N_SA2":  # read from the boundary file only when asked for
+        import json
+        return len(json.loads(sa2.read_text(encoding="utf-8"))["features"])
+    values = dict(CITY=c, CFG=CITIES[c], NAME=CITIES[c]["name"], DATA=data, CLEAN=data / "clean",
+                  VIZ=ROOT / "visualizations" if c == "auckland" else data / "visualizations", SA2_FILE=sa2)
+    if name not in values:
+        raise AttributeError(name)
+    return values[name]
+
+
+if __name__ == "__main__":  # self-check: a thread's choice does not leak into another thread
+    use("christchurch")
+    seen = []
+    t = threading.Thread(target=lambda: seen.append(__getattr__("CITY")))
+    t.start(); t.join()
+    assert __getattr__("CITY") == "christchurch" and seen == [_DEFAULT], seen
+    print("city.py self-check passed")

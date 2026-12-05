@@ -621,6 +621,16 @@ at.button(key="crime_open_explore").click().run()
 check("Crime smaller-area button opens the chosen SA2 in Explore",
       not at.exception and at.session_state["level"] == "sa2" and "South" in at.session_state["suburb"])
 
+# ---------- city picker ----------
+at = run("Rent in Auckland", level="suburb")
+at.selectbox(key="city").set_value("christchurch").run()
+check("City picker: Christchurch opens on the same page with its own centre and rent",
+      not at.exception and at.session_state["view"] == "Rent in Christchurch"
+      and at.session_state["suburb"] == "Christchurch Central" and "## Rent in Christchurch" in text(at))
+at.selectbox(key="city").set_value("auckland").run()
+check("City picker: back to Auckland restores Auckland's page and centre",
+      not at.exception and at.session_state["view"] == "Rent in Auckland" and at.session_state["suburb"] == "Auckland Central")
+
 # ---------- report ----------
 width = max(len(n) for n, _, _ in results)
 for name, ok, detail in results:
