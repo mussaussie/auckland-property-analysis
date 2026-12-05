@@ -8,6 +8,10 @@ Last updated: 18 November 2026 (after the 17 Nov review rounds; HUD sale prices,
 
 ## Rules of use
 
+For dashboard rental matches, use at least three published quarters in addition to the bond-count and price-stability checks.
+The figure is an average over the available quarters, not a pooled median over the full year. Historical notebook flags may apply
+only the original count and stability tests.
+
 1. **Read numbers from the clean CSVs in `data/clean/`, never from notebooks or memory.** Join on `sa2_code`.
 2. **Quote a metric with its label and caveat from this file.** For example, "gross yield (2024 CV proxy)", never just "yield".
 3. **Respect the flags.** Show flagged values with their badge; do not silently drop them or present them as clean.
@@ -25,7 +29,7 @@ Last updated: 18 November 2026 (after the 17 Nov review rounds; HUD sale prices,
 | NZ Police victimisations | Recorded victimisations by type | Oct 2025 – Sep 2026 (latest 12 months) | Meshblock → SA2 |
 | Ministry of Education schools directory | School locations, type, co-ed status | Downloaded Nov 2026 | Point |
 | Auckland Transport GTFS | Public transport stop locations | Downloaded Nov 2026 | Point |
-| HUD archived Urban Development dataset (`TA.csv`) | Median sale price, sales count, price index | Quarterly, 1993 Q1 – 2025 Q4 complete; 2026 Q1 provisional (project low-volume rule) | Auckland-wide (the ministry's separate local-board HPI is not used) |
+| HUD archived Urban Development dataset (`TA.csv`) | Median sale price, sales count, price index | Quarterly, 1993 Q1 to 2026 Q2 non-provisional; 2026 Q3 omitted from headline under the project’s low-volume rule | Auckland-wide (the ministry's separate local-board HPI is not used) |
 | OpenStreetMap (Geofabrik NZ extract, ODbL) | GP practices (`gp_clinics_auckland.csv`, 328 points; 310 kept after the reviewed `gp_clinic_corrections.csv`, 18 specialist / non-GP entries dropped with reasons), halal food places (`halal_shops_auckland.csv`, 151, 17 butchers), public playgrounds (`playgrounds_auckland.csv`, 1,470) and parks (`parks_auckland.csv`, 3,320); main-chain supermarkets (`supermarkets_auckland.csv`, 124) and shopping centres (`shopping_centres_auckland.csv`, 33), extracted 24 Nov 2026 | Extract dated 17 Nov 2026 | Point |
 | University of Otago NZDep2023 (CC BY 4.0) | Index of socioeconomic deprivation from nine 2023 Census variables; SA2 population-weighted average of SA1 scores (`nzdep2023_sa2.txt`, manual download) | 2023 Census | SA2 2023 |
 | Mosque register (`mosques_verified.csv` + `mosques_osm_candidates.csv`) | 33 mosques: 6 verified from the user's 14-entry list, plus 27 OpenStreetMap Muslim places of worship (9 OSM features dropped: same site as a verified mosque, duplicate point, or institutional prayer room) | Verified 18 Nov 2026; OSM list reviewed by the user 24 Nov 2026 | Point: OpenStreetMap building or point; OSM can hold closed or moved sites and misses house or shop musallahs |
@@ -83,7 +87,7 @@ through `search.load_data()` (`level="suburb"`, default; `"sa2"` for the SA2 are
 | CV change | `cv_change_2021_2024_pct` (`master_flagged`) | (median CV 2024 ÷ median CV 2021 − 1) × 100 | All rating units | Two valuation dates only, so no price trend in between. Median SA2 −8.57%, close to the Council's reported residential average of about −9%. |
 | Gross yield | `gross_yield_pct` (`master_flagged`, `risk_value_screen`) | `median_rent_weekly` × 52 ÷ `median_cv_2024` × 100 | Rent and CV both present | **"Gross yield (2024 CV proxy)".** New-tenancy rent over council CV, not over a sale price; before costs. Inflated in apartment SA2s, where small units have low CVs. |
 | Auckland sale price | `median_sale_price`, `median_sale_price_real` (`auckland_sales_quarterly`) | HUD median price of homes sold in the quarter; real = in Dec 2025 dollars | Skip rows with `provisional` = True | **"The archived Urban Development TA.csv used here is Auckland-wide."** (The ministry's Property and Sales Statistics dashboard and HPI cover local boards; not used.) Moves with the mix of homes sold. |
-| Auckland price index | `hpi` (`auckland_sales_quarterly`) | HUD Fisher price index (1993 Q1 ≈ 1) | As above | The better measure of price **trend**; the median is the better "typical price". |
+| Auckland price index | `hpi` (legacy Fisher); `spar_index` (current SPAR) | Different HUD series; never splice or substitute them | Recent SPAR values may be absent | The archived charts used Fisher. The current sale-price headline uses the nominal median. |
 | Auckland sales volume | `sales_count` (`auckland_sales_quarterly`) | Sales recorded in the quarter | As above | `provisional` = the project's low-volume rule: the latest quarter's count is under 75% of the previous four quarters' average, which suggests it is incomplete. |
 
 ### Rent
@@ -189,8 +193,8 @@ Crime context (30 November 2026): Explore's Crime insights, Suburb in plain Engl
 | Median area rent-to-income ratio | **29.4%** | Area-level, not rental stress |
 | Population 2023 | **1,656,417** | Stats NZ 2023 Census |
 | Muslim residents 2023 | **48,108 (2.9%)** | Stats NZ 2023 Census, religious affiliation |
-| Auckland median sale price | **$965,000 (2025 Q4)** | HUD, latest complete quarter. Peak $1,207,000 in 2021 Q4: median −20%, price index −24%, real −32% since |
-| Rent since the price peak | **+8.8%** | MBIE quarterly mean of monthly medians, 2021 Q4 → 2025 Q4, while the HUD price index fell 24% |
+| Auckland median sale price | **$952,000 (2026 Q2)** | HUD, latest non-provisional quarter under the project’s rule. The older $965,000 and −20% in Auckland’s Story are from the archived 2025 Q4 snapshot. |
+| Rent since the price peak | **+8.8% (archived study)** | MBIE quarterly mean of monthly medians, 2021 Q4 → 2025 Q4, while the historical Fisher index fell 24% |
 | Auckland sales a year | **23.9k (2025)** | HUD; 34.3k in 2021, 19.4k in 2022 |
 | COVID rent dip | $570 (Apr 2020) → $550 (May); $560 (Jun) → $550 (Jul); $570 by Dec 2020, $600 by Dec 2021 | MBIE monthly series. Rent **did** fall briefly. |
 

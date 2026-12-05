@@ -13,9 +13,12 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 city = sys.argv[1].lower() if len(sys.argv) > 1 else sys.exit(__doc__)
 env = {**os.environ, "CITY": city, "PYTHONIOENCODING": "utf-8", "MPLBACKEND": "Agg"}
-from city import CITIES  # noqa: E402
+from city import CITIES, SHARED  # noqa: E402
 if city not in CITIES:
     sys.exit(f"Unknown city {city!r}; choose one of {', '.join(CITIES)}")
+nzdep = SHARED / "census" / "nzdep2023_sa2.txt"
+if not nzdep.is_file():
+    sys.exit(f"Required NZDep2023 input missing: {nzdep}. See README before downloading raw files.")
 out = [] if city == "auckland" else ["--output-dir", str(ROOT / "data" / "cities" / city / "notebooks")]
 
 steps = [[sys.executable, "download_data.py"], [sys.executable, "build_master.py"]]

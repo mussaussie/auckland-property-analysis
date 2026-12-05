@@ -15,7 +15,7 @@ where to live: what a home costs to rent, how much crime is recorded, which scho
 | | Figure | What it means |
 |---|---|---|
 | Typical new-tenancy rent | **$643 a week** | Average of MBIE's monthly medians, Jul–Sep 2026. New tenancies, not what sitting tenants pay. |
-| Median sale price | **$965,000 (2025 Q4), −20% from the 2021 peak** | The archived Urban Development TA.csv used here is Auckland-wide: there are no suburb sale prices in this project. |
+| Median sale price | **$952,000 (2026 Q2), −21% from the 2021 peak** | The Urban Development TA.csv series is council-wide: there are no suburb sale prices in this project. |
 | Council valuations 2021–24 | **−7.55%** | Median suburb with its own SA2s. Council valuations, not sale prices. |
 | New-tenancy rent gap | **+11.2%** | Typical area: new-tenancy bonds against the 2023 Census rent all renters paid (305 areas with 30+ new bonds). An observed gap between two groups of renters, not what any one tenancy is short of the market. |
 | 3-bed houses under $580 a week | **0 that pass the sample checks** | 4 areas came in under budget, on 2 rent areas, and every one failed the checks (too few new rentals or a jumpy price). The cheapest 3-bed house rent that passes starts at about $608 (Pukekohe). |
@@ -35,6 +35,14 @@ where to live: what a home costs to rent, how much crime is recorded, which scho
 - **Opportunity finder**: the research screen of value, growth and risk.
 - **Data & Methods** and **Glossary**: every term and source in plain English.
 
+## Christchurch coverage
+
+Use the **City** picker, or open the [Christchurch dashboard](https://auckland-property-dashboard.streamlit.app/?city=christchurch).
+It covers Christchurch City territorial authority (123 suburbs/localities, 179 SA2s, including Banks Peninsula), not Selwyn or
+Waimakariri. New-tenancy rent was $550/week (average of monthly medians, Jul–Sep 2026); the latest non-provisional council-area
+sale-price estimate is $703,000 (2026 Q2). Christchurch rating valuations are at 1 August 2025. Transit is mapped OpenStreetMap
+stops, not service frequency; the risk screening inputs vary by city. Auckland’s Story is a historical research snapshot.
+
 ## Quick start
 
 ```bash
@@ -45,9 +53,20 @@ streamlit run app.py
 The chat (Ask Auckland) needs a free Google Gemini key in `.streamlit/secrets.toml` as `GEMINI_API_KEY = "your-key"`. Without it,
 every other page works.
 
+## Refresh and verify
+
+- Sales only: `python sales_data.py` (fetches the current HUD release) or `python sales_data.py --archive path/to/HUD.zip`.
+  Validates both cities before writing the outputs. It stores the legacy Fisher index and newer SPAR series separately;
+  recent SPAR values can be missing. The recent city price tiles use nominal quarterly sale-price medians, not either index.
+- Full city rebuild: install `requirements-analysis.txt`, save the [University of Otago NZDep2023 SA2 input](https://otago.ac.nz/__data/assets/text_file/0023/593141/NZDep2023_WgtAvSA2-text.txt)
+  as `data/census/nzdep2023_sa2.txt`, then run `python build_city.py auckland` or `python build_city.py christchurch`.
+  Full builds reuse existing raw downloads. Use the sales-only command for a new HUD release without rebuilding rents.
+- Run `python -m unittest test_city_dashboard` for cross-city regression tests; `python release_checks.py` also checks existing
+  Auckland behaviour. Run `python release_checks.py --require-raw` for a release verification that requires raw-source evidence.
+
 ## Before you rely on it
 
-- **Typical figures, not listings.** Rents are medians of new tenancies; passing the sample checks does not make a figure precise
+- **Typical figures, not listings.** Rents are averages of published quarterly medians of new tenancies; a budget match requires at least three quarters, 30 source-area bonds and stable prices. Passing the sample checks does not make a figure precise
   or mean a home is available at that price. Suburb figures are built from Stats NZ areas and are approximate.
 - **Research, not advice.** The risk and value screen and the rent outlook are experimental research tools, not financial or
   investment advice.

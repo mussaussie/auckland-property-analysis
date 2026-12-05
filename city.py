@@ -19,14 +19,16 @@ LOADED = time.time()  # app.py reloads this module when its file is newer (Strea
 # Dashboard wording: cv_year and cv_source describe the valuation; default_* is the area shown first; sources is the footer.
 CITIES = {
     "auckland": dict(name="Auckland", tas=["Auckland"], region="Auckland Region", linz_ta="Auckland", cv="auckland",
+                     map_center=(-36.90, 174.78), trade_me="auckland", census_total=1656486,
                      cv_year="2024", cv_source="Auckland Council's valuation at 1 May 2024",
                      default_suburb="Auckland Central", default_sa2="Queen Street",
                      sources="Auckland Council valuations, NZ Police, HUD, MoE, Auckland Transport"),
     "christchurch": dict(name="Christchurch", tas=["Christchurch City"], region="Canterbury Region",
                          linz_ta="Christchurch City", cv="christchurch",
-                         cv_year="2025", cv_source="Christchurch City Council's rating valuation (2025 revaluation)",
+                         map_center=(-43.62, 172.77), trade_me="canterbury/christchurch-city", census_total=391383,
+                         cv_year="2025", cv_source="Christchurch City Council's rating valuation at 1 August 2025",
                          default_suburb="Christchurch Central", default_sa2="Christchurch Central",
-                         sources="Christchurch City Council valuations, NZ Police, HUD, MoE"),
+                         sources="Christchurch City Council valuations, NZ Police, HUD, MoE, OpenStreetMap transport stops"),
 }
 
 ROOT = Path(__file__).parent
@@ -43,6 +45,26 @@ def use(name):
     if name not in CITIES:
         raise ValueError(f"Unknown city {name!r}")
     _chosen.city = name
+
+
+def mosque_note():
+    """Describe the same city inputs used by the facilities pipeline."""
+    import csv
+
+    am = __getattr__("DATA") / "amenities"
+
+    def count(file, status):
+        path = am / file
+        if not path.exists():
+            return 0
+        with path.open(newline="", encoding="utf-8-sig") as f:
+            return sum(row["status"] == status for row in csv.DictReader(f))
+
+    osm = count("mosques_osm_candidates.csv", "keep")
+    verified = count("mosques_verified.csv", "verified")
+    detail = f"{verified} verified and {osm} from OpenStreetMap" if verified else "from OpenStreetMap, not independently verified"
+    return (f"Mosques: {osm + verified} mapped ({detail}). "
+            "Distance is straight-line from the area's representative point. The mapped mosque list may be incomplete.")
 
 
 def __getattr__(name):  # CITY, CFG, NAME, DATA, CLEAN, VIZ, SA2_FILE, N_SA2 follow this thread's city
