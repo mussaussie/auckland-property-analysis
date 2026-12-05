@@ -22,8 +22,18 @@ from docx import Document
 from fpdf import FPDF, XPos, YPos
 from plotly.subplots import make_subplots
 
+import importlib
+
 import chat
 import city
+import crime_context
+import search
+
+# Streamlit Cloud reruns app.py after a deploy but keeps the modules it already imported: a stale search.py served
+# Auckland's data under the Christchurch picker (5 Dec 2026). Reload any helper whose file is newer than its loaded copy.
+for _m in (city, search, crime_context, chat):  # dependency order
+    if os.path.getmtime(_m.__file__) > getattr(_m, "LOADED", 0):
+        importlib.reload(_m)
 from crime_context import CRIME_NOTE, TYPES as CRIME_TYPES, crime_explanation, crime_parts
 from search import _sa2_rows, check_note, load_data, rent_areas, rent_period, rental_search
 
@@ -219,7 +229,7 @@ ALL_RENT = _all.set_index("sa2_code").rename(columns={"lodged_bonds_4q_in_suburb
 DIST_FROM = ("a point inside the suburb's LINZ boundary (its representative point, not the centre)" if SUB
              else "the SA2's representative point (a point inside it, not the centre)")
 RENT_PERIOD = rent_period(D)
-DATA_REFRESHED = "30 November 2026"  # last rebuild of data/clean (git log -1 -- data/clean); release_checks.py compares
+DATA_REFRESHED = "5 December 2026"  # last rebuild of data/clean (git log -1 -- data/clean); release_checks.py compares
 # File 8 backtest, shown beside every forecast: the selected model ("auckland") against the unchanged-rent benchmark ("naive")
 @st.cache_data
 def backtest(city_key):

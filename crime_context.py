@@ -1,5 +1,8 @@
 """Crime context from all assigned SA2s, including hotspots omitted from a suburb headline."""
 import pandas as pd
+import time
+
+LOADED = time.time()  # app.py reloads this module when its file is newer (Streamlit Cloud keeps modules across deploys)
 
 
 TYPES = {

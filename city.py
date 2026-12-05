@@ -10,6 +10,9 @@ and shared by every city (SHARED).
 import os
 import threading
 from pathlib import Path
+import time
+
+LOADED = time.time()  # app.py reloads this module when its file is newer (Streamlit Cloud keeps modules across deploys)
 
 # tas: Stats NZ territorial authority names (2023), also MBIE's monthly-file and HUD names for the city-wide series.
 # region: NZ Police regional-council name. cv: rating valuation source (None = not published as open data).

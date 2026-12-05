@@ -9,6 +9,9 @@ import numpy as np
 import pandas as pd
 
 import city
+import time
+
+LOADED = time.time()  # app.py reloads this module when its file is newer (Streamlit Cloud keeps modules across deploys)
 
 
 
