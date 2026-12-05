@@ -152,16 +152,17 @@ def style(fig, height=360, title=None):
 # ---------- data ----------
 # st.cache_data hashes only the cached function's own code, so a deploy with new clean files (or a changed search.py) kept serving
 # the old frames (KeyError 'nzdep2023', 29 Nov 2026). The newest clean-file time is part of the key, so new data reloads.
+# search.LOADED is too: a stale search.py once cached Auckland frames under the Christchurch key (5 Dec 2026).
 STAMP = max(os.path.getmtime(p) for p in glob.glob(f"{CLEAN}/*.csv"))
 
 
 @st.cache_data(max_entries=2 * len(city.CITIES))
-def load(level, stamp, city_key):  # search.py: shared with the chat; suburb and SA2 level per city
+def load(level, stamp, city_key, loaded):  # search.py: shared with the chat; suburb and SA2 level per city
     return load_data(level)
 
 
 @st.cache_data(max_entries=len(city.CITIES))
-def sa2_figures(stamp, city_key):
+def sa2_figures(stamp, city_key, loaded):
     """SA2 rows only (no series), for the suburb drill-down, so it doesn't load the whole SA2 level."""
     return _sa2_rows()[["sa2_code", "sa2_name", "population_2023", "median_rent_weekly", "crime_per_1000_residents",
                         "analysis_ready", "crime_total", "flag_crime_hotspot", *CRIME_TYPES.values()]].set_index("sa2_code")
@@ -207,7 +208,7 @@ with st.sidebar:
                      format_func={"suburb": "Suburbs", "sa2": "SA2 areas"}.get)
 SUB = LEVEL == "suburb"
 UNIT = "suburb" if SUB else "SA2"
-D = load(LEVEL, STAMP, city.CITY)
+D = load(LEVEL, STAMP, city.CITY, search.LOADED)
 S = D["sa2"]
 READY = S[S["analysis_ready"]]
 RANKED = S[S["ranked"] == True]  # noqa: E712 (object column after merge)
@@ -628,7 +629,7 @@ STORY = [
 
 def story_renter_charts():
     """Two suburb-level charts for renters; same sample rules as the rest of the dashboard."""
-    sd = load("suburb", STAMP, city.CITY)
+    sd = load("suburb", STAMP, city.CITY, search.LOADED)
     s = sd["sa2"]
     s = s[s["analysis_ready"] & s["independent"] & ~s["flag_crime_hotspot"]].set_index("sa2_code")
     bt = sd["by_type"]
@@ -824,7 +825,7 @@ def report_sections(r):
         ("Largest communities (2023 Census)", [(g, f"{p:.1f}% of residents") for g, p in zip(c["group"], c["pct_2023"])]),
     ]
     if SUB:
-        parts = crime_parts(r, sa2_figures(STAMP, city.CITY))
+        parts = crime_parts(r, sa2_figures(STAMP, city.CITY, search.LOADED))
         out.append(("Crime: understand the local areas", [
             ("Context", note) for note in crime_explanation(r, parts)] + [
             (str(p.sa2_name), f"{p.crime_total:,.0f} recorded victimisations; "
@@ -888,7 +889,7 @@ def open_crime_part(name):
 def crime_local_context(r, key):
     st.markdown("#### Understand the local crime figures")
     if SUB:
-        parts = crime_parts(r, sa2_figures(STAMP, city.CITY))
+        parts = crime_parts(r, sa2_figures(STAMP, city.CITY, search.LOADED))
         for note in crime_explanation(r, parts):
             st.write(note)
     else:
@@ -922,7 +923,7 @@ def crime_local_context(r, key):
 
 def sa2_parts(r):
     """Drill-down: the SA2 areas this suburb is built from, with their own figures."""
-    sa2 = sa2_figures(STAMP, city.CITY)
+    sa2 = sa2_figures(STAMP, city.CITY, search.LOADED)
     codes = [int(c) for c in str(r["sa2_codes"]).split(";")]
     lk = D["sa2_to_suburb"].set_index("sa2_code").reindex(codes)
     p = sa2.reindex(codes)
