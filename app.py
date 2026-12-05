@@ -1772,9 +1772,9 @@ def view_ask():
                           "which give the same results:", manual=True)
         except ValidationError:  # the model's reply didn't fit the filter schema
             r = dict(text="I couldn't turn that into a search. Please rephrase it, or use the manual filters:", manual=True)
-        except Exception:  # anything else (SDK change, bad reply): never crash the page, keep the manual route
-            r = dict(text="Something went wrong answering that. Please try again, or use the manual filters, which give the same results:",
-                     manual=True)
+        except Exception as e:  # anything else (SDK change, bad reply): never crash the page, keep the manual route
+            r = dict(text=f"Something went wrong answering that ({type(e).__name__}). Please try again, or use the manual filters, "
+                          "which give the same results:", manual=True)
     msgs += [dict(role="user", text=q), dict(role="assistant", level=LEVEL, **r)]
     with st.chat_message("assistant"):
         show_reply(msgs[-1], len(msgs))
