@@ -86,6 +86,7 @@ def load_data(level="suburb"):
         by_type, community = by_sa2, pd.read_csv(f"{city.CLEAN}/community_by_sa2.csv")
         rent_ts = pd.read_csv(f"{city.CLEAN}/rent_timeseries_by_sa2.csv", parse_dates=["quarter"])
     return dict(
+        city=city.CITY,  # app.py refuses frames tagged for another city
         level=level, sa2=rows, rent_ts=rent_ts, by_type=by_type, community=community,
         rent_m=pd.read_csv(f"{city.CLEAN}/auckland_rent_monthly.csv", parse_dates=["month"]),
         sales=pd.read_csv(f"{city.CLEAN}/auckland_sales_quarterly.csv", parse_dates=["quarter_end"]),

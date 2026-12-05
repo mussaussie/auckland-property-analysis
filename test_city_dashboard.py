@@ -1,12 +1,15 @@
 """Cross-city regressions using only committed dashboard data: python -m unittest test_city_dashboard."""
 import json
 import unittest
+from unittest import mock
 from urllib.parse import parse_qs, urlparse
 
 import pandas as pd
+import streamlit as st
 from streamlit.testing.v1 import AppTest
 
 import city
+import search
 from sales_data import council_sales
 from search import load_data, with_home_rent
 
@@ -85,6 +88,49 @@ class CityDashboardTests(unittest.TestCase):
             self.assertIn("2 of 4 quarters", row.check_note)
         finally:
             city.use("auckland")
+
+    def test_long_session_switching_never_shows_the_other_citys_areas(self):
+        # One long-lived session (like a visitor flipping the City picker), not a fresh app per city: the 5 Dec bug showed
+        # Auckland's Papakura/Pukekohe rows under a Christchurch heading after a switch, from a cache keyed too loosely.
+        only = {}
+        for name in ("auckland", "christchurch"):
+            city.use(name)
+            only[name] = {n for level in ("suburb", "sa2") for n in load_data(level)["sa2"]["sa2_name"]}
+        city.use("auckland")
+        only = {"auckland": only["auckland"] - only["christchurch"], "christchurch": only["christchurch"] - only["auckland"]}
+        at = app("Overview", "auckland")
+        for view in ("Overview", "Opportunity finder", "Find a rental under my budget", "Family screen"):
+            at.session_state["view"] = view
+            for name in ("christchurch", "auckland", "christchurch", "auckland"):
+                at.selectbox(key="city").set_value(name).run()
+                self.assertFalse(at.exception, (view, name))
+                other = "auckland" if name == "christchurch" else "christchurch"
+                shown = {v for t in at.dataframe for col in ("Area", "Suburb") if col in t.value for v in t.value[col]}
+                self.assertTrue(shown, (view, name))
+                self.assertFalse(shown & only[other], (view, name, sorted(shown & only[other])[:5]))
+                self.assertIn(city.CITIES[name]["name"], copy(at))
+
+    def test_stale_loader_cannot_put_auckland_rows_under_christchurch(self):
+        # Simulates the 5 Dec cause: an old search.py on the server kept loading Auckland after the switch.
+        real = search.load_data
+
+        def stale(level="suburb"):
+            chosen = city.CITY
+            city.use("auckland")
+            try:
+                return real(level)
+            finally:
+                city.use(chosen)
+
+        st.cache_data.clear()
+        with mock.patch.object(search, "load_data", stale):
+            at = app("Overview", "auckland")
+            self.assertFalse(at.exception)
+            self.assertTrue(at.dataframe)
+            at.selectbox(key="city").set_value("christchurch").run()
+            self.assertFalse(at.dataframe)  # nothing rendered from the wrong city
+            self.assertIn("Christchurch data did not load correctly", "\n".join(e.value for e in at.error))
+        st.cache_data.clear()
 
     def test_auckland_school_cards_hidden_after_switch_and_riccarton_mosque(self):
         at = app("Explore suburb", "auckland", mosques=True)

@@ -8,6 +8,7 @@ import html
 import io
 import os
 import json
+import subprocess
 import time
 import unicodedata
 from urllib.parse import urlencode
@@ -215,6 +216,12 @@ with st.sidebar:
 SUB = LEVEL == "suburb"
 UNIT = "suburb" if SUB else "SA2"
 D = load(LEVEL, STAMP, city.CITY, search.LOADED)
+if D.get("city") != city.CITY:  # a stale cache or helper module served another city's frames (5 Dec 2026): reload once
+    load.clear()
+    D = load(LEVEL, STAMP, city.CITY, search.LOADED)
+    if D.get("city") != city.CITY:  # never show one city's rows under another city's name
+        st.error(f"{CN} data did not load correctly. Please reload the page in a minute.")
+        st.stop()
 S = D["sa2"]
 READY = S[S["analysis_ready"]]
 RANKED = S[S["ranked"] == True]  # noqa: E712 (object column after merge)
@@ -362,7 +369,7 @@ def risk_return(highlight_codes, label="Highlighted"):
                      hover_data={"group": False, "population_2023": False, "risk_level": ":.0f", "return_score": ":.0f",
                                  "gross_yield_pct": ":.2f", "rent_cagr_10y_pct": ":.1f", "crime_per_1000_residents": ":.0f"},
                      labels={"risk_level": "Risk percentile (higher = riskier)", "return_score": "Return percentile (yield + growth)",
-                             "gross_yield_pct": "Gross yield %", "rent_cagr_10y_pct": "Rent growth 10y %/yr",
+                             "gross_yield_pct": "Gross yield % (rent ÷ CV)", "rent_cagr_10y_pct": "Rent growth 10y %/yr",
                              "crime_per_1000_residents": "Crime /1,000"})
     fig.update_traces(marker=dict(line=dict(width=1, color="#ffffff")))
     fig.add_hline(y=50, line_dash="dot", line_color="#94a3b8")
@@ -407,18 +414,19 @@ def shortlist_table(df, n=15):
                                         ["No rent figure", "Fails sample checks"], "Passes"))
     st.dataframe(t.rename(columns={
         "sa2_name": "Area", "area_type": "Area type", "median_rent_weekly": "Rent $/wk", "median_cv_2024": f"CV {CVY}",
-        "gross_yield_pct": "Gross yield %", "rent_cagr_10y_pct": "Rent growth 10y %/yr", "cooling_pa": "Rent trend 2y %/yr",
+        "gross_yield_pct": "Gross yield % (rent ÷ CV)", "rent_cagr_10y_pct": "Rent growth 10y %/yr", "cooling_pa": "Rent trend 2y %/yr",
         "crime_per_1000_residents": "Crime /1,000", "rank_Balanced": "Screen rank"}),
         hide_index=True, use_container_width=True, column_config={
             "Rent $/wk": st.column_config.NumberColumn(format="$%.0f"), f"CV {CVY}": st.column_config.NumberColumn(format="$%d"),
-            "Gross yield %": st.column_config.NumberColumn(format="%.2f"), "Rent growth 10y %/yr": st.column_config.NumberColumn(format="%.1f"),
+            "Gross yield % (rent ÷ CV)": st.column_config.NumberColumn(format="%.2f"), "Rent growth 10y %/yr": st.column_config.NumberColumn(format="%.1f"),
             "Rent trend 2y %/yr": st.column_config.NumberColumn(format="%.1f"), "Crime /1,000": st.column_config.NumberColumn(format="%.0f"),
             "Screen rank": st.column_config.NumberColumn(format="%d")})
 
 
 def snapshot_cards(df, n=6, per_row=3):
-    cols = st.columns(per_row)
     for i, (_, r) in enumerate(df.head(n).iterrows()):
+        if i % per_row == 0:  # a new row of columns each time, so stacked (mobile) cards keep the list order
+            cols = st.columns(per_row)
         pills = [("Rent", money(r["median_rent_weekly"]) + "/wk"), ("Yield", num(r["gross_yield_pct"], "{:.2f}", "%")),
                  ("Growth 10y", num(r["rent_cagr_10y_pct"], suffix="%/yr")), ("Crime", num(r["crime_per_1000_residents"], "{:.0f}", "/1k"))]
         score = f'<span class="score">{r["score_Balanced"]:.0f}</span>' if pd.notna(r.get("score_Balanced")) else ""
@@ -458,7 +466,22 @@ QUICK = {
 }
 
 
+def qtr(row):
+    return f"{row['quarter_end'].year} Q{row['quarter_end'].quarter}"
+
+
+@st.cache_resource  # one git call per process; a redeploy starts a new process
+def build_id():
+    """Short git commit of the running code, so a stale deploy or cache shows on the home page."""
+    try:
+        return subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True, timeout=5,
+                              cwd=os.path.dirname(os.path.abspath(__file__))).stdout.strip() or "unknown"
+    except (OSError, subprocess.SubprocessError):
+        return "unknown"
+
+
 def view_overview():
+    caveat(f"Build {build_id()} · data refreshed {DATA_REFRESHED} · helpers loaded {time.strftime('%d %b %Y %H:%M', time.localtime(search.LOADED))}")
     card(f'<div class="hero"><div class="kicker">Property intelligence</div><h1>{CN} property, suburb by suburb</h1>'
          f'<p>Rent, valuations, risk and community for {len(S)} {AREAS_DESC}. Source periods differ by metric.</p></div>')
     st.markdown(f'<div class="note-box">{CN} Property Insights combines new-tenancy rents, council valuations, crime, schools, '
@@ -473,9 +496,9 @@ def view_overview():
         ("Analysis-ready", f"{len(READY)}", f"{100 * OWN.loc[OWN['analysis_ready'], 'population_2023'].sum() / OWN['population_2023'].sum():.1f}% of residents; "
          f"{READY['median_rent_weekly'].isna().sum()} have no all-dwelling rent estimate", GREEN),
         ("Avg. of monthly rent medians", f"${last3['median_rent'].mean():,.0f}/wk", f"MBIE, new tenancies, {last3['month'].iloc[0]:%b}–{last3['month'].iloc[-1]:%b %Y}", AMBER),
-        ("Median sale price", money(latest["median_sale_price"]),
-         f"HUD, {CN} council area, {latest['quarter_end'].year} Q{latest['quarter_end'].quarter}; "
-         f"{latest['median_sale_price'] / peak['median_sale_price'] - 1:+.0%} from peak", AMBER),
+        (f"Median sale price, {qtr(latest)}", money(latest["median_sale_price"]),
+         f"HUD, {CN} council area; " + ("highest quarter on record" if latest.name == peak.name else
+                                       f"{latest['median_sale_price'] / peak['median_sale_price'] - 1:+.1%} vs {qtr(peak)} peak"), AMBER),
         ("CV change 2021–24", f"{BENCH['cv_change_2021_2024_pct'].median():+.2f}%",
          f"Median {UNIT}{' with its own SA2s' if SUB else ''}; council valuations, not prices", BLUE)
         if BENCH["cv_change_2021_2024_pct"].notna().any() else  # one valuation only (Christchurch): show its level
@@ -549,14 +572,14 @@ STORY = [
          "New-tenancy rent went from $200 to $650 a week between 1994 and 2025, about 3.9% a year.",
          "MBIE bonds for new tenancies, not what sitting tenants pay."),
         ("05_rent_growth_by_year", "Rent growth year by year",
-         "Rent rose almost every year; 2025 (−0.1%) and 2026 so far (−1.1%) are the first back-to-back falls in 27 years.",
+         "Calendar-year average of MBIE's monthly medians: rent rose almost every year; 2025 (−0.1%) and Jan–Sep 2026 (−1.1%) are the first back-to-back falls in 27 years.",
          "2026 is part-year. The data does not show why rent cooled."),
         ("01_rent_trend", "Rent flattened after 2024",
-         "Average rent grew about 2–6% a year up to 2024, then went flat (−0.8% in 2025, +0.4% so far in 2026).",
+         "The bond-weighted average of area medians grew about 2–6% a year up to 2024, then went flat (−0.8% in 2025, +0.4% so far in 2026). A different measure from the city-wide median in the previous chart (−0.1% and −1.1%), so the figures differ.",
          "A bond-weighted average of area medians; the headline figure is $643/wk, the average of MBIE's monthly Auckland medians, Jul–Sep 2026."),
         ("05_sale_prices", "Sale prices fell; rent did not",
-         "The Auckland median sale price peaked at $1,207,000 in 2021 Q4 and was $965,000 in 2025 Q4 (−20%); rent rose 8.8% over the same span.",
-         "The archived Urban Development TA.csv used here is Auckland-wide: no suburb sale prices. The provisional 2026 Q1 is skipped."),
+         "Archived 2025 Q4 snapshot behind this chart: the Auckland median sale price peaked at $1,207,000 in 2021 Q4 and was $965,000 in 2025 Q4 (−20%); rent rose 8.8% over the same span. The current HUD file gives $952,000 for 2026 Q2 (Overview).",
+         "The archived Urban Development TA.csv behind this chart is Auckland-wide: no suburb sale prices. HUD revises past quarters, so later files differ slightly."),
         ("05_covid", "COVID: volume fell, price barely moved",
          "New bonds fell 65% in April 2020 and bounced back within about a month; rent dipped only briefly ($570 to $550).",
          "Monthly MBIE series; rent did fall briefly, so never say it 'never fell'."),
@@ -688,8 +711,8 @@ def story_renter_charts():
 def view_story():
     st.markdown("## Auckland's Story")
     caveat("Archived Auckland research snapshot. For the current council-area sales figures, use Overview. "
-           "Six chapters built from the 36 research charts in Notebooks 01–08. These charts are static and SA2-level (Stats NZ "
-           "statistical areas, not suburbs); the last chapter adds two interactive suburb-level charts for renters. Click a chart to see it full size.")
+           "Seven chapters: six built from the 36 research charts in Notebooks 01–08, static and SA2-level (Stats NZ "
+           "statistical areas, not suburbs), and a seventh with two interactive suburb-level charts for renters. Click a chart to see it full size.")
     names = [c[0] for c in STORY] + ["For renters: your suburb"]
     if "story_ch" not in st.session_state:
         st.session_state.story_ch = names[0]
@@ -957,6 +980,17 @@ def sa2_parts(r):
                "census counts, rents are weighted by new lodgements. Switch 'Show figures for' to SA2 areas to explore a part.")
 
 
+def crime_caption(r):
+    """Crime tile caption; a suburb whose headline leaves out hotspot SA2s says so and gives the all-areas rate beside it."""
+    text = f"Rating: {r['crime_rating']}"
+    if SUB and on(r, "has_hotspot_sa2"):
+        parts = crime_parts(r, sa2_figures(STAMP, city.CITY, search.LOADED))
+        pop = parts["population_2023"].sum()
+        text += "; excludes busy commercial areas" + (f" (all areas: {1000 * parts['crime_total'].sum() / pop:.0f})"
+                                                      if parts["crime_total"].notna().all() and pop >= 100 else "")
+    return text
+
+
 def view_explore():
     r = R
     where = f"{r['suburb_type']} · {int(r['n_sa2']) or 'no'} SA2 part{'' if r['n_sa2'] == 1 else 's'}" if SUB else f"SA2 {int(r['sa2_code'])}"
@@ -967,9 +1001,9 @@ def view_explore():
     kpis([
         ("Weekly rent", rent_text(r), rent_check(r) or "New tenancies, last 4 quarters", AMBER),
         (f"Capital value {CVY}", money(r["median_cv_2024"]), "Council valuation, not a sale price", AMBER),
-        ("Gross yield", num(r["gross_yield_pct"], "{:.2f}", "%"), f"{CVY} CV proxy, before costs", BLUE),
+        ("Gross yield (rent ÷ CV)", num(r["gross_yield_pct"], "{:.2f}", "%"), f"{CVY} CV proxy, before costs", BLUE),
         ("Rent growth 10y", num(r["rent_cagr_10y_pct"], suffix="%/yr"), "Past performance", GREEN),
-        ("Crime /1,000", num(r["crime_per_1000_residents"], "{:.0f}"), f"Rating: {r['crime_rating']}", RED),
+        ("Crime /1,000", num(r["crime_per_1000_residents"], "{:.0f}"), crime_caption(r), RED),
     ])
     if SUB:
         sa2_parts(r)
@@ -1048,7 +1082,7 @@ def view_explore():
         kpis([
             ("Baseline rent (census)", money(r["census_median_rent_weekly"]), "All renting households, March 2023", AMBER),
             ("Bond rent now", rent_text(r), "New tenancies, last 4 quarters", AMBER),
-            ("Gross yield", num(r["gross_yield_pct"], "{:.2f}", "%"), f"{CVY} CV proxy, before costs", BLUE),
+            ("Gross yield (rent ÷ CV)", num(r["gross_yield_pct"], "{:.2f}", "%"), f"{CVY} CV proxy, before costs", BLUE),
             ("New-tenancy gap 2023", gap, "Bond rent vs census rent; two populations, not a tenant discount", BLUE),
             ("Rent volatility", num(r.get("rent_volatility"), suffix=" pts"), "Std dev of yearly change; high often means a thin market", RED),
         ])
@@ -1061,7 +1095,7 @@ def view_explore():
             ("Total crimes", num(r["crime_total"], "{:,.0f}"), "Recorded victimisations, latest 12 months", RED),
             ("Property crimes", num(r["crime_property"], "{:,.0f}"), "Burglary and theft", RED),
             ("Person crimes", num(r["crime_person"], "{:,.0f}"), "Assault, harm, sexual offences, robbery", RED),
-            ("Crime /1,000", num(r["crime_per_1000_residents"], "{:.0f}"), f"Rating: {r['crime_rating']}", RED),
+            ("Crime /1,000", num(r["crime_per_1000_residents"], "{:.0f}"), crime_caption(r), RED),
         ])
         st.markdown(badge_html([(f"Crime rating: {r['crime_rating']}", {"Low": "ok", "Moderate": "warn", "High": "bad", "Hotspot": "bad"}.get(r["crime_rating"], "info"))]),
                     unsafe_allow_html=True)
@@ -1283,7 +1317,7 @@ def view_family():
             "km_to_nearest_halal_butcher": "Km to halal butcher (OSM)", "pt_stops_800m": "Stops ≤800 m"}
     cfg = {c: st.column_config.NumberColumn(format="%.1f") for c in [share, "Km to mosque (mapped)", "Km to halal butcher (OSM)"]}
     cfg.update({c: st.column_config.NumberColumn(format="$%.0f") for c in ["Rent $/wk", "Lowest qtr", "Highest qtr"]})
-    cfg["Crime /1,000"] = st.column_config.NumberColumn(format="%.0f")
+    cfg.update({c: st.column_config.NumberColumn(format="%.0f") for c in ["Crime /1,000", "Stops ≤800 m", "Est. bonds apportioned (estimate)"]})
 
     def show(df):
         st.dataframe(df[list(cols)].rename(columns=cols), hide_index=True, use_container_width=True, column_config=cfg)
@@ -1355,9 +1389,10 @@ def view_map():
         outline = SUB and st.checkbox("Also outline the SA2 area its figures come from", value=True, key="map_analysis")
         st.plotly_chart(choropleth(pool_all, key, label, scale, fmt, highlight=R["sa2_code"], analysis=outline), use_container_width=True,
                         key="map_click", on_select=map_pick, selection_mode="points")
-        caveat(f"Click an area to select it. {cav} Only the {len(pool_all)} analysis-ready areas"
+        one = len(pool_all) == 1
+        caveat(f"Click an area to select it. {cav} Only the {len(pool_all)} analysis-ready area{'' if one else 's'}"
                + (" with their own SA2s" if SUB else "") + (" whose rent passes the sample checks" if key in RENT_KEYS else "")
-               + " have a value and are coloured" + ("; places with no SA2 of their own are grey (select one to see its wider-area estimate)" if SUB else "")
+               + f" {'has a value and is' if one else 'have a value and are'} coloured" + ("; places with no SA2 of their own are grey (select one to see its wider-area estimate)" if SUB else "")
                + "." + (" Black outline = the LINZ suburb boundary (facility counts use it); amber = the Stats NZ SA2 areas its census, "
                         "valuation, crime and rent figures come from." if outline else "") + " Map © OpenStreetMap contributors.")
     with right:
@@ -1451,6 +1486,11 @@ def view_data():
     else:
         md_card("Areas are not suburbs", f"Every figure is for a Stats NZ SA2 area ({len(S)} in {CN}; {len(READY)} analysis-ready). Names are "
                 "close to suburb names but boundaries differ, and big suburbs may be split.")
+    md_card("Comparing cities", "The cities are not like-for-like. Valuations are from different years ("
+            + ", ".join(f"{c['name']} {c['cv_year']}" for c in city.CITIES.values()) + "), so capital values and yields differ partly "
+            f"because of timing. Screen ranks and percentiles are relative within one city ({len(RANKED)} ranked areas in {CN}), "
+            "so a rank in one city says nothing about the other. The Story page is Auckland-only (its research notebooks were not "
+            "rebuilt for other cities).")
     sales = D["sales"]
     latest_sale = sales.loc[~sales.provisional, "quarter_end"].max()
     mbie_month = D["rent_m"]["month"].max()
@@ -1524,7 +1564,8 @@ def view_rent():
     # MBIE publishes monthly figures only, so the quarter's true middle-half range can't be computed: say these are averages
     fact("grey", f"Typical {CN} rent: {money(now['median_rent'].mean())} a week",
          f"Average of monthly medians, {now['month'].iloc[0]:%b}–{now['month'].iloc[-1]:%b %Y} (MBIE, new rentals). That is {word}"
-         f"{'' if word.startswith('about') else ' ' + f'{abs(chg):.1%} on'} a year earlier. Averaged monthly quartiles: "
+         f"{'' if word.startswith('about') else ' ' + f'{abs(chg):.1%} on'} the same months a year earlier "
+         f"({year_ago['month'].iloc[0]:%b}–{year_ago['month'].iloc[-1]:%b %Y}). Averaged monthly quartiles: "
          f"{money(now['lq_rent'].mean())} (lower) and {money(now['uq_rent'].mean())} (upper). These are averages of three monthly "
          "figures, not the range of the middle half of all new rentals in the quarter.")
     d = rm[rm["month"] >= "2015-01-01"]
@@ -1551,7 +1592,8 @@ def view_rent():
         st.dataframe(pd.DataFrame(rows, columns=["Home", "Typical rent a week", "Source-area bonds (12 months)",
                                                  *(["Est. bonds apportioned (estimate)"] if SUB else []), "Quarters with data (of 4)",
                                                  "Passes sample checks?"]), hide_index=True,
-                     use_container_width=True, column_config={"Typical rent a week": st.column_config.NumberColumn(format="$%.0f")})
+                     use_container_width=True, column_config={"Typical rent a week": st.column_config.NumberColumn(format="$%.0f"),
+                                                              "Est. bonds apportioned (estimate)": st.column_config.NumberColumn(format="%.0f")})
     else:
         st.info("No published rent by home size for this area.")
     if pd.notna(r.get("forecast_rent_y1")):
@@ -1701,7 +1743,7 @@ def view_find():
                 + (f" The cheapest figure that passes them is \\{money(cheapest)} a week." if pd.notna(cheapest) else "")
                 + " Try a higher budget or fewer bedrooms.")
     else:
-        st.markdown(f"#### {len(ok)} areas where a typical {home} rents for \\{money(max_rent)} a week or less")
+        st.markdown(f"#### {len(ok)} area{'' if len(ok) == 1 else 's'} where a typical {home} rents for \\{money(max_rent)} a week or less")
         st.dataframe(pd.DataFrame({
             "Area": ok["sa2_name"], "Typical rent": ok["rent"], "Source-area bonds (12 months)": ok["lodged_bonds_4q"],
             **({"Est. bonds apportioned (estimate)": ok["bonds_apportioned"].round(1)} if SUB else {}),
@@ -1742,7 +1784,7 @@ def view_find():
                 "Live listings": st.column_config.LinkColumn(display_text="Search Trade Me")})
     methods_link("find")
     caveat("Typical rent = new-tenancy bonds, average of published quarters in the last 12 months. "
-           f"{(s['check'] == 'no estimate').sum()} areas have no published rent for this home, so they are not shown. Busy centres with very high "
+           f"{(n_none := (s['check'] == 'no estimate').sum())} area{'' if n_none == 1 else 's'} {'has' if n_none == 1 else 'have'} no published rent for this home, so they are not shown. Busy centres with very high "
            "crime are left out" + ("" if include_apt else ", and so are apartment and inner-city areas (area filter)") + ".")
     if MOSQUES:
         caveat(MOSQUE_SOURCE)
