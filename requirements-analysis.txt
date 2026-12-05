@@ -9,3 +9,5 @@ scikit-learn==1.7.2
 statsmodels==0.14.6
 requests==2.32.5
 pypdf==5.9.0          # release_checks.py reads the PDF report
+nbconvert>=7,<8       # executes the numbered notebooks during build_city.py
+ipykernel>=6,<8       # Python kernel for those notebooks

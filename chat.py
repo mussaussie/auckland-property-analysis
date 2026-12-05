@@ -189,8 +189,7 @@ EXTRA_COLS = {
 EXTRA_NOTES = {
     "muslim": "Muslim % = residents who gave Islam as their religion, 2023 Census. Census shares show where people live, not where "
               "mosques, halal shops or faith schools are.",
-    "mosque": "Mosques: 33 mapped (6 verified from a supplied list plus 27 reviewed OpenStreetMap entries). The list is partial and "
-              "distances are straight-line from the area's representative point; check other sources for prayer rooms.",
+    "mosque": "",  # city-specific inventory
     "halal": "Halal food and butchers come from OpenStreetMap, which is incomplete: 0 means none mapped, not none. Check other "
              "sources before relying on it.",
     "park": "", "playground": "", "supermarket": "",  # covered by the OpenStreetMap note every answer has
@@ -211,7 +210,7 @@ def one_bed(data, beds):
     return [n.iloc[0]] if beds == "1" and len(n) else []
 
 
-CHECK = {"ok": "Passes sample checks", "verify": "Fails sample checks (few rentals or jumpy price)", "no estimate": "No published figure"}
+CHECK = {"ok": "Passes sample checks", "verify": "Fails sample checks (few rentals, partial period or jumpy price)", "no estimate": "No published figure"}
 
 
 def area_table(df, home, extras=(), level="SA2"):
@@ -240,9 +239,9 @@ def area_table(df, home, extras=(), level="SA2"):
 
 def notes(data, extra=(), extras=()):
     return [*extra,
-            f"Rent = median weekly rent on new tenancies (MBIE bonds), average of the last 4 quarters ({rent_period(data)}). It is a typical "
-            "rent, not what all renters pay and not a listing available at that price. 'Passes sample checks' = 30+ new bonds in 12 months "
-            "and a steady price between quarters; it does not make the figure precise."
+            f"Rent = median weekly rent on new tenancies (MBIE bonds), average of published quarters in the last 12 months ({rent_period(data)}). It is a typical "
+            "rent, not what all renters pay and not a listing available at that price. 'Passes sample checks' = 30+ new bonds in 12 months, "
+            "at least three published quarters and a steady price between quarters; it does not make the figure precise."
             + (" At suburb level the 30-bond rule is applied to the MBIE source area's bonds (Source-area bonds); the share apportioned "
                "to the suburb is an estimate, shown but not tested." if unit(data) == "suburb" else ""),
             "Crime = NZ Police recorded victimisations per 1,000 residents, Oct 2025–Sep 2026; busy centres with many visitors look worse. "
@@ -254,7 +253,7 @@ def notes(data, extra=(), extras=()):
                "suburb. Suburb rents are a lodgement-weighted mean of MBIE rent-area medians (MBIE publishes no suburb median)."
                if unit(data) == "suburb" else
                "Areas are Stats NZ SA2 areas, close to but not the same as suburbs."),
-            *[EXTRA_NOTES[x] for x in extras if EXTRA_NOTES[x]]]
+            *[city.mosque_note() if x == "mosque" else EXTRA_NOTES[x] for x in extras if x == "mosque" or EXTRA_NOTES[x]]]
 
 
 def extras_for(p):
@@ -286,9 +285,9 @@ FACTS = [("Typical rent, all homes, $/wk (median of new tenancies, {period})", "
          ("Rent change over 1 year, %", "rent_change_1y_pct", "{:+.1f}%", True),
          ("Rent change over 5 years, %", "rent_change_5y_pct", "{:+.1f}%", True),
          ("Rent change over 10 years, %", "rent_change_10y_pct", "{:+.1f}%", True),
-         ("Median capital value 2024 (council rating valuation, not a sale price)", "median_cv_2024", "${:,.0f}", True),
+         ("Median capital value {cv_year} (council rating valuation, not a sale price)", "median_cv_2024", "${:,.0f}", True),
          ("Capital value change 2021-2024, %", "cv_change_2021_2024_pct", "{:+.1f}%", True),
-         ("Gross yield, % (rent x 52 / 2024 capital value; a proxy, not a return)", "gross_yield_pct", "{:.2f}%", True),
+         ("Gross yield, % (rent x 52 / {cv_year} capital value; a proxy, not a return)", "gross_yield_pct", "{:.2f}%", True),
          ("Area type (project grouping)", "area_type", "{}", False),
          ("Residents, 2023 Census", "population_2023", "{:,.0f}", False),
          ("Population change 2018-2023, %", "pop_change_2018_2023_pct", "{:+.1f}%", True),
@@ -325,6 +324,7 @@ def fact_sheet(data, rows):
     lines = [f"Geography: {'LINZ suburbs (figures from the Stats NZ SA2 areas assigned to each)' if unit(data) == 'suburb' else 'Stats NZ SA2 areas'}.",
              f"{city.NAME}-wide typical rent: ${rm['median_rent'].mean():,.0f}/wk, average of MBIE monthly medians, "
              f"{rm['month'].iloc[0]:%b}-{rm['month'].iloc[-1]:%b %Y}."]
+    all_homes = data["by_type"].query("dwelling == 'ALL' and beds == 'ALL'").set_index("sa2_code")
     if unit(data) == "suburb":
         sa2 = data.setdefault("_sa2_by_code", _sa2_rows().set_index("sa2_code"))
     for _, r in rows.iterrows():
@@ -334,10 +334,12 @@ def fact_sheet(data, rows):
             if pd.isna(v):
                 continue
             a = f" (median of {city.NAME} {unit(data)}s: {fmt.format(akl[col].median())})" if cmp else ""
-            lines.append(f"- {label.format(period=period)}: {fmt.format(v)}{a}")
+            lines.append(f"- {label.format(period=period, cv_year=city.CFG['cv_year'])}: {fmt.format(v)}{a}")
         if pd.notna(r.get("median_rent_weekly")):
-            lines.append("- Rent sample check: " + ("fails (fewer than 30 new bonds or a jumpy price)"
-                                                    if r.get("flag_thin_all") == True or r.get("flag_unstable_all") == True else "passes sample checks"))  # noqa: E712
+            from search import check_note
+            code = r["sa2_code"]
+            if code in all_homes.index:
+                lines.append("- Rent sample check: " + check_note(all_homes.loc[code]))
         parts = crime_parts(r, sa2) if unit(data) == "suburb" else s[s["sa2_code"] == r["sa2_code"]].set_index("sa2_code")
         lines += [f"- Crime context: {n}" for n in crime_explanation(r, parts)]
         lines += [f"- Note: {r[c]}" for c in ("special_note", "coverage_note") if r.get(c)]

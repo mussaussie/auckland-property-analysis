@@ -101,6 +101,19 @@ def rent_period(data):
     return f"{last - pd.DateOffset(months=9):%b %Y}–{last + pd.DateOffset(months=2):%b %Y}"
 
 
+MIN_RENT_QUARTERS = 3
+
+
+def rent_sample_fails(frame):
+    """Two quarters can pass the count and stability tests but not the coverage test."""
+    return (frame["flag_thin_sample"].eq(True) | frame["flag_unstable_rent"].eq(True)
+            | frame["quarters"].fillna(0).lt(MIN_RENT_QUARTERS))
+
+
+def default_inner_city(dwelling):
+    return dwelling != "House"
+
+
 def with_home_rent(df, data, dwelling, beds):
     """df (SA2 rows) plus the rent for one home (dwelling x beds) and its sample check: ok / verify / no estimate."""
     bt = data["by_type"]
@@ -109,7 +122,7 @@ def with_home_rent(df, data, dwelling, beds):
     r = r.rename(columns={"lodged_bonds_4q_in_suburb": "bonds_apportioned"})  # this home's; the profile's column is all homes
     s = df.merge(r, on="sa2_code", how="left")
     s["check"] = "ok"
-    s.loc[s["flag_thin_sample"].eq(True) | s["flag_unstable_rent"].eq(True), "check"] = "verify"
+    s.loc[rent_sample_fails(s), "check"] = "verify"
     s.loc[s["rent"].isna(), "check"] = "no estimate"
     s["check_note"] = [check_note(r) for _, r in s.iterrows()]
     return s
@@ -122,7 +135,12 @@ def check_note(r):
         return "No published figure for this home"
     why = [w for w, f in (("thin sample: fewer than 30 new bonds", "flag_thin_sample"),
                           ("unstable: highest quarter over 1.5x the lowest", "flag_unstable_rent")) if r.get(f) == True]  # noqa: E712 (numpy bools)
+    quarters = r.get("quarters")
+    if pd.isna(quarters) or quarters < MIN_RENT_QUARTERS:
+        why.append(f"fewer than {MIN_RENT_QUARTERS} published quarters")
     n = f"{r['lodged_bonds_4q']:,.0f} source-area bonds"
+    if pd.notna(quarters):
+        n += f"; {int(quarters)} of 4 quarters"
     if pd.notna(r.get("bonds_apportioned")):
         # a borrowed place's count is its source SA2's share (it has no SA2 of its own), so say whose share it is
         whose = f"its source SA2 ({r['coverage_source_name']})" if r.get("coverage") == "borrowed" else "this suburb"
@@ -150,7 +168,7 @@ def rental_search(data, max_rent, dwelling="House", beds="3", include_apt=None):
                   so they are listed apart and never counted in under / matches / fallbacks
     Crime hotspots are always left out; apartment and inner-city areas only when include_apt (default: every search but House).
     """
-    include_apt = dwelling != "House" if include_apt is None else include_apt
+    include_apt = default_inner_city(dwelling) if include_apt is None else include_apt
     ready = data["sa2"][data["sa2"]["analysis_ready"]]
     bt = data["by_type"]
     keep = ~ready["flag_crime_hotspot"] & (include_apt | (ready["area_type"] != "Apartments & inner city"))
@@ -159,7 +177,7 @@ def rental_search(data, max_rent, dwelling="House", beds="3", include_apt=None):
     under = s[s["under"]]
     # Thin or jumpy figures (e.g. $93 from 6 bonds in one quarter) are not budget matches; the area's steady wider figure is a lead:
     # same home type any size, else any home. That covers all sizes, so it can sit above or below what this home really costs.
-    steady = bt[~(bt["flag_thin_sample"].eq(True) | bt["flag_unstable_rent"].eq(True)) & (bt["beds"] == "ALL")]
+    steady = bt[~rent_sample_fails(bt) & (bt["beds"] == "ALL")]
     wide = pd.concat([steady[steady["dwelling"] == d].assign(basis="All home types, all bedroom counts" if d == "ALL"
                                                              else f"{d}s only, all bedroom counts")
                       for d in dict.fromkeys([dwelling, "ALL"])]).drop_duplicates("sa2_code")
