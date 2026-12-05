@@ -14,7 +14,7 @@ where to live: what a home costs to rent, how much crime is recorded, which scho
 
 | | Figure | What it means |
 |---|---|---|
-| Typical new-tenancy rent | **$643 a week** | MBIE official median, mean of Jul–Sep 2026. New tenancies, not what sitting tenants pay. |
+| Typical new-tenancy rent | **$643 a week** | Average of MBIE's monthly medians, Jul–Sep 2026. New tenancies, not what sitting tenants pay. |
 | Median sale price | **$965,000 (2025 Q4), −20% from the 2021 peak** | The archived Urban Development TA.csv used here is Auckland-wide: there are no suburb sale prices in this project. |
 | Council valuations 2021–24 | **−7.55%** | Median suburb with its own SA2s. Council valuations, not sale prices. |
 | New-tenancy rent gap | **+11.2%** | Typical area: new-tenancy bonds against the 2023 Census rent all renters paid (305 areas with 30+ new bonds). An observed gap between two groups of renters, not what any one tenancy is short of the market. |

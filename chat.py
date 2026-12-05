@@ -69,7 +69,7 @@ EXTRAS = Literal["muslim", "mosque", "halal", "park", "playground", "supermarket
 
 
 class Ask(BaseModel):
-    intent: Literal["rental_search", "area_info", "compare", "clarify", "other"]
+    intent: Literal["rental_search", "area_info", "compare", "explain", "clarify", "other"]
     max_rent: Optional[int] = Field(None, description="Weekly rent budget in NZ dollars, only if stated in this message")
     dwelling: Optional[Literal["House", "Apartment", "Flat", "ALL"]] = Field(None, description="Home type, only if stated in this message")
     beds: Optional[Literal["1", "2", "3", "4", "5+", "ALL"]] = Field(None, description="Bedrooms, only if stated in this message")
@@ -94,8 +94,10 @@ intent:
   shops or food (near_halal) or a place. A budget is optional ("safe suburbs with schools for a 3 bed house").
 - area_info: facts about one named area (rent, crime, schools, GPs, shops, whether it fits a budget).
 - compare: two or more named areas side by side.
+- explain: a why / how come / what explains question about named areas or a measure ("why is New Lynn crime so high?",
+  "why is Ponsonby rent higher than Avondale?", "why is rent falling in Auckland?"). Put the named places in areas.
 - clarify: too vague to search, e.g. "where should I live?" with no budget or area; put one short question in `question`.
-- other: anything else (house sale prices, forecasts, investment advice, other cities, small talk).
+- other: anything else (house sale prices, forecasts, investment advice, other cities, small talk), including "why" questions about those.
 Filters: max_rent is NZ$ per week (monthly x 12 / 52, fortnightly / 2). dwelling: House, Apartment, Flat (flat or unit) or ALL (any home).
 When the message names two or more home types ("house/unit", "house or apartment"), dwelling is ALL, never just one of them.
 beds: "1" to "4", "5+" or "ALL"; a studio is "1".
@@ -262,11 +264,127 @@ def reply(text, prefs, tables=(), notes_=(), manual=False):
     return dict(text=text, tables=list(tables), notes=list(notes_), prefs=prefs, manual=manual)
 
 
-def respond(data, question, prefs, history, extract):
+def respond(data, question, prefs, history, extract, explain=None):
     """Answer one message. extract(question, prefs, history) -> Ask (Gemini in the app, a stub in tests).
+    explain(question, facts, history) -> text writes 'why' answers from a fact sheet (a second Gemini request; a stub in tests).
     prefs carries budget, home, bedrooms, wishes, extra columns, areas and the last intent between messages; the reply holds
     the updated prefs."""
-    return answer(data, extract(question, prefs, history), prefs)
+    ask = extract(question, prefs, history)
+    if ask.intent == "explain" and explain:
+        return explain_answer(data, ask, prefs, question, history, explain)
+    return answer(data, ask, prefs)
+
+
+# ---------- 'why' answers: a fact sheet from data/clean, then the model writes from it only ----------
+# (label, column, format, compare with Auckland). Labels carry the definition and period the model must repeat.
+FACTS = [("Typical rent, all homes, $/wk (median of new tenancies, {period})", "median_rent_weekly", "${:,.0f}", True),
+         ("New bonds lodged behind that rent (12 months)", "lodged_all_4q", "{:,.0f}", False),
+         ("Typical 3-bedroom house rent, $/wk ({period})", "rent_3bed_house", "${:,.0f}", True),
+         ("Rent change over 1 year, %", "rent_change_1y_pct", "{:+.1f}%", True),
+         ("Rent change over 5 years, %", "rent_change_5y_pct", "{:+.1f}%", True),
+         ("Rent change over 10 years, %", "rent_change_10y_pct", "{:+.1f}%", True),
+         ("Median capital value 2024 (council rating valuation, not a sale price)", "median_cv_2024", "${:,.0f}", True),
+         ("Capital value change 2021-2024, %", "cv_change_2021_2024_pct", "{:+.1f}%", True),
+         ("Gross yield, % (rent x 52 / 2024 capital value; a proxy, not a return)", "gross_yield_pct", "{:.2f}%", True),
+         ("Area type (project grouping)", "area_type", "{}", False),
+         ("Residents, 2023 Census", "population_2023", "{:,.0f}", False),
+         ("Population change 2018-2023, %", "pop_change_2018_2023_pct", "{:+.1f}%", True),
+         ("Median household income, 2023 Census", "median_household_income", "${:,.0f}", True),
+         ("Homes owner-occupied, %", "pct_owner_occupied", "{:.0f}%", True),
+         ("Separate houses, % of dwellings", "pct_separate_house", "{:.0f}%", True),
+         ("Crowded households, %", "pct_crowded", "{:.1f}%", True),
+         ("Residents with a bachelor's degree or higher, %", "pct_bachelor_plus", "{:.0f}%", True),
+         ("Households with no vehicle, %", "pct_no_vehicle", "{:.0f}%", True),
+         ("Deprivation NZDep2023 decile (1 least, 10 most; describes the area, not households)", "nzdep2023", "{:.0f}", True),
+         ("Recorded victimisations per 1,000 residents (NZ Police, Oct 2025-Sep 2026)", "crime_per_1000_residents", "{:.1f}", True),
+         ("Crime rating (third of comparable areas)", "crime_rating", "{}", False),
+         ("Primary schools inside", "primary_schools_in_area", "{:.0f}", False),
+         ("GP clinics mapped inside (OpenStreetMap, incomplete)", "gp_clinics_in_area", "{:.0f}", False),
+         ("Shopping centres mapped inside (OpenStreetMap)", "shopping_centres_in_area", "{:.0f}", False),
+         ("Supermarkets mapped inside (OpenStreetMap)", "supermarkets_in_area", "{:.0f}", False),
+         ("Public transport stops within 800 m", "pt_stops_800m", "{:.0f}", True)]
+
+
+def never_say():
+    """The 'Never say' list of METRIC_RULES.md (canonical), passed to the model with every fact sheet."""
+    with open("METRIC_RULES.md", encoding="utf-8") as f:
+        t = f.read()
+    return t.split("## Never say", 1)[1].split("\n## ", 1)[0].strip()
+
+
+def fact_sheet(data, rows):
+    """Plain-text facts for the named areas plus Auckland medians (analysis-ready, independently represented areas)."""
+    from crime_context import CRIME_NOTE, crime_explanation, crime_parts
+    from search import _sa2_rows
+    s = data["sa2"]
+    akl = s[s["analysis_ready"] & s["independent"]]
+    period, rm = rent_period(data), data["rent_m"].tail(3)
+    lines = [f"Geography: {'LINZ suburbs (figures from the Stats NZ SA2 areas assigned to each)' if unit(data) == 'suburb' else 'Stats NZ SA2 areas'}.",
+             f"Auckland-wide typical rent: ${rm['median_rent'].mean():,.0f}/wk, average of MBIE monthly medians, "
+             f"{rm['month'].iloc[0]:%b}-{rm['month'].iloc[-1]:%b %Y}."]
+    if unit(data) == "suburb":
+        sa2 = data.setdefault("_sa2_by_code", _sa2_rows().set_index("sa2_code"))
+    for _, r in rows.iterrows():
+        lines.append(f"\n## {r['sa2_name']}")
+        for label, col, fmt, cmp in FACTS:
+            v = r.get(col)
+            if pd.isna(v):
+                continue
+            a = f" (median of Auckland {unit(data)}s: {fmt.format(akl[col].median())})" if cmp else ""
+            lines.append(f"- {label.format(period=period)}: {fmt.format(v)}{a}")
+        if pd.notna(r.get("median_rent_weekly")):
+            lines.append("- Rent sample check: " + ("fails (fewer than 30 new bonds or a jumpy price)"
+                                                    if r.get("flag_thin_all") == True or r.get("flag_unstable_all") == True else "passes sample checks"))  # noqa: E712
+        parts = crime_parts(r, sa2) if unit(data) == "suburb" else s[s["sa2_code"] == r["sa2_code"]].set_index("sa2_code")
+        lines += [f"- Crime context: {n}" for n in crime_explanation(r, parts)]
+        lines += [f"- Note: {r[c]}" for c in ("special_note", "coverage_note") if r.get(c)]
+    lines += [f"\nCrime definition: {CRIME_NOTE}", f"\nNever say:\n{never_say()}"]
+    return "\n".join(lines)
+
+
+EXPLAIN_SYSTEM = """You answer a "why" question about Auckland areas for a renters' dashboard, in plain, friendly English
+(short paragraphs or bullets, under 220 words). You are given FACTS from the project's data and the recent conversation.
+1. Start with what the data shows: the facts that bear on the question, compared with the Auckland figures given. Every number
+   you write must appear in FACTS; keep its definition and period (e.g. "recorded victimisations per 1,000 residents").
+2. Then a line "**Possible reasons, not shown by this data:**" with at most 3 short general-knowledge reasons, each hedged
+   ("may", "often", "can"). No numbers there, and never name a place, business, school, mosque or street that is not in FACTS.
+Crime: keep each figure with its base. The per-1,000 headline may leave out hotspot areas while the "Crime context" totals
+include every assigned area: say which is which, and say where recorded victimisations are concentrated when FACTS name an area.
+Rules: never call an area safe, unsafe, good or bad; say "recorded victimisations" for crime; say a rent "fails sample checks"
+where FACTS say so; capital value is not a sale price; never give a suburb sale price, a rent forecast or investment advice.
+Obey the "Never say" list in FACTS. If FACTS cannot answer the question, say so and suggest what to ask instead."""
+
+
+def gemini_explain(client, question, facts, history):
+    """Second Gemini call for 'why' questions: free text written from the fact sheet only."""
+    from google.genai import types
+    talk = "\n".join(f"{who}: {text}" for who, text in history[-6:])
+    prompt = f"FACTS:\n{facts}\n\nRecent conversation:\n{talk or '(none)'}\n\nQuestion: {question}"
+    resp = client.models.generate_content(model=MODEL, contents=prompt, config=types.GenerateContentConfig(
+        system_instruction=EXPLAIN_SYSTEM, temperature=0.3))
+    return resp.text.strip()
+
+
+EXPLAIN_NOTE = ("This answer was written by an AI model (Google Gemini) from the figures in the table and the project's crime and rent "
+                "notes. The first part restates this project's data; 'Possible reasons' is general knowledge, not shown by the data. "
+                "It used 2 AI requests.")
+
+
+def explain_answer(data, ask, prefs, question, history, explain):
+    p = {**prefs, "intent": "explain", **({"areas": ask.areas} if ask.areas else {})}
+    found, missing = [], []
+    for a in ask.areas or prefs.get("areas", []):  # follow-ups ("and its rent?") keep the areas
+        hits = area_hits(data, a)
+        (found.extend(h for h in hits[:8] if h not in found) if hits else missing.append(a))
+    sa2 = data["sa2"]
+    rows = sa2[sa2["sa2_name"].isin(found)].set_index("sa2_name").loc[found].reset_index()
+    text = explain(question, fact_sheet(data, rows), history)
+    tables = []
+    if len(rows):
+        home = home_label("ALL", "ALL")
+        tables.append(("Figures behind this answer", area_table(with_home_rent(rows, data, "ALL", "ALL"), home, (), unit(data))))
+    extra = [EXPLAIN_NOTE] + ([f"Not found: {', '.join(missing)}."] if missing else [])
+    return reply(text, p, tables, notes(data, extra))
 
 
 def answer(data, ask, prefs):
@@ -333,7 +451,7 @@ def answer(data, ask, prefs):
                            + (", so it was left out." if in_area else ", so this searches all of Auckland. Try a suburb name."))
         m, fb = res["matches"], res["fallbacks"]
         fails = (res["under"]["check"] == "verify").sum()
-        apt_in = p.get("include_apt", dwelling == "Apartment")  # rental_search's own default
+        apt_in = p.get("include_apt", dwelling != "House")  # rental_search's own default
         excluded = ("Crime hotspots are left out" + ("" if apt_in else ", and so are apartment and inner-city areas (ask to include them)")
                     + ". " + (f"{n_none} area{'s' if n_none > 1 else ''} {'have' if n_none > 1 else 'has'} no published rent for a {home}, so they are not shown." if (n_none := (res["areas"]["check"] == "no estimate").sum()) else ""))
         tables = []
@@ -484,4 +602,12 @@ if __name__ == "__main__":
     # Follow-up keeps the wishes; 'show' adds a column without filtering
     sh = respond(d, "x", mq["prefs"], [], stub(Ask(intent="rental_search", show=["park"])))
     assert sh["tables"][0][1]["Area"].tolist() == t["Area"].tolist() and "Parks in area" in sh["tables"][0][1]
+    # 'why' questions: fact sheet from the data (New Lynn crime context), writer sees only it; follow-ups keep the area
+    seen = []
+    ex = respond(s, "why is New Lynn crime high?", {}, [], stub(Ask(intent="explain", areas=["New Lynn"])),
+                 lambda q, f, h: seen.append(f) or "stub answer")
+    assert ex["text"] == "stub answer" and ex["tables"][0][1]["Area"].tolist() == ["New Lynn"] and any("2 AI requests" in n for n in ex["notes"])
+    assert all(x in seen[0] for x in ("2,791 recorded victimisations", "1,882 of 2,791", "(67%)", "Theft is the largest", "(77% of", "Never say"))
+    respond(s, "and rent?", ex["prefs"], [], stub(Ask(intent="explain")), lambda q, f, h: seen.append(f) or "x")
+    assert "## New Lynn" in seen[1]
     print("chat.py self-check passed")

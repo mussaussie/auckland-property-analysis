@@ -346,6 +346,28 @@ ref = search.rental_search(sub, 700, "House", "3")["matches"]
 check("Suburb level, chat = manual = shared search ($700 3-bed house): same suburbs, rents and lodgements",
       bool(cm and mm) and cm[0]["Area"].tolist() == mm[0]["Area"].tolist() == ref["sa2_name"].tolist()
       and cm[0][home3].tolist() == mm[0]["Typical rent"].tolist() and "LINZ suburbs" in text(c), f"chat {len(cm[0]) if cm else 0}, manual {len(mm[0]) if mm else 0}")
+facts = []
+chat.gemini_explain = lambda client, q, f, h: facts.append(f) or "Stub why answer."  # app.py calls chat.gemini_explain
+c = ask(A(intent="explain", areas=["New Lynn"]), level="suburb")
+check("'Why' question: routed to explain, answer shown with its figures table and AI note, counted as 2 AI requests",
+      not c.exception and "Stub why answer." in text(c) and bool(table(c, "Crime per 1,000 residents"))
+      and "2 AI requests" in text(c) and c.session_state["ask_used"] == 2)
+check("'Why' fact sheet for New Lynn carries the crime context (2,791; 1,882 = 67%; theft 77%) and the Never-say list",
+      bool(facts) and all(x in facts[0] for x in ("2,791 recorded victimisations", "1,882 of 2,791", "(67%)", "(77% of", "Never say:")))
+inner = ["Auckland Central", "Grafton", "Eden Terrace"]  # review (Dec 2026): hidden by "Any type" before the fix
+m = run("Find a rental under my budget", level="suburb", setup=lambda a: (widget(a.number_input, "My budget ($ a week)").set_value(700),
+        widget(a.selectbox, "Home type").set_value("ALL"), widget(a.selectbox, "Bedrooms").set_value("2")))
+mm = table(m, "Quarters with data (of 4)")
+check("Find a rental, $700 2-bed Any type (suburbs): Auckland Central, Grafton and Eden Terrace are listed",
+      bool(mm) and set(inner) <= set(mm[0]["Area"]), f"{len(mm[0]) if mm else 0} rows")
+m.checkbox(key="find_apt_ALL").uncheck().run()
+shown = {a for d in table(m, "Quarters with data (of 4)") for a in d["Area"]}
+check("Find a rental: with the area filter off, the hidden matches are named in a warning, not the table",
+      not set(inner) & shown and any("3 more areas fit this search" in str(w.value) and all(n in str(w.value) for n in inner) for w in m.warning))
+check("Find a rental: Flat is a home type", "Flat" in widget(m.selectbox, "Home type").options)
+r = run("Rent in Auckland")
+check("Rent headline says 'average of monthly medians' and calls the range averaged monthly quartiles",
+      "Average of monthly medians" in text(r) and "Averaged monthly quartiles" in text(r) and "Half of new rentals" not in text(r))
 c = ask(A(intent="area_info", areas=["Ponsonby East"]), level="suburb")
 check("Suburb level chat: an SA2 name finds its suburb (Ponsonby East -> Ponsonby)", table(c, "Rent $/wk (home)")[0]["Area"].tolist() == ["Ponsonby"])
 at = run("Explore suburb", suburb="Papatoetoe", level="suburb")

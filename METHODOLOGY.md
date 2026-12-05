@@ -427,6 +427,12 @@ benchmarks that borrowed rows could move. Fixes (SA2 source files and reviewed m
 8. **Chat.** 20 s request timeout, 2 bounded retries on 5xx and network errors, manual fallback on timeout, caps of 30 Gemini
    requests a session and 400 a day (retries count; held in app memory, so they reset on restart: basic protection, not a
    persistent limit; Google's own quota still applies), numeric filters validated, and each answer tagged with its geography.
+   **"Why" questions (Dec 2026):** intent `explain` builds a fact sheet for the named areas from data/clean (`chat.fact_sheet`:
+   rent with lodgements and sample check, rent and CV change, yield proxy, census, NZDep, amenities, crime with
+   `crime_explanation()`, medians across Auckland areas for comparison, the crime definition and METRIC_RULES' "Never say" list).
+   A second Gemini call writes the answer from that sheet only: first what the data shows, then up to 3 hedged general-knowledge
+   reasons under "Possible reasons, not shown by this data" (no numbers, no places not in the sheet). The figures table is shown
+   under the answer; each "why" question costs 2 requests.
 9. **Distinct rent areas.** Counted as the MBIE source ids with a positive weight behind the rows (`search.rent_areas`), not as
    unique combinations of ids: the default Opportunity result has 319 source areas (98 combinations).
 

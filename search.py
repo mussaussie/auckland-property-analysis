@@ -144,9 +144,9 @@ def rental_search(data, max_rent, dwelling="House", beds="3", include_apt=None):
       cheapest_ok cheapest rent that passes the checks at any budget (NaN if none)
       shared      places with no SA2 of their own (suburb level) under budget, any check: their rent is the whole parent SA2's,
                   so they are listed apart and never counted in under / matches / fallbacks
-    Crime hotspots are always left out; apartment and inner-city areas only when include_apt (default: apartment searches).
+    Crime hotspots are always left out; apartment and inner-city areas only when include_apt (default: every search but House).
     """
-    include_apt = dwelling == "Apartment" if include_apt is None else include_apt
+    include_apt = dwelling != "House" if include_apt is None else include_apt
     ready = data["sa2"][data["sa2"]["analysis_ready"]]
     bt = data["by_type"]
     keep = ~ready["flag_crime_hotspot"] & (include_apt | (ready["area_type"] != "Apartments & inner city"))
@@ -187,4 +187,7 @@ if __name__ == "__main__":
     # Review case: $600 3-bed house -> no matches, 13 areas to investigate on broader rents
     y = rental_search(d, 600, "House", "3")
     assert len(y["matches"]) == 0 and len(y["fallbacks"]) == 13 and y["fallbacks"]["basis"].str.contains("all bedroom counts").all()
+    # Review case (Dec 2026): $700 2-bed "Any type" at suburb level must not hide inner-city suburbs
+    w = rental_search(s, 700, "ALL", "2")
+    assert {"Auckland Central", "Grafton", "Eden Terrace"} <= set(w["matches"]["sa2_name"])
     print("search.py self-check passed")

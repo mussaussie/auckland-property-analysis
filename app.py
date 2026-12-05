@@ -500,7 +500,7 @@ STORY = [
          "2026 is part-year. The data does not show why rent cooled."),
         ("01_rent_trend", "Rent flattened after 2024",
          "Average rent grew about 2–6% a year up to 2024, then went flat (−0.8% in 2025, +0.4% so far in 2026).",
-         "A bond-weighted average of area medians; the official Auckland median ($643/wk, Jul–Sep 2026) is the headline figure."),
+         "A bond-weighted average of area medians; the headline figure is $643/wk, the average of MBIE's monthly Auckland medians, Jul–Sep 2026."),
         ("05_sale_prices", "Sale prices fell; rent did not",
          "The Auckland median sale price peaked at $1,207,000 in 2021 Q4 and was $965,000 in 2025 Q4 (−20%); rent rose 8.8% over the same span.",
          "The archived Urban Development TA.csv used here is Auckland-wide: no suburb sale prices. The provisional 2026 Q1 is skipped."),
@@ -1451,10 +1451,12 @@ def view_rent():
     now, year_ago = rm.tail(3), rm.iloc[-15:-12]
     chg = now["median_rent"].mean() / year_ago["median_rent"].mean() - 1
     word = "up" if chg > 0.01 else "down" if chg < -0.01 else "about the same as"
+    # MBIE publishes monthly figures only, so the quarter's true middle-half range can't be computed: say these are averages
     fact("grey", f"Typical Auckland rent: {money(now['median_rent'].mean())} a week",
-         f"New rentals, {now['month'].iloc[0]:%B}–{now['month'].iloc[-1]:%B %Y}. That is {word}"
-         f"{'' if word.startswith('about') else ' ' + f'{abs(chg):.1%} on'} a year earlier. Half of new rentals cost between "
-         f"{money(now['lq_rent'].mean())} and {money(now['uq_rent'].mean())}.")
+         f"Average of monthly medians, {now['month'].iloc[0]:%b}–{now['month'].iloc[-1]:%b %Y} (MBIE, new rentals). That is {word}"
+         f"{'' if word.startswith('about') else ' ' + f'{abs(chg):.1%} on'} a year earlier. Averaged monthly quartiles: "
+         f"{money(now['lq_rent'].mean())} (lower) and {money(now['uq_rent'].mean())} (upper). These are averages of three monthly "
+         "figures, not the range of the middle half of all new rentals in the quarter.")
     d = rm[rm["month"] >= "2015-01-01"]
     fig = go.Figure(go.Scatter(x=d["month"], y=d["median_rent"], line=dict(color=SERIES[0], width=2),
                                hovertemplate="%{x|%b %Y}: $%{y:,.0f} a week<extra></extra>"))
@@ -1599,10 +1601,20 @@ def view_find():
     st.markdown("## Find a rental under my budget")
     c = st.columns(3)
     max_rent = c[0].number_input("My budget ($ a week)", 200, 2000, 600, 10)
-    dwelling = c[1].selectbox("Home type", ["House", "Apartment", "ALL"], format_func=lambda x: "Any type" if x == "ALL" else x)
+    dwelling = c[1].selectbox("Home type", ["House", "Apartment", "Flat", "ALL"], format_func=lambda x: "Any type" if x == "ALL" else x)
     beds = c[2].selectbox("Bedrooms", BEDS, index=2, format_func=lambda x: BED_LABEL.get(x, x))
-    res = family_screen(max_rent, dwelling, beds)
+    # Area filter kept apart from home type; key per home type so its default (search.py: off only for houses) resets on change
+    include_apt = st.checkbox("Include apartment & inner-city areas", value=dwelling != "House", key=f"find_apt_{dwelling}")
+    res = family_screen(max_rent, dwelling, beds, include_apt)
     s, ok, shaky = res["areas"], res["matches"], res["fallbacks"]
+    if not include_apt:
+        hidden = family_screen(max_rent, dwelling, beds, True)["matches"]
+        hidden = hidden[~hidden["sa2_code"].isin(ok["sa2_code"])]
+        if len(hidden):
+            st.warning(f"Area filter on: {len(hidden)} more area{'s' if len(hidden) > 1 else ''} fit this search but "
+                       f"{'are' if len(hidden) > 1 else 'is'} hidden because {'they are' if len(hidden) > 1 else 'it is'} apartment or inner-city: "
+                       + ", ".join(f"{n} (\\{money(r)})" for n, r in zip(hidden["sa2_name"], hidden["rent"]))
+                       + ". Tick 'Include apartment & inner-city areas' to list them.")
     if beds == "1":  # same Tenancy Services note as the Family screen and the chat
         caveat(D["by_type"].loc[D["by_type"]["beds"] == "1", "data_note"].dropna().iloc[0])
     home = f"{'' if beds == 'ALL' else beds + '-bedroom '}{'home' if dwelling == 'ALL' else dwelling.lower()}"
@@ -1655,7 +1667,7 @@ def view_find():
     methods_link("find")
     caveat("Typical rent = new-tenancy bonds, average of the last 4 quarters. "
            f"{(s['check'] == 'no estimate').sum()} areas have no published rent for this home, so they are not shown. Busy centres with very high "
-           "crime are left out" + ("" if dwelling == "Apartment" else ", and so are apartment and inner-city areas") + ".")
+           "crime are left out" + ("" if include_apt else ", and so are apartment and inner-city areas (area filter)") + ".")
     if MOSQUES:
         caveat(MOSQUE_NOTE + " Mosques: from 33 mapped mosques.")
 
@@ -1699,9 +1711,11 @@ def show_reply(m, i):
 
 def view_ask():
     st.markdown("## Ask Auckland")
-    caveat("Ask about rents, recorded crime, schools and parks in Auckland areas. An AI model (Google Gemini, free tier) only reads your "
+    caveat("Ask about rents, recorded crime, schools and parks in Auckland areas. An AI model (Google Gemini, free tier) reads your "
            "question and turns it into filters; every figure comes from this project's data through the same searches as the manual "
-           "pages. Mosque information is only in the manual search (switch on Show nearby mosques). Not financial advice.")
+           "pages. 'Why' questions (\"why is New Lynn crime high?\") get a written answer from the area's figures, with possible reasons "
+           "from general knowledge clearly labelled; they use 2 of your 30 AI requests. Mosque information is only in the manual "
+           "search (switch on Show nearby mosques). Not financial advice.")
     msgs = st.session_state.setdefault("ask_msgs", [])
     if msgs and st.session_state.get("ask_level") not in (None, LEVEL):  # geography switched: earlier names may not exist at this level
         st.session_state.get("ask_prefs", {}).pop("areas", None)
@@ -1732,16 +1746,21 @@ def view_ask():
         r = dict(text=limit, manual=True)
     else:
         try:
-            def counted(*a):  # every Gemini request counts toward the caps, retries included
-                st.session_state["ask_used"] = st.session_state.get("ask_used", 0) + 1
-                today[day] = today.get(day, 0) + 1
-                return chat.gemini_extract(*a)
+            def counted(fn):  # every Gemini request counts toward the caps, retries included
+                def call(*a):
+                    st.session_state["ask_used"] = st.session_state.get("ask_used", 0) + 1
+                    today[day] = today.get(day, 0) + 1
+                    return fn(*a)
+                return call
 
             def extract(*a):  # 5xx and network errors: bounded retries with back-off (a 429 limit is not retried)
-                return chat.with_retries(counted, gemini_client(key), *a)
+                return chat.with_retries(counted(chat.gemini_extract), gemini_client(key), *a)
+
+            def explain(*a):  # 'why' questions: a second request, written from the fact sheet
+                return chat.with_retries(counted(chat.gemini_explain), gemini_client(key), *a)
             history = [(m["role"], m["text"][:300]) for m in msgs]
             with st.spinner("Reading your question…"):
-                r = chat.respond(D, q, st.session_state.get("ask_prefs", {}), history, extract)
+                r = chat.respond(D, q, st.session_state.get("ask_prefs", {}), history, extract, explain)
             st.session_state["ask_prefs"] = r["prefs"]
         except errors.APIError as e:
             r = dict(text=("Ask Auckland has reached the free AI usage limit for now. Try again in a minute; the daily limit resets at "
