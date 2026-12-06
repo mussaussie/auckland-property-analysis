@@ -37,9 +37,10 @@ osm_id,name,amenity,shop,healthcare,healthcare:speciality,diet:halal,cuisine,lat
 13282488033,The Christchurch Doctors,doctors,,doctor,general,,,-43.532256,172.637394
 13449329603,Ferrymead Medical Centre,doctors,,doctor,general,,,-43.556386,172.698416
 14330016601,Inspire Health medical practice,clinic,,clinic,,,,-43.518853,172.525209
+14394970601,Belfast Mediqual Doctors,doctors,,,,,,-43.444558,172.633557
 14260701,UC Health Centre,doctors,,doctor,,,,-43.525015,172.581231
 56658278,Christchurch South Medical Centre,doctors,,doctor,,,,-43.556296,172.636481
-320487311,Diamond Harbour Medical Centre,,,doctor,general,,,-43.626702,172.739926
+320487311,Diamond Harbour Medical Centre,,,doctor,general,,,-43.626704,172.739918
 401315594,Sumner Health Centre,doctors,,doctor,,,,-43.568929,172.758413
 443763454,Waltham Health Centre,doctors,,doctor,,,,-43.550557,172.646459
 444212445,,doctors,,doctor,,,,-43.574431,172.568531

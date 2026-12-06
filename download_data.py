@@ -190,13 +190,18 @@ def crime():
         for month in pd.date_range("2022-01-01", pd.Timestamp.today(), freq="MS").strftime("%Y-%m-%d"):
             for div in divisions:
                 for attempt in range(4):
-                    r = requests.get(url, timeout=120, headers={"User-Agent": "Mozilla/5.0"}, params={
-                        ":showVizHome": "no", "Region": CFG["region"], "Year Month": month,
-                        # Tableau splits filter values on commas unless they are escaped
-                        "ANZSOC Division": div.replace(",", "\\,"),
-                        "Select Level of Detail for Map": "4"})  # 4 = meshblock
-                    if r.ok:
-                        break
+                    try:
+                        r = requests.get(url, timeout=120, headers={"User-Agent": "Mozilla/5.0"}, params={
+                            ":showVizHome": "no", "Region": CFG["region"], "Year Month": month,
+                            # Tableau splits filter values on commas unless they are escaped
+                            "ANZSOC Division": div.replace(",", "\\,"),
+                            "Select Level of Detail for Map": "4"})  # 4 = meshblock
+                        if r.ok:
+                            break
+                    except requests.RequestException as e:  # Tableau drops the odd connection (6 Dec 2026, at 2025-01)
+                        if attempt == 3:
+                            raise
+                        print("  retry:", e, flush=True)
                     time.sleep(5 * (attempt + 1))
                 r.raise_for_status()
                 for row in csv.DictReader(r.content.decode("utf-8-sig").splitlines()):
