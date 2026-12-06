@@ -227,7 +227,7 @@ check("Explore: scenario labelled experimental, unchanged-rent benchmark and tes
       and "4.7% against 5.0%" in t and "held 79%" in t and "80% band" not in t)
 at = run("Data & Methods")
 check("Data & Methods: refresh date, SA2 note, sources and forecast test table",
-      f"Data last refreshed" in text(at) and "Areas are not suburbs" in text(at) and len(at.dataframe) == 1 and len(at.expander) == 6)
+      f"Data last refreshed" in text(at) and "Areas are not suburbs" in text(at) and len(at.dataframe) == 1 and len(at.expander) == 7)  # 7: "How headline figures are counted"
 
 # ---------- Ask Auckland: chat and manual searches agree ----------
 # Gemini is replaced by stubs that return fixed filters, so these checks use no API quota; the reply itself is computed by chat.py
@@ -485,8 +485,8 @@ check("MBIE sources: every source id is a real MBIE rent area; Arkles Bay and Wa
 at = run("Rent in Auckland", suburb="Tōtara Park", level="suburb")
 rt = [d.value for d in at.dataframe if "Est. bonds apportioned (estimate)" in d.value.columns]
 h3 = rt[0].set_index("Home").loc["3-bedroom house"] if rt else None
-check("Tōtara Park 3-bed house: 45 source-area bonds and about 7.9 apportioned, labelled separately",
-      h3 is not None and h3["Source-area bonds (12 months)"] == 45 and round(h3["Est. bonds apportioned (estimate)"], 1) == 7.9)
+check("Tōtara Park 3-bed house: 45 source-area bonds and about 8 apportioned (rounded as shown), labelled separately",
+      h3 is not None and h3["Source-area bonds (12 months)"] == 45 and h3["Est. bonds apportioned (estimate)"] == 8)
 
 # rent quality: failing figures are never green or 'cheaper than most', everywhere they appear
 at = run("Suburb in plain English", suburb="Cornwallis", level="suburb")
