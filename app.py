@@ -1506,7 +1506,7 @@ def methods_link(key):
 
 # Where each dataset comes from (re-test 6 Dec 2026: "clickable source URL + file name + access date"). Raw files are not in git,
 # so the dates are written here: Christchurch was re-downloaded and checked by `build_city.py christchurch --refresh` on 6 Dec 2026.
-SOURCES = [  # (dataset, used for, link, file in data/, accessed: {city: date})
+DATASETS = [  # (dataset, used for, link, file in data/, accessed: {city: date})
     ("MBIE Tenancy Services rental bond data", "Area rents, bonds, monthly city rent",
      "https://www.tenancy.govt.nz/about-tenancy-services/data-and-statistics/rental-bond-data/",
      "rental/mbie_quarterly_sa2_2020_2026.csv, rental/mbie_monthly_ta.csv (November 2026 release)", dict(auckland="18 Nov 2026", christchurch="6 Dec 2026")),
@@ -1549,7 +1549,7 @@ REFERENCES = [  # outside series for checking, not used in any figure here
 SOURCE_LINE = ('<div class="caveat">Sources: <a href="{0}" target="_blank">MBIE rental bonds</a> · <a href="{1}" target="_blank">HUD sale prices</a> · '
                '<a href="{2}" target="_blank">Stats NZ 2023 Census</a> · council valuations. Links, files and access dates: Data &amp; Methods. '
                'Cities are not like-for-like: valuation dates differ (Auckland 1 May 2024, Christchurch 1 Aug 2025) and each city’s sale-price '
-               'high falls in a different quarter.</div>').format(SOURCES[0][2], SOURCES[1][2], SOURCES[2][2])
+               'high falls in a different quarter.</div>').format(DATASETS[0][2], DATASETS[1][2], DATASETS[2][2])
 
 
 def view_data():
@@ -1592,7 +1592,7 @@ def view_data():
 
     st.markdown("#### Sources")
     table(("Dataset", "Used for (file in data/)", "Accessed"),
-          [(f"[{name}]({url})", f"{use} (`{file}`)", dates[city.CITY]) for name, use, url, file, dates in SOURCES if city.CITY in dates])
+          [(f"[{name}]({url})", f"{use} (`{file}`)", dates[city.CITY]) for name, use, url, file, dates in DATASETS if city.CITY in dates])
     st.caption("For checking against other publishers (not used in any figure here): "
                + " · ".join(f"[{name}]({url})" for name, url in REFERENCES))
     keep = {"sa2_code": "Code", "sa2_name": "Area", "population_2023": "Residents 2023", "median_rent_weekly": "Rent $/wk (all homes)",
