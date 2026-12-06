@@ -42,6 +42,15 @@ from search import _sa2_rows, check_note, load_data, rent_areas, rent_period, re
 # The visitor's city: the sidebar picker (key "city"), first from the link (?city=christchurch), else CITY env / Auckland
 if st.session_state.get("city") not in city.CITIES:
     st.session_state["city"] = st.query_params.get("city", city.CITY) if st.query_params.get("city") in city.CITIES else city.CITY
+    if st.query_params.get("city") in city.CITIES:  # a city link opens that city's Overview; a bare link opens the NZ home page
+        st.session_state.setdefault("view", "Overview")
+HOME = "NZ home"
+# A city picked on the NZ home page opens its Overview. Set here, before the City and View widgets exist.
+if (picked := st.session_state.pop("go_city", None)) in city.CITIES:
+    st.session_state.update(city=picked, view="Overview")
+    for k in [k for k in st.session_state if k.startswith("ask_") and k != "ask_used"]:  # a fresh chat, as city_changed()
+        del st.session_state[k]
+    st.query_params["city"] = picked
 city.use(st.session_state["city"])
 CLEAN = str(city.CLEAN)
 # City wording (city.py): name, valuation year and source, footer sources
@@ -200,7 +209,7 @@ def map_geo(level):
     return geo(level, city.CITY, path.stat().st_mtime_ns)
 
 
-VIEWS = ["Overview", f"{CN}'s Story", f"Ask {CN}",f"Rent in {CN}", "Explore suburb", "Compare suburbs", "Opportunity finder", "Map lab", "Suburb in plain English",
+VIEWS = [HOME, "Overview", f"{CN}'s Story", f"Ask {CN}",f"Rent in {CN}", "Explore suburb", "Compare suburbs", "Opportunity finder", "Map lab", "Suburb in plain English",
          "Find a rental under my budget", "Family screen", "Data & Methods", "Glossary"]
 if city.CITY != "auckland":  # the Story page's charts and findings are Auckland's (visualizations/, Notebooks 01-08)
     VIEWS.remove(f"{CN}'s Story")
@@ -1672,6 +1681,30 @@ def view_data():
     caveat(FC_NOTE)
 
 
+def view_home():
+    """The NZ landing page: every city on a map, and a button under it that opens each city's dashboard."""
+    card('<div class="hero"><div class="kicker">New Zealand</div><h1>NZ Property and Rental Analysis</h1>'
+         f'<p>Rent, council valuations, crime, schools and community, suburb by suburb, for {len(city.CITIES)} cities, all from free '
+         'public data. Pick a city under the map to open its dashboard.</p></div>')
+    pts = pd.DataFrame([dict(key=k, City=c["name"], lat=c["map_center"][0], lon=c["map_center"][1], Residents=c["census_total"])
+                        for k, c in city.CITIES.items()])
+    # shortcut: buttons open a city; Streamlit returned no click selection for map or geo charts (6 Dec 2026), recheck on upgrade
+    fig = px.scatter_geo(pts, lat="lat", lon="lon", size="Residents", size_max=45, hover_name="City", text="City",
+                         hover_data={"Residents": ":,", "lat": False, "lon": False}, color_discrete_sequence=[GREEN])
+    fig.update_traces(textposition="middle right", textfont=dict(size=15, color=INK))
+    fig.update_geos(projection_type="mercator", lataxis_range=[-47.6, -34.2], lonaxis_range=[166, 179.2], showland=True,
+                    landcolor="#e6ece4", showocean=True, oceancolor="#dbe7ef", coastlinecolor="#9aa8a0", showcountries=False, showframe=False)
+    fig.update_layout(height=620, margin=dict(l=0, r=0, t=0, b=0))
+    st.plotly_chart(fig, use_container_width=True)
+    for col, (k, c) in zip(st.columns(len(city.CITIES)), city.CITIES.items()):
+        with col:
+            md_card(c["name"], f"{c['census_total']:,} residents at the 2023 Census. Valuations: {c['cv_source']}.")
+            st.button(f"Open the {c['name']} dashboard", key=f"open_{k}", use_container_width=True,
+                      on_click=st.session_state.__setitem__, args=("go_city", k))
+    caveat("Cities are not like-for-like: council valuations are from different dates and each city has its own rent and sale-price "
+           "history. Rankings and percentiles compare areas within one city only. Research, not financial advice.")
+
+
 def view_glossary():
     st.markdown("## Glossary")
     caveat("What the words on this dashboard mean.")
@@ -2050,7 +2083,7 @@ def view_ask():
 
 
 with PAGE:
-    {f"Ask {CN}": view_ask, "Suburb in plain English": view_simple, f"Rent in {CN}": view_rent, "Find a rental under my budget": view_find,
+    {HOME: view_home, f"Ask {CN}": view_ask, "Suburb in plain English": view_simple, f"Rent in {CN}": view_rent, "Find a rental under my budget": view_find,
      "Overview": view_overview, f"{CN}'s Story": view_story, "Explore suburb": view_explore, "Compare suburbs": view_compare, "Opportunity finder": view_opportunity,
      "Family screen": view_family, "Map lab": view_map, "Data & Methods": view_data, "Glossary": view_glossary}[view]()
 LOADING.empty()  # the switch note stays above the page until it has drawn
