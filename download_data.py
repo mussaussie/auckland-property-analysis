@@ -2,15 +2,20 @@
 
 Run: python download_data.py   (re-running skips files that already exist)
      CITY=christchurch python download_data.py   (national files are shared from data/, see city.py)
+     python download_data.py --refresh   (download everything again into data_refresh/, check it, then swap it in; see refresh())
 """
 import csv
+import os
+import shutil
+import subprocess
+import sys
 import time
 
 import geopandas as gpd
 import pandas as pd
 import requests
 
-from city import CFG, CITY, DATA, SA2_FILE, SHARED
+from city import CFG, CITY, DATA, ROOT, SA2_FILE, SHARED
 STATSNZ = "https://services2.arcgis.com/vKb0s8tBIA3bdocZ/arcgis/rest/services"
 AKL = "https://services1.arcgis.com/n4yPwebTjJCmXB6W/arcgis/rest/services"
 CKAN = "https://catalogue.data.govt.nz/api/3/action/package_show?id="
@@ -428,7 +433,62 @@ def osm_stops():
     print("ok  ", out.name, len(g), "stops")
 
 
-if __name__ == "__main__":
+REVIEWED = {"mosques_osm_candidates.csv", "mosques_verified.csv"}  # edited by hand: a refresh never overwrites them
+
+
+def shape(path):
+    """A CSV's header line and data-line count (quoted line breaks would count twice; none of the raw CSVs have them)."""
+    with open(path, encoding="utf-8-sig", errors="replace") as f:
+        return f.readline().strip(), sum(1 for _ in f)
+
+
+def problems(new, old):
+    """Why a staged file should not replace the live one: empty, a changed CSV header, 10%+ fewer rows, or under half the size."""
+    if new.stat().st_size == 0:
+        return ["empty"]
+    if new.suffix == ".csv":
+        (h_new, n_new), (h_old, n_old) = shape(new), shape(old)
+        return ((["columns changed"] if h_new != h_old else []) +
+                ([f"{n_new:,} rows vs {n_old:,} now"] if n_new < 0.9 * n_old else []))
+    return [f"{new.stat().st_size:,} bytes vs {old.stat().st_size:,} now"] if new.stat().st_size < 0.5 * old.stat().st_size else []
+
+
+def swap_in(stage, live):
+    """Move every staged file over its live copy, but only if all pass problems(); hand-reviewed lists stay in stage.
+    Returns the failures (nothing is moved when there are any)."""
+    moves, failed = [], []
+    for new in sorted(p for p in stage.rglob("*") if p.is_file() and not p.name.endswith(".part")):
+        old = live / new.relative_to(stage)
+        if old.name in REVIEWED and old.exists():
+            print("kept (reviewed by hand):", old, "| new list to review:", new)
+            continue
+        failed += [f"{old.relative_to(live)}: {p}" for p in (problems(new, old) if old.exists() else [])]
+        moves.append((new, old))
+    if failed:
+        return failed
+    for new, old in moves:
+        old.parent.mkdir(parents=True, exist_ok=True)
+        os.replace(new, old)
+        print("updated", old.relative_to(live))
+    return []
+
+
+def refresh():
+    """Rebuilding alone reuses old snapshots (how the sale prices went stale, Dec 2026). Download every source again into
+    data_refresh/ (a normal run with DATA_ROOT pointing there), then swap the files in only if every check passes.
+    shortcut: the MBIE file names carry their release month (TENANCY below); update them first or the same files come back."""
+    stage, live = ROOT / "data_refresh", SHARED
+    shutil.rmtree(stage, ignore_errors=True)
+    subprocess.run([sys.executable, __file__], env={**os.environ, "DATA_ROOT": str(stage)}, check=True)
+    failed = swap_in(stage, live)
+    if failed:
+        sys.exit("Refresh NOT applied (live files unchanged; new files left in data_refresh/):\n  " + "\n  ".join(failed))
+    print("Refresh applied. Rebuild next: python build_city.py", CITY)
+
+
+if __name__ == "__main__" and "--refresh" in sys.argv:
+    refresh()
+elif __name__ == "__main__":
     nat = SHARED  # national files, downloaded once and shared by every city
     crime()
     download(TENANCY + "detailed-quarterly-tenancy-q1-2020q3-november-2026.csv", nat / "rental" / "mbie_quarterly_sa2_2020_2026.csv")
@@ -441,7 +501,7 @@ if __name__ == "__main__":
 
     # manual: NZDep2023 by SA2 (University of Otago, CC BY 4.0); the server refuses scripts (403), so save it from a browser:
     # https://otago.ac.nz/__data/assets/text_file/0023/593141/NZDep2023_WgtAvSA2-text.txt -> data/census/nzdep2023_sa2.txt
-    if not (nat / "census" / "nzdep2023_sa2.txt").exists():
+    if not (ROOT / "data" / "census" / "nzdep2023_sa2.txt").exists():  # live copy: a --refresh run does not stage it
         print("MISSING data/census/nzdep2023_sa2.txt: download it by hand (see comment above)")
 
     boundaries()

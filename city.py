@@ -32,7 +32,7 @@ CITIES = {
 }
 
 ROOT = Path(__file__).parent
-SHARED = ROOT / "data"
+SHARED = Path(os.environ.get("DATA_ROOT") or ROOT / "data")  # DATA_ROOT: download_data.py --refresh stages new raw files there
 
 _DEFAULT = os.environ.get("CITY", "auckland").lower()
 if _DEFAULT not in CITIES:

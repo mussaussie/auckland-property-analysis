@@ -1,7 +1,7 @@
 """One command for a city's whole pipeline:  python build_city.py christchurch   (cities: city.py CITIES)
 
 download_data.py -> build_master.py -> notebooks 01-08 -> living.py -> build_suburbs.py, all with CITY set.
-Downloads skip files that exist, so a re-run only rebuilds. Auckland's notebooks run in place (they are the project's record);
+Downloads skip files that exist, so a re-run only rebuilds; add --refresh (python build_city.py <city> --refresh) to download again. Auckland's notebooks run in place (they are the project's record);
 other cities' executed copies go to data/cities/<city>/notebooks/.
 """
 import os
@@ -21,7 +21,7 @@ if not nzdep.is_file():
     sys.exit(f"Required NZDep2023 input missing: {nzdep}. See README before downloading raw files.")
 out = [] if city == "auckland" else ["--output-dir", str(ROOT / "data" / "cities" / city / "notebooks")]
 
-steps = [[sys.executable, "download_data.py"], [sys.executable, "build_master.py"]]
+steps = [[sys.executable, "download_data.py", *(["--refresh"] if "--refresh" in sys.argv else [])], [sys.executable, "build_master.py"]]
 steps += [[sys.executable, "-m", "jupyter", "nbconvert", "--to", "notebook", "--execute", "--ExecutePreprocessor.timeout=1800",
            *(["--inplace"] if city == "auckland" else out), str(nb)]
           # 05 before 04: File 4 reads File 5's rent_market_by_sa2.csv
