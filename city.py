@@ -24,6 +24,7 @@ CITIES = {
                      cv_year="2024", cv_source="Auckland Council's valuation at 1 May 2024",
                      default_suburb="Auckland Central", default_sa2="Queen Street",
                      sources="Auckland Council valuations, NZ Police, HUD, MoE, Auckland Transport",
+                     stops="Auckland Transport stops from its GTFS feed",
                      ask=dict(rent=650, compare="Avondale Central and Māngere East", why="New Lynn", area="Avondale Central",
                               split="Ponsonby East and Ponsonby West")),
     "christchurch": dict(name="Christchurch", tas=["Christchurch City"], region="Canterbury Region",
@@ -32,6 +33,7 @@ CITIES = {
                          cv_year="2025", cv_source="Christchurch City Council's rating valuation at 1 August 2025",
                          default_suburb="Christchurch Central", default_sa2="Christchurch Central",
                          sources="Christchurch City Council valuations, NZ Police, HUD, MoE, OpenStreetMap transport stops",
+                         stops="mapped stops from OpenStreetMap",  # Metro GTFS needs a subscription key
                          ask=dict(rent=550, compare="Hornby South and Aranui", why="Upper Riccarton", area="Aranui",
                                   split="Riccarton Central and Riccarton West")),
 }
