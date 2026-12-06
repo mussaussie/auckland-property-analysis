@@ -480,8 +480,14 @@ def build_id():
         return "unknown"
 
 
+@st.cache_resource  # first run of this process: older than the last deploy means Cloud updated code in place without a reboot
+def process_started():
+    return time.time()
+
+
 def view_overview():
-    caveat(f"Build {build_id()} · data refreshed {DATA_REFRESHED} · helpers loaded {time.strftime('%d %b %Y %H:%M', time.localtime(search.LOADED))}")
+    stamp = lambda t: time.strftime('%d %b %Y %H:%M %Z', time.localtime(t))  # noqa: E731
+    caveat(f"Build {build_id()} · data refreshed {DATA_REFRESHED} · helpers loaded {stamp(search.LOADED)} · process started {stamp(process_started())}")
     card(f'<div class="hero"><div class="kicker">Property intelligence</div><h1>{CN} property, suburb by suburb</h1>'
          f'<p>Rent, valuations, risk and community for {len(S)} {AREAS_DESC}. Source periods differ by metric.</p></div>')
     st.markdown(f'<div class="note-box">{CN} Property Insights combines new-tenancy rents, council valuations, crime, schools, '
