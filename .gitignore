@@ -44,3 +44,6 @@ data/cities/*/visualizations/
 HANDOFF.md
 SESSION_LOG.md
 CLAUDE.md
+
+# download_data.py --refresh staging folder
+data_refresh/
