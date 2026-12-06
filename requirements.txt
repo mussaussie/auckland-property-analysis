@@ -1,6 +1,6 @@
 # Dashboard only (app.py). Streamlit Cloud installs this file, so keep it small.
 # Notebooks and data scripts: pip install -r requirements-analysis.txt
-streamlit>=1.37,<2
+streamlit>=1.68,<2  # "%,d" thousands separators in NumberColumn (tested on 1.68, the version Cloud runs)
 pandas>=2.2,<3
 numpy>=1.26,<3
 plotly>=5.24,<6

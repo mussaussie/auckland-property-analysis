@@ -8,6 +8,7 @@ import html
 import io
 import os
 import json
+import re
 import subprocess
 import time
 import unicodedata
@@ -132,6 +133,16 @@ def md_card(title, body):
     card(markdown.markdown(f"#### {title}\n\n{body}"))
 
 
+def dataframe(df, column_config=None, **kw):
+    """st.dataframe with floats rounded as shown, so the table's CSV download matches the screen (re-test 6 Dec 2026: 622.2094978192126)."""
+    df = df.copy()
+    for c in df.select_dtypes("float").columns:
+        fmt = ((column_config or {}).get(c) or {}).get("type_config", {}).get("format") or "%.1f"
+        dp = re.search(r"\.(\d)f", fmt)
+        df[c] = df[c].round(int(dp.group(1)) if dp else 0 if fmt.endswith("d") else 1)
+    return st.dataframe(df, column_config=column_config, **kw)
+
+
 def caveat(text):
     st.markdown(f'<div class="caveat">{esc(text)}</div>', unsafe_allow_html=True)
 
@@ -213,6 +224,17 @@ with st.sidebar:
     st.divider()
     LEVEL = st.radio("Show figures for", ["suburb", "sa2"], horizontal=True, key="level",
                      format_func={"suburb": "Suburbs", "sa2": "SA2 areas"}.get)
+# Streamlit keeps the last run's elements on screen until this run redraws them, so after a city, view or level switch the old
+# city's tables (and the Ask chat) showed for 6-8 s on Cloud (re-test 6 Dec 2026); a keyed container did not clear them.
+# Two page slots, swapped on every switch: the old page's slot gets an empty element before the slow data load, which drops it
+# at once. Ordinary reruns keep the same slot, so they don't flicker.
+SWITCHED = st.session_state.get("page_key") != (city.CITY, view, LEVEL)
+if SWITCHED:
+    st.session_state["page_key"], st.session_state["page_slot"] = (city.CITY, view, LEVEL), 1 - st.session_state.get("page_slot", 0)
+PAGE = [st.container() if st.session_state["page_slot"] == i else st.empty() for i in (0, 1)][st.session_state["page_slot"]]
+LOADING = PAGE.empty()
+if SWITCHED:
+    LOADING.info(f"Loading {CN}: {view}…")
 SUB = LEVEL == "suburb"
 UNIT = "suburb" if SUB else "SA2"
 D = load(LEVEL, STAMP, city.CITY, search.LOADED)
@@ -412,12 +434,12 @@ def shortlist_table(df, n=15):
                     "cooling_pa", "crime_per_1000_residents", "rank_Balanced"]].copy()
     t.insert(3, "Rent check", np.select([t["median_rent_weekly"].isna(), df.head(n)["sa2_code"].isin(JUMPY)],
                                         ["No rent figure", "Fails sample checks"], "Passes"))
-    st.dataframe(t.rename(columns={
+    dataframe(t.rename(columns={
         "sa2_name": "Area", "area_type": "Area type", "median_rent_weekly": "Rent $/wk", "median_cv_2024": f"CV {CVY}",
         "gross_yield_pct": "Gross yield % (rent ÷ CV)", "rent_cagr_10y_pct": "Rent growth 10y %/yr", "cooling_pa": "Rent trend 2y %/yr",
         "crime_per_1000_residents": "Crime /1,000", "rank_Balanced": "Screen rank"}),
         hide_index=True, use_container_width=True, column_config={
-            "Rent $/wk": st.column_config.NumberColumn(format="$%.0f"), f"CV {CVY}": st.column_config.NumberColumn(format="$%d"),
+            "Rent $/wk": st.column_config.NumberColumn(format="$%.0f"), f"CV {CVY}": st.column_config.NumberColumn(format="$%,d"),
             "Gross yield % (rent ÷ CV)": st.column_config.NumberColumn(format="%.2f"), "Rent growth 10y %/yr": st.column_config.NumberColumn(format="%.1f"),
             "Rent trend 2y %/yr": st.column_config.NumberColumn(format="%.1f"), "Crime /1,000": st.column_config.NumberColumn(format="%.0f"),
             "Screen rank": st.column_config.NumberColumn(format="%d")})
@@ -503,19 +525,21 @@ def view_overview():
          f"{READY['median_rent_weekly'].isna().sum()} have no all-dwelling rent estimate", GREEN),
         ("Avg. of monthly rent medians", f"${last3['median_rent'].mean():,.0f}/wk", f"MBIE, new tenancies, {last3['month'].iloc[0]:%b}–{last3['month'].iloc[-1]:%b %Y}", AMBER),
         (f"Median sale price, {qtr(latest)}", money(latest["median_sale_price"]),
-         f"HUD, {CN} council area; " + ("highest quarter on record" if latest.name == peak.name else
-                                       f"{latest['median_sale_price'] / peak['median_sale_price'] - 1:+.1%} vs {qtr(peak)} peak"), AMBER),
+         f"HUD quarterly, {CN} council area; " + ("HUD's highest quarter" if latest.name == peak.name else
+                                       f"{latest['median_sale_price'] / peak['median_sale_price'] - 1:+.1%} vs HUD's {qtr(peak)} high"), AMBER),
         ("CV change 2021–24", f"{BENCH['cv_change_2021_2024_pct'].median():+.2f}%",
-         f"Median {UNIT}{' with its own SA2s' if SUB else ''}; council valuations, not prices", BLUE)
+         f"Median {UNIT}{' with its own SA2s' if SUB else ''}; council valuations, not prices. Bases: Data & Methods", BLUE)
         if BENCH["cv_change_2021_2024_pct"].notna().any() else  # one valuation only (Christchurch): show its level
         (f"Median CV {CVY}", money(BENCH["median_cv_2024"].median()),
          f"Median {UNIT}{' with its own SA2s' if SUB else ''}; council valuation, not a price", BLUE),
-        ("Residents", f"{city.CFG['census_total']:,.0f}", "Official 2023 Census council-area total", BLUE),
+        ("Residents", f"{city.CFG['census_total']:,.0f}", "Official 2023 Census council-area total; SA2 sums differ slightly (Data & Methods)", BLUE),
     ])
 
     if sales["provisional"].any():
         t = sales.loc[sales["provisional"], "quarter_end"].iloc[-1]
-        caveat(f"HUD also publishes {t.year} Q{t.quarter}; excluded from the sale-price headline under the project’s low-volume rule.")
+        caveat(f"HUD also publishes {t.year} Q{t.quarter}; it is provisional (low sales volume, revised later), so the headline uses the "
+               "latest settled quarter under the project’s low-volume rule. REINZ monthly figures are a different series and are not in "
+               "this data, so they can show a different latest price or record.")
 
     st.markdown("#### Quick searches")
     caveat("Click once to surface common suburb lists.")
@@ -552,7 +576,7 @@ STORY = [
          "Most areas have a median 2024 council valuation between about $0.8m and $1.6m; the top mixes Remuera and Herne Bay with "
          "industrial land and hospital sites.", "Council valuation (CV), not a sale price; it mixes all property types, including commercial."),
         ("01_cv_maps", "Valuations fell between 2021 and 2024",
-         "The median area's CV fell 8.6%, and only 56 of 599 rose, mostly on the rural fringe.",
+         "The median SA2 area's CV fell 8.6% (−8.57%; the median suburb fell 7.55%, see Data & Methods), and only 56 of 599 SA2s rose, mostly on the rural fringe.",
          "Two valuation dates only (2021 near the peak), so this is a before-and-after, not a trend."),
         ("01_correlation", "How the measures move together",
          "Valuations follow income (r 0.68), age (0.67) and home ownership (0.56); five-year rent change barely relates to anything.",
@@ -820,7 +844,7 @@ def communities_tab(r):
     if hubs:
         st.markdown(badge_html([(f"Community hub: {g}", "info") for g in hubs]), unsafe_allow_html=True)
     t = c.sort_values("pct_2023", ascending=False)
-    st.dataframe(pd.DataFrame({"Group": t.index, "Share 2013 %": t["pct_2013"], "Share 2023 %": t["pct_2023"],
+    dataframe(pd.DataFrame({"Group": t.index, "Share 2013 %": t["pct_2013"], "Share 2023 %": t["pct_2023"],
                                "Change (pts)": t["share_change_pp_2013_2023"], f"Times {CN} share": t["lq_2023"]}),
                  hide_index=True, use_container_width=True, column_config={
                      c_: st.column_config.NumberColumn(format="%.1f") for c_ in ["Share 2013 %", "Share 2023 %", "Change (pts)", f"Times {CN} share"]})
@@ -955,7 +979,7 @@ def crime_local_context(r, key):
         table = table.rename(columns={"sa2_name": "Statistical area", "population_2023": "Residents (2023)",
                                      "crime_total": "Recorded victimisations", "crime_per_1000_residents": "Per 1,000 residents",
                                      **{v: k for k, v in CRIME_TYPES.items()}})
-        st.dataframe(table, hide_index=True, use_container_width=True)
+        dataframe(table, hide_index=True, use_container_width=True)
         caveat("Counts include every assigned source area, including hotspots. Whole statistical areas are assigned to a suburb; "
                "their boundaries can extend beyond it. A hotspot flag means over 300 recorded victimisations per 1,000 residents; "
                "visitor activity can affect this measure, but the flag does not prove an area is a shopping centre.")
@@ -973,7 +997,7 @@ def sa2_parts(r):
     lk = D["sa2_to_suburb"].set_index("sa2_code").reindex(codes)
     p = sa2.reindex(codes)
     with st.expander(f"SA2 parts of {suburb} ({len(codes)})"):
-        st.dataframe(pd.DataFrame({
+        dataframe(pd.DataFrame({
             "SA2 area": p["sa2_name"].values, "Residents 2023": p["population_2023"].values,
             "% of SA2 in this suburb": lk["match_pct"].where(lk["suburb_name"] == suburb).values,
             "Weekly rent": p["median_rent_weekly"].values, "Crime /1,000": p["crime_per_1000_residents"].round(0).values,
@@ -1152,7 +1176,7 @@ def view_explore():
             ("Supermarkets, main chains (OSM)", "supermarkets_in_area", "nearest_supermarket", "km_to_nearest_supermarket"),
             ("Shopping centres (OSM)", "shopping_centres_in_area", "nearest_shopping_centre", "km_to_nearest_shopping_centre"),
         ]
-        st.dataframe(pd.DataFrame([(a, "—" if pd.isna(r[n]) else int(r[n]), r[b] if pd.notna(r[b]) else "—", num(r[k], suffix=" km"))
+        dataframe(pd.DataFrame([(a, "—" if pd.isna(r[n]) else int(r[n]), r[b] if pd.notna(r[b]) else "—", num(r[k], suffix=" km"))
                                    for a, n, b, k in rows], columns=["Facility", "Inside the LINZ suburb boundary" if SUB else "Inside this SA2",
                                                                      "Nearest", "Straight-line distance"]),
                      hide_index=True, use_container_width=True)
@@ -1207,7 +1231,7 @@ def view_compare():
     if MOSQUES:
         spec += [("Mosques mapped inside", lambda r: mosque_inside(r["mosques_in_area"])),
                  ("Nearest mapped mosque", lambda r: f"{r['nearest_mosque']}, {num(r['km_to_nearest_mosque'], suffix=' km')}")]
-    st.dataframe(pd.DataFrame({n: [f(rows.loc[n]) for _, f in spec] for n in compare}, index=[k for k, _ in spec]), use_container_width=True)
+    dataframe(pd.DataFrame({n: [f(rows.loc[n]) for _, f in spec] for n in compare}, index=[k for k, _ in spec]), use_container_width=True)
     for n in compare:
         for _, t in warnings(rows.loc[n]):
             caveat(f"{n}: {t}")
@@ -1326,7 +1350,7 @@ def view_family():
     cfg.update({c: st.column_config.NumberColumn(format="%.0f") for c in ["Crime /1,000", "Stops ≤800 m", "Est. bonds apportioned (estimate)"]})
 
     def show(df):
-        st.dataframe(df[list(cols)].rename(columns=cols), hide_index=True, use_container_width=True, column_config=cfg)
+        dataframe(df[list(cols)].rename(columns=cols), hide_index=True, use_container_width=True, column_config=cfg)
 
     st.markdown("#### Under budget")
     if under.empty:
@@ -1344,7 +1368,7 @@ def view_family():
         st.markdown(f"#### Wider-area estimates under budget ({len(shared)})")
         st.caption("Not counted above. These places have no SA2 of their own: the rent is the whole neighbouring SA2's (Covers column), "
                    "which also stands in for other places.")
-        st.dataframe(shared[list(cols) + ["coverage_source_name"]].rename(columns={**cols, "coverage_source_name": "Covers (SA2)"}),
+        dataframe(shared[list(cols) + ["coverage_source_name"]].rename(columns={**cols, "coverage_source_name": "Covers (SA2)"}),
                      hide_index=True, use_container_width=True, column_config=cfg)
     methods_link("family")
     with st.expander("Cheapest areas that pass the sample checks for this home (any budget)"):
@@ -1416,7 +1440,7 @@ def view_map():
         # Zero is a value; the list and the selected area use the same ranked population.
         top = (pool_all.nsmallest if low_first else pool_all.nlargest)(10, key)[["sa2_name", key]].rename(columns={"sa2_name": "Area", key: "Value"})
         st.markdown(f"#### Top 10 · {order.lower()}")
-        st.dataframe(top, hide_index=True, use_container_width=True, column_config={"Value": st.column_config.NumberColumn(format="$%d" if dollars else "%.1f")})
+        dataframe(top, hide_index=True, use_container_width=True, column_config={"Value": st.column_config.NumberColumn(format="$%,d" if dollars else "%.1f")})
         if distance:
             caveat(cav)
 
@@ -1426,7 +1450,7 @@ GLOSSARY = [
      "each SA2 goes to the suburb holding most of its properties. Small places with no SA2 of their own share their neighbour's figures. "
      "Switch to 'SA2 areas' in the sidebar for the finer areas." if SUB else
      "A Stats NZ SA2 area. Names are close to suburb names but boundaries differ, and big suburbs are split "
-     "(for example Ponsonby East and Ponsonby West)."),
+     f"(for example {city.CFG['ask']['split']})."),
     ("Analysis-ready", f"An area with at least 100 residents that is mainly residential: {len(READY)} of {CN}'s {len(S)} areas. "
      "Maps and rankings use only these."),
     ("Typical rent / weekly rent", "The median weekly rent on new tenancies (bonds lodged with Tenancy Services), averaged over the last "
@@ -1513,6 +1537,62 @@ def view_data():
                 "Rent matches require 30 source-area bonds, at least 3 published quarters and a stable price. "
                 "Yield is annualised rent divided by the 2025 council valuation, not a net return. The screen does not use valuation change. "
                 + (MOSQUE_SOURCE if MOSQUES else ""))
+    def table(head, rows):
+        st.markdown("\n".join(["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
+                              + ["| " + " | ".join(r) + " |" for r in rows]).replace("$", "\\$"))
+
+    # Figures counted two ways, explained in one place (re-test 6 Dec 2026: 1,656,486 vs 1,656,417; -7.55% vs -8.57%)
+    A = load("sa2", STAMP, city.CITY, search.LOADED)["sa2"]
+    AR = A[A["analysis_ready"] & A["independent"]]
+    bases = [("Residents (Overview tile)", f"{city.CFG['census_total']:,}", "Stats NZ official 2023 Census council-area total"),
+             ("Residents, sum of SA2 counts", f"{A.loc[A['independent'], 'population_2023'].sum():,.0f}",
+              f"Sum of the {A['independent'].sum()} SA2 counts; Stats NZ rounds each count randomly, so the sum differs slightly from the official total")]
+    if HAS_CV_CHANGE:
+        B = load("suburb", STAMP, city.CITY, search.LOADED)["sa2"]
+        B = B[B["analysis_ready"] & B["independent"]]
+        bases += [("CV change 2021–24, median suburb", f"{B['cv_change_2021_2024_pct'].median():+.2f}%",
+                   f"Overview tile when showing suburbs: median of {len(B)} analysis-ready suburbs with their own SA2s"),
+                  ("CV change 2021–24, median SA2", f"{AR['cv_change_2021_2024_pct'].median():+.2f}%",
+                   f"Overview tile when showing SA2 areas, the Story page (rounded) and the headline table: median of {len(AR)} analysis-ready SA2s")]
+    with st.expander("How headline figures are counted", expanded=True):
+        table(("Figure", "Value", "Basis"), bases)
+    if city.CITY == "christchurch":  # Auckland's two tables are hand-kept in METRIC_RULES.md; these follow the data
+        rm, sales = D["rent_m"], D["sales"]
+        ok, last3 = sales[~sales["provisional"]], rm.tail(3)
+        prov = sales.loc[sales["provisional"], "quarter_end"]
+        year = ok["quarter_end"].dt.year
+        full = year[year.map(year.value_counts()) == 4].max()
+        with st.expander("Data vintages", expanded=True):
+            table(("Source", "What", "Period used", "Geography"), [
+                ("Stats NZ 2023 Census", "Population, households, income, tenure, religion, ethnicity, census rent paid",
+                 "Census night, 7 March 2023 (also 2018)", "SA2 2023"),
+                ("MBIE / Tenancy Services bond data", "New-tenancy rent, bonds lodged, active, closed",
+                 f"Area rents: {RENT_PERIOD}; monthly {CN} series {rm['month'].min():%b %Y} – {rm['month'].max():%b %Y}", "2018 SA2, Christchurch City"),
+                ("Christchurch City Council rating valuations", "Capital value (CV)", "1 August 2025 (one valuation, so no CV change)", "Rating unit → SA2"),
+                ("NZ Police victimisations", "Recorded victimisations by type", "Oct 2025 – Sep 2026 (latest 12 months)", "Meshblock → SA2"),
+                ("Ministry of Education schools directory", "School locations, type, year levels", f"Current at the data refresh ({DATA_REFRESHED})", "Point"),
+                ("OpenStreetMap (Geofabrik NZ extract, ODbL)", "Transport stops, GPs, halal food, playgrounds, parks, supermarkets, shopping centres, mosques",
+                 f"Extract current at the data refresh ({DATA_REFRESHED})", "Point"),
+                ("HUD archived Urban Development dataset (TA.csv)", "Median sale price, sales count",
+                 f"Quarterly, {qtr(sales.iloc[0])} to {qtr(ok.iloc[-1])} settled"
+                 + (f"; {prov.iloc[-1].year} Q{prov.iloc[-1].quarter} provisional, left out under the project’s low-volume rule" if len(prov) else ""),
+                 "Christchurch City-wide"),
+                ("University of Otago NZDep2023 (CC BY 4.0)", "Socioeconomic deprivation index", "2023 Census", "SA2 2023"),
+            ])
+            caveat("MBIE counts are randomly rounded to base 3 and suppressed below 5 bonds. Census counts are randomly rounded to base 3. "
+                   + MOSQUE_SOURCE)
+        with st.expander(f"{CN} headline figures", expanded=True):
+            table(("Figure", "Value", "Source and definition"), [
+                (f"{CN} median weekly rent", f"**${last3['median_rent'].mean():,.0f}**",
+                 f"MBIE monthly series, mean of the {last3['month'].iloc[0]:%b}–{last3['month'].iloc[-1]:%b %Y} monthly medians"),
+                (f"Median SA2 CV {CVY}", f"**{money(AR['median_cv_2024'].median())}**", f"{len(AR)} analysis-ready SA2s; a council valuation, not a price"),
+                ("Median SA2 gross yield", f"**{AR['gross_yield_pct'].median():.1f}%**", f"Annual rent ÷ {CVY} CV; not a net return"),
+                ("Median area rent-to-income ratio", f"**{AR['rent_to_income_pct'].median():.1f}%**", "Area-level, not rental stress"),
+                ("Population 2023", f"**{city.CFG['census_total']:,}**", "Stats NZ 2023 Census, official council-area total"),
+                (f"{CN} median sale price", f"**{money(ok['median_sale_price'].iloc[-1])} ({qtr(ok.iloc[-1])})**",
+                 "HUD, latest settled quarter under the project’s rule; council-area wide, never a suburb price"),
+                (f"{CN} sales a year", f"**{ok.loc[year == full, 'sales_count'].sum() / 1000:.1f}k ({full})**", "HUD quarterly sales counts"),
+            ])
     # The canonical metric reference; its agent-facing sections ("Rules of use", "Never say") are left out
     with open("METRIC_RULES.md", encoding="utf-8") as fh:
         text = fh.read()
@@ -1524,7 +1604,7 @@ def view_data():
     st.markdown("#### Rent scenario: tested against unchanged rent")
     b = _bt.unstack("model")[["auckland", "naive"]].reset_index()
     b["test"] = b["test"].map({LATEST: "Trained to Sep 2024, scored Oct 2024–Sep 2026", ROLLING: "Average of 13 tests, Sep 2012–Sep 2024 starts"})
-    st.dataframe(b.rename(columns={"test": "Test period", "h": "Years ahead", "auckland": f"{CN}-trend scenario, mean error %",
+    dataframe(b.rename(columns={"test": "Test period", "h": "Years ahead", "auckland": f"{CN}-trend scenario, mean error %",
                                    "naive": "Unchanged rent, mean error %"}), hide_index=True, use_container_width=True)
     caveat(FC_NOTE)
 
@@ -1595,7 +1675,7 @@ def view_rent():
                              *([x["lodged_bonds_4q_in_suburb"]] if SUB else []), x["quarters"],
                              "No: check listings" if rent_sample_fails(pd.DataFrame([x])).iloc[0] else ("Yes, partial period" if x["quarters"] < 4 else "Yes")))  # noqa: E712
     if rows:
-        st.dataframe(pd.DataFrame(rows, columns=["Home", "Typical rent a week", "Source-area bonds (12 months)",
+        dataframe(pd.DataFrame(rows, columns=["Home", "Typical rent a week", "Source-area bonds (12 months)",
                                                  *(["Est. bonds apportioned (estimate)"] if SUB else []), "Quarters with data (of 4)",
                                                  "Passes sample checks?"]), hide_index=True,
                      use_container_width=True, column_config={"Typical rent a week": st.column_config.NumberColumn(format="$%.0f"),
@@ -1750,7 +1830,7 @@ def view_find():
                 + " Try a higher budget or fewer bedrooms.")
     else:
         st.markdown(f"#### {len(ok)} area{'' if len(ok) == 1 else 's'} where a typical {home} rents for \\{money(max_rent)} a week or less")
-        st.dataframe(pd.DataFrame({
+        dataframe(pd.DataFrame({
             "Area": ok["sa2_name"], "Typical rent": ok["rent"], "Source-area bonds (12 months)": ok["lodged_bonds_4q"],
             **({"Est. bonds apportioned (estimate)": ok["bonds_apportioned"].round(1)} if SUB else {}),
             "Quarters with data (of 4)": ok["quarters"], "Crime": ok["crime_rating"],
@@ -1769,7 +1849,7 @@ def view_find():
         st.caption(f"Not budget matches. These areas have too few {home} rentals, too few published quarters, or a price that jumps between quarters, so no {home} "
                    "rent passes the sample checks. The rent shown is broader: the 'Rent covers' column says which homes it includes. "
                    f"A rent across all sizes cannot show that a {home} fits your budget; check live listings.")
-        st.dataframe(pd.DataFrame({
+        dataframe(pd.DataFrame({
             "Area": shaky["sa2_name"], "Broader rent": shaky["rent"], "Rent covers": shaky["basis"],
             "Source-area bonds (12 months)": shaky["lodged_bonds_4q"],
             "Live listings": shaky["sa2_name"].map(lambda n: listings_url(n, dwelling, beds, max_rent))}),
@@ -1781,7 +1861,7 @@ def view_find():
         st.markdown(f"#### Wider-area estimates under budget ({len(sh)})")
         st.caption("Not budget matches. These places have no SA2 of their own, so the rent is the whole neighbouring SA2's, which also covers "
                    "other places (Covers column).")
-        st.dataframe(pd.DataFrame({
+        dataframe(pd.DataFrame({
             "Area": sh["sa2_name"], "Covers (SA2)": sh["coverage_source_name"], "Typical rent (wider area)": sh["rent"],
             "Sample check": sh["check_note"],
             "Live listings": sh["sa2_name"].map(lambda n: listings_url(n, dwelling, beds, max_rent))}),
@@ -1825,7 +1905,7 @@ def show_reply(m, i):
     st.markdown(m["text"].replace("$", "\\$"))  # plain $ pairs would render as maths
     for title, df in m.get("tables", []):
         st.markdown(f"**{esc(title)}**")
-        st.dataframe(df, hide_index=True, use_container_width=True, column_config={
+        dataframe(df, hide_index=True, use_container_width=True, column_config={
             c: st.column_config.NumberColumn(format="$%.0f") for c in df.columns if "$/wk" in c and "?" not in c})
     for n in m.get("notes", []):
         caveat(n)
@@ -1837,7 +1917,7 @@ def view_ask():
     st.markdown(f"## Ask {CN}")
     caveat(f"Ask about rents, recorded crime, schools and parks in {CN} areas. An AI model (Google Gemini, free tier) reads your "
            "question and turns it into filters; every figure comes from this project's data through the same searches as the manual "
-           "pages. 'Why' questions (\"why is New Lynn crime high?\") get a written answer from the area's figures, with possible reasons "
+           f"pages. 'Why' questions (\"why is {city.CFG['ask']['why']} crime high?\") get a written answer from the area's figures, with possible reasons "
            "from general knowledge clearly labelled; they use 2 of your 30 AI requests. Mosque information is only in the manual "
            "search (switch on Show nearby mosques). Not financial advice.")
     msgs = st.session_state.setdefault("ask_msgs", [])
@@ -1852,7 +1932,8 @@ def view_ask():
                 show_reply(m, i)
             else:
                 st.markdown(esc(m["text"]).replace("$", "\\$"))
-    q = st.chat_input("e.g. 3-bed houses under $650 a week, or compare Avondale Central and Māngere East")
+    ex = city.CFG["ask"]
+    q = st.chat_input(f"e.g. 3-bed houses under ${ex['rent']} a week, or compare {ex['compare']}")
     if not q:
         return
     q = q[:500]
@@ -1904,9 +1985,11 @@ def view_ask():
         show_reply(msgs[-1], len(msgs))
 
 
-{f"Ask {CN}": view_ask, "Suburb in plain English": view_simple, f"Rent in {CN}": view_rent, "Find a rental under my budget": view_find,
- "Overview": view_overview, f"{CN}'s Story": view_story, "Explore suburb": view_explore, "Compare suburbs": view_compare, "Opportunity finder": view_opportunity,
- "Family screen": view_family, "Map lab": view_map, "Data & Methods": view_data, "Glossary": view_glossary}[view]()
+with PAGE:
+    {f"Ask {CN}": view_ask, "Suburb in plain English": view_simple, f"Rent in {CN}": view_rent, "Find a rental under my budget": view_find,
+     "Overview": view_overview, f"{CN}'s Story": view_story, "Explore suburb": view_explore, "Compare suburbs": view_compare, "Opportunity finder": view_opportunity,
+     "Family screen": view_family, "Map lab": view_map, "Data & Methods": view_data, "Glossary": view_glossary}[view]()
+LOADING.empty()  # the switch note stays above the page until it has drawn
 
 st.divider()
 st.markdown('<div style="padding:.35rem 0 1.25rem;font-size:.95rem;color:#5b6470">Created by <strong>Abdul Mussavir</strong> | '

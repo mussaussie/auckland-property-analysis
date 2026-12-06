@@ -16,19 +16,24 @@ LOADED = time.time()  # app.py reloads this module when its file is newer (Strea
 
 # tas: Stats NZ territorial authority names (2023), also MBIE's monthly-file and HUD names for the city-wide series.
 # region: NZ Police regional-council name. cv: rating valuation source (None = not published as open data).
-# Dashboard wording: cv_year and cv_source describe the valuation; default_* is the area shown first; sources is the footer.
+# Dashboard wording: cv_year and cv_source describe the valuation; default_* is the area shown first; sources is the footer;
+# ask: example areas and budget for the Ask page and chat (names that exist at both suburb and SA2 level).
 CITIES = {
     "auckland": dict(name="Auckland", tas=["Auckland"], region="Auckland Region", linz_ta="Auckland", cv="auckland",
                      map_center=(-36.90, 174.78), trade_me="auckland", census_total=1656486,
                      cv_year="2024", cv_source="Auckland Council's valuation at 1 May 2024",
                      default_suburb="Auckland Central", default_sa2="Queen Street",
-                     sources="Auckland Council valuations, NZ Police, HUD, MoE, Auckland Transport"),
+                     sources="Auckland Council valuations, NZ Police, HUD, MoE, Auckland Transport",
+                     ask=dict(rent=650, compare="Avondale Central and Māngere East", why="New Lynn", area="Avondale Central",
+                              split="Ponsonby East and Ponsonby West")),
     "christchurch": dict(name="Christchurch", tas=["Christchurch City"], region="Canterbury Region",
                          linz_ta="Christchurch City", cv="christchurch",
                          map_center=(-43.62, 172.77), trade_me="canterbury/christchurch-city", census_total=391383,
                          cv_year="2025", cv_source="Christchurch City Council's rating valuation at 1 August 2025",
                          default_suburb="Christchurch Central", default_sa2="Christchurch Central",
-                         sources="Christchurch City Council valuations, NZ Police, HUD, MoE, OpenStreetMap transport stops"),
+                         sources="Christchurch City Council valuations, NZ Police, HUD, MoE, OpenStreetMap transport stops",
+                         ask=dict(rent=550, compare="Hornby South and Aranui", why="Upper Riccarton", area="Aranui",
+                                  split="Riccarton Central and Riccarton West")),
 }
 
 ROOT = Path(__file__).parent

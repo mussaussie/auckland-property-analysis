@@ -145,7 +145,7 @@ def check_note(r):
     if pd.notna(r.get("bonds_apportioned")):
         # a borrowed place's count is its source SA2's share (it has no SA2 of its own), so say whose share it is
         whose = f"its source SA2 ({r['coverage_source_name']})" if r.get("coverage") == "borrowed" else "this suburb"
-        n += f"; about {r['bonds_apportioned']:,.1f} apportioned to {whose} (estimate)"
+        n += f"; about {r['bonds_apportioned']:,.0f} apportioned to {whose} (estimate)"
     return ("Fails sample checks (" + "; ".join(why) + f"); {n}") if why else f"Passes sample checks; {n}"
 
 

@@ -189,9 +189,9 @@ Crime context (30 November 2026): Explore's Crime insights, Suburb in plain Engl
 | Census rent paid, Auckland | **$540** | Stats NZ published 2023 Census median, all renting households |
 | New-tenancy rent at census time | **$603** | Mean of six MBIE monthly medians, Oct 2022 – Mar 2023. Gap against $540: +11.7% ($63/wk) |
 | Typical SA2 rent gap | **+11.2% ($64/wk)** | 305 SA2s with 30+ new lodgements; +7.1% ($48) where under 5% of renters are in social housing |
-| Median SA2 CV change 2021–24 | **−8.57%** | 599 analysis-ready SA2s; 56 rose |
+| Median SA2 CV change 2021–24 | **−8.57%** | 599 analysis-ready SA2s; 56 rose. The Overview tile in suburb view shows −7.55%: the median of 220 analysis-ready suburbs with their own SA2s, a different unit |
 | Median area rent-to-income ratio | **29.4%** | Area-level, not rental stress |
-| Population 2023 | **1,656,417** | Stats NZ 2023 Census |
+| Population 2023 | **1,656,486** | Stats NZ 2023 Census, official council-area total (the sum of the 633 SA2 counts is 1,656,417; each count is randomly rounded) |
 | Muslim residents 2023 | **48,108 (2.9%)** | Stats NZ 2023 Census, religious affiliation |
 | Auckland median sale price | **$952,000 (2026 Q2)** | HUD, latest non-provisional quarter under the project’s rule. The older $965,000 and −20% in Auckland’s Story are from the archived 2025 Q4 snapshot. |
 | Rent since the price peak | **+8.8% (archived study)** | MBIE quarterly mean of monthly medians, 2021 Q4 → 2025 Q4, while the historical Fisher index fell 24% |

@@ -406,8 +406,8 @@ def answer(data, ask, prefs):
         return reply("Please give " + " and ".join(bad) + ".", prefs)
     if ask.intent == "other":
         return reply("I can only answer from this project's data: rents by area and home type, recorded crime, schools, GPs, shops, "
-                     f"parks, census communities and mapped mosques and halal food in each {city.NAME} area. Try a budget search (\"3-bed houses under $650 a week\") or ask about an area (\"crime and schools "
-                     f"in Avondale Central\"). House sale prices exist only {city.NAME}-wide here, never by suburb.", p)
+                     f"parks, census communities and mapped mosques and halal food in each {city.NAME} area. Try a budget search (\"3-bed houses under ${city.CFG['ask']['rent']} a week\") or ask about an area (\"crime and schools "
+                     f"in {city.CFG['ask']['area']}\"). House sale prices exist only {city.NAME}-wide here, never by suburb.", p)
     if ask.intent == "clarify":
         return reply(ask.question or "What weekly rent budget, home type and number of bedrooms should I search for?", p)
 
