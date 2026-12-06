@@ -1,0 +1,57 @@
+osm_id,name,decision,suggestion,why,amenity,healthcare:speciality,lat,lon,osm_link
+5862744823,Cashmere Health,,check,"same name as osm 5047751690, 925 m apart (one may be an old site)",doctors,general,-43.566755,172.646878,https://www.openstreetmap.org/?mlat=-43.566755&mlon=172.646878#map=19/-43.566755/172.646878
+13449329603,Ferrymead Medical Centre,,check,"same name as osm 2740758624, 563 m apart (one may be an old site)",doctors,general,-43.556386,172.698416,https://www.openstreetmap.org/?mlat=-43.556386&mlon=172.698416#map=19/-43.556386/172.698416
+5260982189,,,check,unnamed in OpenStreetMap: open the link to see what it is,doctors,,-43.545558,172.525827,https://www.openstreetmap.org/?mlat=-43.545558&mlon=172.525827#map=19/-43.545558/172.525827
+444212445,,,check,unnamed in OpenStreetMap: open the link to see what it is,doctors,,-43.574431,172.568531,https://www.openstreetmap.org/?mlat=-43.574431&mlon=172.568531#map=19/-43.574431/172.568531
+1284761095,,,check,unnamed in OpenStreetMap: open the link to see what it is,doctors,,-43.561929,172.739399,https://www.openstreetmap.org/?mlat=-43.561929&mlon=172.739399#map=19/-43.561929/172.739399
+8806092388,ARA Health Centre,,drop?,student health centre (students/staff only),clinic,,-43.538805,172.645082,https://www.openstreetmap.org/?mlat=-43.538805&mlon=172.645082#map=19/-43.538805/172.645082
+452926601,Barrington Medical Centre,,drop?,"same name as osm 2740645947, 46 m apart",clinic,,-43.557513,172.620236,https://www.openstreetmap.org/?mlat=-43.557513&mlon=172.620236#map=19/-43.557513/172.620236
+793403429,Burnside Medical Centre,,drop?,"same name as osm 5256868875, 13 m apart",doctors,general;surgery,-43.496393,172.578963,https://www.openstreetmap.org/?mlat=-43.496393&mlon=172.578963#map=19/-43.496393/172.578963
+1314543626,North Avon Medical Centre,,drop?,"same name as osm 2740547516, 2 m apart",doctors,,-43.517933,172.653952,https://www.openstreetmap.org/?mlat=-43.517933&mlon=172.653952#map=19/-43.517933/172.653952
+14260701,UC Health Centre,,drop?,student health centre (students/staff only),doctors,,-43.525015,172.581231,https://www.openstreetmap.org/?mlat=-43.525015&mlon=172.581231#map=19/-43.525015/172.581231
+2740645947,Barrington Medical Centre,,keep,"same name as osm 452926601, 46 m apart",doctors,,-43.557109,172.620378,https://www.openstreetmap.org/?mlat=-43.557109&mlon=172.620378#map=19/-43.557109/172.620378
+998010282,Beckford Health,,keep,,doctors,,-43.558376,172.65575,https://www.openstreetmap.org/?mlat=-43.558376&mlon=172.65575#map=19/-43.558376/172.65575
+2738838491,Belfast Medical Centre,,keep,,doctors,,-43.44544,172.633237,https://www.openstreetmap.org/?mlat=-43.44544&mlon=172.633237#map=19/-43.44544/172.633237
+14394970601,Belfast Mediqual Doctors,,keep,,doctors,,-43.444558,172.633557,https://www.openstreetmap.org/?mlat=-43.444558&mlon=172.633557#map=19/-43.444558/172.633557
+915691855,Bishopdale Medical,,keep,,doctors,general,-43.490074,172.588061,https://www.openstreetmap.org/?mlat=-43.490074&mlon=172.588061#map=19/-43.490074/172.588061
+5256824762,Bryndwr Medical Rooms,,keep,,doctors,general,-43.50907,172.590458,https://www.openstreetmap.org/?mlat=-43.50907&mlon=172.590458#map=19/-43.50907/172.590458
+5256868875,Burnside Medical Centre,,keep,"same name as osm 793403429, 13 m apart",doctors,,-43.49646,172.578834,https://www.openstreetmap.org/?mlat=-43.49646&mlon=172.578834#map=19/-43.49646/172.578834
+3343416916,Casebrook Surgery,,keep,,doctors,,-43.473258,172.594276,https://www.openstreetmap.org/?mlat=-43.473258&mlon=172.594276#map=19/-43.473258/172.594276
+11349713102,Cashel Health Centre,,keep,,clinic,general,-43.532675,172.655486,https://www.openstreetmap.org/?mlat=-43.532675&mlon=172.655486#map=19/-43.532675/172.655486
+5047751690,Cashmere Health,,keep,"same name as osm 5862744823, 925 m apart (one may be an old site)",doctors,,-43.567175,172.635434,https://www.openstreetmap.org/?mlat=-43.567175&mlon=172.635434#map=19/-43.567175/172.635434
+2740758635,Cashmere Medical Practice,,keep,,doctors,general,-43.566903,172.629368,https://www.openstreetmap.org/?mlat=-43.566903&mlon=172.629368#map=19/-43.566903/172.629368
+56658278,Christchurch South Medical Centre,,keep,,doctors,,-43.556296,172.636481,https://www.openstreetmap.org/?mlat=-43.556296&mlon=172.636481#map=19/-43.556296/172.636481
+320487311,Diamond Harbour Medical Centre,,keep,,,general,-43.626704,172.739918,https://www.openstreetmap.org/?mlat=-43.626704&mlon=172.739918#map=19/-43.626704/172.739918
+826366060,Doctors on Riccarton,,keep,,doctors,,-43.530691,172.592684,https://www.openstreetmap.org/?mlat=-43.530691&mlon=172.592684#map=19/-43.530691/172.592684
+3732464102,Ferry Road Medical Centre,,keep,,doctors,,-43.541037,172.660314,https://www.openstreetmap.org/?mlat=-43.541037&mlon=172.660314#map=19/-43.541037/172.660314
+2740758624,Ferrymead Medical Centre,,keep,"same name as osm 13449329603, 563 m apart (one may be an old site)",doctors,,-43.557713,172.705147,https://www.openstreetmap.org/?mlat=-43.557713&mlon=172.705147#map=19/-43.557713/172.705147
+2740470409,Greers Road Medical Centre,,keep,,doctors,,-43.498535,172.586386,https://www.openstreetmap.org/?mlat=-43.498535&mlon=172.586386#map=19/-43.498535/172.586386
+2740758640,Halswell Medical Centre,,keep,,doctors,,-43.574426,172.568519,https://www.openstreetmap.org/?mlat=-43.574426&mlon=172.568519#map=19/-43.574426/172.568519
+1302254483,Hornby Medical Centre,,keep,,doctors,,-43.544396,172.528809,https://www.openstreetmap.org/?mlat=-43.544396&mlon=172.528809#map=19/-43.544396/172.528809
+11414708460,Ilam Medical Centre,,keep,,clinic,general,-43.511961,172.580221,https://www.openstreetmap.org/?mlat=-43.511961&mlon=172.580221#map=19/-43.511961/172.580221
+14330016601,Inspire Health medical practice,,keep,,clinic,,-43.518853,172.525209,https://www.openstreetmap.org/?mlat=-43.518853&mlon=172.525209#map=19/-43.518853/172.525209
+5256867213,Kendal Medical Centre,,keep,,doctors,general,-43.497833,172.572719,https://www.openstreetmap.org/?mlat=-43.497833&mlon=172.572719#map=19/-43.497833/172.572719
+1200332677,Livingstone Health Medical Centre,,keep,,doctors,general,-43.517226,172.570251,https://www.openstreetmap.org/?mlat=-43.517226&mlon=172.570251#map=19/-43.517226/172.570251
+2740354101,Manuka Medical Centre,,keep,,doctors,,-43.49732,172.647394,https://www.openstreetmap.org/?mlat=-43.49732&mlon=172.647394#map=19/-43.49732/172.647394
+2740645898,Moorehouse Medical Centre,,keep,,doctors,,-43.540916,172.639725,https://www.openstreetmap.org/?mlat=-43.540916&mlon=172.639725#map=19/-43.540916/172.639725
+2740758628,Mt Pleasant Medical Centre,,keep,,doctors,,-43.557914,172.72222,https://www.openstreetmap.org/?mlat=-43.557914&mlon=172.72222#map=19/-43.557914/172.72222
+2740547516,North Avon Medical Centre,,keep,"same name as osm 1314543626, 2 m apart",,general,-43.517915,172.653947,https://www.openstreetmap.org/?mlat=-43.517915&mlon=172.653947#map=19/-43.517915/172.653947
+9195262978,Northwood Medical Centre,,keep,,doctors,,-43.475061,172.617424,https://www.openstreetmap.org/?mlat=-43.475061&mlon=172.617424#map=19/-43.475061/172.617424
+2740470411,Papanui Medical Centre,,keep,,doctors,,-43.500314,172.611532,https://www.openstreetmap.org/?mlat=-43.500314&mlon=172.611532#map=19/-43.500314/172.611532
+2738840088,Parklands Medical Centre,,keep,,doctors,,-43.479875,172.695448,https://www.openstreetmap.org/?mlat=-43.479875&mlon=172.695448#map=19/-43.479875/172.695448
+13148984311,Piki Te Ora Health Centre,,keep,,doctors,,-43.532092,172.671572,https://www.openstreetmap.org/?mlat=-43.532092&mlon=172.671572#map=19/-43.532092/172.671572
+2699333021,Queenspark Healthcare,,keep,,doctors,,-43.477837,172.695998,https://www.openstreetmap.org/?mlat=-43.477837&mlon=172.695998#map=19/-43.477837/172.695998
+9195262981,Redwood Clinic,,keep,,doctors,,-43.47919,172.617101,https://www.openstreetmap.org/?mlat=-43.47919&mlon=172.617101#map=19/-43.47919/172.617101
+690622040,Saint Martins Medical Practice,,keep,,clinic,general,-43.559382,172.654334,https://www.openstreetmap.org/?mlat=-43.559382&mlon=172.654334#map=19/-43.559382/172.654334
+2740645938,Selwyn Street Medical Centre,,keep,,doctors,,-43.548307,172.62233,https://www.openstreetmap.org/?mlat=-43.548307&mlon=172.62233#map=19/-43.548307/172.62233
+2740470414,St Albans Medical Centre,,keep,,doctors,,-43.509492,172.630407,https://www.openstreetmap.org/?mlat=-43.509492&mlon=172.630407#map=19/-43.509492/172.630407
+11098020011,Straven Medical,,keep,,clinic,,-43.528578,172.602372,https://www.openstreetmap.org/?mlat=-43.528578&mlon=172.602372#map=19/-43.528578/172.602372
+401315594,Sumner Health Centre,,keep,,doctors,,-43.568929,172.758413,https://www.openstreetmap.org/?mlat=-43.568929&mlon=172.758413#map=19/-43.568929/172.758413
+2740645931,Templeton Medical Centre,,keep,,doctors,,-43.553358,172.473041,https://www.openstreetmap.org/?mlat=-43.553358&mlon=172.473041#map=19/-43.553358/172.473041
+13282488033,The Christchurch Doctors,,keep,,doctors,general,-43.532256,172.637394,https://www.openstreetmap.org/?mlat=-43.532256&mlon=172.637394#map=19/-43.532256/172.637394
+2740758638,The Hoon Hay Medical Centre,,keep,,doctors,,-43.565997,172.604175,https://www.openstreetmap.org/?mlat=-43.565997&mlon=172.604175#map=19/-43.565997/172.604175
+2738843888,Travis Medical Centre,,keep,,doctors,,-43.49478,172.709682,https://www.openstreetmap.org/?mlat=-43.49478&mlon=172.709682#map=19/-43.49478/172.709682
+443763454,Waltham Health Centre,,keep,,doctors,,-43.550557,172.646459,https://www.openstreetmap.org/?mlat=-43.550557&mlon=172.646459#map=19/-43.550557/172.646459
+11036189710,WeCare Health Wigram,,keep,,doctors,,-43.551992,172.556906,https://www.openstreetmap.org/?mlat=-43.551992&mlon=172.556906#map=19/-43.551992/172.556906
+1018404162,WeCareNow,,keep,,doctors,,-43.530551,172.575326,https://www.openstreetmap.org/?mlat=-43.530551&mlon=172.575326#map=19/-43.530551/172.575326
+2740470412,White Cross Shirley,,keep,,doctors,general,-43.507089,172.662413,https://www.openstreetmap.org/?mlat=-43.507089&mlon=172.662413#map=19/-43.507089/172.662413

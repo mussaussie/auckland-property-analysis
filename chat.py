@@ -304,7 +304,7 @@ FACTS = [("Typical rent, all homes, $/wk (median of new tenancies, {period})", "
          ("GP clinics mapped inside (OpenStreetMap, incomplete)", "gp_clinics_in_area", "{:.0f}", False),
          ("Shopping centres mapped inside (OpenStreetMap)", "shopping_centres_in_area", "{:.0f}", False),
          ("Supermarkets mapped inside (OpenStreetMap)", "supermarkets_in_area", "{:.0f}", False),
-         ("Public transport stops within 800 m", "pt_stops_800m", "{:.0f}", True)]
+         ("Public transport stops within 800 m ({stops}, frequency not counted)", "pt_stops_800m", "{:.0f}", True)]
 
 
 def never_say():
@@ -334,7 +334,7 @@ def fact_sheet(data, rows):
             if pd.isna(v):
                 continue
             a = f" (median of {city.NAME} {unit(data)}s: {fmt.format(akl[col].median())})" if cmp else ""
-            lines.append(f"- {label.format(period=period, cv_year=city.CFG['cv_year'])}: {fmt.format(v)}{a}")
+            lines.append(f"- {label.format(period=period, cv_year=city.CFG['cv_year'], stops=city.CFG['stops'])}: {fmt.format(v)}{a}")
         if pd.notna(r.get("median_rent_weekly")):
             from search import check_note
             code = r["sa2_code"]

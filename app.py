@@ -1195,7 +1195,7 @@ def view_explore():
             *[("Al-Madinah School", num(r["km_to_al_madinah_coed"], suffix=" km"), "Co-educational, Māngere", GREEN),
               ("Zayed College for Girls", num(r["km_to_zayed_college_girls"], suffix=" km"), "Girls, Years 7–15, Māngere", GREEN)]
             * (city.CITY == "auckland"),
-            ("Stops within 800 m", num(r["pt_stops_800m"], "{:.0f}"), "Bus, train, ferry; frequency not counted" + ("; average of the SA2 parts" if SUB else ""), BLUE),
+            ("Stops within 800 m", num(r["pt_stops_800m"], "{:.0f}"), city.CFG["stops"].capitalize() + "; frequency not counted" + ("; average of the SA2 parts" if SUB else ""), BLUE),
         ])
         if pd.notna(r["nearest_year1_school_authority"]):
             caveat(f"Nearest Year 1 school: {r['nearest_year1_school_authority']}, enrolment scheme: {r['nearest_year1_school_enrolment_scheme']}. "
@@ -1355,9 +1355,11 @@ def view_family():
             **({"mosque_inside": "Mosque inside area", "nearest_mosque": "Nearest mapped mosque",
                 "km_to_nearest_mosque": "Km to mosque (mapped)"} if MOSQUES else {}),
             "km_to_nearest_halal_butcher": "Km to halal butcher (OSM)", "pt_stops_800m": "Stops ≤800 m"}
+    if city.CITY != "auckland":  # OpenStreetMap points, not a transit feed
+        cols["pt_stops_800m"] = "Mapped stops ≤800 m (OSM)"
     cfg = {c: st.column_config.NumberColumn(format="%.1f") for c in [share, "Km to mosque (mapped)", "Km to halal butcher (OSM)"]}
     cfg.update({c: st.column_config.NumberColumn(format="$%.0f") for c in ["Rent $/wk", "Lowest qtr", "Highest qtr"]})
-    cfg.update({c: st.column_config.NumberColumn(format="%.0f") for c in ["Crime /1,000", "Stops ≤800 m", "Est. bonds apportioned (estimate)"]})
+    cfg.update({c: st.column_config.NumberColumn(format="%.0f") for c in ["Crime /1,000", "Stops ≤800 m", "Mapped stops ≤800 m (OSM)", "Est. bonds apportioned (estimate)"]})
 
     def show(df):
         dataframe(df[list(cols)].rename(columns=cols), hide_index=True, use_container_width=True, column_config=cfg)
