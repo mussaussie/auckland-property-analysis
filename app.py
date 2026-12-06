@@ -349,7 +349,7 @@ def badges(r):
     if on(r, "flag_shared_rent_area" if SUB else "flag_borrowed_rent"): out.append(("Shares rent figures with a neighbour", "warn"))
     if rent_fails(r): out.append(("Rent fails sample checks", "warn"))
     if r.get("units_per_dwelling", 0) > 1.4: out.append(("Commercial / mixed units", "warn"))  # rating units well above homes: shops, offices
-    if on(r, "flag_verify_3bed_house"): out.append(("3-bed rent: verify", "warn"))
+    if on(r, "flag_verify_3bed_house"): out.append(("3-bed rent: insufficient data", "warn"))
     if on(r, "is_new_development"): out.append(("New development: rent history from 2018 parent area", "info"))
     if on(r, "flag_rapid_growth"): out.append(("Rapid growth", "info"))
     if not on(r, "analysis_ready"): out.append(("Not analysis-ready", "bad"))
@@ -532,14 +532,15 @@ def view_overview():
         if BENCH["cv_change_2021_2024_pct"].notna().any() else  # one valuation only (Christchurch): show its level
         (f"Median CV {CVY}", money(BENCH["median_cv_2024"].median()),
          f"Median {UNIT}{' with its own SA2s' if SUB else ''}; council valuation, not a price", BLUE),
-        ("Residents", f"{city.CFG['census_total']:,.0f}", "Official 2023 Census council-area total; SA2 sums differ slightly (Data & Methods)", BLUE),
+        ("Residents, 2023 Census", f"{city.CFG['census_total']:,.0f}", "Official council-area count on census night, March 2023; later Stats NZ estimates are higher", BLUE),
     ])
 
     if sales["provisional"].any():
-        t = sales.loc[sales["provisional"], "quarter_end"].iloc[-1]
-        caveat(f"HUD also publishes {t.year} Q{t.quarter}; it is provisional (low sales volume, revised later), so the headline uses the "
-               "latest settled quarter under the project’s low-volume rule. REINZ monthly figures are a different series and are not in "
+        t = sales[sales["provisional"]].iloc[-1]
+        caveat(f"HUD's {qtr(t)} median, {money(t['median_sale_price'])}, is provisional (low sales volume; may be revised), so the headline "
+               "uses the latest settled quarter under the project’s low-volume rule. REINZ and QV publish different series that are not in "
                "this data, so they can show a different latest price or record.")
+    st.markdown(SOURCE_LINE, unsafe_allow_html=True)
 
     st.markdown("#### Quick searches")
     caveat("Click once to surface common suburb lists.")
@@ -608,7 +609,7 @@ STORY = [
          "The bond-weighted average of area medians grew about 2–6% a year up to 2024, then went flat (−0.8% in 2025, +0.4% so far in 2026). A different measure from the city-wide median in the previous chart (−0.1% and −1.1%), so the figures differ.",
          "A bond-weighted average of area medians; the headline figure is $643/wk, the average of MBIE's monthly Auckland medians, Jul–Sep 2026."),
         ("05_sale_prices", "Sale prices fell; rent did not",
-         "Archived 2025 Q4 snapshot behind this chart: the Auckland median sale price peaked at $1,207,000 in 2021 Q4 and was $965,000 in 2025 Q4 (−20%); rent rose 8.8% over the same span. The current HUD file gives $952,000 for 2026 Q2 (Overview).",
+         "Historical chart, not current figures: from 2021 Q4 to 2025 Q4 the Auckland median sale price fell about a fifth while rent rose 8.8%. The current sale price and its change from the peak are on the Overview (HUD's latest file, which revises past quarters).",
          "The archived Urban Development TA.csv behind this chart is Auckland-wide: no suburb sale prices. HUD revises past quarters, so later files differ slightly."),
         ("05_covid", "COVID: volume fell, price barely moved",
          "New bonds fell 65% in April 2020 and bounced back within about a month; rent dipped only briefly ($570 to $550).",
@@ -870,7 +871,7 @@ def report_sections(r):
             ("Area type", r.get("area_type") or "-"), ("Residents (2023)", f"{r['population_2023']:,.0f}"),
             *([("Coverage", coverage_text(r))] if SUB else []),
             ("Weekly rent, new tenancies", rent_text(r) + (f"; {rent_check(r)}" if rent_check(r) else "")),
-            ("3-bed house rent", money(r["rent_3bed_house"]) + (" (verify: thin or unstable sample)" if on(r, "flag_verify_3bed_house") else "")),
+            ("3-bed house rent", "— insufficient data (thin or unstable sample)" if on(r, "flag_verify_3bed_house") else money(r["rent_3bed_house"])),
             ("Rent growth, 10 years", num(r["rent_cagr_10y_pct"], suffix="% a year")),
             ("Rent trend, last 2 years", num(r["cooling_pa"], "{:+.1f}", "% a year") + (f" ({JUMPY_NOTE})" if r["sa2_code"] in JUMPY else "")),
             (f"Rent scenario ({FC_LABEL.lower()})",
@@ -1218,7 +1219,7 @@ def view_compare():
     spec = [*[("Coverage", coverage_text)] * SUB, ("Area type", lambda r: r.get("area_type") or "—"),
             (f"Capital value {CVY}", lambda r: money(r["median_cv_2024"])),
             ("Weekly rent (new tenancies)", rent_text),
-            ("3-bed house rent", lambda r: money(r["rent_3bed_house"]) + (" (verify)" if on(r, "flag_verify_3bed_house") else "")),
+            ("3-bed house rent", lambda r: "— insufficient data" if on(r, "flag_verify_3bed_house") else money(r["rent_3bed_house"])),
             (f"Gross yield ({CVY} CV proxy)", lambda r: num(r["gross_yield_pct"], "{:.2f}", "%")),
             ("Rent growth 10y", lambda r: num(r["rent_cagr_10y_pct"], suffix="%/yr")), ("Rent trend 2y", lambda r: num(r["cooling_pa"], "{:+.1f}", "%/yr")),
             ("Experimental scenario, year to Sep 2027", lambda r: money(r.get("forecast_rent_y1"))),
@@ -1328,8 +1329,8 @@ def view_family():
     missing = s[s["check"] == "no estimate"]
     kpis([
         ("Areas pass other filters", f"{len(s)}", f"{s['rent'].notna().sum()} have a rent estimate for this home", GREEN),
-        ("Under budget", f"{len(under)}", f"On published figures; {rent_areas(under)} distinct MBIE rent areas", AMBER),
-        ("Passes sample checks", f"{len(ok)}", f"Under budget, 30+ new rentals, at least 3 quarters and a steady price; {len(under) - len(ok)} fail the checks", BLUE),
+        ("Under budget", f"{len(under)}", f"Figures that pass the sample checks; {rent_areas(under)} distinct MBIE rent areas", AMBER),
+        ("Figure withheld", f"{(s['check'] == 'verify').sum()}", "Rent fails the sample checks (under 30 new rentals, under 3 quarters or a jumpy price), so it isn't shown", BLUE),
         ("No rent figure", f"{len(missing)}", "No published rent for this home, so we can't say if it fits", RED),
     ])
     if beds == "1":
@@ -1359,7 +1360,7 @@ def view_family():
         show(by(under))
     caveat("Check column: ok = passes the project's sample checks (at least 30 new rentals of this home in the last 12 months, at least three published quarters and a steady "
            "price between quarters). Passing them does not make the figure precise or mean a home is available at that price. "
-           "verify = few rentals, too few published quarters or a price that jumps between quarters, so check listings before relying on it. "
+           "Figures that fail the checks are withheld, so those areas are not listed. "
            + ("At suburb level the 30-bond rule is applied to the MBIE source area's bonds; the share apportioned to the suburb is an "
               "estimate, shown but not tested. " if SUB else "") +
            f"Rent = median rent on new tenancies, average of published quarters in the last 12 months ({RENT_PERIOD}).")
@@ -1465,9 +1466,9 @@ GLOSSARY = [
     ("Shared rent figure", "The rent data uses 2018 rent areas, and some of them cover more than one area, so "
      f"{int(S['flag_shared_rent_area' if SUB else 'flag_borrowed_rent'].eq(True).sum())} areas share a figure with a neighbour."
      + (" A suburb's rent is the mix of the rent areas inside it, weighted by new rentals, so it is approximate." if SUB else "")),
-    ("Passes sample checks (ok / verify / no figure)", "ok = at least 30 new rentals of that home in 12 months, three published quarters and a steady price. These are "
-     "the project's screening rules: they do not make the figure precise or mean a home is available at that price. verify = fewer "
-     "rentals, or a price that jumps between quarters, so check listings. No figure = no rent is published for that home in that area."),
+    ("Passes sample checks (ok / withheld / no figure)", "ok = at least 30 new rentals of that home in 12 months, three published quarters and a steady price. These are "
+     "the project's screening rules: they do not make the figure precise or mean a home is available at that price. Withheld = fewer "
+     "rentals, too few quarters or a price that jumps between quarters, so the figure is not shown. No figure = no rent is published for that home in that area."),
     ("Broader rent", "When a home size has too few rentals, the area's rent for that home type at any size (or for any home) is shown in "
      "a separate list of areas to investigate, never as a budget match. It mixes sizes, so one home may cost more or less."),
     ("Bedrooms: 5 or more", "The government rent data puts 5, 6 and more bedrooms in one group, so there is no separate 6-bedroom rent."),
@@ -1501,6 +1502,54 @@ GLOSSARY = [
 def methods_link(key):
     st.button("How these figures are made: Data & Methods", key=f"dm_{key}",
               on_click=lambda: st.session_state.update(view="Data & Methods"))
+
+
+# Where each dataset comes from (re-test 6 Dec 2026: "clickable source URL + file name + access date"). Raw files are not in git,
+# so the dates are written here: Christchurch was re-downloaded and checked by `build_city.py christchurch --refresh` on 6 Dec 2026.
+DATASETS = [  # (dataset, used for, link, file in data/, accessed: {city: date})
+    ("MBIE Tenancy Services rental bond data", "Area rents, bonds, monthly city rent",
+     "https://www.tenancy.govt.nz/about-tenancy-services/data-and-statistics/rental-bond-data/",
+     "rental/mbie_quarterly_sa2_2020_2026.csv, rental/mbie_monthly_ta.csv (November 2026 release)", dict(auckland="18 Nov 2026", christchurch="6 Dec 2026")),
+    ("HUD Urban Development dataset (data.govt.nz)", "Council-area median sale price, sales count",
+     "https://catalogue.data.govt.nz/dataset/urban-development", "property_prices/hud_ta_sales_rents.zip → TA.csv",
+     dict(auckland="5 Dec 2026", christchurch="6 Dec 2026")),
+    ("Stats NZ 2023 Census, SA2 tables", "Population, households, income, tenure, religion, ethnicity",
+     "https://services2.arcgis.com/vKb0s8tBIA3bdocZ/arcgis/rest/services/2023_Census_totals_by_topic_for_individuals_by_SA2/FeatureServer",
+     "census/census_2013_2018_2023_*_sa2.csv", dict(auckland="18 Nov 2026", christchurch="6 Dec 2026")),
+    ("NZ Police victimisations (policedata.nz)", "Recorded crime, Oct 2025 – Sep 2026",
+     "https://www.police.govt.nz/about-us/publications-statistics/data-and-statistics/policedatanz",
+     "crime/police_victimisations_<city>_meshblock.csv", dict(auckland="18 Nov 2026", christchurch="6 Dec 2026")),
+    ("Auckland Council rating valuations", "Capital value 1 June 2021 and 1 May 2024",
+     "https://services1.arcgis.com/n4yPwebTjJCmXB6W/arcgis/rest/services/AGOL_RateAccountInfo1_gdb/FeatureServer/0",
+     "property_prices/auckland_cv_2021_2024.csv", dict(auckland="15 Nov 2026")),
+    ("Christchurch City Council rating valuations (CC BY 4.0)", "Capital value 1 August 2025",
+     "https://gis.ccc.govt.nz/server/rest/services/OpenData/Property/FeatureServer/21",
+     "property_prices/christchurch_cv.csv", dict(christchurch="6 Dec 2026")),
+    ("University of Otago NZDep2023 (CC BY 4.0)", "Deprivation decile by SA2",
+     "https://otago.ac.nz/__data/assets/text_file/0023/593141/NZDep2023_WgtAvSA2-text.txt", "census/nzdep2023_sa2.txt (saved by hand)",
+     dict(auckland="29 Nov 2026", christchurch="29 Nov 2026")),
+    ("Ministry of Education Schools Directory", "School locations, year levels",
+     "https://catalogue.data.govt.nz/dataset/c1923d33-e781-46c9-9ea1-d9b850082be4", "amenities/schools_directory.csv",
+     dict(auckland="18 Nov 2026", christchurch="6 Dec 2026")),
+    ("OpenStreetMap NZ extract (Geofabrik, ODbL)", "GPs, halal food, parks, playgrounds, shops, mosques" + ", transport stops (Christchurch)",
+     "https://download.geofabrik.de/australia-oceania/new-zealand.html", "amenities/osm/new-zealand-latest.osm.pbf",
+     dict(auckland="24 Nov 2026 (extract dated 17 Nov)", christchurch="6 Dec 2026")),
+    ("Auckland Transport GTFS", "Public transport stop locations", "https://gtfs.at.govt.nz/gtfs.zip", "amenities/at_gtfs.zip",
+     dict(auckland="15 Nov 2026")),
+    ("LINZ NZ Suburbs and Localities", "Suburb boundaries", "https://data.linz.govt.nz/layer/113764-nz-suburbs-and-localities/",
+     "boundaries/<city>_suburbs_linz.geojson", dict(auckland="18 Nov 2026", christchurch="6 Dec 2026")),
+]
+REFERENCES = [  # outside series for checking, not used in any figure here
+    ("Tenancy Services market rent tool (different period and areas from the bond files above)", "https://www.tenancy.govt.nz/rent-bond-and-bills/market-rent/"),
+    ("REINZ monthly property reports (sale prices; a different series from HUD)", "https://www.reinz.co.nz/"),
+    ("QV House Price Index (values; a different series from HUD)", "https://www.qv.co.nz/price-index/"),
+    ("Stats NZ population estimates (later than the 2023 Census)", "https://www.stats.govt.nz/topics/population-estimates-and-projections/"),
+    ("Stats NZ 2023 Census place summaries", "https://tools.summaries.stats.govt.nz/"),
+]
+SOURCE_LINE = ('<div class="caveat">Sources: <a href="{0}" target="_blank">MBIE rental bonds</a> · <a href="{1}" target="_blank">HUD sale prices</a> · '
+               '<a href="{2}" target="_blank">Stats NZ 2023 Census</a> · council valuations. Links, files and access dates: Data &amp; Methods. '
+               'Cities are not like-for-like: valuation dates differ (Auckland 1 May 2024, Christchurch 1 Aug 2025) and each city’s sale-price '
+               'high falls in a different quarter.</div>').format(DATASETS[0][2], DATASETS[1][2], DATASETS[2][2])
 
 
 def view_data():
@@ -1540,6 +1589,20 @@ def view_data():
     def table(head, rows):
         st.markdown("\n".join(["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
                               + ["| " + " | ".join(r) + " |" for r in rows]).replace("$", "\\$"))
+
+    st.markdown("#### Sources")
+    table(("Dataset", "Used for (file in data/)", "Accessed"),
+          [(f"[{name}]({url})", f"{use} (`{file}`)", dates[city.CITY]) for name, use, url, file, dates in DATASETS if city.CITY in dates])
+    st.caption("For checking against other publishers (not used in any figure here): "
+               + " · ".join(f"[{name}]({url})" for name, url in REFERENCES))
+    keep = {"sa2_code": "Code", "sa2_name": "Area", "population_2023": "Residents 2023", "median_rent_weekly": "Rent $/wk (all homes)",
+            "rent_3bed_house": "3-bed house rent $/wk", "median_cv_2024": f"Median CV {CVY}", "gross_yield_pct": "Gross yield %",
+            "crime_per_1000_residents": "Crime per 1,000", "nzdep2023": "NZDep2023 decile", "analysis_ready": "Analysis-ready"}
+    out = S[list(keep)].rename(columns=keep).round({"Rent $/wk (all homes)": 0, "3-bed house rent $/wk": 0, f"Median CV {CVY}": 0,
+                                                    "Gross yield %": 2, "Crime per 1,000": 1})
+    st.download_button(f"Download the {UNIT} table (CSV)", out.to_csv(index=False).encode("utf-8"),
+                       f"{city.CITY}_{UNIT.lower()}_table.csv", "text/csv")
+    caveat(f"One row per {UNIT}, rounded as shown on the dashboard. Rents that fail the sample checks are blank. Rent period {RENT_PERIOD}.")
 
     # Figures counted two ways, explained in one place (re-test 6 Dec 2026: 1,656,486 vs 1,656,417; -7.55% vs -8.57%)
     A = load("sa2", STAMP, city.CITY, search.LOADED)["sa2"]
@@ -1671,9 +1734,10 @@ def view_rent():
             x = bt[(bt["sa2_code"] == r["sa2_code"]) & (bt["dwelling"] == dw) & (bt["beds"] == b)]
             if len(x) and pd.notna(x["rent"].iloc[0]):
                 x = x.iloc[0]
-                rows.append((f"{'5 or more' if b == '5+' else b}-bedroom {dw.lower()}", x["rent"], x["lodged_bonds_4q"],
+                fails = rent_sample_fails(pd.DataFrame([x])).iloc[0]  # failing figures are withheld, not shown with a flag
+                rows.append((f"{'5 or more' if b == '5+' else b}-bedroom {dw.lower()}", None if fails else x["rent"], x["lodged_bonds_4q"],
                              *([x["lodged_bonds_4q_in_suburb"]] if SUB else []), x["quarters"],
-                             "No: check listings" if rent_sample_fails(pd.DataFrame([x])).iloc[0] else ("Yes, partial period" if x["quarters"] < 4 else "Yes")))  # noqa: E712
+                             "No: figure withheld (insufficient data)" if fails else ("Yes, partial period" if x["quarters"] < 4 else "Yes")))
     if rows:
         dataframe(pd.DataFrame(rows, columns=["Home", "Typical rent a week", "Source-area bonds (12 months)",
                                                  *(["Est. bonds apportioned (estimate)"] if SUB else []), "Quarters with data (of 4)",
@@ -1687,7 +1751,7 @@ def view_rent():
                      f"(past-error range {money(r['y1_low'])}–{money(r['y1_high'])}); unchanged rent would be {money(r['rent_now'])}",
              f"For {r['year1_period']}, all home types. " + FC_NOTE)
     caveat(f"Rents are new-tenancy bonds (MBIE), average of published quarters in the last 12 months ({RENT_PERIOD}). Sample checks = 30+ new rentals, at least 3 published quarters and a "
-           "steady price; passing them does not make a figure precise. 'Check listings' = few rentals, too few published quarters or prices jump around."
+           "steady price; passing them does not make a figure precise. A withheld figure (blank) failed them: under 30 new rentals, too few published quarters or prices jump around."
            + (" This area shares its rent figures with a neighbouring area." if on(r, "flag_shared_rent_area" if SUB else "flag_borrowed_rent") else ""))
 
     st.markdown("#### Where rent is rising and falling (last 2 years)")
@@ -1697,7 +1761,7 @@ def view_rent():
     cols = st.columns(2)
     for col, label, df in [(cols[0], "Rising most", t.nlargest(10, "cooling_pa")), (cols[1], "Falling most", t.nsmallest(10, "cooling_pa"))]:
         col.markdown(f"**{label}**")
-        col.dataframe(pd.DataFrame({"Area": df["sa2_name"], "Change a year": df["cooling_pa"], "Rent now": df["median_rent_weekly"]}),
+        with col: dataframe(pd.DataFrame({"Area": df["sa2_name"], "Change a year": df["cooling_pa"], "Rent now": df["median_rent_weekly"]}),
                       hide_index=True, use_container_width=True, column_config={
                           "Change a year": st.column_config.NumberColumn(format="%+.1f%%"),
                           "Rent now": st.column_config.NumberColumn(format="$%.0f")})

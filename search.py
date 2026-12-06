@@ -73,6 +73,9 @@ def load_data(level="suburb"):
     rows["risk_level"] = 100 - rows["risk_score"]          # risk_score: 100 = lowest risk
     # independently represented rows: the base for benchmarks, rankings and budget matches (borrowed places are listed apart)
     rows["independent"] = rows["coverage"].ne("borrowed") if sub else True
+    # A rent that fails the sample checks is withheld, never shown or searched on (re-test 6 Dec 2026: Auckland Central 4-bed
+    # house $1,500 from 6 bonds was shown with a "No" flag). The flag stays so pages can say why the figure is missing.
+    rows.loc[rows["flag_verify_3bed_house"].eq(True), "rent_3bed_house"] = np.nan
     by_sa2 = pd.read_csv(f"{city.CLEAN}/rent_by_type_sa2.csv", dtype={"beds": str})
     if sub:
         by_type = pd.read_csv(f"{city.CLEAN}/suburb_rent_by_type.csv", dtype={"beds": str}).rename(columns={"suburb_id": "sa2_code"})
@@ -126,6 +129,7 @@ def with_home_rent(df, data, dwelling, beds):
     s.loc[rent_sample_fails(s), "check"] = "verify"
     s.loc[s["rent"].isna(), "check"] = "no estimate"
     s["check_note"] = [check_note(r) for _, r in s.iterrows()]
+    s.loc[s["check"] == "verify", ["rent", "rent_min_quarter", "rent_max_quarter"]] = np.nan  # withheld (see load_data)
     return s
 
 
@@ -146,7 +150,7 @@ def check_note(r):
         # a borrowed place's count is its source SA2's share (it has no SA2 of its own), so say whose share it is
         whose = f"its source SA2 ({r['coverage_source_name']})" if r.get("coverage") == "borrowed" else "this suburb"
         n += f"; about {r['bonds_apportioned']:,.0f} apportioned to {whose} (estimate)"
-    return ("Fails sample checks (" + "; ".join(why) + f"); {n}") if why else f"Passes sample checks; {n}"
+    return ("Figure withheld: fails sample checks (" + "; ".join(why) + f"); {n}") if why else f"Passes sample checks; {n}"
 
 
 def rent_areas(df):
@@ -203,9 +207,10 @@ if __name__ == "__main__":
     assert rent_areas(sub[sub["sa2_name"].isin(["Arkles Bay", "Wade Heads"])]) == 1
     assert rent_areas(sub) > sub["rent_source_sa2"].nunique()  # multi-source suburbs count each id
     d = load_data("sa2")
-    # Reference result (METRIC_RULES.md, Family screen): 3-bed house <= $580 -> 4 under budget on 2 rent areas, none ok, 138 no estimate
+    # Reference result (METRIC_RULES.md, Family screen): 3-bed house <= $580 -> none under budget (the 4 figures there fail the checks
+    # and are withheld since 6 Dec 2026), 138 no estimate
     x = rental_search(d, 580, "House", "3")
-    assert (len(x["under"]), x["under"]["rent_source_sa2"].nunique(), len(x["matches"]), (x["areas"]["check"] == "no estimate").sum()) == (4, 2, 0, 138)
+    assert (len(x["under"]), x["under"]["rent_source_sa2"].nunique(), len(x["matches"]), (x["areas"]["check"] == "no estimate").sum()) == (0, 0, 0, 138)
     assert x["cheapest_ok"] == 607.5
     # Review case: $600 3-bed house -> no matches, 13 areas to investigate on broader rents
     y = rental_search(d, 600, "House", "3")

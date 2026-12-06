@@ -85,12 +85,12 @@ for v in VIEWS:
     if v == "Overview":
         check("Overview shows the $643/wk headline", "$643/wk" in text(at))
 
-# Reference family search (METRIC_RULES): 3-bed house <= $580 -> 4 under budget on 2 rent areas, none passing, 138 no estimate
+# Reference family search (METRIC_RULES): 3-bed house <= $580 -> none under budget (the 4 failing figures are withheld since 6 Dec 2026), 138 no estimate
 at = run("Family screen")
 under, under_cap = kpi(at, "Under budget")
-check("Reference family search: 4 under budget on 2 rent areas, 0 pass sample checks, 138 no rent figure",
-      (under, kpi(at, "Passes sample checks")[0], kpi(at, "No rent figure")[0]) == ("4", "0", "138") and "2 distinct MBIE rent areas" in under_cap,
-      f"{under} / {kpi(at, 'Passes sample checks')[0]} / {kpi(at, 'No rent figure')[0]} / {under_cap}")
+check("Reference family search: none under budget, failing figures withheld (counted), 138 no rent figure",
+      (under, kpi(at, "No rent figure")[0]) == ("0", "138") and int(kpi(at, "Figure withheld")[0]) > 0,
+      f"{under} / {kpi(at, 'Figure withheld')[0]} / {kpi(at, 'No rent figure')[0]} / {under_cap}")
 house_n = kpi(at, "Areas pass other filters")[0]
 apt = run("Family screen", setup=lambda a: widget(a.selectbox, "Dwelling").set_value("Apartment"))
 ready = sa2[sa2["analysis_ready"] & ~sa2["flag_crime_hotspot"]]
@@ -125,7 +125,7 @@ import search  # noqa: E402
 data = search.load_data("sa2")
 x, y = search.rental_search(data, 580, "House", "3"), search.rental_search(data, 600, "House", "3")
 check("Shared search (for AI chat): reference $580 and zero-match $600 3-bed house results",
-      (len(x["under"]), len(x["matches"]), (x["areas"]["check"] == "no estimate").sum(), x["cheapest_ok"]) == (4, 0, 138, 607.5)
+      (len(x["under"]), len(x["matches"]), (x["areas"]["check"] == "no estimate").sum(), x["cheapest_ok"]) == (0, 0, 138, 607.5)
       and len(y["matches"]) == 0 and len(y["fallbacks"]) == 13)
 
 # Mosque columns in both search tables come from the same area record as the profile (example: Avondale Central)
@@ -281,8 +281,8 @@ check("Chat answers always show sample check, crime, schools, GPs and shopping c
                     "Nearest shopping centre"} <= set(cm[0].columns) and not {"Parks in area", "Muslim residents % (2023 Census)"} & set(cm[0].columns)
       and "(Oct 2025–Sep 2026)" in text(c) and "30+ new bonds" in text(c))
 c = ask(A(intent="rental_search", max_rent=580, dwelling="House", beds="3"))
-check("Chat = Family screen reference ($580 3-bed house): 0 matches, 4 under budget that fail the checks, 138 with no figure",
-      "No area matches" in text(c) and "4 more areas have a figure under budget that fails" in text(c) and "138 areas have no published rent" in text(c))
+check("Chat = Family screen reference ($580 3-bed house): 0 matches, failing figures withheld, 138 with no figure",
+      "No area matches" in text(c) and "fails the sample checks, so it is withheld" in text(c) and "138 areas have no published rent" in text(c))
 c = ask(A(intent="rental_search", max_rent=600, dwelling="House", beds="3"), A(intent="rental_search", beds="2"))
 c2 = table(c, "Rent $/wk (2-bedroom house)")
 check("Follow-up keeps budget and home type: 'what about 2 bedrooms' searches 2-bed houses up to $600",
@@ -488,6 +488,13 @@ h3 = rt[0].set_index("Home").loc["3-bedroom house"] if rt else None
 check("Tōtara Park 3-bed house: 45 source-area bonds and about 8 apportioned (rounded as shown), labelled separately",
       h3 is not None and h3["Source-area bonds (12 months)"] == 45 and h3["Est. bonds apportioned (estimate)"] == 8)
 
+# Re-test 6 Dec 2026: Auckland Central cells that fail the checks are withheld, not shown with a "No" flag
+at = run("Rent in Auckland", suburb="Auckland Central", level="suburb")
+ac = [d.value for d in at.dataframe if "Passes sample checks?" in d.value.columns][0].set_index("Home")
+check("Auckland Central by-type rents: 3-bed apartment, 1-bed flat, 3- and 4-bed house withheld; passing cells still shown",
+      ac.loc[["3-bedroom apartment", "1-bedroom flat", "3-bedroom house", "4-bedroom house"], "Typical rent a week"].isna().all()
+      and ac.loc["2-bedroom apartment", "Typical rent a week"] > 0)
+
 # rent quality: failing figures are never green or 'cheaper than most', everywhere they appear
 at = run("Suburb in plain English", suburb="Cornwallis", level="suburb")
 t = text(at)
@@ -497,7 +504,7 @@ at = run("Explore suburb", suburb="Cornwallis", level="suburb")
 check("Cornwallis Explore: rent KPI flagged, warning beside it, badge shown",
       "(fails sample checks)" in kpi(at, "Weekly rent")[0] and "Rent fails sample checks" in text(at) and "18 source-area bonds" in text(at))
 c = ask(A(intent="area_info", areas=["Cornwallis"]), level="suburb")
-check("Chat Cornwallis: sample check says it fails", "Fails sample checks" in " ".join(table(c, "Sample check")[0]["Sample check"].astype(str)))
+check("Chat Cornwallis: sample check says it fails", "Figure withheld: fails sample checks" in " ".join(table(c, "Sample check")[0]["Sample check"].astype(str)))
 
 # exceptional places, one-bedroom note, missing data
 for name, phrase in [("Huntington Park", "6 census residents"), ("Mangawhai", "Northland")]:

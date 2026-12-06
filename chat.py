@@ -210,7 +210,7 @@ def one_bed(data, beds):
     return [n.iloc[0]] if beds == "1" and len(n) else []
 
 
-CHECK = {"ok": "Passes sample checks", "verify": "Fails sample checks (few rentals, partial period or jumpy price)", "no estimate": "No published figure"}
+CHECK = {"ok": "Passes sample checks", "verify": "Figure withheld: fails sample checks (few rentals, partial period or jumpy price)", "no estimate": "No published figure"}
 
 
 def area_table(df, home, extras=(), level="SA2"):
@@ -455,7 +455,7 @@ def answer(data, ask, prefs):
             assumed.append(f"Couldn't match {', '.join(unknown)} to an area name in {city.NAME}"
                            + (", so it was left out." if in_area else f", so this searches all of {city.NAME}. Try a suburb name."))
         m, fb = res["matches"], res["fallbacks"]
-        fails = (res["under"]["check"] == "verify").sum()
+        fails = (res["areas"]["check"] == "verify").sum()
         apt_in = p.get("include_apt", dwelling != "House")  # rental_search's own default
         excluded = ("Crime hotspots are left out" + ("" if apt_in else ", and so are apartment and inner-city areas (ask to include them)")
                     + ". " + (f"{n_none} area{'s' if n_none > 1 else ''} {'have' if n_none > 1 else 'has'} no published rent for a {home}, so they are not shown." if (n_none := (res["areas"]["check"] == "no estimate").sum()) else ""))
@@ -473,8 +473,8 @@ def answer(data, ask, prefs):
                     + (f" The cheapest figure that passes them is ${cheapest:,.0f} a week; try a higher budget or fewer bedrooms."
                        if pd.notna(cheapest) else " Try fewer conditions, another home type or fewer bedrooms."))
         if fails:
-            text += (f" {fails} more area{'s' if fails > 1 else ''} {'have' if fails > 1 else 'has'} a figure{' under budget' if budget else ''} that fails the sample checks, "
-                     "so they are not listed as matches.")
+            text += (f" {fails} more area{'s' if fails > 1 else ''} {'have' if fails > 1 else 'has'} a figure that fails the sample checks, "
+                     "so it is withheld and not listed.")
         if len(fb):
             tables.append((f"Areas to investigate ({len(fb)}): not matches, broader rent data", area_table(fb, home, extras, unit(data))))
             text += (f" {len(fb)} area{'s' * (len(fb) > 1)} {'have' if len(fb) > 1 else 'has'} a broader steady rent{' under budget' if budget else ''}, listed separately: a rent across "
