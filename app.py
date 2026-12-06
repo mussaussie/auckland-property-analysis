@@ -1195,7 +1195,7 @@ def view_explore():
             *[("Al-Madinah School", num(r["km_to_al_madinah_coed"], suffix=" km"), "Co-educational, Māngere", GREEN),
               ("Zayed College for Girls", num(r["km_to_zayed_college_girls"], suffix=" km"), "Girls, Years 7–15, Māngere", GREEN)]
             * (city.CITY == "auckland"),
-            ("Stops within 800 m", num(r["pt_stops_800m"], "{:.0f}"), city.CFG["stops"].capitalize() + "; frequency not counted" + ("; average of the SA2 parts" if SUB else ""), BLUE),
+            ("Stops within 800 m", num(r["pt_stops_800m"], "{:.0f}"), city.CFG["stops"][:1].upper() + city.CFG["stops"][1:] + "; frequency not counted" + ("; average of the SA2 parts" if SUB else ""), BLUE),
         ])
         if pd.notna(r["nearest_year1_school_authority"]):
             caveat(f"Nearest Year 1 school: {r['nearest_year1_school_authority']}, enrolment scheme: {r['nearest_year1_school_enrolment_scheme']}. "
