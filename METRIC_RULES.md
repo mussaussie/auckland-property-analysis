@@ -96,7 +96,7 @@ through `search.load_data()` (`level="suburb"`, default; `"sa2"` for the SA2 are
 |---|---|---|---|---|
 | Current rent, all dwellings | `median_rent_weekly` (`master_flagged`, `rent_metrics_by_sa2`) | Mean of the last 4 quarterly MBIE bond medians (all dwelling types and bedrooms) | Published medians only | **New-tenancy rent**, not what sitting tenants pay. Shared across SA2s with the same `rent_source_sa2`. |
 | Rent by dwelling and bedrooms | `rent` (`rent_by_type_sa2`) | Mean of the last 4 quarterly medians for that dwelling type × bedrooms | `lodged_bonds_4q` = new bonds over 4 quarters (the sample); `quarters` with a median | Check `flag_thin_sample` and `flag_unstable_rent` before using as a price. 1-bed rows carry `data_note` (Tenancy Services warning that bedroom counts may be wrong). |
-| 3-bed house rent | `rent_3bed_house` (`rent_metrics_by_sa2`, `risk_value_screen`) | As above for House × 3 bedrooms | `lodged_3bed_house_4q`; `flag_verify_3bed_house` = fewer than 30 new lodgements **or** highest quarterly median over 1.5× the lowest | Show a **"verify"** badge when flagged (293 SA2s). `bonds_3bed_house` is *active* bonds, not the sample. |
+| 3-bed house rent | `rent_3bed_house` (`rent_metrics_by_sa2`, `risk_value_screen`) | As above for House × 3 bedrooms | `lodged_3bed_house_4q`; `flag_verify_3bed_house` = fewer than 30 new lodgements **or** highest quarterly median over 1.5× the lowest | When flagged (293 SA2s) the figure is **withheld** ("— insufficient data"), never shown with a badge (since 6 Dec 2026). `bonds_3bed_house` is *active* bonds, not the sample. |
 | Rent sample size | `lodged_bonds_4q`, `lodged_3bed_house_4q` | New bonds lodged (MBIE `Total Bonds`) | — | Use these, not active bonds, for "how many rents is this based on". |
 | Rent growth, 10 years | `rent_cagr_10y_pct` (`rent_metrics_by_sa2`) | (current rent ÷ rent 10 years earlier)^(1/10) − 1, % a year | Needs both points | Past performance. For new developments it describes the older housing of the source area. |
 | Rent change, 1 / 5 / 10 years | `rent_change_1y_pct`, `rent_change_5y_pct`, `rent_change_10y_pct` (`rent_metrics_by_sa2`) | Current rent against rent 1, 5 and 10 years earlier | — | Total change, not a yearly rate. |
@@ -177,9 +177,9 @@ Crime context (30 November 2026): Explore's Crime insights, Suburb in plain Engl
 | Item | Rule |
 |---|---|
 | Budget filter | Caps the rent of the requested dwelling type and bedrooms (`rent_by_type_sa2`), never the all-dwelling median. |
-| Result status | `ok` = passes both sample checks; `verify` = thin or unstable, needs a second source (Tenancy Services market rent tool or listings) before it is called a match; `no estimate` = no published rent, neither in nor out. |
+| Result status | `ok` = passes both sample checks; `verify` = thin or unstable: the figure is withheld (not shown or searched on); `no estimate` = no published rent, neither in nor out. |
 | Reporting | Always say how many SA2s pass the other filters, how many lack an estimate, and how many distinct rent areas the matches use. |
-| Reference result | 3-bed house under $580/wk: 4 under budget on 2 rent areas, all `verify`, **none confirmed**; 138 no estimate. Cheapest `ok` 3-bed house estimates start at about $608 (Pukekohe). |
+| Reference result | 3-bed house under $580/wk: **none under budget** (4 published figures there fail the sample checks and are withheld since 6 Dec 2026); 138 no estimate. Cheapest `ok` 3-bed house estimates start at about $608 (Pukekohe). |
 
 ## Auckland headline figures
 
@@ -193,7 +193,7 @@ Crime context (30 November 2026): Explore's Crime insights, Suburb in plain Engl
 | Median area rent-to-income ratio | **29.4%** | Area-level, not rental stress |
 | Population 2023 | **1,656,486** | Stats NZ 2023 Census, official council-area total (the sum of the 633 SA2 counts is 1,656,417; each count is randomly rounded) |
 | Muslim residents 2023 | **48,108 (2.9%)** | Stats NZ 2023 Census, religious affiliation |
-| Auckland median sale price | **$952,000 (2026 Q2)** | HUD, latest non-provisional quarter under the project’s rule. The older $965,000 and −20% in Auckland’s Story are from the archived 2025 Q4 snapshot. |
+| Auckland median sale price | **$952,000 (2026 Q2)** | HUD, latest non-provisional quarter under the project’s rule. 21.1% below the 2021 Q4 high in the same file. HUD 2026 Q3 ($935,000) is provisional: show it only labelled "provisional, may be revised", never as the latest price. The Story chart is a historical 2025 Q4 snapshot and quotes no current figure. |
 | Rent since the price peak | **+8.8% (archived study)** | MBIE quarterly mean of monthly medians, 2021 Q4 → 2025 Q4, while the historical Fisher index fell 24% |
 | Auckland sales a year | **23.9k (2025)** | HUD; 34.3k in 2021, 19.4k in 2022 |
 | COVID rent dip | $570 (Apr 2020) → $550 (May); $560 (Jun) → $550 (Jul); $570 by Dec 2020, $600 by Dec 2021 | MBIE monthly series. Rent **did** fall briefly. |
@@ -206,7 +206,7 @@ Crime context (30 November 2026): Explore's Crime insights, Suburb in plain Engl
 - That the turnover proxy is an average tenancy length.
 - That rent "never fell" during COVID.
 - Why rent cooled in 2025 (supply, demand, migration): the data does not show the cause.
-- That a `verify` rent is a confirmed budget match.
+- A `verify` rent figure at all: it is withheld; say "insufficient data".
 - That census shares show where mosques, temples, halal shops or faith schools are, or naming such places from general knowledge.
   Mosques may be named only from `nearest_mosque` (the verified register), with its caveat.
 - That an SA2 has no mosque: say "no mosque mapped inside this SA2". That the mosque list is complete, or that a distance is travel time.
