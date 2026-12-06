@@ -498,8 +498,8 @@ check("Tōtara Park 3-bed house: 45 source-area bonds and about 8 apportioned (r
 at = run("Rent in Auckland", suburb="Auckland Central", level="suburb")
 ac = [d.value for d in at.dataframe if "Passes sample checks?" in d.value.columns][0].set_index("Home")
 check("Auckland Central by-type rents: 3-bed apartment, 1-bed flat, 3- and 4-bed house withheld; passing cells still shown",
-      ac.loc[["3-bedroom apartment", "1-bedroom flat", "3-bedroom house", "4-bedroom house"], "Typical rent a week"].isna().all()
-      and ac.loc["2-bedroom apartment", "Typical rent a week"] > 0)
+      ac.loc[["3-bedroom apartment", "1-bedroom flat", "3-bedroom house", "4-bedroom house"], "Typical rent a week"].eq("— insufficient data").all()
+      and ac.loc["2-bedroom apartment", "Typical rent a week"].startswith("$"))
 
 # rent quality: failing figures are never green or 'cheaper than most', everywhere they appear
 at = run("Suburb in plain English", suburb="Cornwallis", level="suburb")

@@ -1768,15 +1768,14 @@ def view_rent():
             if len(x) and pd.notna(x["rent"].iloc[0]):
                 x = x.iloc[0]
                 fails = rent_sample_fails(pd.DataFrame([x])).iloc[0]  # failing figures are withheld, not shown with a flag
-                rows.append((f"{'5 or more' if b == '5+' else b}-bedroom {dw.lower()}", None if fails else x["rent"], x["lodged_bonds_4q"],
+                rows.append((f"{'5 or more' if b == '5+' else b}-bedroom {dw.lower()}", "— insufficient data" if fails else f"${x['rent']:,.0f}", x["lodged_bonds_4q"],
                              *([x["lodged_bonds_4q_in_suburb"]] if SUB else []), x["quarters"],
                              "No: figure withheld (insufficient data)" if fails else ("Yes, partial period" if x["quarters"] < 4 else "Yes")))
     if rows:
         dataframe(pd.DataFrame(rows, columns=["Home", "Typical rent a week", "Source-area bonds (12 months)",
                                                  *(["Est. bonds apportioned (estimate)"] if SUB else []), "Quarters with data (of 4)",
                                                  "Passes sample checks?"]), hide_index=True,
-                     use_container_width=True, column_config={"Typical rent a week": st.column_config.NumberColumn(format="$%.0f"),
-                                                              "Est. bonds apportioned (estimate)": st.column_config.NumberColumn(format="%.0f")})
+                     use_container_width=True, column_config={"Est. bonds apportioned (estimate)": st.column_config.NumberColumn(format="%.0f")})
     else:
         st.info("No published rent by home size for this area.")
     if pd.notna(r.get("forecast_rent_y1")):
