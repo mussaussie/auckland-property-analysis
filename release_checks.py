@@ -77,13 +77,19 @@ check("Data & Methods refresh date matches the last data/clean commit",
 check("No 'reliable rent' wording left in app.py", not re.search(r"reliable (rent|figure|typical)|Reliable (rent|figure)", app_src))
 
 # ---------- app ----------
-VIEWS = ["Overview", "Auckland's Story", "Ask Auckland","Rent in Auckland", "Explore suburb", "Compare suburbs", "Opportunity finder", "Map lab", "Suburb in plain English",
+VIEWS = ["NZ home", "Overview", "Auckland's Story", "Ask Auckland","Rent in Auckland", "Explore suburb", "Compare suburbs", "Opportunity finder", "Map lab", "Suburb in plain English",
          "Find a rental under my budget", "Family screen", "Data & Methods", "Glossary"]
 for v in VIEWS:
     at = run(v)
     check(f"Page renders without exceptions: {v}", not at.exception, "; ".join(str(e.value) for e in at.exception)[:200])
     if v == "Overview":
         check("Overview shows the $643/wk headline", "$643/wk" in text(at))
+
+# NZ home page: a city button opens that city's Overview (Christchurch, so the city really changes)
+at = run("NZ home")
+at.button(key="open_christchurch").click().run()
+check("NZ home: the Christchurch button opens the Christchurch Overview",
+      at.session_state["city"] == "christchurch" and at.session_state["view"] == "Overview" and "Christchurch property, suburb by suburb" in text(at))
 
 # Reference family search (METRIC_RULES): 3-bed house <= $580 -> none under budget (the 4 failing figures are withheld since 6 Dec 2026), 138 no estimate
 at = run("Family screen")
