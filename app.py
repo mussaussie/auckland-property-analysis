@@ -470,7 +470,7 @@ def qtr(row):
     return f"{row['quarter_end'].year} Q{row['quarter_end'].quarter}"
 
 
-@st.cache_resource  # one git call per process; a redeploy starts a new process
+@st.cache_data(ttl=60)  # not per process: Cloud updates code in place, and a per-process cache kept the old commit (6 Dec 2026)
 def build_id():
     """Short git commit of the running code, so a stale deploy or cache shows on the home page."""
     try:
