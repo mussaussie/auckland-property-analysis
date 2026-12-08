@@ -55,6 +55,10 @@ city.use(st.session_state["city"])
 CLEAN = str(city.CLEAN)
 # City wording (city.py): name, valuation year and source, footer sources
 CN, CVY, CVSRC, SOURCES = city.NAME, city.CFG["cv_year"], city.CFG["cv_source"], city.CFG["sources"]
+# No open council valuation (city.py cv=None, e.g. Wellington): CV and yield tiles and table columns are dropped (kpis,
+# dataframe), and the investor screen, its quick lists and the Opportunity finder are hidden
+HAS_CV = bool(city.CFG["cv"])
+CV_LABEL = re.compile(r"\bCV\b|capital value|yield|value score|screen rank", re.I)
 st.set_page_config(page_title=f"{city.NAME} Property Insights", page_icon="🏠", layout="wide")
 
 # ---------- design tokens ----------
@@ -129,6 +133,7 @@ def num(v, f="{:.1f}", suffix=""):
 
 def kpis(items):
     """items: (label, value, caption, colour)."""
+    items = [i for i in items if HAS_CV or not CV_LABEL.search(i[0])]
     st.markdown('<div class="kpis">' + "".join(
         f'<div class="kpi" style="--c:{c}"><div class="l">{esc(l)}</div><div class="v">{esc(v)}</div><div class="c">{esc(cap)}</div></div>'
         for l, v, cap, c in items) + "</div>", unsafe_allow_html=True)
@@ -144,7 +149,7 @@ def md_card(title, body):
 
 def dataframe(df, column_config=None, **kw):
     """st.dataframe with floats rounded as shown, so the table's CSV download matches the screen (re-test 6 Dec 2026: 622.2094978192126)."""
-    df = df.copy()
+    df = df.copy() if HAS_CV else df[[c for c in df.columns if not CV_LABEL.search(str(c))]].copy()
     for c in df.select_dtypes("float").columns:
         fmt = ((column_config or {}).get(c) or {}).get("type_config", {}).get("format") or "%.1f"
         dp = re.search(r"\.(\d)f", fmt)
@@ -213,6 +218,8 @@ VIEWS = [HOME, "Overview", f"{CN}'s Story", f"Ask {CN}",f"Rent in {CN}", "Explor
          "Find a rental under my budget", "Family screen", "Data & Methods", "Glossary"]
 if city.CITY != "auckland":  # the Story page's charts and findings are Auckland's (visualizations/, Notebooks 01-08)
     VIEWS.remove(f"{CN}'s Story")
+if not HAS_CV:  # its budget, yield and screen rank all need valuations
+    VIEWS.remove("Opportunity finder")
 
 
 def city_changed():
@@ -221,7 +228,9 @@ def city_changed():
     v = st.session_state.get("view", "")
     for old in (c["name"] for c in city.CITIES.values()):
         v = v.replace(old, new)
-    st.session_state["view"] = "Overview" if v.endswith("'s Story") and st.session_state["city"] != "auckland" else v
+    gone = (v.endswith("'s Story") and st.session_state["city"] != "auckland"
+            or v == "Opportunity finder" and not city.CITIES[st.session_state["city"]]["cv"])
+    st.session_state["view"] = "Overview" if gone else v
     for k in [k for k in st.session_state if k.startswith("ask_") and k != "ask_used"]:  # ask_used: the visitor's AI quota
         del st.session_state[k]
     st.query_params["city"] = st.session_state["city"]
@@ -460,6 +469,7 @@ def snapshot_cards(df, n=6, per_row=3):
             cols = st.columns(per_row)
         pills = [("Rent", money(r["median_rent_weekly"]) + "/wk"), ("Yield", num(r["gross_yield_pct"], "{:.2f}", "%")),
                  ("Growth 10y", num(r["rent_cagr_10y_pct"], suffix="%/yr")), ("Crime", num(r["crime_per_1000_residents"], "{:.0f}", "/1k"))]
+        pills = [p for p in pills if HAS_CV or p[0] != "Yield"]
         score = f'<span class="score">{r["score_Balanced"]:.0f}</span>' if pd.notna(r.get("score_Balanced")) else ""
         with cols[i % per_row]:
             card(f'<div class="snap">{score}<div class="name">{esc(r["sa2_name"])}</div><div class="type">{esc(r.get("area_type") or "")}</div>'
@@ -495,6 +505,9 @@ QUICK = {
                         f"Areas with {FAMILY_RULE}, sorted by share of children under 15. A starting list, not a rating. Playgrounds come from OpenStreetMap. "
                         "Areas with no all-dwelling rent figure are kept (rent shows as —), because the list ranks children, not rent."),
 }
+if not HAS_CV:  # lists drawn from the investor screen, which ranks nothing without valuations
+    for k in ["Best opportunities", "Highest yield", "Most growing", "Lowest risk"]:
+        del QUICK[k]
 
 
 def qtr(row):
@@ -520,8 +533,8 @@ def view_overview():
     stamp = lambda t: time.strftime('%d %b %Y %H:%M %Z', time.localtime(t))  # noqa: E731
     caveat(f"Build {build_id()} · data refreshed {DATA_REFRESHED} · helpers loaded {stamp(search.LOADED)} · process started {stamp(process_started())}")
     card(f'<div class="hero"><div class="kicker">Property intelligence</div><h1>{CN} property, suburb by suburb</h1>'
-         f'<p>Rent, valuations, risk and community for {len(S)} {AREAS_DESC}. Source periods differ by metric.</p></div>')
-    st.markdown(f'<div class="note-box">{CN} Property Insights combines new-tenancy rents, council valuations, crime, schools, '
+         f'<p>Rent, {"valuations, " * HAS_CV}risk and community for {len(S)} {AREAS_DESC}. Source periods differ by metric.</p></div>')
+    st.markdown(f'<div class="note-box">{CN} Property Insights combines new-tenancy rents, {"council valuations, " * HAS_CV}crime, schools, '
                 f'community and a rent outlook for every {CN} area. New here? Start with <b>Suburb in plain English</b> or '
                 '<b>Find a rental under my budget</b> in the sidebar.</div>', unsafe_allow_html=True)
     rm, sales = D["rent_m"], D["sales"]
@@ -553,8 +566,8 @@ def view_overview():
 
     st.markdown("#### Quick searches")
     caveat("Click once to surface common suburb lists.")
-    if "qs" not in st.session_state:
-        st.session_state.qs = "Best opportunities"
+    if st.session_state.get("qs") not in QUICK:  # also after switching to a city without some lists
+        st.session_state.qs = next(iter(QUICK))
     grid = st.columns(4)
     for i, name in enumerate(QUICK):
         if grid[i % 4].button(name, use_container_width=True):
@@ -572,6 +585,8 @@ def view_overview():
     st.markdown("#### Executive snapshot")
     caveat("Top six of this list. The badge is the Balanced screen score (0–100, higher is better) where the area is ranked.")
     snapshot_cards(df)
+    if not HAS_CV:
+        return
     st.plotly_chart(risk_return(set(df.head(15)["sa2_code"]), f"{st.session_state.qs} (top 15)"), use_container_width=True)
     caveat(f"Each bubble is one of the {len(RANKED)} ranked areas, sized by population. Return = mean of the value (yield) and growth (rent, population) "
            f"percentiles; risk = 100 − the risk percentile ({RISK_INPUTS}). Percentiles are relative to these {len(RANKED)} areas. "
@@ -887,10 +902,10 @@ def report_sections(r):
              f"{money(r.get('forecast_rent_y1'))} for {r.get('year1_period') or '-'}, past-error range "
              f"{money(r.get('y1_low'))}-{money(r.get('y1_high'))}; unchanged-rent benchmark {money(r.get('rent_now'))}"
              if pd.notna(r.get("forecast_rent_y1")) else "-"),
-            (f"Gross yield ({CVY} CV proxy)", num(r["gross_yield_pct"], "{:.2f}", "%")),
-            (f"Capital value {CVY}", money(r["median_cv_2024"]) + " (council valuation, not a sale price)"),
+            *[(f"Gross yield ({CVY} CV proxy)", num(r["gross_yield_pct"], "{:.2f}", "%")),
+              (f"Capital value {CVY}", money(r["median_cv_2024"]) + " (council valuation, not a sale price)")] * HAS_CV,
             ("Crime", f"{num(r['crime_per_1000_residents'], '{:.0f}')} per 1,000 residents, rating {r['crime_rating']}"),
-            ("Investment screen rank", rank)]),
+            *[("Investment screen rank", rank)] * HAS_CV]),
         ("Schools and facilities", [
             (a, f"{int(r[n])} inside the {'LINZ suburb boundary' if SUB else 'SA2'}" if pd.notna(r[n]) and r[n] > 0
              else f"none mapped inside; nearest {r[b]}, {num(r[k], suffix=' km')} straight-line")
@@ -1241,18 +1256,21 @@ def view_compare():
     if MOSQUES:
         spec += [("Mosques mapped inside", lambda r: mosque_inside(r["mosques_in_area"])),
                  ("Nearest mapped mosque", lambda r: f"{r['nearest_mosque']}, {num(r['km_to_nearest_mosque'], suffix=' km')}")]
+    spec = [x for x in spec if HAS_CV or not CV_LABEL.search(x[0])]
     dataframe(pd.DataFrame({n: [f(rows.loc[n]) for _, f in spec] for n in compare}, index=[k for k, _ in spec]), use_container_width=True)
     for n in compare:
         for _, t in warnings(rows.loc[n]):
             caveat(f"{n}: {t}")
 
     # Three measures in three units: small multiples, never one shared axis
-    fig = make_subplots(rows=1, cols=3, subplot_titles=["Rent growth 10y, %/yr", "Gross yield, %", "Crime per 1,000 residents"])
-    for i, c in enumerate(["rent_cagr_10y_pct", "gross_yield_pct", "crime_per_1000_residents"], 1):
+    bars = {"Rent growth 10y, %/yr": "rent_cagr_10y_pct", "Gross yield, %": "gross_yield_pct", "Crime per 1,000 residents": "crime_per_1000_residents"}
+    bars = {k: c for k, c in bars.items() if HAS_CV or not CV_LABEL.search(k)}
+    fig = make_subplots(rows=1, cols=len(bars), subplot_titles=list(bars))
+    for i, c in enumerate(bars.values(), 1):
         fig.add_trace(go.Bar(x=compare, y=rows[c], marker_color=[colour[n] for n in compare], showlegend=False,
                              hovertemplate="%{x}: %{y:.2f}<extra></extra>"), row=1, col=i)
     fig.update_xaxes(showticklabels=False)
-    st.plotly_chart(style(fig, 330, "Growth, yield and crime"), use_container_width=True)
+    st.plotly_chart(style(fig, 330, "Growth, yield and crime" if HAS_CV else "Growth and crime"), use_container_width=True)
     caveat("Bar colours follow the rent chart above. Crime is recorded victimisations per resident, so centres with many visitors look worse.")
 
 
@@ -1407,6 +1425,8 @@ MAP_METRICS = {
 }
 
 
+if not HAS_CV:
+    MAP_METRICS = {k: v for k, v in MAP_METRICS.items() if k not in ("median_cv_2024", "gross_yield_pct")}
 RENT_KEYS = {"median_rent_weekly", "gross_yield_pct", "rent_cagr_10y_pct", "cooling_pa"}
 
 
@@ -1459,7 +1479,7 @@ def view_map():
 
 GLOSSARY = [
     ("Suburb (area)", "A LINZ suburb or locality (the official NZ list). The figures are built from the Stats NZ SA2 areas inside it; "
-     "each SA2 goes to the suburb holding most of its properties. Small places with no SA2 of their own share their neighbour's figures. "
+     f"each SA2 goes to the suburb holding most of its {'properties' if HAS_CV else 'land area'}. Small places with no SA2 of their own share their neighbour's figures. "
      "Switch to 'SA2 areas' in the sidebar for the finer areas." if SUB else
      "A Stats NZ SA2 area. Names are close to suburb names but boundaries differ, and big suburbs are split "
      f"(for example {city.CFG['ask']['split']})."),
@@ -1520,16 +1540,16 @@ def methods_link(key):
 DATASETS = [  # (dataset, used for, link, file in data/, accessed: {city: date})
     ("MBIE Tenancy Services rental bond data", "Area rents, bonds, monthly city rent",
      "https://www.tenancy.govt.nz/about-tenancy-services/data-and-statistics/rental-bond-data/",
-     "rental/mbie_quarterly_sa2_2020_2026.csv, rental/mbie_monthly_ta.csv (November 2026 release)", dict(auckland="18 Nov 2026", christchurch="6 Dec 2026")),
+     "rental/mbie_quarterly_sa2_2020_2026.csv, rental/mbie_monthly_ta.csv (November 2026 release)", dict(auckland="18 Nov 2026", christchurch="6 Dec 2026", wellington="8 Dec 2026")),
     ("HUD Urban Development dataset (data.govt.nz)", "Council-area median sale price, sales count",
      "https://catalogue.data.govt.nz/dataset/urban-development", "property_prices/hud_ta_sales_rents.zip → TA.csv",
-     dict(auckland="5 Dec 2026", christchurch="6 Dec 2026")),
+     dict(auckland="5 Dec 2026", christchurch="6 Dec 2026", wellington="8 Dec 2026")),
     ("Stats NZ 2023 Census, SA2 tables", "Population, households, income, tenure, religion, ethnicity",
      "https://services2.arcgis.com/vKb0s8tBIA3bdocZ/arcgis/rest/services/2023_Census_totals_by_topic_for_individuals_by_SA2/FeatureServer",
-     "census/census_2013_2018_2023_*_sa2.csv", dict(auckland="18 Nov 2026", christchurch="6 Dec 2026")),
+     "census/census_2013_2018_2023_*_sa2.csv", dict(auckland="18 Nov 2026", christchurch="6 Dec 2026", wellington="8 Dec 2026")),
     ("NZ Police victimisations (policedata.nz)", "Recorded crime, Oct 2025 – Sep 2026",
      "https://www.police.govt.nz/about-us/publications-statistics/data-and-statistics/policedatanz",
-     "crime/police_victimisations_<city>_meshblock.csv", dict(auckland="18 Nov 2026", christchurch="6 Dec 2026")),
+     "crime/police_victimisations_<city>_meshblock.csv", dict(auckland="18 Nov 2026", christchurch="6 Dec 2026", wellington="8 Dec 2026")),
     ("Auckland Council rating valuations", "Capital value 1 June 2021 and 1 May 2024",
      "https://services1.arcgis.com/n4yPwebTjJCmXB6W/arcgis/rest/services/AGOL_RateAccountInfo1_gdb/FeatureServer/0",
      "property_prices/auckland_cv_2021_2024.csv", dict(auckland="15 Nov 2026")),
@@ -1538,17 +1558,17 @@ DATASETS = [  # (dataset, used for, link, file in data/, accessed: {city: date})
      "property_prices/christchurch_cv.csv", dict(christchurch="6 Dec 2026")),
     ("University of Otago NZDep2023 (CC BY 4.0)", "Deprivation decile by SA2",
      "https://otago.ac.nz/__data/assets/text_file/0023/593141/NZDep2023_WgtAvSA2-text.txt", "census/nzdep2023_sa2.txt (saved by hand)",
-     dict(auckland="29 Nov 2026", christchurch="29 Nov 2026")),
+     dict(auckland="29 Nov 2026", christchurch="29 Nov 2026", wellington="29 Nov 2026")),
     ("Ministry of Education Schools Directory", "School locations, year levels",
      "https://catalogue.data.govt.nz/dataset/c1923d33-e781-46c9-9ea1-d9b850082be4", "amenities/schools_directory.csv",
-     dict(auckland="18 Nov 2026", christchurch="6 Dec 2026")),
-    ("OpenStreetMap NZ extract (Geofabrik, ODbL)", "GPs, halal food, parks, playgrounds, shops, mosques" + ", transport stops (Christchurch)",
+     dict(auckland="18 Nov 2026", christchurch="6 Dec 2026", wellington="8 Dec 2026")),
+    ("OpenStreetMap NZ extract (Geofabrik, ODbL)", "GPs, halal food, parks, playgrounds, shops, mosques" + ", transport stops (Christchurch, Wellington)",
      "https://download.geofabrik.de/australia-oceania/new-zealand.html", "amenities/osm/new-zealand-latest.osm.pbf",
-     dict(auckland="24 Nov 2026 (extract dated 17 Nov)", christchurch="6 Dec 2026")),
+     dict(auckland="24 Nov 2026 (extract dated 17 Nov)", christchurch="6 Dec 2026", wellington="8 Dec 2026")),
     ("Auckland Transport GTFS", "Public transport stop locations", "https://gtfs.at.govt.nz/gtfs.zip", "amenities/at_gtfs.zip",
      dict(auckland="15 Nov 2026")),
     ("LINZ NZ Suburbs and Localities", "Suburb boundaries", "https://data.linz.govt.nz/layer/113764-nz-suburbs-and-localities/",
-     "boundaries/<city>_suburbs_linz.geojson", dict(auckland="18 Nov 2026", christchurch="6 Dec 2026")),
+     "boundaries/<city>_suburbs_linz.geojson", dict(auckland="18 Nov 2026", christchurch="6 Dec 2026", wellington="8 Dec 2026")),
 ]
 REFERENCES = [  # outside series for checking, not used in any figure here
     ("Tenancy Services market rent tool (different period and areas from the bond files above)", "https://www.tenancy.govt.nz/rent-bond-and-bills/market-rent/"),
@@ -1577,8 +1597,9 @@ def view_data():
         md_card("Areas are not suburbs", f"Every figure is for a Stats NZ SA2 area ({len(S)} in {CN}; {len(READY)} analysis-ready). Names are "
                 "close to suburb names but boundaries differ, and big suburbs may be split.")
     md_card("Comparing cities", "The cities are not like-for-like. Valuations are from different years ("
-            + ", ".join(f"{c['name']} {c['cv_year']}" for c in city.CITIES.values()) + "), so capital values and yields differ partly "
-            f"because of timing. Screen ranks and percentiles are relative within one city ({len(RANKED)} ranked areas in {CN}), "
+            + ", ".join(f"{c['name']} {c['cv_year'] or 'none open'}" for c in city.CITIES.values()) + "), so capital values and yields differ partly "
+            f"because of timing. Screen ranks and percentiles are relative within one city ("
+            + (f"{len(RANKED)} ranked areas in {CN}" if HAS_CV else f"{CN} has no open valuations, so no screen ranks") + "), "
             "so a rank in one city says nothing about the other. The Story page is Auckland-only (its research notebooks were not "
             "rebuilt for other cities).")
     sales = D["sales"]
@@ -1587,6 +1608,12 @@ def view_data():
     md_card("Source periods", f"MBIE monthly rent to {mbie_month:%B %Y}; area rents use published quarters in {RENT_PERIOD}. "
             f"HUD council-area sales through {sales.quarter_end.max():%B %Y}; latest non-provisional is {latest_sale:%B %Y} "
             "under the project’s low-volume rule. Rating valuations: " + CVSRC + ".")
+    if city.CITY == "wellington":
+        md_card("Wellington coverage", "Wellington City territorial authority only; Lower Hutt, Upper Hutt and Porirua are separate "
+                "councils and not included. Wellington City Council publishes no bulk open valuation file, so capital values, yield, "
+                "the investor screen and the Opportunity finder are not shown, and each SA2 is placed in the LINZ suburb holding most "
+                "of its land area (other cities use where their rated properties sit). SA2s with fewer than 30 dwellings are marked "
+                "non-residential; the rating-units-per-dwelling check used elsewhere is not available.")
     if city.CITY == "christchurch":
         md_card("Christchurch coverage", "Christchurch City territorial authority, including Banks Peninsula; not all of Greater "
                 "Christchurch (for example, Selwyn and Waimakariri are not included). The Residents tile is the official 2023 "
@@ -1609,6 +1636,7 @@ def view_data():
     keep = {"sa2_code": "Code", "sa2_name": "Area", "population_2023": "Residents 2023", "median_rent_weekly": "Rent $/wk (all homes)",
             "rent_3bed_house": "3-bed house rent $/wk", "median_cv_2024": f"Median CV {CVY}", "gross_yield_pct": "Gross yield %",
             "crime_per_1000_residents": "Crime per 1,000", "nzdep2023": "NZDep2023 decile", "analysis_ready": "Analysis-ready"}
+    keep = {k: v for k, v in keep.items() if HAS_CV or not CV_LABEL.search(v)}
     out = S[list(keep)].rename(columns=keep).round({"Rent $/wk (all homes)": 0, "3-bed house rent $/wk": 0, f"Median CV {CVY}": 0,
                                                     "Gross yield %": 2, "Crime per 1,000": 1})
     st.download_button(f"Download the {UNIT} table (CSV)", out.to_csv(index=False).encode("utf-8"),
@@ -1630,7 +1658,7 @@ def view_data():
                    f"Overview tile when showing SA2 areas, the Story page (rounded) and the headline table: median of {len(AR)} analysis-ready SA2s")]
     with st.expander("How headline figures are counted", expanded=True):
         table(("Figure", "Value", "Basis"), bases)
-    if city.CITY == "christchurch":  # Auckland's two tables are hand-kept in METRIC_RULES.md; these follow the data
+    if city.CITY != "auckland":  # Auckland's two tables are hand-kept in METRIC_RULES.md; these follow the data
         rm, sales = D["rent_m"], D["sales"]
         ok, last3 = sales[~sales["provisional"]], rm.tail(3)
         prov = sales.loc[sales["provisional"], "quarter_end"]
@@ -1641,8 +1669,8 @@ def view_data():
                 ("Stats NZ 2023 Census", "Population, households, income, tenure, religion, ethnicity, census rent paid",
                  "Census night, 7 March 2023 (also 2018)", "SA2 2023"),
                 ("MBIE / Tenancy Services bond data", "New-tenancy rent, bonds lodged, active, closed",
-                 f"Area rents: {RENT_PERIOD}; monthly {CN} series {rm['month'].min():%b %Y} – {rm['month'].max():%b %Y}", "2018 SA2, Christchurch City"),
-                ("Christchurch City Council rating valuations", "Capital value (CV)", "1 August 2025 (one valuation, so no CV change)", "Rating unit → SA2"),
+                 f"Area rents: {RENT_PERIOD}; monthly {CN} series {rm['month'].min():%b %Y} – {rm['month'].max():%b %Y}", f"2018 SA2, {city.CFG['tas'][0]}"),
+                *[("Christchurch City Council rating valuations", "Capital value (CV)", "1 August 2025 (one valuation, so no CV change)", "Rating unit → SA2")] * HAS_CV,
                 ("NZ Police victimisations", "Recorded victimisations by type", "Oct 2025 – Sep 2026 (latest 12 months)", "Meshblock → SA2"),
                 ("Ministry of Education schools directory", "School locations, type, year levels", f"Current at the data refresh ({DATA_REFRESHED})", "Point"),
                 ("OpenStreetMap (Geofabrik NZ extract, ODbL)", "Transport stops, GPs, halal food, playgrounds, parks, supermarkets, shopping centres, mosques",
@@ -1650,7 +1678,7 @@ def view_data():
                 ("HUD archived Urban Development dataset (TA.csv)", "Median sale price, sales count",
                  f"Quarterly, {qtr(sales.iloc[0])} to {qtr(ok.iloc[-1])} settled"
                  + (f"; {prov.iloc[-1].year} Q{prov.iloc[-1].quarter} provisional, left out under the project’s low-volume rule" if len(prov) else ""),
-                 "Christchurch City-wide"),
+                 f"{city.CFG['tas'][0]}-wide"),
                 ("University of Otago NZDep2023 (CC BY 4.0)", "Socioeconomic deprivation index", "2023 Census", "SA2 2023"),
             ])
             caveat("MBIE counts are randomly rounded to base 3 and suppressed below 5 bonds. Census counts are randomly rounded to base 3. "
@@ -1659,8 +1687,8 @@ def view_data():
             table(("Figure", "Value", "Source and definition"), [
                 (f"{CN} median weekly rent", f"**${last3['median_rent'].mean():,.0f}**",
                  f"MBIE monthly series, mean of the {last3['month'].iloc[0]:%b}–{last3['month'].iloc[-1]:%b %Y} monthly medians"),
-                (f"Median SA2 CV {CVY}", f"**{money(AR['median_cv_2024'].median())}**", f"{len(AR)} analysis-ready SA2s; a council valuation, not a price"),
-                ("Median SA2 gross yield", f"**{AR['gross_yield_pct'].median():.1f}%**", f"Annual rent ÷ {CVY} CV; not a net return"),
+                *[(f"Median SA2 CV {CVY}", f"**{money(AR['median_cv_2024'].median())}**", f"{len(AR)} analysis-ready SA2s; a council valuation, not a price"),
+                  ("Median SA2 gross yield", f"**{AR['gross_yield_pct'].median():.1f}%**", f"Annual rent ÷ {CVY} CV; not a net return")] * HAS_CV,
                 ("Median area rent-to-income ratio", f"**{AR['rent_to_income_pct'].median():.1f}%**", "Area-level, not rental stress"),
                 ("Population 2023", f"**{city.CFG['census_total']:,}**", "Stats NZ 2023 Census, official council-area total"),
                 (f"{CN} median sale price", f"**{money(ok['median_sale_price'].iloc[-1])} ({qtr(ok.iloc[-1])})**",
@@ -1711,7 +1739,8 @@ def view_glossary():
     st.markdown("## Glossary")
     caveat("What the words on this dashboard mean.")
     cols = st.columns(2)
-    for i, (term, text) in enumerate(GLOSSARY):
+    terms = [g for g in GLOSSARY if HAS_CV or not (CV_LABEL.search(g[0]) or g[0] == "Risk vs return chart")]
+    for i, (term, text) in enumerate(terms):
         with cols[i % 2]:
             md_card(term, text)
 

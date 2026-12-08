@@ -1,0 +1,6 @@
+status,reason,osm_id,name,address,operator,denomination,mapped_as,lat,lon
+keep,,9562316061,Masjid Al-Ameen,64 Kenmore Street,,,point,-41.225904,174.827837
+keep,,1072123016,Newlands Mosque,40 Bracken Road,,,building/area,-41.221004,174.822894
+keep,,1023440048,Tawa Islamic Centre,"6 Oxford Street, Tawa",,,building/area,-41.173499,174.82551
+keep,,813231842,Wellington Islamic Centre,7/11 Queens Drive,,,building/area,-41.320541,174.794056
+drop,institutional prayer room (name/operator),9989548739,Muslims Students Association Prayer Rooms,,,,point,-41.288501,174.768321

@@ -1,0 +1,58 @@
+suburb_id,suburb_name,census_median_rent_weekly_approx,flag_shared_rent_area,suburb_source_sa2,analysis_ready,bond_rent_census_time,rent_quarters_census_time,lodged_census_time,rent_premium_pct,rent_premium_dollars,social_pct,kainga_ora_pct,private_landlord_pct,in_premium_analysis
+51.0,Aro Valley,550.0,False,,True,691.5,2.0,234.0,25.73,141.5,10.47,0.72,88.45,True
+119.0,Berhampore,450.0,False,,True,575.0,2.0,102.0,27.78,125.0,31.78,16.95,67.37,True
+151.0,Breaker Bay,750.0,False,255200,True,925.0,2.0,24.0,23.33,175.0,0.0,0.0,100.0,False
+159.0,Broadmeadows,647.0,False,,True,686.5,2.0,33.0,6.11,39.5,0.0,0.0,100.0,True
+165.0,Brooklyn,598.56,False,,True,666.2,2.0,186.0,11.3,67.64,2.3,0.66,98.03,True
+225.0,Churton Park,695.33,True,,True,723.54,2.0,105.0,4.06,28.21,0.56,0.56,98.88,False
+267.0,Crofton Downs,524.0,False,,True,635.0,2.0,30.0,21.18,111.0,3.64,0.0,96.36,True
+440.0,Glenside,550.0,True,,True,790.0,2.0,54.0,43.64,240.0,4.0,0.0,100.0,False
+472.0,Grenada North,550.0,False,248000,True,595.0,2.0,15.0,8.18,45.0,7.5,5.0,90.0,False
+473.0,Grenada Village,620.0,False,,True,627.5,2.0,24.0,1.21,7.5,0.0,0.0,100.0,False
+2570.0,Hataitai,594.88,False,,True,679.97,2.0,222.0,14.3,85.09,3.46,1.15,96.83,True
+533.0,Highbury,550.0,False,251200,True,691.5,2.0,234.0,25.73,141.5,10.47,0.72,88.45,False
+572.0,Horokiwi,525.0,False,248200,True,,,,,,,,100.0,False
+577.0,Houghton Bay,550.0,False,,True,679.0,2.0,24.0,23.45,129.0,15.79,15.79,84.21,False
+606.0,Island Bay,601.53,False,,True,688.43,2.0,108.0,14.45,86.9,2.92,2.08,97.92,True
+615.0,Johnsonville,572.48,False,,True,596.35,2.0,315.0,4.17,23.86,14.04,9.93,85.39,True
+647.0,Kaiwharawhara,730.0,False,250700,True,787.5,2.0,33.0,7.88,57.5,0.0,0.0,100.0,False
+2568.0,Karaka Bays,678.0,False,,True,737.5,2.0,30.0,8.78,59.5,0.0,0.0,100.0,True
+661.0,Karori,593.11,False,,True,711.3,2.0,243.0,19.93,118.19,7.87,5.32,91.44,True
+670.0,Kelburn,691.21,False,,True,803.15,2.0,216.0,16.19,111.93,0.92,0.0,98.17,True
+686.0,Khandallah,658.69,False,,True,727.88,2.0,123.0,10.5,69.19,7.62,6.67,91.9,True
+690.0,Kilbirnie,500.0,False,,True,552.5,2.0,120.0,10.5,52.5,19.65,4.05,79.77,True
+696.0,Kingston,504.0,False,,True,596.5,2.0,84.0,18.35,92.5,1.31,0.65,99.35,True
+778.0,Lyall Bay,525.0,False,,True,662.5,2.0,57.0,26.19,137.5,10.61,10.61,90.15,True
+2569.0,Maupuia,530.0,False,,True,636.5,2.0,24.0,20.09,106.5,18.31,16.9,80.28,False
+913.0,Melrose,530.0,False,,True,551.5,2.0,30.0,4.06,21.5,2.0,2.0,98.0,True
+939.0,Miramar,544.97,False,,True,704.63,2.0,138.0,29.3,159.67,20.15,6.47,79.35,True
+942.0,Moa Point,550.0,False,255000,False,,,,,,,,100.0,False
+960.0,Mornington,504.0,False,252800,True,596.5,2.0,84.0,18.35,92.5,1.31,0.65,99.35,False
+2730.0,Mount Cook,512.93,False,,True,576.51,2.0,660.0,12.39,63.58,20.18,6.04,79.23,True
+997.0,Mount Victoria,600.0,False,,True,670.0,2.0,243.0,11.67,70.0,2.54,0.85,96.33,True
+803.0,Mākara,450.0,False,,True,800.0,1.0,6.0,77.78,350.0,0.0,0.0,100.0,False
+2945.0,Mākara Beach,450.0,False,247501,True,800.0,1.0,6.0,77.78,350.0,0.0,0.0,100.0,False
+1017.0,Newlands,571.73,True,,True,648.53,2.0,171.0,13.43,76.8,8.97,4.04,91.03,False
+1020.0,Newtown,518.62,False,,True,649.4,2.0,426.0,25.22,130.78,21.94,2.76,76.87,True
+1025.0,Ngaio,596.99,False,,True,688.18,2.0,108.0,15.28,91.19,4.38,4.38,95.62,True
+1037.0,Ngauranga,576.0,True,,True,660.0,2.0,84.0,14.58,84.0,5.21,4.17,94.79,False
+1064.0,Northland,590.0,False,,True,667.5,2.0,138.0,13.14,77.5,1.75,1.17,97.66,True
+1080.0,Ohariu,450.0,False,247501,True,800.0,1.0,6.0,77.78,350.0,0.0,0.0,100.0,False
+2572.0,Oriental Bay,730.0,False,,True,760.0,2.0,45.0,4.11,30.0,0.0,0.0,100.0,True
+1201.0,Paparangi,575.0,False,,True,676.5,2.0,54.0,17.65,101.5,3.96,1.98,96.04,True
+1258.0,Pipitea,730.0,False,,True,787.5,2.0,33.0,7.88,57.5,0.0,0.0,100.0,True
+1427.0,Rongotai,483.23,False,,True,687.5,2.0,30.0,42.27,204.27,27.05,12.3,72.13,True
+2571.0,Roseneath,700.0,False,,True,675.0,2.0,57.0,-3.57,-25.0,0.0,0.0,100.0,True
+2567.0,Seatoun,750.0,False,,True,925.0,2.0,24.0,23.33,175.0,0.0,0.0,100.0,False
+1508.0,Southgate,600.0,False,,True,730.0,1.0,9.0,21.67,130.0,3.7,0.0,96.3,False
+1542.0,Strathmore Park,200.0,False,,True,645.0,2.0,30.0,222.5,445.0,65.56,59.44,34.44,True
+1577.0,Takapu Valley,525.0,False,,True,,,,,,,,100.0,False
+1610.0,Tawa,526.56,False,,True,626.47,2.0,210.0,18.97,99.91,11.25,7.29,86.25,True
+1618.0,Te Aro,554.6,False,,True,524.85,2.0,1365.0,-5.36,-29.75,5.67,3.34,94.04,True
+1672.0,Thorndon,583.06,False,,True,575.0,2.0,270.0,-1.38,-8.06,1.44,0.0,98.56,True
+1763.0,Vogeltown,504.0,False,252800,True,596.5,2.0,84.0,18.35,92.5,1.31,0.65,99.35,False
+1765.0,Wadestown,600.0,False,,True,710.0,2.0,90.0,18.33,110.0,0.0,0.0,100.0,True
+2573.0,Wellington Central,550.0,False,,True,501.0,2.0,306.0,-8.91,-49.0,3.06,1.36,96.94,True
+1947.0,Wilton,490.0,False,,True,600.0,2.0,45.0,22.45,110.0,18.75,4.17,81.25,True
+1969.0,Woodridge,680.0,False,,True,710.0,2.0,30.0,4.41,30.0,0.0,0.0,100.0,True
+1177.0,Ōwhiro Bay,585.0,False,,True,660.0,2.0,27.0,12.82,75.0,1.61,0.0,98.39,False

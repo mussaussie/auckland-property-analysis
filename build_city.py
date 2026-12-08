@@ -26,6 +26,13 @@ steps += [[sys.executable, "-m", "jupyter", "nbconvert", "--to", "notebook", "--
            *(["--inplace"] if city == "auckland" else out), str(nb)]
           # 05 before 04: File 4 reads File 5's rent_market_by_sa2.csv
           for n in ["01", "02", "03", "05", "04", "06", "07", "08"] for nb in ROOT.glob(f"{n}_*.ipynb")]
+if not CITIES[city]["cv"]:  # no open valuation: File 4's value screen can't run; write its file with nothing ranked
+    i = next(i for i, c in enumerate(steps) if c[-1].endswith("04_risk_value_screen.ipynb"))
+    steps[i] = [sys.executable, "-c", "import build_suburbs; build_suburbs.sa2_screen_without_cv()"]
+    for c in steps:  # and drop the notebook cells tagged needs_cv (CV charts) before they run
+        if "nbconvert" in c:
+            c[c.index("--execute"):c.index("--execute")] = ['--TagRemovePreprocessor.remove_cell_tags=["needs_cv"]',
+                                                            "--TagRemovePreprocessor.enabled=True"]  # off unless enabled
 steps += [[sys.executable, "living.py"], [sys.executable, "build_suburbs.py"]]
 for cmd in steps:
     t = time.time()

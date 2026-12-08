@@ -7,7 +7,7 @@ import geopandas as gpd
 import numpy as np
 import pandas as pd
 
-from city import CITY, CLEAN, DATA, SA2_FILE, SHARED
+from city import CFG, CITY, CLEAN, DATA, ROOT, SA2_FILE, SHARED
 # Reviewed 26 Nov 2026 (data/boundaries/sa2_to_suburb_review.csv). An override needs census residents (2023 SA1 counts,
 # split by where rating units sit) to disagree with the rating-unit pick AND council address labels to agree with the
 # residents. Address labels alone never decide.
@@ -344,6 +344,8 @@ def screen(prof):
     fast = m.pop_change_2018_2023_pct > 100
     m["is_new_development"] = fast & m.flag_shared_rent_area  # suburb version of 'doubled and borrows a shared rent series'
     m["flag_rapid_growth"] = fast & ~m.flag_shared_rent_area
+    if not CFG["cv"]:
+        return unranked(m, "suburb_screen.csv")
     u = m[m.analysis_ready.fillna(False).astype(bool) & ~m.flag_crime_hotspot.fillna(False).astype(bool)
           & (m.pct_separate_house >= 50) & m.median_rent_weekly.notna() & m.median_cv_2024.notna()].copy()
     measures = [("gross_yield_pct", "value", True), ("rent_cagr_10y_pct", "growth", True),
@@ -374,6 +376,25 @@ def screen(prof):
     res = res[keep].sort_values(["ranked", "rank_Balanced"], ascending=[False, True])
     assert res.suburb_id.is_unique and res.loc[res.ranked, "score_Balanced"].between(0, 100).all()
     return res
+
+
+NO_CV = "not ranked: no open council valuation for this city, so no value score"
+
+
+def unranked(rows, file):
+    """No open valuation (city.py cv=None): no value score, so the screen ranks nothing. Every row is listed with the same
+    columns as a screened city (Auckland's file gives them), scores blank."""
+    out = rows.assign(ranked=False, missing_inputs="", not_ranked_reason=NO_CV)
+    return out.reindex(columns=pd.read_csv(ROOT / "data" / "clean" / file, nrows=0).columns)
+
+
+def sa2_screen_without_cv():
+    """Stands in for File 4 when cv=None: File 8 still needs each SA2's new-development marker (File 4's rule)."""
+    m = pd.read_csv(CLEAN / "master_flagged.csv")
+    fast = m.pop_change_2018_2023_pct > 100
+    m["is_new_development"], m["flag_rapid_growth"] = fast & m.flag_borrowed_rent, fast & ~m.flag_borrowed_rent
+    unranked(m, "risk_value_screen.csv").to_csv(CLEAN / "risk_value_screen.csv", index=False)
+    print("ok   risk_value_screen.csv", len(m), "SA2s, none ranked (no open valuation)")
 
 
 def forecast(prof):

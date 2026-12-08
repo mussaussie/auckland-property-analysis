@@ -14,9 +14,11 @@ on an NZ map; pick a city to open its dashboard.
 |---|---|---|---|
 | **Auckland** | [Rent kept rising after prices fell](docs/auckland/README.md) | [Open](https://auckland-property-dashboard.streamlit.app/?city=auckland) | Auckland Council area: 295 suburbs and localities, 633 SA2s, 1,656,486 residents (2023 Census) |
 | **Christchurch** | [A decade of rent growth, then a plateau](docs/christchurch/README.md) | [Open](https://auckland-property-dashboard.streamlit.app/?city=christchurch) | Christchurch City (incl. Banks Peninsula): 123 suburbs and localities, 179 SA2s, 391,383 residents (2023 Census) |
+| **Wellington** | (no story page yet) | [Open](https://auckland-property-dashboard.streamlit.app/?city=wellington) | Wellington City: 57 suburbs, 86 SA2s, 202,689 residents (2023 Census); no open council valuations, so no capital values, yield or investor screen |
 
 Cities are not like-for-like: council valuations are from different dates (Auckland 1 May 2024, Christchurch 1 August 2025),
-and rankings and percentiles compare areas within one city only. Adding a city is one entry in `city.py` plus
+and Wellington City publishes none as open data (`cv=None` in `city.py` switches those parts off); rankings and
+percentiles compare areas within one city only. Adding a city is one entry in `city.py` plus
 `python build_city.py <city>`.
 
 ## What you can do in the dashboard

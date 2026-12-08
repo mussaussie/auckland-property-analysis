@@ -55,6 +55,8 @@ def load_cv():
     """Rating units with CV (2021), LCV and LLV (latest capital and land value), lon, lat."""
     if CITY == "auckland":
         return pd.read_csv(DATA / "property_prices" / "auckland_cv_2021_2024.csv", usecols=["CV", "LCV", "LLV", "lon", "lat"])
+    if not CFG["cv"]:  # no open valuation file (Wellington): no rating units, so every CV figure and yield is blank
+        return pd.DataFrame({c: pd.Series(dtype=float) for c in ["CV", "LCV", "LLV", "lon", "lat"]})
     # current revaluation only (Christchurch: 2025), so no 2021 value; the *_2024 columns hold the latest values
     cv = pd.read_csv(DATA / "property_prices" / f"{CITY}_cv.csv", usecols=["CapitalValue", "LandValue", "lon", "lat"])
     return cv.rename(columns={"CapitalValue": "LCV", "LandValue": "LLV"}).assign(CV=float("nan"))
