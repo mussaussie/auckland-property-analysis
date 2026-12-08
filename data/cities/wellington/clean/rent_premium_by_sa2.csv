@@ -1,0 +1,87 @@
+sa2_code,sa2_name,area_type,rent_source_sa2,bond_rent_census_time,rent_quarters_census_time,lodged_census_time,census_median_rent_weekly,rent_premium_pct,rent_premium_dollars,social_pct,kainga_ora_pct,private_landlord_pct,flag_borrowed_rent,analysis_ready,in_premium_analysis
+247501,Mākara-Ohariu,Affluent established suburbs,247500,800.0,1.0,6.0,450.0,77.78,350.0,0.0,0.0,100.0,False,True,False
+248200,Takapu-Horokiwi,Affluent established suburbs,248200,,,,525.0,,,,,100.0,False,True,False
+248000,Grenada North,Outer suburbs & lifestyle blocks,248000,595.0,2.0,15.0,550.0,8.18,45.0,7.5,5.0,90.0,False,True,False
+252700,Ōwhiro Bay,Outer suburbs & lifestyle blocks,252700,660.0,2.0,27.0,585.0,12.82,75.0,1.61,0.0,98.39,False,True,False
+249701,Newlands South,Outer suburbs & lifestyle blocks,249700,660.0,2.0,84.0,576.0,14.58,84.0,5.21,4.17,94.79,True,True,False
+247800,Tawa South,Outer suburbs & lifestyle blocks,247800,661.5,2.0,36.0,600.0,10.25,61.5,0.0,0.0,100.0,False,True,True
+248102,Glenside-Churton Park East,Crowded family suburbs,248100,790.0,2.0,54.0,550.0,43.64,240.0,4.0,0.0,100.0,True,True,False
+248101,Churton Park North,Older & coastal,248100,790.0,2.0,54.0,795.0,-0.63,-5.0,0.0,0.0,98.84,True,True,False
+250700,Pipitea-Kaiwharawhara,Middle suburbs,250700,787.5,2.0,33.0,730.0,7.88,57.5,0.0,0.0,100.0,False,True,True
+249702,Newlands East,Outer suburbs & lifestyle blocks,249700,660.0,2.0,84.0,618.0,6.8,42.0,2.2,2.2,96.7,True,True,False
+253501,Maupuia,Crowded family suburbs,253500,636.5,2.0,24.0,530.0,20.09,106.5,18.31,16.9,80.28,False,True,False
+255000,Rongotai,,255000,,,,550.0,,,,,100.0,False,False,False
+252200,Brooklyn South,Middle suburbs,252200,695.0,2.0,75.0,650.0,6.92,45.0,3.26,2.17,96.74,False,True,True
+249900,Karori North,Affluent established suburbs,249900,690.0,2.0,51.0,650.0,6.15,40.0,1.49,0.0,97.01,False,True,True
+249101,Crofton Downs,Affluent established suburbs,249100,635.0,2.0,30.0,524.0,21.18,111.0,3.64,0.0,96.36,False,True,True
+247900,Tawa Central,Crowded family suburbs,247900,642.5,2.0,51.0,550.0,16.82,92.5,1.92,0.96,97.12,False,True,True
+255100,Strathmore (Wellington City),Crowded family suburbs,255100,645.0,2.0,30.0,200.0,222.5,445.0,65.56,59.44,34.44,False,True,True
+248500,Grenada Village,Outer suburbs & lifestyle blocks,248500,627.5,2.0,24.0,620.0,1.21,7.5,0.0,0.0,100.0,False,True,False
+247600,Tawa North,Outer suburbs & lifestyle blocks,247600,620.0,2.0,48.0,520.0,19.23,100.0,19.13,10.43,77.39,False,True,True
+250300,Wadestown,Older & coastal,250300,710.0,2.0,90.0,600.0,18.33,110.0,0.0,0.0,100.0,False,True,True
+253300,Berhampore,Crowded family suburbs,253300,575.0,2.0,102.0,450.0,27.78,125.0,31.78,16.95,67.37,False,True,True
+249600,Ngaio South,Older & coastal,249600,710.0,2.0,60.0,607.0,16.97,103.0,6.9,6.9,93.1,False,True,True
+255200,Seatoun,Older & coastal,255200,925.0,2.0,24.0,750.0,23.33,175.0,0.0,0.0,100.0,False,True,False
+254700,Houghton Bay,Middle suburbs,254700,679.0,2.0,24.0,550.0,23.45,129.0,15.79,15.79,84.21,False,True,False
+248301,Churton Park South,Outer suburbs & lifestyle blocks,248300,665.0,2.0,51.0,600.0,10.83,65.0,1.08,1.08,98.92,False,True,True
+250800,Northland (Wellington City),Middle suburbs,250800,667.5,2.0,138.0,590.0,13.14,77.5,1.75,1.17,97.66,False,True,True
+250100,Wilton,Middle suburbs,250100,600.0,2.0,45.0,490.0,22.45,110.0,18.75,4.17,81.25,False,True,True
+248701,Paparangi,Outer suburbs & lifestyle blocks,248700,676.5,2.0,54.0,575.0,17.65,101.5,3.96,1.98,96.04,False,True,True
+251200,Aro Valley,Apartments & inner city,251200,691.5,2.0,234.0,550.0,25.73,141.5,10.47,0.72,88.45,False,True,True
+251500,Brooklyn North,Middle suburbs,251500,704.0,2.0,51.0,600.0,17.33,104.0,0.0,0.0,100.0,False,True,True
+250600,Karori East,Older & coastal,250600,817.5,2.0,45.0,600.0,36.25,217.5,1.23,1.23,98.77,False,True,True
+250401,Karori South,Older & coastal,250400,725.0,2.0,63.0,640.0,13.28,85.0,1.18,0.0,96.47,False,True,True
+253600,Newtown South,Apartments & inner city,253600,632.5,2.0,111.0,440.0,43.75,192.5,38.19,2.59,60.52,False,True,True
+248400,Johnsonville West,Outer suburbs & lifestyle blocks,248400,710.0,2.0,48.0,620.0,14.52,90.0,7.89,7.89,91.23,False,True,True
+253800,Island Bay West,Outer suburbs & lifestyle blocks,253800,695.0,2.0,42.0,600.0,15.83,95.0,0.85,0.0,100.0,False,True,True
+249300,Khandallah Reserve,Older & coastal,249300,867.5,2.0,27.0,725.0,19.66,142.5,2.7,2.7,94.59,False,True,False
+249401,Karori Park,Outer suburbs & lifestyle blocks,249400,665.0,2.0,84.0,550.0,20.91,115.0,11.49,11.49,88.51,True,True,False
+247700,Linden,Crowded family suburbs,247700,610.0,2.0,60.0,480.0,27.08,130.0,16.88,12.5,79.38,False,True,True
+249402,Karori West,Crowded family suburbs,249400,665.0,2.0,84.0,550.0,20.91,115.0,18.75,10.71,81.25,True,True,False
+250901,Thorndon North,Apartments & inner city,250900,575.0,2.0,270.0,590.0,-2.54,-15.0,2.66,0.0,97.34,True,True,False
+250000,Khandallah North,Older & coastal,250000,729.0,2.0,30.0,674.0,8.16,55.0,4.84,1.61,95.16,False,True,True
+249800,Woodridge,Outer suburbs & lifestyle blocks,249800,710.0,2.0,30.0,680.0,4.41,30.0,0.0,0.0,100.0,False,True,True
+252800,Kingston-Mornington-Vogeltown,Middle suburbs,252800,596.5,2.0,84.0,504.0,18.35,92.5,1.31,0.65,99.35,False,True,True
+254900,Miramar South,Crowded family suburbs,254900,735.0,2.0,39.0,600.0,22.5,135.0,17.69,6.8,81.63,False,True,True
+254000,Island Bay East,Older & coastal,254000,685.0,2.0,66.0,603.0,13.6,82.0,4.92,4.1,95.9,False,True,True
+253700,Kilbirnie Central,Apartments & inner city,253700,552.5,2.0,120.0,500.0,10.5,52.5,19.65,4.05,79.77,False,True,True
+248900,Johnsonville Central,Crowded family suburbs,248900,525.0,2.0,165.0,520.0,0.96,5.0,25.93,17.13,73.61,False,True,True
+251900,Brooklyn East,Middle suburbs,251900,602.5,2.0,60.0,560.0,7.59,42.5,3.17,0.0,97.62,False,True,True
+248600,Johnsonville North,Outer suburbs & lifestyle blocks,248600,671.5,2.0,60.0,606.0,10.81,65.5,3.31,0.83,96.69,False,True,True
+249501,Newlands North,Crowded family suburbs,249500,642.5,2.0,87.0,540.0,18.98,102.5,13.64,5.3,87.12,False,True,True
+254800,Miramar East,Older & coastal,254800,696.5,2.0,39.0,580.0,20.09,116.5,0.0,0.0,98.81,False,True,True
+248800,Ngaio North,Affluent established suburbs,248800,660.0,2.0,48.0,585.0,12.82,75.0,1.37,1.37,98.63,False,True,True
+250500,Onslow,Older & coastal,250500,617.5,2.0,39.0,660.0,-6.44,-42.5,11.29,11.29,88.71,False,True,True
+250200,Khandallah South,Older & coastal,250200,730.0,2.0,27.0,588.0,24.15,142.0,10.2,10.2,89.8,False,True,False
+249200,Johnsonville South,Crowded family suburbs,249200,640.0,2.0,42.0,590.0,8.47,50.0,7.23,7.23,91.57,False,True,True
+252900,Newtown North,Apartments & inner city,252900,686.5,2.0,117.0,610.0,12.54,76.5,4.11,3.42,94.52,False,True,True
+254600,Karaka Bay-Worser Bay,Older & coastal,254600,737.5,2.0,30.0,678.0,8.78,59.5,0.0,0.0,100.0,False,True,True
+253000,Newtown West,Apartments & inner city,253000,640.0,2.0,198.0,556.0,15.11,84.0,14.05,2.61,84.97,False,True,True
+249000,Broadmeadows,Older & coastal,249000,686.5,2.0,33.0,647.0,6.11,39.5,0.0,0.0,100.0,False,True,True
+253101,Hataitai North West,Middle suburbs,253100,639.0,2.0,132.0,580.0,10.17,59.0,0.93,0.93,99.07,True,True,False
+252501,Mount Victoria North,Apartments & inner city,252500,670.0,2.0,243.0,600.0,11.67,70.0,2.2,0.44,97.36,True,True,False
+251400,Wellington Central,Apartments & inner city,251400,501.0,2.0,306.0,550.0,-8.91,-49.0,3.06,1.36,96.94,False,True,True
+252600,Roseneath,Middle suburbs,252600,675.0,2.0,57.0,700.0,-3.57,-25.0,0.0,0.0,100.0,False,True,True
+254300,Lyall Bay,Crowded family suburbs,254300,662.5,2.0,57.0,525.0,26.19,137.5,10.61,10.61,90.15,False,True,True
+254401,Miramar Central,Crowded family suburbs,254400,700.0,2.0,33.0,490.0,42.86,210.0,30.28,2.75,69.72,False,True,True
+251000,Wellington Botanic Gardens,Apartments & inner city,251000,750.0,2.0,39.0,712.0,5.34,38.0,2.33,0.0,97.67,False,True,True
+252502,Mount Victoria South,Apartments & inner city,252500,670.0,2.0,243.0,600.0,11.67,70.0,3.15,1.57,94.49,True,True,False
+254100,Miramar North,Crowded family suburbs,254100,674.0,2.0,27.0,460.0,46.52,214.0,35.48,20.97,64.52,False,True,False
+251100,Kelburn,Middle suburbs,251100,775.0,2.0,99.0,690.0,12.32,85.0,0.98,0.0,99.02,False,True,True
+254200,Kilbirnie East,Crowded family suburbs,254200,687.5,2.0,30.0,480.0,43.23,207.5,27.97,12.71,71.19,False,True,True
+254500,Southgate,Older & coastal,254500,730.0,1.0,9.0,600.0,21.67,130.0,3.7,0.0,96.3,False,True,False
+250902,Thorndon South,Apartments & inner city,250900,575.0,2.0,270.0,575.0,0.0,0.0,0.0,0.0,100.0,True,True,False
+253102,Hataitai North East,Middle suburbs,253100,639.0,2.0,132.0,596.0,7.21,43.0,1.01,0.0,98.99,True,True,False
+252400,Mount Cook East,Apartments & inner city,252400,640.0,2.0,333.0,640.0,0.0,0.0,4.76,3.46,94.81,False,True,True
+253400,Hataitai South,Middle suburbs,253400,692.5,2.0,48.0,550.0,25.91,142.5,5.88,2.35,95.29,False,True,True
+251300,Wellington University,Apartments & inner city,251300,847.5,2.0,78.0,680.0,24.63,167.5,0.0,0.0,97.26,False,True,True
+253200,Evans Bay,Middle suburbs,253200,815.0,2.0,42.0,690.0,18.12,125.0,9.09,1.82,90.91,False,True,True
+251800,Courtenay,Apartments & inner city,251800,544.0,2.0,117.0,588.0,-7.48,-44.0,3.64,0.0,96.97,False,True,True
+251700,Vivian West,Apartments & inner city,251700,504.0,2.0,390.0,550.0,-8.36,-46.0,1.76,0.88,97.95,False,True,True
+252002,Mount Cook South,Apartments & inner city,252000,515.0,2.0,327.0,700.0,-26.43,-185.0,1.43,0.0,98.57,True,True,False
+252300,Oriental Bay,Middle suburbs,252300,760.0,2.0,45.0,730.0,4.11,30.0,0.0,0.0,100.0,False,True,True
+253900,Melrose,Middle suburbs,253900,551.5,2.0,30.0,530.0,4.06,21.5,2.0,2.0,98.0,False,True,True
+252100,Vivian East,Apartments & inner city,252100,525.0,2.0,333.0,550.0,-4.55,-25.0,3.72,3.1,96.28,False,True,True
+252001,Mount Cook North,Apartments & inner city,252000,515.0,2.0,327.0,400.0,28.75,115.0,33.07,8.73,66.14,True,True,False
+251602,Dixon Street East,Apartments & inner city,251600,540.0,2.0,525.0,550.0,-1.82,-10.0,6.74,2.02,92.58,True,True,False
+251601,Dixon Street West,Apartments & inner city,251600,540.0,2.0,525.0,550.0,-1.82,-10.0,23.53,23.53,75.49,True,True,False

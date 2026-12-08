@@ -1,0 +1,11 @@
+kind,osm_id,name,amenity,shop,healthcare,healthcare:speciality,diet:halal,cuisine,lat,lon
+shop,279428355,New World,,supermarket,,,yes,,-41.287894,174.775251
+butcher,2582171143,Halal Meat Shop,,butcher,,,yes,,-41.312755,174.779667
+eatery,2628210875,Morteza Kebab & Bakery,fast_food,,,,yes,arab,-41.313938,174.780043
+eatery,2630700413,Kanama Kopi Kadai,cafe,,,,yes,malaysian;fusion,-41.317531,174.793793
+eatery,2633068755,Mughlai Mer-curries,restaurant,,,,yes,indian,-41.294037,174.771804
+eatery,10580674611,Kisa,restaurant,,,,yes,turkish,-41.294727,174.775117
+eatery,11499852347,Kebab Plus,fast_food,,,,yes,kebab,-41.294203,174.783054
+butcher,12501086605,Wellington Halal Meats Ltd,,butcher,,,yes,,-41.313426,174.779529
+eatery,12523110801,Kebabs on Queen,fast_food,,,,yes,mediterranean,-41.281811,174.775764
+eatery,12526095602,New Zealand Halal Academy,,,,,,,-41.228662,174.829839

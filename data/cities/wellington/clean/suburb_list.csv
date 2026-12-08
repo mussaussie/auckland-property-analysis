@@ -1,0 +1,58 @@
+suburb_id,suburb_name,suburb_type,n_sa2,sa2_codes,suburb_source_sa2,flag_shared_rural_sa2,caveat,population_2023,population_estimate
+51.0,Aro Valley,Suburb,1,251200,,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",3582.0,3384
+119.0,Berhampore,Suburb,1,253300,,False,,3693.0,3946
+151.0,Breaker Bay,Suburb,0,255200,255200,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",2190.0,260
+159.0,Broadmeadows,Suburb,1,249000,,False,,1689.0,1710
+165.0,Brooklyn,Suburb,3,251500;251900;252200,,False,,6666.0,6902
+225.0,Churton Park,Suburb,2,248101;248301,,False,,7848.0,7900
+267.0,Crofton Downs,Suburb,1,249101,,False,,1968.0,1720
+440.0,Glenside,Suburb,1,248102,,False,,471.0,395
+472.0,Grenada North,Suburb,0,248000,248000,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",2475.0,337
+473.0,Grenada Village,Suburb,1,248500,,False,,1830.0,2010
+2570.0,Hataitai,Suburb,4,253101;253102;253200;253400,,False,,6465.0,6787
+533.0,Highbury,Suburb,0,251200,251200,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",3582.0,516
+572.0,Horokiwi,Suburb,0,248200,248200,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",264.0,177
+577.0,Houghton Bay,Suburb,1,254700,,False,,1596.0,1060
+606.0,Island Bay,Suburb,2,253800;254000,,False,,6828.0,8368
+615.0,Johnsonville,Suburb,4,248400;248600;248900;249200,,False,,11520.0,12197
+647.0,Kaiwharawhara,Suburb,0,250700,250700,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",933.0,449
+2568.0,Karaka Bays,Suburb,1,254600,,False,,1470.0,760
+661.0,Karori,Suburb,5,249401;249402;249900;250401;250600,,False,,14763.0,15368
+670.0,Kelburn,Suburb,3,251000;251100;251300,,False,,4290.0,4996
+686.0,Khandallah,Suburb,4,249300;250000;250200;250500,,False,,8430.0,8495
+690.0,Kilbirnie,Suburb,1,253700,,False,,2613.0,3980
+696.0,Kingston,Suburb,1,252800,,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",3147.0,1357
+778.0,Lyall Bay,Suburb,1,254300,,False,,2598.0,3511
+2569.0,Maupuia,Suburb,1,253501,,False,,1470.0,1454
+913.0,Melrose,Suburb,1,253900,,False,,1239.0,1450
+939.0,Miramar,Suburb,4,254100;254401;254800;254900,,False,,9636.0,10227
+942.0,Moa Point,Suburb,0,255000,255000,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",48.0,20
+960.0,Mornington,Suburb,0,252800,252800,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",3147.0,952
+2730.0,Mount Cook,Suburb,3,252001;252002;252400,,False,,6687.0,7655
+997.0,Mount Victoria,Suburb,2,252501;252502,,False,,4374.0,5811
+803.0,Mākara,Suburb,1,247501,,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",978.0,381
+2945.0,Mākara Beach,Suburb,0,247501,247501,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",978.0,117
+1017.0,Newlands,Suburb,2,249501;249702,,False,,5895.0,8699
+1020.0,Newtown,Suburb,3,252900;253000;253600,,False,,9126.0,9780
+1025.0,Ngaio,Suburb,2,248800;249600,,False,,5544.0,5798
+1037.0,Ngauranga,Suburb,1,249701,,False,,2451.0,67
+1064.0,Northland,Suburb,1,250800,,False,,3435.0,3781
+1080.0,Ohariu,Suburb,0,247501,247501,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",978.0,460
+2572.0,Oriental Bay,Suburb,1,252300,,False,,1350.0,1370
+1201.0,Paparangi,Suburb,1,248701,,False,,2781.0,2924
+1258.0,Pipitea,Suburb,1,250700,,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",933.0,630
+1427.0,Rongotai,Suburb,2,254200;255000,,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",2136.0,899
+2571.0,Roseneath,Suburb,1,252600,,False,,1734.0,1761
+2567.0,Seatoun,Suburb,1,255200,,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",2190.0,2926
+1508.0,Southgate,Suburb,1,254500,,False,,1086.0,1125
+1542.0,Strathmore Park,Suburb,1,255100,,False,,3744.0,3933
+1577.0,Takapu Valley,Suburb,1,248200,,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",264.0,186
+1610.0,Tawa,Suburb,5,247600;247700;247800;247900;248000,,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",15129.0,15060
+1618.0,Te Aro,Suburb,5,251601;251602;251700;251800;252100,,False,,12372.0,13554
+1672.0,Thorndon,Suburb,2,250901;250902,,False,,3912.0,4262
+1763.0,Vogeltown,Suburb,0,252800,252800,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",3147.0,1000
+1765.0,Wadestown,Suburb,1,250300,,False,,3696.0,3858
+2573.0,Wellington Central,Suburb,1,251400,,False,,3018.0,3425
+1947.0,Wilton,Suburb,1,250100,,False,,2127.0,2179
+1969.0,Woodridge,Suburb,1,249800,,False,,1914.0,1977
+1177.0,Ōwhiro Bay,Suburb,1,252700,,False,,1995.0,963

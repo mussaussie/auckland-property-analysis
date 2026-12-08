@@ -36,6 +36,15 @@ CITIES = {
                          stops="mapped stops from OpenStreetMap",  # Metro GTFS needs a subscription key
                          ask=dict(rent=550, compare="Hornby South and Aranui", why="Upper Riccarton", area="Aranui",
                                   split="Riccarton Central and Riccarton West")),
+    # cv=None: Wellington City Council has no bulk open valuation file, so yield, CV figures and the investor screen are off
+    "wellington": dict(name="Wellington", tas=["Wellington City"], region="Wellington Region", linz_ta="Wellington City", cv=None,
+                       map_center=(-41.25, 174.77), trade_me="wellington/wellington", census_total=202689,
+                       cv_year="", cv_source="not published as open data for Wellington City",
+                       default_suburb="Wellington Central", default_sa2="Wellington Central",
+                       sources="NZ Police, HUD, MoE, OpenStreetMap transport stops",
+                       stops="mapped stops from OpenStreetMap",
+                       ask=dict(rent=600, compare="Berhampore and Wadestown", why="Wellington Central", area="Berhampore",
+                                split="Karori North and Karori South")),
 }
 
 ROOT = Path(__file__).parent
