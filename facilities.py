@@ -1,7 +1,7 @@
 """Facility points with File 3's rules (03_area_profiles.ipynb Step 5), for counting inside LINZ suburb boundaries.
 
 Used by build_suburbs.py. File 3 keeps its own copy of these rules for the SA2 files; both drop the GP entries marked
-'drop' in data/amenities/gp_clinic_corrections.csv. NZTM (EPSG:2193), so distances are metres.
+'drop' in <city data>/amenities/gp_clinic_corrections.csv. NZTM (EPSG:2193), so distances are metres.
 """
 import geopandas as gpd
 import pandas as pd
@@ -22,7 +22,7 @@ def _pts(d, lon="lon", lat="lat"):
 def gp_clinics():
     """OpenStreetMap GP practices less the reviewed specialist and non-health entries."""
     g = pd.read_csv(AM / f"gp_clinics_{CITY}.csv")
-    fix = AM / "gp_clinic_corrections.csv"  # reviewed for Auckland only
+    fix = AM / "gp_clinic_corrections.csv"  # reviewed: Auckland, Christchurch
     return g[~g.osm_id.isin(pd.read_csv(fix).query("decision == 'drop'").osm_id)] if fix.exists() else g
 
 

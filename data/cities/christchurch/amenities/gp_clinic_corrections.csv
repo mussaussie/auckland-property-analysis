@@ -1,0 +1,57 @@
+osm_id,name,decision,reason,evidence
+5862744823,Cashmere Health,keep,General practice,name
+13449329603,Ferrymead Medical Centre,keep,General practice,name
+5260982189,,drop,"Unnamed doctors point (7 Amyes Rd, Hornby); cannot be identified or named",osm
+444212445,,drop,Unnamed point 1 m from Halswell Medical Centre (osm 2740758640); duplicate,osm
+1284761095,,drop,Unnamed doctors building (Redcliffs); cannot be identified or named,osm
+8806092388,ARA Health Centre,drop,Student health centre (Ara students/staff only); not a general practice for residents,name
+452926601,Barrington Medical Centre,drop,"Duplicate of osm 2740645947 (same name, 46 m apart)",osm
+793403429,Burnside Medical Centre,drop,"Duplicate of osm 5256868875 (same name, 13 m apart)",osm
+1314543626,North Avon Medical Centre,drop,"Duplicate of osm 2740547516 (same name, 2 m apart)",osm
+14260701,UC Health Centre,drop,Student health centre (UC students/staff only); not a general practice for residents,name
+2740645947,Barrington Medical Centre,keep,General practice,name
+998010282,Beckford Health,keep,General practice,name
+2738838491,Belfast Medical Centre,keep,General practice,name
+14394970601,Belfast Mediqual Doctors,keep,General practice,name
+915691855,Bishopdale Medical,keep,General practice,name
+5256824762,Bryndwr Medical Rooms,keep,General practice,name
+5256868875,Burnside Medical Centre,keep,General practice,name
+3343416916,Casebrook Surgery,keep,General practice,name
+11349713102,Cashel Health Centre,keep,General practice,name
+5047751690,Cashmere Health,drop,"Old site of Cashmere Health (4 Colombo St, edited 2022); practice website gives 91 Centaurus Rd = osm 5862744823",website;osm
+2740758635,Cashmere Medical Practice,keep,General practice,name
+56658278,Christchurch South Medical Centre,keep,General practice,name
+320487311,Diamond Harbour Medical Centre,keep,General practice,name
+826366060,Doctors on Riccarton,keep,General practice,name
+3732464102,Ferry Road Medical Centre,keep,General practice,name
+2740758624,Ferrymead Medical Centre,drop,Old untagged entry for Ferrymead Medical Centre (edited 2019); osm 13449329603 has address 10/2 Waterman Pl and website (2026),osm
+2740470409,Greers Road Medical Centre,keep,General practice,name
+2740758640,Halswell Medical Centre,keep,General practice,name
+1302254483,Hornby Medical Centre,keep,General practice,name
+11414708460,Ilam Medical Centre,keep,General practice,name
+14330016601,Inspire Health medical practice,keep,General practice,name
+5256867213,Kendal Medical Centre,keep,General practice,name
+1200332677,Livingstone Health Medical Centre,keep,General practice,name
+2740354101,Manuka Medical Centre,keep,General practice,name
+2740645898,Moorehouse Medical Centre,keep,General practice,name
+2740758628,Mt Pleasant Medical Centre,keep,General practice,name
+2740547516,North Avon Medical Centre,keep,General practice,name
+9195262978,Northwood Medical Centre,keep,General practice,name
+2740470411,Papanui Medical Centre,keep,General practice,name
+2738840088,Parklands Medical Centre,keep,General practice,name
+13148984311,Piki Te Ora Health Centre,keep,General practice,name
+2699333021,Queenspark Healthcare,keep,General practice,name
+9195262981,Redwood Clinic,keep,General practice,name
+690622040,Saint Martins Medical Practice,keep,General practice,name
+2740645938,Selwyn Street Medical Centre,keep,General practice,name
+2740470414,St Albans Medical Centre,keep,General practice,name
+11098020011,Straven Medical,keep,General practice,name
+401315594,Sumner Health Centre,keep,General practice,name
+2740645931,Templeton Medical Centre,keep,General practice,name
+13282488033,The Christchurch Doctors,keep,General practice,name
+2740758638,The Hoon Hay Medical Centre,keep,General practice,name
+2738843888,Travis Medical Centre,keep,General practice,name
+443763454,Waltham Health Centre,keep,General practice,name
+11036189710,WeCare Health Wigram,keep,General practice,name
+1018404162,WeCareNow,keep,General practice,name
+2740470412,White Cross Shirley,keep,General practice,name
