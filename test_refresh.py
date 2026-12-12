@@ -59,5 +59,22 @@ class SwapIn(unittest.TestCase):
             self.assertTrue(Path(p).is_relative_to(self.stage), p)
 
 
+class SourcesManifest(unittest.TestCase):
+    """data/sources.yml is the one source list: the README and docs/data-sources.svg must be regenerated with it."""
+
+    def test_manifest_complete_and_outputs_current(self):
+        import sources
+        fields = {"id", "name", "short", "group", "url", "format", "update_frequency", "geographic_unit", "date_range",
+                  "access_date", "limitations", "used_for", "what_we_did", "file", "used_in"}
+        for s in sources.M["sources"]:
+            self.assertEqual(fields, set(s), s["id"])
+            self.assertIn(s["group"], sources.M["groups"])
+            self.assertTrue(s["url"] is None or s["url"].startswith("https://"), s["id"])
+            self.assertEqual(s["used_in"]["cities"], list(s["access_date"]), s["id"])  # cities and access dates agree
+        self.assertEqual((sources.ROOT / "docs" / "data-sources.svg").read_text(encoding="utf-8"),
+                         sources.svg(sources.diagram(), sources.timeline()) + "\n", "run python sources.py")
+        self.assertIn(sources.readme_block(), (sources.ROOT / "README.md").read_text(encoding="utf-8"), "run python sources.py")
+
+
 if __name__ == "__main__":
     unittest.main()

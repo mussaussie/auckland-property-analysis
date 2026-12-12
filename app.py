@@ -30,11 +30,12 @@ import chat
 import city
 import crime_context
 import search
+import sources
 
 # Streamlit Cloud reruns app.py after a deploy but keeps the modules it already imported: a stale search.py served
 # Auckland's data under the Christchurch picker (5 Dec 2026). Reload any helper whose file is newer than its loaded copy.
-for _m in (city, search, crime_context, chat):  # dependency order
-    if os.path.getmtime(_m.__file__) > getattr(_m, "LOADED", 0):
+for _m in (city, search, crime_context, chat, sources):  # dependency order
+    if max(os.path.getmtime(f) for f in (_m.__file__, getattr(_m, "YML", _m.__file__))) > getattr(_m, "LOADED", 0):
         importlib.reload(_m)
 from crime_context import CRIME_NOTE, TYPES as CRIME_TYPES, crime_explanation, crime_parts
 from search import _sa2_rows, check_note, load_data, rent_areas, rent_period, rental_search, default_inner_city, rent_sample_fails
@@ -43,7 +44,7 @@ from search import _sa2_rows, check_note, load_data, rent_areas, rent_period, re
 if st.session_state.get("city") not in city.CITIES:
     st.session_state["city"] = st.query_params.get("city", city.CITY) if st.query_params.get("city") in city.CITIES else city.CITY
     if st.query_params.get("city") in city.CITIES:  # a city link opens that city's Overview; a bare link opens the NZ home page
-        st.session_state.setdefault("view", "Overview")
+        st.session_state.setdefault("view", "Data & Methods" if st.query_params.get("view") == "methods" else "Overview")  # README link
 HOME = "NZ home"
 # A city picked on the NZ home page opens its Overview. Set here, before the City and View widgets exist.
 if (picked := st.session_state.pop("go_city", None)) in city.CITIES:
@@ -1541,42 +1542,8 @@ def methods_link(key):
               on_click=lambda: st.session_state.update(view="Data & Methods"))
 
 
-# Where each dataset comes from (re-test 6 Dec 2026: "clickable source URL + file name + access date"). Raw files are not in git,
-# so the dates are written here: Christchurch was re-downloaded and checked by `build_city.py christchurch --refresh` on 6 Dec 2026.
-DATASETS = [  # (dataset, used for, link, file in data/, accessed: {city: date})
-    ("MBIE Tenancy Services rental bond data", "Area rents, bonds, monthly city rent",
-     "https://www.tenancy.govt.nz/about-tenancy-services/data-and-statistics/rental-bond-data/",
-     "rental/mbie_quarterly_sa2_2020_2026.csv (November 2026 release), rental/mbie_monthly_ta.csv (December 2026 release, to Oct 2026)",
-     dict(auckland="18 Nov 2026; monthly 12 Dec 2026", christchurch="6 Dec 2026; monthly 12 Dec 2026", wellington="8 Dec 2026; monthly 12 Dec 2026")),
-    ("HUD Urban Development dataset (data.govt.nz)", "Council-area median sale price, sales count",
-     "https://catalogue.data.govt.nz/dataset/urban-development", "property_prices/hud_ta_sales_rents.zip → TA.csv",
-     dict(auckland="5 Dec 2026", christchurch="6 Dec 2026", wellington="8 Dec 2026")),
-    ("Stats NZ 2023 Census, SA2 tables", "Population, households, income, tenure, religion, ethnicity",
-     "https://services2.arcgis.com/vKb0s8tBIA3bdocZ/arcgis/rest/services/2023_Census_totals_by_topic_for_individuals_by_SA2/FeatureServer",
-     "census/census_2013_2018_2023_*_sa2.csv", dict(auckland="18 Nov 2026", christchurch="6 Dec 2026", wellington="8 Dec 2026")),
-    ("NZ Police victimisations (policedata.nz)", "Recorded crime, Oct 2025 – Sep 2026",
-     "https://www.police.govt.nz/about-us/publications-statistics/data-and-statistics/policedatanz",
-     "crime/police_victimisations_<city>_meshblock.csv", dict(auckland="18 Nov 2026", christchurch="6 Dec 2026", wellington="8 Dec 2026")),
-    ("Auckland Council rating valuations", "Capital value 1 June 2021 and 1 May 2024",
-     "https://services1.arcgis.com/n4yPwebTjJCmXB6W/arcgis/rest/services/AGOL_RateAccountInfo1_gdb/FeatureServer/0",
-     "property_prices/auckland_cv_2021_2024.csv", dict(auckland="15 Nov 2026")),
-    ("Christchurch City Council rating valuations (CC BY 4.0)", "Capital value 1 August 2025",
-     "https://gis.ccc.govt.nz/server/rest/services/OpenData/Property/FeatureServer/21",
-     "property_prices/christchurch_cv.csv", dict(christchurch="6 Dec 2026")),
-    ("University of Otago NZDep2023 (CC BY 4.0)", "Deprivation decile by SA2",
-     "https://otago.ac.nz/__data/assets/text_file/0023/593141/NZDep2023_WgtAvSA2-text.txt", "census/nzdep2023_sa2.txt (saved by hand)",
-     dict(auckland="29 Nov 2026", christchurch="29 Nov 2026", wellington="29 Nov 2026")),
-    ("Ministry of Education Schools Directory", "School locations, year levels",
-     "https://catalogue.data.govt.nz/dataset/c1923d33-e781-46c9-9ea1-d9b850082be4", "amenities/schools_directory.csv",
-     dict(auckland="18 Nov 2026", christchurch="6 Dec 2026", wellington="8 Dec 2026")),
-    ("OpenStreetMap NZ extract (Geofabrik, ODbL)", "GPs, halal food, parks, playgrounds, shops, mosques" + ", transport stops (Christchurch, Wellington)",
-     "https://download.geofabrik.de/australia-oceania/new-zealand.html", "amenities/osm/new-zealand-latest.osm.pbf",
-     dict(auckland="24 Nov 2026 (extract dated 17 Nov)", christchurch="6 Dec 2026", wellington="8 Dec 2026")),
-    ("Auckland Transport GTFS", "Public transport stop locations", "https://gtfs.at.govt.nz/gtfs.zip", "amenities/at_gtfs.zip",
-     dict(auckland="15 Nov 2026")),
-    ("LINZ NZ Suburbs and Localities", "Suburb boundaries", "https://data.linz.govt.nz/layer/113764-nz-suburbs-and-localities/",
-     "boundaries/<city>_suburbs_linz.geojson", dict(auckland="18 Nov 2026", christchurch="6 Dec 2026", wellington="8 Dec 2026")),
-]
+# Where each dataset comes from (re-test 6 Dec 2026: "clickable source URL + file name + access date"): data/sources.yml, read by
+# sources.py, is the one list behind this page's diagram and table, docs/data-sources.svg and the README table.
 REFERENCES = [  # outside series for checking, not used in any figure here
     ("Tenancy Services market rent tool (different period and areas from the bond files above)", "https://www.tenancy.govt.nz/rent-bond-and-bills/market-rent/"),
     ("REINZ monthly property reports (sale prices; a different series from HUD)", "https://www.reinz.co.nz/"),
@@ -1587,7 +1554,7 @@ REFERENCES = [  # outside series for checking, not used in any figure here
 SOURCE_LINE = ('<div class="caveat">Sources: <a href="{0}" target="_blank">MBIE rental bonds</a> · <a href="{1}" target="_blank">HUD sale prices</a> · '
                '<a href="{2}" target="_blank">Stats NZ 2023 Census</a> · council valuations. Links, files and access dates: Data &amp; Methods. '
                'Cities are not like-for-like: valuation dates differ (Auckland 1 May 2024, Christchurch 1 Aug 2025) and each city’s sale-price '
-               'high falls in a different quarter.</div>').format(DATASETS[0][2], DATASETS[1][2], DATASETS[2][2])
+               'high falls in a different quarter.</div>').format(*(sources.SRC[k]["url"] for k in ("mbie_bonds", "hud_sales", "census")))
 
 
 def view_data():
@@ -1635,9 +1602,18 @@ def view_data():
         st.markdown("\n".join(["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
                               + ["| " + " | ".join(r) + " |" for r in rows]).replace("$", "\\$"))
 
-    st.markdown("#### Sources")
-    table(("Dataset", "Used for (file in data/)", "Accessed"),
-          [(f"[{name}]({url})", f"{use} (`{file}`)", dates[city.CITY]) for name, use, url, file, dates in DATASETS if city.CITY in dates])
+    st.markdown("#### Data sources: how this dashboard is built")
+    wide = '<div style="overflow-x:auto"><div style="min-width:760px">{}</div></div>'  # scrolls sideways on a phone, stays legible
+    st.html(wide.format(sources.svg(sources.diagram())))
+    st.markdown("One diagram for all three cities, generated from [`data/sources.yml`](https://github.com/mussaussie/auckland-property-analysis/"
+                f"blob/main/data/sources.yml), the manifest of every source (URLs checked {sources.M['checked']}). The table lists the "
+                f"sources {CN} uses.")
+    table(("Source", "Used for", "What we did (file in data/)", "Date range and frequency", "Limitation", "Cities", "Accessed"),
+          [(sources.link(s), s["used_for"], f"{s['what_we_did']} (`{s['file']}`)", f"{s['date_range']}. {s['update_frequency']}",
+            s["limitations"], sources.cities(s), s["access_date"][city.CITY]) for s in sources.M["sources"] if city.CITY in s["access_date"]])
+    st.html(wide.format(sources.svg(sources.timeline())))
+    st.markdown("Sources are dated differently; how each is labelled:\n\n" + "\n".join(
+        f"- **{t['source']}** ({t['date']}): {t['label']}" for t in sources.M["temporal_mismatches"]))
     st.caption("For checking against other publishers (not used in any figure here): "
                + " · ".join(f"[{name}]({url})" for name, url in REFERENCES))
     keep = {"sa2_code": "Code", "sa2_name": "Area", "population_2023": "Residents 2023", "median_rent_weekly": "Rent $/wk (all homes)",
