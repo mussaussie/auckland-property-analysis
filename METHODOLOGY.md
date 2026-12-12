@@ -508,3 +508,14 @@ git push origin main
 `git revert` keeps history (no force-push). The app redeploys from the new commit in a few minutes; if it does not, use **Manage
 app → Reboot app** on share.streamlit.io. Data files are versioned with the code, so a revert restores matching data, and the data
 caches are keyed on the newest clean-file time, so the app reloads them. The Gemini key lives only in the app's Secrets.
+
+## 14. Re-check fixes (12 Dec 2026)
+
+- **Bedroom-order check** (`search.flag_bed_order`, part of `rent_sample_fails`): withhold a bedroom-count rent more than 5% below a passing
+  rent for a smaller home (2+ bedrooms) of the same type in the same area. Audit: Auckland Central 4-bed apartment; Queen Street South West
+  4-bed (all types, apartment); Hobson Ridge Central 3-bed (all types, apartment). One-bedroom rows are not a baseline (Tenancy Services warning).
+- **Per-cell reasons**: the Rent page's by-type table states the rule each figure passed or failed, with the quarter range for unstable figures.
+- **Crime tile**: the rating compares rates without hotspot SA2s with each other (thirds); a suburb's own rate including its hotspot SA2s is
+  shown as a separate, unrated figure.
+- **CSV**: the Data & Methods table writes CV as "$925,000".
+

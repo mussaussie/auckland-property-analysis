@@ -1036,13 +1036,19 @@ def sa2_parts(r):
 
 
 def crime_caption(r):
-    """Crime tile caption; a suburb whose headline leaves out hotspot SA2s says so and gives the all-areas rate beside it."""
+    """Crime tile caption. The rating compares rates without hotspot areas with each other; a suburb whose headline leaves out hotspot
+    SA2s gives its own rate with them as a separate, unrated figure (re-check 12 Dec 2026: "all areas: 241" read as a city comparator)."""
+    rated = D["sa2"][D["sa2"]["crime_rating"].isin(["Low", "Moderate", "High"])].groupby("crime_rating")["crime_per_1000_residents"].min()
     text = f"Rating: {r['crime_rating']}"
+    if {"Moderate", "High"} <= set(rated.index):
+        text += (f", against other {CN} {UNIT}s' rates without hotspot areas (moderate from {rated['Moderate']:.0f}, "
+                 f"high from {rated['High']:.0f})")
     if SUB and on(r, "has_hotspot_sa2"):
         parts = crime_parts(r, sa2_figures(STAMP, city.CITY, search.LOADED))
         pop = parts["population_2023"].sum()
-        text += "; excludes busy commercial areas" + (f" (all areas: {1000 * parts['crime_total'].sum() / pop:.0f})"
-                                                      if parts["crime_total"].notna().all() and pop >= 100 else "")
+        text += ". This rate leaves out its busy commercial areas" + (
+            f"; with them, this suburb's own rate is {1000 * parts['crime_total'].sum() / pop:.0f} (not rated, not comparable)"
+            if parts["crime_total"].notna().all() and pop >= 100 else "")
     return text
 
 
@@ -1639,6 +1645,8 @@ def view_data():
     keep = {k: v for k, v in keep.items() if HAS_CV or not CV_LABEL.search(v)}
     out = S[list(keep)].rename(columns=keep).round({"Rent $/wk (all homes)": 0, "3-bed house rent $/wk": 0, f"Median CV {CVY}": 0,
                                                     "Gross yield %": 2, "Crime per 1,000": 1})
+    if HAS_CV:  # as on screen, not 925000 (re-check 12 Dec 2026); spreadsheets still read "$925,000" as a number
+        out[f"Median CV {CVY}"] = out[f"Median CV {CVY}"].map(lambda v: f"${v:,.0f}" if pd.notna(v) else "")
     st.download_button(f"Download the {UNIT} table (CSV)", out.to_csv(index=False).encode("utf-8"),
                        f"{city.CITY}_{UNIT.lower()}_table.csv", "text/csv")
     caveat(f"One row per {UNIT}, rounded as shown on the dashboard. Rents that fail the sample checks are blank. Rent period {RENT_PERIOD}.")
@@ -1793,19 +1801,20 @@ def view_rent():
     show_warnings(r)
     bt = D["by_type"]
     rows = []
-    for dw in ["House", "Apartment", "Flat"]:
-        for b in ["1", "2", "3", "4", "5+"]:
-            x = bt[(bt["sa2_code"] == r["sa2_code"]) & (bt["dwelling"] == dw) & (bt["beds"] == b)]
-            if len(x) and pd.notna(x["rent"].iloc[0]):
-                x = x.iloc[0]
-                fails = rent_sample_fails(pd.DataFrame([x])).iloc[0]  # failing figures are withheld, not shown with a flag
-                rows.append((f"{'5 or more' if b == '5+' else b}-bedroom {dw.lower()}", "— insufficient data" if fails else f"${x['rent']:,.0f}", x["lodged_bonds_4q"],
-                             *([x["lodged_bonds_4q_in_suburb"]] if SUB else []), x["quarters"],
-                             "No: figure withheld (insufficient data)" if fails else ("Yes, partial period" if x["quarters"] < 4 else "Yes")))
+    # all homes first: the same figure as Explore suburb (re-check 12 Dec 2026 compared the two pages)
+    for dw, b in [("ALL", "ALL")] + [(dw, b) for dw in ["House", "Apartment", "Flat"] for b in ["1", "2", "3", "4", "5+"]]:
+        x = bt[(bt["sa2_code"] == r["sa2_code"]) & (bt["dwelling"] == dw) & (bt["beds"] == b)]
+        if len(x) and pd.notna(x["rent"].iloc[0]):
+            x = x.iloc[0]
+            fails = rent_sample_fails(pd.DataFrame([x])).iloc[0]  # failing figures are withheld, not shown with a flag
+            rows.append(("All homes, all sizes" if dw == "ALL" else f"{'5 or more' if b == '5+' else b}-bedroom {dw.lower()}",
+                         "— insufficient data" if fails else f"${x['rent']:,.0f}", x["lodged_bonds_4q"],
+                         *([x["lodged_bonds_4q_in_suburb"]] if SUB else []), x["quarters"],
+                         check_note(x)))  # the rule applied to this cell, so a withheld figure says why
     if rows:
         dataframe(pd.DataFrame(rows, columns=["Home", "Typical rent a week", "Source-area bonds (12 months)",
                                                  *(["Est. bonds apportioned (estimate)"] if SUB else []), "Quarters with data (of 4)",
-                                                 "Passes sample checks?"]), hide_index=True,
+                                                 "Sample check for this figure"]), hide_index=True,
                      use_container_width=True, column_config={"Est. bonds apportioned (estimate)": st.column_config.NumberColumn(format="%.0f")})
     else:
         st.info("No published rent by home size for this area.")
@@ -1814,7 +1823,10 @@ def view_rent():
                      f"(past-error range {money(r['y1_low'])}–{money(r['y1_high'])}); unchanged rent would be {money(r['rent_now'])}",
              f"For {r['year1_period']}, all home types. " + FC_NOTE)
     caveat(f"Rents are new-tenancy bonds (MBIE), average of published quarters in the last 12 months ({RENT_PERIOD}). Sample checks = 30+ new rentals, at least 3 published quarters and a "
-           "steady price; passing them does not make a figure precise. A withheld figure (blank) failed them: under 30 new rentals, too few published quarters or prices jump around."
+           "steady price; passing them does not make a figure precise. A withheld figure failed them: under 30 new rentals, too few published quarters, prices jump around, "
+           "or a bigger home renting for less than a smaller one of the same type here (it likely covers different homes, e.g. student rooms). The last column "
+           "gives the reason for each figure. Tenancy Services' market rent tool uses its own areas and the latest 6 months of bonds, so it can publish a figure "
+           "we withhold, and the other way round."
            + (" This area shares its rent figures with a neighbouring area." if on(r, "flag_shared_rent_area" if SUB else "flag_borrowed_rent") else ""))
 
     st.markdown("#### Where rent is rising and falling (last 2 years)")

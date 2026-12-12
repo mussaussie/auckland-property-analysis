@@ -12,6 +12,13 @@ For dashboard rental matches, use at least three published quarters in addition 
 The figure is an average over the available quarters, not a pooled median over the full year. Historical notebook flags may apply
 only the original count and stability tests.
 
+Bedroom-order check (12 Dec 2026, dashboard and agent, `search.flag_bed_order`): a home's rent is also withheld when it is more than 5% below
+the rent of a smaller home (2 or more bedrooms) of the same type in the same area whose figure passes. Such a figure covers different
+homes (e.g. Auckland Central 4-bed apartment $285 from 33 bonds in one rent area, against the 2-bed $584). One-bedroom figures are not
+used as the baseline (Tenancy Services warns their bedroom counts are misrecorded). It withholds 1 Auckland suburb cell and 4 SA2 cells;
+none in Christchurch or Wellington. Every rent table gives the rule each figure passed or failed. Tenancy Services' market rent tool
+uses its own areas and the latest 6 months, so it can publish a figure this project withholds; never present the two as the same figure.
+
 1. **Read numbers from the clean CSVs in `data/clean/`, never from notebooks or memory.** Join on `sa2_code`.
 2. **Quote a metric with its label and caveat from this file.** For example, "gross yield (2024 CV proxy)", never just "yield".
 3. **Respect the flags.** Show flagged values with their badge; do not silently drop them or present them as clean.
