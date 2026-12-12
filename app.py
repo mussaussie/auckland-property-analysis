@@ -283,7 +283,7 @@ ALL_RENT = _all.set_index("sa2_code").rename(columns={"lodged_bonds_4q_in_suburb
 DIST_FROM = ("a point inside the suburb's LINZ boundary (its representative point, not the centre)" if SUB
              else "the SA2's representative point (a point inside it, not the centre)")
 RENT_PERIOD = rent_period(D)
-DATA_REFRESHED = "5 December 2026"  # last rebuild of data/clean (git log -1 -- data/clean); release_checks.py compares
+DATA_REFRESHED = "12 December 2026"  # last rebuild of data/clean (git log -1 -- data/clean); release_checks.py compares
 # File 8 backtest, shown beside every forecast: the selected model ("auckland") against the unchanged-rent benchmark ("naive")
 @st.cache_data
 def backtest(city_key, stamp):
@@ -1546,7 +1546,8 @@ def methods_link(key):
 DATASETS = [  # (dataset, used for, link, file in data/, accessed: {city: date})
     ("MBIE Tenancy Services rental bond data", "Area rents, bonds, monthly city rent",
      "https://www.tenancy.govt.nz/about-tenancy-services/data-and-statistics/rental-bond-data/",
-     "rental/mbie_quarterly_sa2_2020_2026.csv, rental/mbie_monthly_ta.csv (November 2026 release)", dict(auckland="18 Nov 2026", christchurch="6 Dec 2026", wellington="8 Dec 2026")),
+     "rental/mbie_quarterly_sa2_2020_2026.csv (November 2026 release), rental/mbie_monthly_ta.csv (December 2026 release, to Oct 2026)",
+     dict(auckland="18 Nov 2026; monthly 12 Dec 2026", christchurch="6 Dec 2026; monthly 12 Dec 2026", wellington="8 Dec 2026; monthly 12 Dec 2026")),
     ("HUD Urban Development dataset (data.govt.nz)", "Council-area median sale price, sales count",
      "https://catalogue.data.govt.nz/dataset/urban-development", "property_prices/hud_ta_sales_rents.zip → TA.csv",
      dict(auckland="5 Dec 2026", christchurch="6 Dec 2026", wellington="8 Dec 2026")),
