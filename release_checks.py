@@ -12,6 +12,8 @@ import sys
 import warnings
 
 import pandas as pd
+
+import city
 from docx import Document
 from pypdf import PdfReader
 from streamlit.runtime.memory_media_file_storage import MemoryMediaFileStorage
@@ -74,10 +76,21 @@ refreshed = subprocess.run(["git", "log", "-1", "--format=%cs", "--", CLEAN], ca
 app_src = open("app.py", encoding="utf-8").read()
 check("Data & Methods refresh date matches the last data/clean commit",
       refreshed and pd.Timestamp(refreshed).strftime("%-d %B %Y" if sys.platform != "win32" else "%#d %B %Y") in app_src, refreshed)
-check("No 'reliable rent' wording left in app.py", not re.search(r"reliable (rent|figure|typical)|Reliable (rent|figure)", app_src))
+ui_src = app_src + "".join(open(f, encoding="utf-8").read() for f in ("chat.py", "crime_context.py", "search.py"))
+check("No 'reliable' / 'unreliable' wording in UI copy (METRIC_RULES: say 'passes / fails sample checks')",
+      not re.search(r"\b(un)?reliable\b", ui_src, re.I), re.findall(r".{30}\b(?:un)?reliable\b.{10}", ui_src, re.I)[:3])
+check("No hardcoded crime period or forecast % in app.py / chat.py (they come from city.py and the File 8 CSV)",
+      not re.search(r"Oct 2025|Nov 2025|−0\.3% for|−0\.6% to", app_src + open("chat.py", encoding="utf-8").read()))
+for key, cfg in city.CITIES.items():  # raw Police files are not in git: checked only where they exist
+    raw = (city.SHARED if key == "auckland" else city.SHARED / "cities" / key) / "crime" / f"police_victimisations_{key}_meshblock.csv"
+    if raw.exists():
+        c = pd.read_csv(raw, usecols=["year_month", "victimisations"])
+        m = sorted(c.loc[c["victimisations"] > 0, "year_month"].unique())[-12:]
+        want = f"{pd.Timestamp(m[0]):%b %Y} – {pd.Timestamp(m[-1]):%b %Y}"
+        check(f"{cfg['name']} crime_period matches the Police file's last 12 months", cfg["crime_period"] == want, want)
 
 # ---------- app ----------
-VIEWS = ["NZ home", "Overview", "Auckland's Story", "Ask Auckland","Rent in Auckland", "Explore suburb", "Compare suburbs", "Opportunity finder", "Map lab", "Suburb in plain English",
+VIEWS = ["NZ home", "Overview", "Auckland's Story", "Ask Auckland","Rent in Auckland", "Explore suburb", "Compare suburbs", "Yield & rent screen", "Map lab", "Suburb in plain English",
          "Find a rental under my budget", "Family screen", "Data & Methods", "Glossary"]
 for v in VIEWS:
     at = run(v)
@@ -217,12 +230,12 @@ check("Family screen default sort is rent, lowest first (not a community share)"
 at = run("Suburb in plain English", suburb="Ararimu")
 check("Missing rent shown as 'no figure', not zero (Ararimu)", "Rent: no figure" in text(at) and not at.exception)
 
-# Unranked areas stay out of Opportunity finder unless asked for
-at = run("Opportunity finder")
+# Unranked areas stay out of Yield & rent screen unless asked for
+at = run("Yield & rent screen")
 n0 = int(kpi(at, "Matches")[0])
 ranks = [d.value for d in at.dataframe if "Screen rank" in d.value.columns][0]["Screen rank"]
-at2 = run("Opportunity finder", setup=lambda a: widget(a.checkbox, "Also show unranked areas (risk unknown)").check())
-check("Opportunity finder: default list is ranked areas only; unranked appear only when ticked",
+at2 = run("Yield & rent screen", setup=lambda a: widget(a.checkbox, "Also show unranked areas (risk unknown)").check())
+check("Yield & rent screen: default list is ranked areas only; unranked appear only when ticked",
       ranks.notna().all() and int(kpi(at2, "Matches")[0]) > n0, f"default {n0}, with unranked {kpi(at2, 'Matches')[0]}")
 
 # Forecast labelled experimental, with the benchmark beside it
@@ -233,7 +246,7 @@ check("Explore: scenario labelled experimental, unchanged-rent benchmark and tes
       and "4.7% against 5.0%" in t and "held 79%" in t and "80% band" not in t)
 at = run("Data & Methods")
 check("Data & Methods: refresh date, SA2 note, sources and forecast test table",
-      f"Data last refreshed" in text(at) and "Areas are not suburbs" in text(at) and len(at.dataframe) == 1 and len(at.expander) == 7)  # 7: "How headline figures are counted"
+      "Data last refreshed" in text(at) and "Areas are not suburbs" in text(at) and len(at.dataframe) == 1 and len(at.expander) == 7)  # 7: "How headline figures are counted"
 
 # ---------- Ask Auckland: chat and manual searches agree ----------
 # Gemini is replaced by stubs that return fixed filters, so these checks use no API quota; the reply itself is computed by chat.py
@@ -569,7 +582,7 @@ check("Trade Me helpers: suburb word from SA2 names, search URL carries budget, 
 _p = pd.read_csv(f"{CLEAN}/suburb_profiles.csv").set_index("suburb_name")
 check("Huntington Park and Mangawhai caveat column leads with their warning",
       _p.loc["Huntington Park", "caveat"].startswith("Statistical coverage is tiny") and _p.loc["Mangawhai", "caveat"].startswith("Mostly outside Auckland"))
-at = run("Opportunity finder", level="suburb")
+at = run("Yield & rent screen", level="suburb")
 check("Opportunity 'MBIE rent areas' counts the source ids behind the matches (319), not id combinations (98)",
       not at.exception and kpi(at, "MBIE rent areas")[0] == "319", str(kpi(at, "MBIE rent areas")))
 at = run("Explore suburb", "Newmarket", level="suburb")

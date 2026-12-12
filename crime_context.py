@@ -1,5 +1,4 @@
 """Crime context from all assigned SA2s, including hotspots omitted from a suburb headline."""
-import pandas as pd
 import time
 
 LOADED = time.time()  # app.py reloads this module when its file is newer (Streamlit Cloud keeps modules across deploys)
@@ -38,7 +37,7 @@ def crime_explanation(row, parts):
     pop = parts.population_2023.sum()
     notes.append(f"All assigned statistical areas together: {total:,.0f} recorded victimisations"
                  + (f", {1000 * total / pop:.1f} per 1,000 residents." if pop >= 100 else "; too few residents for a rate."))
-    if row.get("has_hotspot_sa2") == True:
+    if row.get("has_hotspot_sa2") == True:  # noqa: E712 (NaN-safe: NaN is truthy)
         notes.append("The current suburb headline excludes source areas flagged as hotspots (over 300 per 1,000). "
                      "The breakdown below includes them. Excluding an area does not establish that the remaining streets are safe.")
     if total > 0:

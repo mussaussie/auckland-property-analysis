@@ -4,11 +4,18 @@ on: [push, pull_request]
 jobs:
   test:
     runs-on: ubuntu-latest
+    env:
+      PYTHONIOENCODING: utf-8
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # release_checks.py compares the refresh date with the last data/clean commit
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -r requirements.txt requests geopandas
+      - run: pip install -r requirements.txt requests geopandas pypdf ruff
+      - run: ruff check .
       - run: python search.py
+      - run: python chat.py
       - run: python -m unittest test_refresh test_city_dashboard
+      - run: python release_checks.py

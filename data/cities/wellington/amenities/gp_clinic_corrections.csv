@@ -1,0 +1,22 @@
+osm_id,name,decision,reason,evidence
+663225146,Ngaio Medical Centre,keep,General practice,name + healthcare tag
+5546498971,Tawa Medical Centre,keep,General practice,name + healthcare tag
+6685891789,Linden Surgery,keep,General practice,name + healthcare tag
+6809997387,Kelburn GPs,keep,General practice,name + healthcare tag
+7802585786,,drop,Unnamed doctors point 23 m from Tawa Medical Centre (osm 5546498971); duplicate,osm
+9078961388,Wadestown Medical Practice,keep,General practice,name + healthcare tag
+9998845033,Seatoun Medical,keep,General practice,name + healthcare tag
+10650279727,Capital Care Health Centre,keep,General practice,name + healthcare tag
+12077859129,Karori Village Health Centre,keep,General practice,name + healthcare tag
+13478315716,Peninsula Medical Centre,keep,General practice,name + healthcare tag
+13904180101,Miramar Medical Centre,keep,General practice,name
+260822643,Northland Surgery,keep,General practice,name + healthcare tag
+396637379,Johnsonville Medical Centre,keep,General practice,name + healthcare tag
+399000069,Island Bay Medical Centre,keep,General practice,name + healthcare tag
+560649950,Brooklyn Central Health,keep,General practice,name + healthcare tag
+561924246,Newtown Union Health Service,keep,General practice,name + healthcare tag
+587376682,Karori Medical Centre,keep,General practice,name + healthcare tag
+643182210,Newlands Medical Centre,keep,General practice,name + healthcare tag
+822370673,Kelburn GPs,drop,"Second ""Kelburn GPs"" point 269 m from osm 6809997387; duplicate (one practice)",osm
+910363920,Onslow Medical Centre,keep,General practice,name + healthcare tag
+1143746927,Eastern Bays Health Centre,keep,General practice,name + healthcare tag
