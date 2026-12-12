@@ -299,7 +299,7 @@ The dashboard and the AI agent should use these exact definitions and figures. C
 - The top 20 covers 16 distinct MBIE rent areas (11 of the 20 share rent with another SA2).
 
 ### File 5: rent trends
-- $643 = the **average of the July, August and September 2026 monthly medians** ($640, $650, $640), not a quarterly median.
+- $647 = the **average of the August, September and October 2026 monthly medians** ($650, $640, $650), not a quarterly median (MBIE December 2026 release; the Jul–Sep 2026 average was $643).
 - **Turnover proxy** = bond closures ÷ active bonds. It is not a tenancy length; no average-tenancy-duration claim is made.
 - Rent dipped briefly in 2020: $570 (Apr) → $550 (May), $560 (Jun) → $550 (Jul); back to $570 by Dec 2020 and $600 by
   Dec 2021. Do not say rent "never fell".

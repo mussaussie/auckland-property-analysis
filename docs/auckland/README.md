@@ -17,7 +17,7 @@ to rent, how much crime is recorded, which schools and parks are nearby, and who
 
 | | Figure | What it means |
 |---|---|---|
-| Typical new-tenancy rent | **$643 a week** | Average of MBIE's monthly medians, Jul–Sep 2026. New tenancies, not what sitting tenants pay. |
+| Typical new-tenancy rent | **$647 a week** | Average of MBIE's monthly medians, Aug–Oct 2026. New tenancies, not what sitting tenants pay. |
 | Median sale price | **$952,000 (2026 Q2), −21% from HUD's 2021 Q4 high** | HUD's council-wide series: there are no suburb sale prices in this project. HUD's 2026 Q3 figure ($935,000) is provisional and may be revised. |
 | Council valuations 2021–24 | **−7.55% (median suburb), −8.57% (median SA2)** | Council valuations, not sale prices. The two figures use different units; both are explained in Data & Methods. |
 | New-tenancy rent gap | **+11.2%** | Typical area: new-tenancy bonds against the 2023 Census rent all renters paid (305 areas with 30+ new bonds). An observed gap between two groups of renters, not what any one tenancy is short of the market. |

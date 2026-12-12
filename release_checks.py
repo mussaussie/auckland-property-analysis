@@ -60,7 +60,7 @@ sa2 = pd.read_csv(f"{CLEAN}/master_flagged.csv")
 rent_m = pd.read_csv(f"{CLEAN}/auckland_rent_monthly.csv")
 bt = pd.read_csv(f"{CLEAN}/rent_forecast_backtest.csv").set_index(["test", "h", "model"])["mape"]
 
-check("Headline: Auckland median rent $643/wk (mean of last 3 monthly medians)", round(rent_m["median_rent"].tail(3).mean()) == 643,
+check("Headline: Auckland median rent $647/wk (mean of last 3 monthly medians)", round(rent_m["median_rent"].tail(3).mean()) == 647,
       f"{rent_m['median_rent'].tail(3).mean():.1f}")
 check("Headline: 633 SA2s, 599 analysis-ready, population 1,656,417",
       (len(sa2), int(sa2["analysis_ready"].sum()), int(sa2["population_2023"].sum())) == (633, 599, 1656417))
@@ -83,7 +83,7 @@ for v in VIEWS:
     at = run(v)
     check(f"Page renders without exceptions: {v}", not at.exception, "; ".join(str(e.value) for e in at.exception)[:200])
     if v == "Overview":
-        check("Overview shows the $643/wk headline", "$643/wk" in text(at))
+        check("Overview shows the $647/wk headline", "$647/wk" in text(at))
 
 # NZ home page: a city button opens that city's Overview (Christchurch, so the city really changes)
 at = run("NZ home")

@@ -16,7 +16,7 @@ community and deprivation measures.
 
 | | Figure | What it means |
 |---|---|---|
-| Typical new-tenancy rent | **$550 a week** | Average of MBIE's monthly medians, Jul–Sep 2026 (about $540 a year earlier). New tenancies, not what sitting tenants pay. |
+| Typical new-tenancy rent | **$553 a week** | Average of MBIE's monthly medians, Aug–Oct 2026 (about $543 a year earlier). New tenancies, not what sitting tenants pay. |
 | Median sale price | **$703,000 (2026 Q2)** | HUD's council-wide series, 0.3% below HUD's 2025 Q4 high. HUD's 2026 Q3 figure is provisional. REINZ publishes a different monthly series. No suburb sale prices. |
 | Median council valuation | **$690,000** | Median of 155 analysis-ready SA2s, Christchurch City Council's rating valuation at 1 August 2025. A valuation, not a price. |
 | Median gross yield | **4.6%** | Median suburb: a year's rent divided by the 2025 valuation. A screening proxy, not a net return. |
