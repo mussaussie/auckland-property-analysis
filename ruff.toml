@@ -1,0 +1,6 @@
+# Lint for real errors (unused imports, undefined names, bad comparisons); the one-line style (several short statements on a
+# line, named lambdas) is this project's house style, so those rules are off.
+extend-exclude = ["*.ipynb", "app_v1_*.py", "before_review_*", "data_refresh"]
+
+[lint]
+ignore = ["E701", "E702", "E731"]

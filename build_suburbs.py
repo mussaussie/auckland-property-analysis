@@ -218,7 +218,7 @@ def core_figures(mem):
                      ("km_to_nearest_halal_butcher", ["nearest_halal_butcher"]), ("km_to_nearest_playground", ["nearest_playground"]),
                      ("km_to_nearest_park", ["nearest_park"]), ("km_to_nearest_supermarket", ["nearest_supermarket"]),
                      ("km_to_nearest_shopping_centre", ["nearest_shopping_centre"]),
-                     ("km_to_al_madinah_coed", []), ("km_to_zayed_college_girls", [])]:
+                     *[("km_to_al_madinah_coed", []), ("km_to_zayed_college_girls", [])] * (CITY == "auckland")]:  # Māngere schools
         out = out.join(nearest(sa, km, cols))
 
     # flags: the SA2 rules (METHODOLOGY 5) applied to the suburb's own totals
@@ -504,7 +504,8 @@ def linz_facilities(sub, subs):
             out["nearest_year1_school_authority"], out["nearest_year1_school_enrolment_scheme"] = near.Authority, near.Enrolment_Scheme
     counts = [c for _, _, c in facilities.load_points().values()]
     out[counts] = out[counts].fillna(0).astype(int)
-    # Islamic schools: the two named in File 3 (MoE directory ids 544 and 471)
+    if CITY != "auckland":  # Islamic schools: the two named in File 3 (MoE ids 544 and 471) are in Māngere, Auckland
+        return out
     s = pd.read_csv(SHARED / "amenities" / "schools_directory.csv", usecols=["School_Id", "Latitude", "Longitude"]).set_index("School_Id")
     isl = gpd.GeoSeries(gpd.points_from_xy(s.Longitude, s.Latitude), index=s.index, crs=4326).to_crs(2193)
     pts = centre.set_index("suburb_id").geometry

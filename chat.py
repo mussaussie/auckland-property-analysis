@@ -17,8 +17,8 @@ from pydantic import BaseModel, Field
 
 LOADED = time.time()  # app.py reloads this module when its file is newer (Streamlit Cloud keeps modules across deploys)
 
-import city
-from search import rent_period, rental_search, with_home_rent
+import city  # noqa: E402 (after LOADED, which must time the module load)
+from search import rent_period, rental_search, with_home_rent  # noqa: E402
 
 MODEL = "gemini-3.5-flash-lite"  # free tier about 500 requests/day (Nov 2026); Flash is about 20/day. One request per question.
 TIMEOUT_MS = 20_000   # per Gemini request; a hung connection ends as a timeout error (httpx2 backend) and the manual fallback is shown
@@ -138,6 +138,8 @@ def _norm(s):
 def find_areas(names, text):
     """SA2 names for what the user typed: an exact name, else every SA2 containing it as whole words ('Ponsonby' -> East, West)."""
     t = _norm(text)
+    if not t:  # "(Auckland)" or blanks: an empty pattern would match every area
+        return []
     exact = [n for n in names if _norm(n) == t]
     return exact or [n for n in names if re.search(rf"\b{re.escape(t)}\b", _norm(n))]
 
@@ -230,7 +232,8 @@ def area_table(df, home, extras=(), level="SA2"):
                        "Primary schools in area": df["primary_schools_in_area"], "Secondary schools in area": df["secondary_schools_in_area"],
                        "GP clinics in area": df["gp_clinics_in_area"], "Nearest GP km": df["km_to_nearest_gp_clinic"],
                        "Shopping centres in area": df["shopping_centres_in_area"],
-                       "Nearest shopping centre": df["nearest_shopping_centre"] + " (" + df["km_to_nearest_shopping_centre"].map("{:.1f}".format) + " km)",
+                       "Nearest shopping centre": (df["nearest_shopping_centre"] + " (" + df["km_to_nearest_shopping_centre"].map("{:.1f}".format)
+                                                  + " km)").where(df["nearest_shopping_centre"].notna(), "None mapped"),
                        **{label: df[col] for x in extras for label, col in EXTRA_COLS[x].items()}}).reset_index(drop=True)
     if "mosque" in extras:  # METRIC_RULES wording for a zero
         t["Mosque inside area"] = t["Mosque inside area"].map(lambda n: f"No mosque mapped inside this {level}" if n == 0 else f"{n:.0f} mapped")
@@ -244,7 +247,7 @@ def notes(data, extra=(), extras=()):
             "at least three published quarters and a steady price between quarters; it does not make the figure precise."
             + (" At suburb level the 30-bond rule is applied to the MBIE source area's bonds (Source-area bonds); the share apportioned "
                "to the suburb is an estimate, shown but not tested." if unit(data) == "suburb" else ""),
-            "Crime = NZ Police recorded victimisations per 1,000 residents, Oct 2025–Sep 2026; busy centres with many visitors look worse. "
+            f"Crime = NZ Police recorded victimisations per 1,000 residents, {city.CFG['crime_period']}; busy centres with many visitors look worse. "
             "Hotspots are not rated.",
             "Schools are counted inside the area boundary by year levels served. GPs, shopping centres, parks, playgrounds and "
             "supermarkets come from OpenStreetMap: 0 means none mapped, not none. Distances are straight-line. "
@@ -298,7 +301,7 @@ FACTS = [("Typical rent, all homes, $/wk (median of new tenancies, {period})", "
          ("Residents with a bachelor's degree or higher, %", "pct_bachelor_plus", "{:.0f}%", True),
          ("Households with no vehicle, %", "pct_no_vehicle", "{:.0f}%", True),
          ("Deprivation NZDep2023 decile (1 least, 10 most; describes the area, not households)", "nzdep2023", "{:.0f}", True),
-         ("Recorded victimisations per 1,000 residents (NZ Police, Oct 2025-Sep 2026)", "crime_per_1000_residents", "{:.1f}", True),
+         ("Recorded victimisations per 1,000 residents (NZ Police, {crime_period})", "crime_per_1000_residents", "{:.1f}", True),
          ("Crime rating (third of comparable areas)", "crime_rating", "{}", False),
          ("Primary schools inside", "primary_schools_in_area", "{:.0f}", False),
          ("GP clinics mapped inside (OpenStreetMap, incomplete)", "gp_clinics_in_area", "{:.0f}", False),
@@ -309,9 +312,23 @@ FACTS = [("Typical rent, all homes, $/wk (median of new tenancies, {period})", "
 
 def never_say():
     """The 'Never say' list of METRIC_RULES.md (canonical), passed to the model with every fact sheet."""
-    with open("METRIC_RULES.md", encoding="utf-8") as f:
+    with open(city.ROOT / "METRIC_RULES.md", encoding="utf-8") as f:
         t = f.read()
     return t.split("## Never say", 1)[1].split("\n## ", 1)[0].strip()
+
+
+def city_trend_facts(data):
+    """City-wide rent and sale-price change: 3-month MBIE averages against a year and two years earlier; HUD sales from the
+    latest non-provisional quarter (project low-volume rule) against the same quarter a year earlier."""
+    m = data["rent_m"].set_index("month")["median_rent"]
+    now = m.tail(3).mean()
+    out = [f"{city.NAME}-wide rent change: {100 * (now / m.iloc[-15:-12].mean() - 1):+.1f}% on a year earlier and "
+           f"{100 * (now / m.iloc[-27:-24].mean() - 1):+.1f}% on two years earlier (3-month averages of MBIE monthly medians, new tenancies)."]
+    q = data["sales"][~data["sales"]["provisional"].astype(bool)].set_index("quarter_end")["median_sale_price"]
+    if len(q) > 4:
+        out.append(f"{city.NAME}-wide median sale price (HUD, whole council area, not any suburb): ${q.iloc[-1]:,.0f} in "
+                   f"{q.index[-1]:%b %Y} quarter, {100 * (q.iloc[-1] / q.iloc[-5] - 1):+.1f}% on a year earlier.")
+    return out
 
 
 def fact_sheet(data, rows):
@@ -324,6 +341,8 @@ def fact_sheet(data, rows):
     lines = [f"Geography: {'LINZ suburbs (figures from the Stats NZ SA2 areas assigned to each)' if unit(data) == 'suburb' else 'Stats NZ SA2 areas'}.",
              f"{city.NAME}-wide typical rent: ${rm['median_rent'].mean():,.0f}/wk, average of MBIE monthly medians, "
              f"{rm['month'].iloc[0]:%b}-{rm['month'].iloc[-1]:%b %Y}."]
+    if rows.empty:  # city-wide "why" (e.g. "why is rent falling?"): the city's own trend, rent and sales
+        lines += city_trend_facts(data)
     all_homes = data["by_type"].query("dwelling == 'ALL' and beds == 'ALL'").set_index("sa2_code")
     if unit(data) == "suburb":
         sa2 = data.setdefault("_sa2_by_code", _sa2_rows().set_index("sa2_code"))
@@ -334,7 +353,7 @@ def fact_sheet(data, rows):
             if pd.isna(v):
                 continue
             a = f" (median of {city.NAME} {unit(data)}s: {fmt.format(akl[col].median())})" if cmp else ""
-            lines.append(f"- {label.format(period=period, cv_year=city.CFG['cv_year'], stops=city.CFG['stops'])}: {fmt.format(v)}{a}")
+            lines.append(f"- {label.format(period=period, cv_year=city.CFG['cv_year'], crime_period=city.CFG['crime_period'], stops=city.CFG['stops'])}: {fmt.format(v)}{a}")
         if pd.notna(r.get("median_rent_weekly")):
             from search import check_note
             code = r["sa2_code"]
@@ -411,6 +430,10 @@ def answer(data, ask, prefs):
     if ask.intent == "clarify":
         return reply(ask.question or "What weekly rent budget, home type and number of bedrooms should I search for?", p)
 
+    if ask.intent != "rental_search":  # search filters (mosque, Muslim share…) stay with the search; area answers show only what was asked
+        asked = set(ask.show) | set(prefs.get("show", []) if prefs.get("intent") in ("area_info", "compare") else ())
+        extras = [x for x in EXTRA_COLS if x in asked]
+        p["show"] = sorted(asked)
     p["intent"] = ask.intent
     dwelling, beds = p.get("dwelling", "ALL"), p.get("beds", "ALL")
     home = home_label(dwelling, beds)
@@ -615,4 +638,13 @@ if __name__ == "__main__":
     assert all(x in seen[0] for x in ("2,791 recorded victimisations", "1,882 of 2,791", "(67%)", "Theft is the largest", "(77% of", "Never say"))
     respond(s, "and rent?", ex["prefs"], [], stub(Ask(intent="explain")), lambda q, f, h: seen.append(f) or "x")
     assert "## New Lynn" in seen[1]
+    # Ticket 2: a search's filters do not follow into area answers (budget column does); no empty-name matches; city-wide 'why'
+    ai2 = respond(d, "x", mq["prefs"] | {"max_rent": 650}, [], stub(Ask(intent="area_info", areas=["Ponsonby East"])))
+    cols = ai2["tables"][0][1].columns
+    assert "Within $650/wk?" in cols and not any("osque" in c or "Muslim" in c or "alal" in c for c in cols), list(cols)
+    assert not any("osque" in c for c in respond(d, "x", ai2["prefs"], [], stub(Ask(intent="compare", areas=["Avondale Central"])))["tables"][0][1].columns)
+    assert find_areas(sorted(d["sa2"]["sa2_name"]), "(auckland)") == [] and find_areas(sorted(d["sa2"]["sa2_name"]), "  ") == []
+    seen.clear()
+    respond(s, "why is rent falling in Auckland?", {}, [], stub(Ask(intent="explain")), lambda q, f, h: seen.append(f) or "x")
+    assert "Auckland-wide rent change" in seen[0] and "median sale price (HUD" in seen[0], seen[0][:400]
     print("chat.py self-check passed")

@@ -17,6 +17,7 @@ LOADED = time.time()  # app.py reloads this module when its file is newer (Strea
 # tas: Stats NZ territorial authority names (2023), also MBIE's monthly-file and HUD names for the city-wide series.
 # region: NZ Police regional-council name. cv: rating valuation source (None = not published as open data).
 # Dashboard wording: cv_year and cv_source describe the valuation; default_* is the area shown first; sources is the footer;
+# crime_period: the 12 months build_master.py kept from the Police file (its "crime months" print); release_checks.py compares.
 # ask: example areas and budget for the Ask page and chat (names that exist at both suburb and SA2 level).
 CITIES = {
     "auckland": dict(name="Auckland", tas=["Auckland"], region="Auckland Region", linz_ta="Auckland", cv="auckland",
@@ -24,7 +25,7 @@ CITIES = {
                      cv_year="2024", cv_source="Auckland Council's valuation at 1 May 2024",
                      default_suburb="Auckland Central", default_sa2="Queen Street",
                      sources="Auckland Council valuations, NZ Police, HUD, MoE, Auckland Transport",
-                     stops="Auckland Transport stops from its GTFS feed",
+                     stops="Auckland Transport stops from its GTFS feed", crime_period="Oct 2025 – Sep 2026",
                      ask=dict(rent=650, compare="Avondale Central and Māngere East", why="New Lynn", area="Avondale Central",
                               split="Ponsonby East and Ponsonby West")),
     "christchurch": dict(name="Christchurch", tas=["Christchurch City"], region="Canterbury Region",
@@ -33,7 +34,7 @@ CITIES = {
                          cv_year="2025", cv_source="Christchurch City Council's rating valuation at 1 August 2025",
                          default_suburb="Christchurch Central", default_sa2="Christchurch Central",
                          sources="Christchurch City Council valuations, NZ Police, HUD, MoE, OpenStreetMap transport stops",
-                         stops="mapped stops from OpenStreetMap",  # Metro GTFS needs a subscription key
+                         stops="mapped stops from OpenStreetMap", crime_period="Nov 2025 – Oct 2026",  # Metro GTFS needs a subscription key
                          ask=dict(rent=550, compare="Hornby South and Aranui", why="Upper Riccarton", area="Aranui",
                                   split="Riccarton Central and Riccarton West")),
     # cv=None: Wellington City Council has no bulk open valuation file, so yield, CV figures and the investor screen are off
@@ -42,7 +43,7 @@ CITIES = {
                        cv_year="", cv_source="not published as open data for Wellington City",
                        default_suburb="Wellington Central", default_sa2="Wellington Central",
                        sources="NZ Police, HUD, MoE, OpenStreetMap transport stops",
-                       stops="mapped stops from OpenStreetMap",
+                       stops="mapped stops from OpenStreetMap", crime_period="Nov 2025 – Oct 2026",
                        ask=dict(rent=600, compare="Berhampore and Wadestown", why="Wellington Central", area="Berhampore",
                                 split="Karori North and Karori South")),
 }

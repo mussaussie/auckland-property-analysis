@@ -44,7 +44,7 @@ sources:
     file: rental/mbie_quarterly_sa2_2020_2026.csv, rental/mbie_monthly_ta.csv
     used_in:
       cities: [auckland, christchurch, wellington]
-      views: [Overview, Story, Ask, Rent, Explore suburb, Compare suburbs, Opportunity finder, Map lab, Suburb in plain English, Find a rental, Family screen]
+      views: [Overview, Story, Ask, Rent, Explore suburb, Compare suburbs, Yield & rent screen, Map lab, Suburb in plain English, Find a rental, Family screen]
 
   - id: hud_sales
     name: HUD Urban Development dataset (data.govt.nz)
@@ -80,7 +80,7 @@ sources:
     file: property_prices/auckland_cv_2021_2024.csv
     used_in:
       cities: [auckland]
-      views: [Overview, Story, Explore suburb, Compare suburbs, Opportunity finder, Map lab, Suburb in plain English, Family screen]
+      views: [Overview, Story, Explore suburb, Compare suburbs, Yield & rent screen, Map lab, Suburb in plain English, Family screen]
 
   - id: christchurch_cv
     name: Christchurch City Council rating valuations (CC BY 4.0)
@@ -98,7 +98,7 @@ sources:
     file: property_prices/christchurch_cv.csv
     used_in:
       cities: [christchurch]
-      views: [Overview, Explore suburb, Compare suburbs, Opportunity finder, Map lab, Suburb in plain English, Family screen]
+      views: [Overview, Explore suburb, Compare suburbs, Yield & rent screen, Map lab, Suburb in plain English, Family screen]
 
   - id: census
     name: Stats NZ 2023 Census, SA2 tables
@@ -144,7 +144,7 @@ sources:
     format: CSV export from Tableau
     update_frequency: Monthly
     geographic_unit: Meshblock
-    date_range: Oct 2025 – Sep 2026
+    date_range: Latest 12 months (Auckland Oct 2025 – Sep 2026; Christchurch and Wellington Nov 2025 – Oct 2026)
     access_date: {auckland: 18 Nov 2026, christchurch: 6 Dec 2026, wellington: 8 Dec 2026}
     limitations: Recorded victimisations only; rates per resident run high in busy centres, where visitors are counted in the crimes.
     used_for: Recorded crime and crime rating
@@ -152,7 +152,7 @@ sources:
     file: crime/police_victimisations_<city>_meshblock.csv
     used_in:
       cities: [auckland, christchurch, wellington]
-      views: [Overview, Story, Ask, Explore suburb, Compare suburbs, Opportunity finder, Map lab, Suburb in plain English, Find a rental, Family screen]
+      views: [Overview, Story, Ask, Explore suburb, Compare suburbs, Yield & rent screen, Map lab, Suburb in plain English, Find a rental, Family screen]
 
   - id: sa2_boundaries
     name: Stats NZ Statistical Area 2 boundaries (2018 and 2023)
@@ -281,7 +281,7 @@ views:
   - {name: Rent, cities: [auckland, christchurch, wellington]}
   - {name: Explore suburb, cities: [auckland, christchurch, wellington]}
   - {name: Compare suburbs, cities: [auckland, christchurch, wellington]}
-  - {name: Opportunity finder, cities: [auckland, christchurch]}
+  - {name: Yield & rent screen, cities: [auckland, christchurch]}
   - {name: Map lab, cities: [auckland, christchurch, wellington]}
   - {name: Suburb in plain English, cities: [auckland, christchurch, wellington]}
   - {name: Find a rental, cities: [auckland, christchurch, wellington]}

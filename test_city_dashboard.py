@@ -99,7 +99,7 @@ class CityDashboardTests(unittest.TestCase):
         city.use("auckland")
         only = {"auckland": only["auckland"] - only["christchurch"], "christchurch": only["christchurch"] - only["auckland"]}
         at = app("Overview", "auckland")
-        for view in ("Overview", "Opportunity finder", "Find a rental under my budget", "Family screen"):
+        for view in ("Overview", "Yield & rent screen", "Find a rental under my budget", "Family screen"):
             at.session_state["view"] = view
             for name in ("christchurch", "auckland", "christchurch", "auckland"):
                 at.selectbox(key="city").set_value(name).run()
@@ -147,6 +147,23 @@ class CityDashboardTests(unittest.TestCase):
                       if row.get("Facility") == "Mosques (mapped)")
         self.assertEqual(mosque["Nearest"], "Al Noor Mosque")
         self.assertEqual(mosque["Straight-line distance"], "1.0 km")
+
+    def test_wellington_without_valuations(self):
+        """cv=None: every page opens at both levels, no investment-screen card, the Rent & Market tab, no Auckland schools."""
+        views = ["Overview", "Ask Wellington", "Rent in Wellington", "Explore suburb", "Compare suburbs", "Map lab",
+                 "Suburb in plain English", "Find a rental under my budget", "Family screen", "Data & Methods", "Glossary"]
+        for level in ("suburb", "sa2"):
+            for view in views:
+                at = app(view, "wellington", level)
+                self.assertFalse(at.exception, f"{view} ({level}): {[e.value for e in at.exception][:1]}")
+                if view == "Explore suburb":
+                    self.assertNotIn("Not in the investment screen", copy(at))
+                    self.assertIn("Rent & Market", [t.label for t in at.tabs])
+                    self.assertNotIn("Al-Madinah School", copy(at))
+        self.assertNotIn("Yield & rent screen", at.radio(key="view").options)
+        for c in ("christchurch", "wellington"):
+            cols = pd.read_csv(city.SHARED / "cities" / c / "clean" / "suburb_profiles.csv", nrows=1).columns
+            self.assertFalse({"km_to_al_madinah_coed", "km_to_zayed_college_girls"} & set(cols), c)
 
     def test_sales_reader_does_not_treat_spar_as_fisher(self):
         raw = pd.DataFrame({

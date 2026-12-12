@@ -108,6 +108,9 @@ ALT = ("Diagram of how the dashboard is built. Sources, grouped as "
        + ", ".join(v["name"] for v in M["views"]) + "). Timeline: "
        + ", ".join(f"{t['label']} {t['when']}" for t in M["timeline"]) + ".")
 
+TIMELINE_ALT = ("Timeline of data vintages, in date order (not to scale): "
+                + ", ".join(f"{t['label']} {t['when']}" for t in M["timeline"]) + ".")
+
 
 def svg(*parts):
     """Stack (width, height, body) parts into one standalone SVG on a white background."""

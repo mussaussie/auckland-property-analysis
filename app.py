@@ -38,15 +38,17 @@ import sources
 for _m in (city, search, crime_context, chat, sources):  # dependency order
     if max(os.path.getmtime(f) for f in (_m.__file__, getattr(_m, "YML", _m.__file__))) > getattr(_m, "LOADED", 0):
         importlib.reload(_m)
-from crime_context import CRIME_NOTE, TYPES as CRIME_TYPES, crime_explanation, crime_parts
-from search import _sa2_rows, check_note, load_data, rent_areas, rent_period, rental_search, default_inner_city, rent_sample_fails
+from crime_context import CRIME_NOTE, TYPES as CRIME_TYPES, crime_explanation, crime_parts  # noqa: E402 (after the reload above)
+from search import _sa2_rows, with_home_rent, check_note, load_data, rent_areas, rent_period, rental_search, default_inner_city, rent_sample_fails  # noqa: E402
 
 # The visitor's city: the sidebar picker (key "city"), first from the link (?city=christchurch), else CITY env / Auckland
 if st.session_state.get("city") not in city.CITIES:
     st.session_state["city"] = st.query_params.get("city", city.CITY) if st.query_params.get("city") in city.CITIES else city.CITY
     if st.query_params.get("city") in city.CITIES:  # a city link opens that city's Overview; a bare link opens the NZ home page
         st.session_state.setdefault("view", "Data & Methods" if st.query_params.get("view") == "methods" else "Overview")  # README link
-HOME = "NZ home"
+HOME = "NZ home"  # not a sidebar item: the "All NZ cities" button sets view to None, which shows it
+if st.session_state.get("view") == HOME:  # older links and the tests name it
+    st.session_state["view"] = None
 # A city picked on the NZ home page opens its Overview. Set here, before the City and View widgets exist.
 if (picked := st.session_state.pop("go_city", None)) in city.CITIES:
     st.session_state.update(city=picked, view="Overview")
@@ -58,7 +60,7 @@ CLEAN = str(city.CLEAN)
 # City wording (city.py): name, valuation year and source, footer sources
 CN, CVY, CVSRC, SOURCES = city.NAME, city.CFG["cv_year"], city.CFG["cv_source"], city.CFG["sources"]
 # No open council valuation (city.py cv=None, e.g. Wellington): CV and yield tiles and table columns are dropped (kpis,
-# dataframe), and the investor screen, its quick lists and the Opportunity finder are hidden
+# dataframe), and the investor screen, its quick lists and the Yield & rent screen are hidden
 HAS_CV = bool(city.CFG["cv"])
 CV_LABEL = re.compile(r"\bCV\b|capital value|yield|value score|screen rank", re.I)
 st.set_page_config(page_title=f"{city.NAME} Property Insights", page_icon="🏠", layout="wide")
@@ -137,8 +139,8 @@ def kpis(items):
     """items: (label, value, caption, colour)."""
     items = [i for i in items if HAS_CV or not CV_LABEL.search(i[0])]
     st.markdown('<div class="kpis">' + "".join(
-        f'<div class="kpi" style="--c:{c}"><div class="l">{esc(l)}</div><div class="v">{esc(v)}</div><div class="c">{esc(cap)}</div></div>'
-        for l, v, cap, c in items) + "</div>", unsafe_allow_html=True)
+        f'<div class="kpi" style="--c:{c}"><div class="l">{esc(label)}</div><div class="v">{esc(v)}</div><div class="c">{esc(cap)}</div></div>'
+        for label, v, cap, c in items) + "</div>", unsafe_allow_html=True)
 
 
 def card(inner_html):
@@ -216,31 +218,33 @@ def map_geo(level):
     return geo(level, city.CITY, path.stat().st_mtime_ns)
 
 
-VIEWS = [HOME, "Overview", f"{CN}'s Story", f"Ask {CN}",f"Rent in {CN}", "Explore suburb", "Compare suburbs", "Opportunity finder", "Map lab", "Suburb in plain English",
+VIEWS = ["Overview", f"{CN}'s Story", f"Ask {CN}",f"Rent in {CN}", "Explore suburb", "Compare suburbs", "Yield & rent screen", "Map lab", "Suburb in plain English",
          "Find a rental under my budget", "Family screen", "Data & Methods", "Glossary"]
 if city.CITY != "auckland":  # the Story page's charts and findings are Auckland's (visualizations/, Notebooks 01-08)
     VIEWS.remove(f"{CN}'s Story")
 if not HAS_CV:  # its budget, yield and screen rank all need valuations
-    VIEWS.remove("Opportunity finder")
+    VIEWS.remove("Yield & rent screen")
 
 
 def city_changed():
     """Picker callback: same page in the new city (Story is Auckland only), a fresh chat, and the city in the link."""
     new = city.CITIES[st.session_state["city"]]["name"]
-    v = st.session_state.get("view", "")
+    v = st.session_state.get("view") or ""  # None = NZ home, which stays
     for old in (c["name"] for c in city.CITIES.values()):
         v = v.replace(old, new)
     gone = (v.endswith("'s Story") and st.session_state["city"] != "auckland"
-            or v == "Opportunity finder" and not city.CITIES[st.session_state["city"]]["cv"])
-    st.session_state["view"] = "Overview" if gone else v
+            or v == "Yield & rent screen" and not city.CITIES[st.session_state["city"]]["cv"])
+    st.session_state["view"] = ("Overview" if gone else v) or None
     for k in [k for k in st.session_state if k.startswith("ask_") and k != "ask_used"]:  # ask_used: the visitor's AI quota
         del st.session_state[k]
     st.query_params["city"] = st.session_state["city"]
 with st.sidebar:
+    st.button("← All NZ cities", key="go_home", on_click=lambda: st.session_state.update(view=None))
     st.markdown(f'<div class="brand"><div class="t">{CN} Property Insights</div><div class="s">Suburb Property Dashboard</div></div>',
                 unsafe_allow_html=True)
     st.selectbox("City", list(city.CITIES), format_func=lambda k: city.CITIES[k]["name"], key="city", on_change=city_changed)
-    view = st.radio("View", VIEWS, label_visibility="collapsed", key="view")  # key: methods_link() switches to Data & Methods
+    # key: methods_link() switches to Data & Methods; no selection (None) = NZ home, also for a bare link on first load
+    view = st.radio("View", VIEWS, label_visibility="collapsed", key="view", index=None) or HOME  # index fixed: changing it renews the widget
     st.divider()
     LEVEL = st.radio("Show figures for", ["suburb", "sa2"], horizontal=True, key="level",
                      format_func={"suburb": "Suburbs", "sa2": "SA2 areas"}.get)
@@ -394,11 +398,19 @@ with st.sidebar:
     if view == "Compare suburbs":  # only that page uses it
         compare = st.multiselect("Compare suburbs", NAMES, max_selections=8, placeholder="Pick up to 8 suburbs")
     R = BY_NAME.loc[suburb]
-    # Visitor's choice: mosque names, counts and distances appear only when switched on (every page and the reports)
-    MOSQUES = st.toggle("Show nearby mosques", value=False, key="show_mosques")
+    # Visitor's choice: mosque names, counts and distances appear only when switched on (every page and the reports).
+    # The switch sits on the rental searches and Explore > Amenities (mosque_toggle); the choice is kept in show_mosques.
+    MOSQUES = bool(st.session_state.get("show_mosques", False))
     st.caption(("Suburbs are LINZ suburbs and localities, built from Stats NZ SA2 areas; suburb rents and medians are approximate. "
                 if SUB else "SA2s are Stats NZ statistical areas: names are close to suburb names, boundaries differ. ") +
                f"Sources: Stats NZ 2023 Census, MBIE bonds, {SOURCES}, © OpenStreetMap contributors.")
+
+
+def mosque_toggle(where):
+    """The 'Show nearby mosques' switch, off by default. Its value lives in show_mosques, not the widget key, so it survives
+    pages where the switch is not drawn."""
+    k = f"mosques_{where}"
+    st.toggle("Show nearby mosques", value=MOSQUES, key=k, on_change=lambda: st.session_state.update(show_mosques=st.session_state[k]))
 
 
 # ---------- shared charts ----------
@@ -449,11 +461,17 @@ def choropleth(df, col, label, scale, fmt, height=600, highlight=None, analysis=
     return fig
 
 
+def three_bed_check(r):
+    """The 3-bed house rent's File 2 sample check, in words (flagged rents are withheld at load)."""
+    return "Fails sample checks" if on(r, "flag_verify_3bed_house") else "No figure" if pd.isna(r.get("rent_3bed_house")) else "Passes"
+
+
 def shortlist_table(df, n=15):
     t = df.head(n)[["sa2_name", "area_type", "median_rent_weekly", "median_cv_2024", "gross_yield_pct", "rent_cagr_10y_pct",
                     "cooling_pa", "crime_per_1000_residents", "rank_Balanced"]].copy()
     t.insert(3, "Rent check", np.select([t["median_rent_weekly"].isna(), df.head(n)["sa2_code"].isin(JUMPY)],
                                         ["No rent figure", "Fails sample checks"], "Passes"))
+    t.insert(4, "3-bed house rent check", [three_bed_check(r) for _, r in df.head(n).iterrows()])
     dataframe(t.rename(columns={
         "sa2_name": "Area", "area_type": "Area type", "median_rent_weekly": "Rent $/wk", "median_cv_2024": f"CV {CVY}",
         "gross_yield_pct": "Gross yield % (rent ÷ CV)", "rent_cagr_10y_pct": "Rent growth 10y %/yr", "cooling_pa": "Rent trend 2y %/yr",
@@ -470,7 +488,8 @@ def snapshot_cards(df, n=6, per_row=3):
         if i % per_row == 0:  # a new row of columns each time, so stacked (mobile) cards keep the list order
             cols = st.columns(per_row)
         pills = [("Rent", money(r["median_rent_weekly"]) + "/wk"), ("Yield", num(r["gross_yield_pct"], "{:.2f}", "%")),
-                 ("Growth 10y", num(r["rent_cagr_10y_pct"], suffix="%/yr")), ("Crime", num(r["crime_per_1000_residents"], "{:.0f}", "/1k"))]
+                 ("Growth 10y", num(r["rent_cagr_10y_pct"], suffix="%/yr")), ("Rent 2y", num(r.get("cooling_pa"), "{:+.1f}", "%/yr")),
+                 ("3-bed house rent", three_bed_check(r)), ("Crime", num(r["crime_per_1000_residents"], "{:.0f}", "/1k"))]
         pills = [p for p in pills if HAS_CV or p[0] != "Yield"]
         score = f'<span class="score">{r["score_Balanced"]:.0f}</span>' if pd.notna(r.get("score_Balanced")) else ""
         with cols[i % per_row]:
@@ -481,7 +500,7 @@ def snapshot_cards(df, n=6, per_row=3):
 # ---------- views ----------
 FAMILY_RULE = f"a Year 1 school and a mapped public playground inside the area, and crime at or below the {CN} median"
 QUICK = {
-    "Best opportunities": (lambda: RANKED.sort_values("rank_Balanced"),
+    "Top of the research screen": (lambda: RANKED.sort_values("rank_Balanced"),
                            f"Balanced rank in the File 4 research screen ({len(RANKED)} house-dominated areas, value + growth + risk). Not investment advice."),
     "Highest yield": (lambda: RANKED.sort_values("gross_yield_pct", ascending=False),
                       f"Gross yield ({CVY} CV proxy) among the {len(RANKED)} screened house-dominated areas; apartment areas are left out because small units inflate it."),
@@ -508,7 +527,7 @@ QUICK = {
                         "Areas with no all-dwelling rent figure are kept (rent shows as —), because the list ranks children, not rent."),
 }
 if not HAS_CV:  # lists drawn from the investor screen, which ranks nothing without valuations
-    for k in ["Best opportunities", "Highest yield", "Most growing", "Lowest risk"]:
+    for k in ["Top of the research screen", "Highest yield", "Most growing", "Lowest risk"]:
         del QUICK[k]
 
 
@@ -597,6 +616,11 @@ def view_overview():
 
 # ---------- Auckland's Story: the 36 research charts (visualizations/*.png, Notebooks 01-08) in six chapters ----------
 # Each chart: (file stem, title, takeaway, caveat). Figures quote the notebooks' summaries and METRIC_RULES.md.
+def pct(v):  # signed %, typographic minus as in the rest of the Story text
+    return f"{v:+.1f}%".replace("-", "−")
+
+
+_AKL_FC = pd.read_csv(city.ROOT / "data" / "clean" / "rent_forecast_by_sa2.csv").iloc[0]  # File 8: one Auckland-wide % for every area
 STORY = [
     ("Big picture & geography", "Who lives where, what homes are valued at, and why areas differ.", "Map lab", [
         ("01_cv_distribution", "Council valuations by area",
@@ -694,7 +718,7 @@ STORY = [
          "Area rents where each community lives differ less than expected: $649 to $698 a week against $672 for all Auckland.",
          "Describes the areas where members live, not what members pay or earn."),
     ]),
-    ("Risk vs return screen", "The File 4 research screen: value, growth and risk, ranked across house-dominated areas.", "Opportunity finder", [
+    ("Risk vs return screen", "The File 4 research screen: value, growth and risk, ranked across house-dominated areas.", "Yield & rent screen", [
         ("01_yield_scatter", "Yield is mostly the inverse of price",
          "Gross yield (2024 CV proxy) and valuation move in opposite directions (rank correlation −0.93); median yield 3.25%.",
          "Yields above 6% are inner-city apartments with low CVs per unit, not hidden bargains."),
@@ -716,7 +740,8 @@ STORY = [
          "Over 13 tests the Auckland-trend model missed by 5.1% (year 1) and 6.9% (year 2), against 5.8% and 8.5% for assuming rent stays unchanged.",
          "In the latest test (trained to Sep 2024) unchanged rent did slightly better: 4.7% against 5.0% at one year."),
         ("08_auckland_outlook", "The two-year scenario",
-         "Experimental Auckland-trend scenario: −0.3% for the year to Sep 2027 and −0.6% to Sep 2028, the same % for every area.",
+         f"Experimental Auckland-trend scenario: {pct(_AKL_FC['change_y1_pct'])} for {_AKL_FC['year1_period']} and "
+         f"{pct(_AKL_FC['change_y2_pct'])} for {_AKL_FC['year2_period']}, the same % for every area.",
          "Ranges built from past errors held 79% of 2024–26 outcomes. Never rank areas by forecast growth."),
     ]),
 ]
@@ -791,14 +816,14 @@ def view_story():
     if pick in {c[0] for c in charts}:
         stem, t, take, cav = next(c for c in charts if c[0] == pick)
         st.markdown(f"#### {t}")
-        st.image(f"visualizations/{stem}.png")
+        st.image(str(city.ROOT / "visualizations" / f"{stem}.png"))
         st.markdown(take)
         caveat(cav)
         st.button("Close full size", on_click=lambda: st.session_state.update(story_img=None))
     cols = st.columns(2)
     for j, (stem, t, take, cav) in enumerate(charts):
         with cols[j % 2]:
-            st.image(f"visualizations/{stem}.png")
+            st.image(str(city.ROOT / "visualizations" / f"{stem}.png"))
             st.button(f"🔍 {t}", key=f"img_{stem}", use_container_width=True,
                       on_click=lambda stem=stem: st.session_state.update(story_img=stem))
             st.markdown(take)
@@ -934,7 +959,7 @@ def report_sections(r):
     return out
 
 
-REPORT_NOTES = (f"Rent is MBIE new-tenancy bond rent, mean of published quarters in the last 12 months ({RENT_PERIOD}). " + FC_NOTE + " Crime is NZ Police victimisations, Oct 2025 - Sep 2026, "
+REPORT_NOTES = (f"Rent is MBIE new-tenancy bond rent, mean of published quarters in the last 12 months ({RENT_PERIOD}). " + FC_NOTE + f" Crime is NZ Police victimisations, {city.CFG['crime_period']}, "
                 "counted where it happened. OSM = OpenStreetMap, which may be incomplete; distances are straight-line from " + DIST_FROM + ". "
                 + AREA_NOTE + " A research summary, not financial advice.")
 
@@ -1068,9 +1093,13 @@ def view_explore():
         ("Rent growth 10y", num(r["rent_cagr_10y_pct"], suffix="%/yr"), "Past performance", GREEN),
         ("Crime /1,000", num(r["crime_per_1000_residents"], "{:.0f}"), crime_caption(r), RED),
     ])
+    typed = home_type_rents(r)
+    caveat("Rent by home type (only figures that pass sample checks; new bonds in 12 months in brackets): "
+           + (" · ".join(typed) if typed else "none pass for a 3-bed house or a 2-bed apartment or flat")
+           + ". The weekly rent above mixes all home types and sizes.")
     if SUB:
         sa2_parts(r)
-    t1, t6, t2, t3, t4, t7, t5, t8 = st.tabs(["Growth & Trends", "Year-to-year growth", "Risk & Rental", "Crime insights", "People",
+    t1, t6, t2, t3, t4, t7, t5, t8 = st.tabs(["Growth & Trends", "Year-to-year growth", "Risk & Rental" if HAS_CV else "Rent & Market", "Crime insights", "People",
                                               "Communities", "Amenities & Lifestyle", "Download report"])
     with t6:
         yoy_rent_tab(r)
@@ -1136,7 +1165,7 @@ def view_explore():
             fig.update_xaxes(range=[0, 100], title=f"Percentile among {len(RANKED)} (100 = best for an investor)")
             st.plotly_chart(style(fig, 300, "Risk and return breakdown"), use_container_width=True)
             caveat(f"A research screen, not investment advice. Scores are relative to the {len(RANKED)} ranked areas.")
-        else:
+        elif HAS_CV:  # no valuations: there is no investment screen to be left out of
             desc = r.get("not_ranked_reason")
             if pd.isna(desc):
                 desc = f"Only analysis-ready, house-dominated areas (50%+ separate houses) with all {INPUT_COUNT} inputs are ranked."
@@ -1149,6 +1178,15 @@ def view_explore():
             ("New-tenancy gap 2023", gap, "Bond rent vs census rent; two populations, not a tenant discount", BLUE),
             ("Rent volatility", num(r.get("rent_volatility"), suffix=" pts"), "Std dev of yearly change; high often means a thin market", RED),
         ])
+        kpis([
+            *[("Land share of CV", num(r.get("land_share_of_cv_pct"), "{:.0f}", "%"),
+               f"Median land value ÷ median CV, {CVY}; high = older homes on bigger sections", GREEN)] * HAS_CV,
+            ("Turnover (proxy)", num(r.get("turnover_pct"), "{:.0f}", "%"), "Bonds closed in a year ÷ active bonds; not a tenancy length", BLUE),
+            ("Rent spread", num(r.get("rent_spread"), "{:.2f}", "×"), "Upper-quartile ÷ lower-quartile bond rent; mixes home types", AMBER),
+        ])
+        caveat(("Land share is a ratio of two medians over all rating units, so it can reach 100% and includes commercial property. " if HAS_CV else "")
+               + "Turnover is a proxy for how often tenancies end; never read it as an average tenancy length. Rent spread mixes "
+               "dwelling types and sizes, so a wide spread can mean a mix of studios and family homes rather than volatile prices.")
 
     with t3:
         if on(r, "has_hotspot_sa2"):
@@ -1168,7 +1206,7 @@ def view_explore():
         if vals.notna().any():  # blank when every SA2 is a hotspot; the full breakdown is below
             fig = go.Figure(go.Bar(x=vals.values, y=vals.index, orientation="h", marker_color=SERIES[7], hovertemplate="%{y}: %{x:,.0f}<extra></extra>"))
             st.plotly_chart(style(fig, 300, "Recorded victimisations by type, latest 12 months"), use_container_width=True)
-        caveat("NZ Police victimisations (Oct 2025 – Sep 2026), counted where the crime happened and divided by the people who live there, so "
+        caveat(f"NZ Police victimisations ({city.CFG['crime_period']}), counted where the crime happened and divided by the people who live there, so "
                "busy centres look worse. Police data leaves out crimes inside homes other than burglary. Ratings are thirds of analysis-ready, "
                "non-hotspot areas; hotspots (over 300 per 1,000) are not rated.")
         crime_local_context(r, "explore")
@@ -1182,6 +1220,7 @@ def view_explore():
             ("Under 15", num(r["pct_under_15"], suffix="%"), "Of residents", GREEN),
             ("Crowded", num(r["pct_crowded"], suffix="%"), "Households needing a bedroom", RED),
             ("Deprivation (NZDep2023)", num(r["nzdep2023"], "{:.0f}", " of 10"), "1 least, 10 most deprived" + (", approximate" if SUB else ""), AMBER),
+            ("Damp homes", num(r.get("pct_damp"), "{:.0f}", "%"), "Always or sometimes damp, 2023 Census; all homes, not only rentals", RED),
         ])
         mix = {"European": "pct_european", "Māori": "pct_maori", "Pacific": "pct_pacific", "Asian": "pct_asian",
                "Christian": "pct_christian", "No religion": "pct_no_religion", "Hindu": "pct_hindu", "Muslim": "pct_muslim", "Buddhist": "pct_buddhist"}
@@ -1197,6 +1236,7 @@ def view_explore():
         caveat(NZDEP_NOTE)
 
     with t5:
+        mosque_toggle("explore")
         rows = [
             ("Primary schools", "primary_schools_in_area", "nearest_primary_school", "km_to_nearest_primary_school"),
             ("Year 1 schools", "year1_schools_in_area", "nearest_year1_school", "km_to_nearest_year1_school"),
@@ -1215,14 +1255,17 @@ def view_explore():
                      hide_index=True, use_container_width=True)
         kpis([
             # Both schools are in Māngere, Auckland; other cities have no verified local list, so the cards are hidden there
-            *[("Al-Madinah School", num(r["km_to_al_madinah_coed"], suffix=" km"), "Co-educational, Māngere", GREEN),
-              ("Zayed College for Girls", num(r["km_to_zayed_college_girls"], suffix=" km"), "Girls, Years 7–15, Māngere", GREEN)]
-            * (city.CITY == "auckland"),
+            *([("Al-Madinah School", num(r["km_to_al_madinah_coed"], suffix=" km"), "Co-educational, Māngere", GREEN),
+               ("Zayed College for Girls", num(r["km_to_zayed_college_girls"], suffix=" km"), "Girls, Years 7–15, Māngere", GREEN)]
+              if city.CITY == "auckland" else []),
             ("Stops within 800 m", num(r["pt_stops_800m"], "{:.0f}"), city.CFG["stops"][:1].upper() + city.CFG["stops"][1:] + "; frequency not counted" + ("; average of the SA2 parts" if SUB else ""), BLUE),
         ])
         if pd.notna(r["nearest_year1_school_authority"]):
             caveat(f"Nearest Year 1 school: {r['nearest_year1_school_authority']}, enrolment scheme: {r['nearest_year1_school_enrolment_scheme']}. "
                    "Nearest is not the zoned school.")
+        st.markdown(f"**Check before you rent or buy:** school enrolment zones on the Ministry of Education's [Find your nearest school]({SCHOOL_ZONES}) map"
+                    + (f"; flood plains, overland flow paths and other hazards on [Auckland Council GeoMaps]({GEOMAPS})" if city.CITY == "auckland" else "")
+                    + ". These open outside this dashboard; their data is not used in any figure here.")
         caveat("Counts are inside the area's boundary; a 0 means none mapped there, not none nearby. GPs, halal butchers, parks and playgrounds "
                "come from OpenStreetMap, which may be incomplete (school, childcare and private playgrounds left out). "
                + (MOSQUE_SOURCE + " " if MOSQUES else "")
@@ -1254,7 +1297,7 @@ def view_compare():
             ("3-bed house rent", lambda r: "— insufficient data" if on(r, "flag_verify_3bed_house") else money(r["rent_3bed_house"])),
             (f"Gross yield ({CVY} CV proxy)", lambda r: num(r["gross_yield_pct"], "{:.2f}", "%")),
             ("Rent growth 10y", lambda r: num(r["rent_cagr_10y_pct"], suffix="%/yr")), ("Rent trend 2y", lambda r: num(r["cooling_pa"], "{:+.1f}", "%/yr")),
-            ("Experimental scenario, year to Sep 2027", lambda r: money(r.get("forecast_rent_y1"))),
+            ("Experimental scenario, next year", lambda r: money(r.get("forecast_rent_y1")) + (f" ({r['year1_period']})" if pd.notna(r.get("forecast_rent_y1")) else "")),
             ("Unchanged-rent benchmark", lambda r: money(r.get("rent_now"))),
             ("Crime /1,000 residents", lambda r: num(r["crime_per_1000_residents"], "{:.0f}")), ("Crime rating", lambda r: r["crime_rating"]),
             (f"Screen rank (of {len(RANKED)})", lambda r: num(r.get("rank_Balanced"), "{:.0f}")), ("Residents 2023", lambda r: f"{r['population_2023']:,.0f}"),
@@ -1283,7 +1326,7 @@ def view_compare():
 
 
 def view_opportunity():
-    st.markdown("## Opportunity finder")
+    st.markdown("## Yield & rent screen (research)")
     st.warning("**THIS IS NOT FINANCIAL OR INVESTMENT ADVICE. IT IS A FREE, OPEN-SOURCE OVERVIEW FOR GENERAL GUIDANCE ONLY. DO YOUR OWN CHECKS AND TALK TO A LICENSED FINANCIAL ADVISER BEFORE YOU BUY.**")
     c = st.columns(3)
     budget = c[0].slider(f"Max capital value (CV {CVY})", 500_000, 3_000_000, 3_000_000, 50_000, format="$%d")
@@ -1294,6 +1337,9 @@ def view_opportunity():
     types = c[1].multiselect("Area type", sorted(S["area_type"].dropna().unique()), default=sorted(S["area_type"].dropna().unique()))
     hide = c[2].toggle("Hide high risk / crime hotspots", value=True)
     unranked = c[2].checkbox("Also show unranked areas (risk unknown)", value=False, disabled=not hide)
+    c = st.columns(3)
+    no_fall = c[0].toggle("Exclude falling 2-year rent", value=False, help="Leaves out areas whose rent fell over the last 2 years; areas with no 2-year figure stay.")
+    need_3bed = c[1].toggle("Require a passing 3-bed house rent", value=False, help="Keeps only areas whose 3-bed house rent passes the sample checks (30+ new bonds, steady price).")
 
     base = BENCH.dropna(subset=["median_cv_2024", "gross_yield_pct", "crime_per_1000_residents", "rent_cagr_10y_pct"])
     m = base[(base["median_cv_2024"] <= budget) & (base["gross_yield_pct"] >= min_yield) & (base["crime_per_1000_residents"] < max_crime)
@@ -1302,6 +1348,10 @@ def view_opportunity():
         # Unranked areas have no risk tier, so "not Higher risk" would wrongly pass them; keep them only on request
         ranked = m["rank_Balanced"].notna()
         m = m[~m["flag_crime_hotspot"] & ((ranked & (m["risk_tier"] != "Higher risk")) | (~ranked & unranked))]
+    if no_fall:  # areas with no 2-year figure stay (shown as —)
+        m = m[~(m["cooling_pa"] < 0)]
+    if need_3bed:
+        m = m[m["rent_3bed_house"].notna() & ~m["flag_verify_3bed_house"].eq(True)]
     m = m.sort_values(["rank_Balanced", "gross_yield_pct"], ascending=[True, False], na_position="last")
     kpis([
         ("Matches", f"{len(m)}", f"of {len(base)} areas with all four measures", GREEN),
@@ -1309,6 +1359,12 @@ def view_opportunity():
         ("Median yield of matches", num(m["gross_yield_pct"].median(), "{:.2f}", "%"), f"{CVY} CV proxy", BLUE),
         ("MBIE rent areas", f"{rent_areas(m)}", "Distinct MBIE source areas behind the matches' rents", RED),
     ])
+    with st.expander("Gross yield is before costs: what a landlord pays out of the rent"):
+        st.markdown("Gross yield is a year's rent divided by the council valuation. It is not a return. Out of the rent a landlord "
+                    "typically pays: **council rates**, **landlord insurance**, **body corporate levies** (units and apartments), "
+                    "**property management fees** (a share of the rent, plus GST) if a manager is used, **maintenance and repairs** "
+                    "(including Healthy Homes standards), and **vacancy** between tenancies; a mortgaged buyer also pays interest. "
+                    "This dashboard has no data on these costs, so it shows no net yield; get quotes for the property you are looking at.")
     if m.empty:
         st.info("No area matches. Loosen a filter.")
         return
@@ -1345,6 +1401,7 @@ def mosque_inside(n):
 
 def view_family():
     st.markdown("## Family screen")
+    mosque_toggle("family")
     caveat("Caps the rent of the home you ask for (dwelling type × bedrooms), never the all-dwelling median. Areas with no published rent "
            "for that home are listed separately, never dropped. Crime hotspots are left out; apartment and inner-city areas are left out "
            "if you choose House, unless you turn the option on.")
@@ -1360,7 +1417,7 @@ def view_family():
     include_apt = st.checkbox("Include apartment & inner-city areas", value=default_inner_city(dwelling), key=f"apt_{dwelling}")
 
     res = family_screen(max_rent, dwelling, beds, include_apt)
-    s, under, ok = res["areas"], res["under"], res["matches"]
+    s, under = res["areas"], res["under"]
     missing = s[s["check"] == "no estimate"]
     kpis([
         ("Areas pass other filters", f"{len(s)}", f"{s['rent'].notna().sum()} have a rent estimate for this home", GREEN),
@@ -1553,8 +1610,8 @@ REFERENCES = [  # outside series for checking, not used in any figure here
     ("Stats NZ 2023 Census place summaries", "https://tools.summaries.stats.govt.nz/"),
 ]
 SOURCE_LINE = ('<div class="caveat">Sources: <a href="{0}" target="_blank">MBIE rental bonds</a> · <a href="{1}" target="_blank">HUD sale prices</a> · '
-               '<a href="{2}" target="_blank">Stats NZ 2023 Census</a> · council valuations. Links, files and access dates: Data &amp; Methods. '
-               'Cities are not like-for-like: valuation dates differ (Auckland 1 May 2024, Christchurch 1 Aug 2025) and each city’s sale-price '
+               '<a href="{2}" target="_blank">Stats NZ 2023 Census</a> · council valuations where published. Links, files and access dates: Data &amp; Methods. '
+               'Cities are not like-for-like: valuation dates differ (Auckland 1 May 2024, Christchurch 1 Aug 2025; Wellington has no open valuations) and each city’s sale-price '
                'high falls in a different quarter.</div>').format(*(sources.SRC[k]["url"] for k in ("mbie_bonds", "hud_sales", "census")))
 
 
@@ -1573,7 +1630,7 @@ def view_data():
                 "close to suburb names but boundaries differ, and big suburbs may be split.")
     md_card("Comparing cities", "The cities are not like-for-like. Valuations are from different years ("
             + ", ".join(f"{c['name']} {c['cv_year'] or 'none open'}" for c in city.CITIES.values()) + "), so capital values and yields differ partly "
-            f"because of timing. Screen ranks and percentiles are relative within one city ("
+            "because of timing. Screen ranks and percentiles are relative within one city ("
             + (f"{len(RANKED)} ranked areas in {CN}" if HAS_CV else f"{CN} has no open valuations, so no screen ranks") + "), "
             "so a rank in one city says nothing about the other. The Story page is Auckland-only (its research notebooks were not "
             "rebuilt for other cities).")
@@ -1586,7 +1643,7 @@ def view_data():
     if city.CITY == "wellington":
         md_card("Wellington coverage", "Wellington City territorial authority only; Lower Hutt, Upper Hutt and Porirua are separate "
                 "councils and not included. Wellington City Council publishes no bulk open valuation file, so capital values, yield, "
-                "the investor screen and the Opportunity finder are not shown, and each SA2 is placed in the LINZ suburb holding most "
+                "the investor screen and the Yield & rent screen are not shown, and each SA2 is placed in the LINZ suburb holding most "
                 "of its land area (other cities use where their rated properties sit). SA2s with fewer than 30 dwellings are marked "
                 "non-residential; the rating-units-per-dwelling check used elsewhere is not available.")
     if city.CITY == "christchurch":
@@ -1594,7 +1651,7 @@ def view_data():
                 "Christchurch (for example, Selwyn and Waimakariri are not included). The Residents tile is the official 2023 "
                 "Census council-area total; sums of separately published SA2 counts can differ slightly.")
         md_card("Christchurch sources and checks", "Stats NZ 2023 Census and NZDep2023 describe the area, not individuals. "
-                "NZ Police recorded victimisations in Oct 2025 to Sep 2026 are divided by 2023 Census residents. "
+                f"NZ Police recorded victimisations in {city.CFG['crime_period']} are divided by 2023 Census residents. "
                 "Schools come from the Ministry of Education; nearby stops use mapped OpenStreetMap points, not service frequency. "
                 "Rent matches require 30 source-area bonds, at least 3 published quarters and a stable price. "
                 "Yield is annualised rent divided by the 2025 council valuation, not a net return. The screen does not use valuation change. "
@@ -1604,18 +1661,18 @@ def view_data():
                               + ["| " + " | ".join(r) + " |" for r in rows]).replace("$", "\\$"))
 
     st.markdown("#### Data sources: how this dashboard is built")
-    def wide(svg):  # an <img>, as st.html's sanitiser on Cloud strips inline <svg>; scrolls sideways on a phone, stays legible
+    def wide(svg, alt):  # an <img>, as st.html's sanitiser on Cloud strips inline <svg>; scrolls sideways on a phone, stays legible
         src = "data:image/svg+xml;base64," + base64.b64encode(svg.encode("utf-8")).decode()
-        return (f'<div style="overflow-x:auto"><img src="{src}" alt="{html.escape(sources.ALT)}" '
+        return (f'<div style="overflow-x:auto"><img src="{src}" alt="{html.escape(alt)}" '
                 'style="width:100%;min-width:760px;display:block"></div>')
-    st.html(wide(sources.svg(sources.diagram())))
+    st.html(wide(sources.svg(sources.diagram()), sources.ALT))
     st.markdown("One diagram for all three cities, generated from [`data/sources.yml`](https://github.com/mussaussie/auckland-property-analysis/"
                 f"blob/main/data/sources.yml), the manifest of every source (URLs checked {sources.M['checked']}). The table lists the "
                 f"sources {CN} uses.")
     table(("Source", "Used for", "What we did (file in data/)", "Date range and frequency", "Limitation", "Cities", "Accessed"),
           [(sources.link(s), s["used_for"], f"{s['what_we_did']} (`{s['file']}`)", f"{s['date_range']}. {s['update_frequency']}",
             s["limitations"], sources.cities(s), s["access_date"][city.CITY]) for s in sources.M["sources"] if city.CITY in s["access_date"]])
-    st.html(wide(sources.svg(sources.timeline())))
+    st.html(wide(sources.svg(sources.timeline()), sources.TIMELINE_ALT))
     st.markdown("Sources are dated differently; how each is labelled:\n\n" + "\n".join(
         f"- **{t['source']}** ({t['date']}): {t['label']}" for t in sources.M["temporal_mismatches"]))
     st.caption("For checking against other publishers (not used in any figure here): "
@@ -1659,8 +1716,9 @@ def view_data():
                  "Census night, 7 March 2023 (also 2018)", "SA2 2023"),
                 ("MBIE / Tenancy Services bond data", "New-tenancy rent, bonds lodged, active, closed",
                  f"Area rents: {RENT_PERIOD}; monthly {CN} series {rm['month'].min():%b %Y} – {rm['month'].max():%b %Y}", f"2018 SA2, {city.CFG['tas'][0]}"),
-                *[("Christchurch City Council rating valuations", "Capital value (CV)", "1 August 2025 (one valuation, so no CV change)", "Rating unit → SA2")] * HAS_CV,
-                ("NZ Police victimisations", "Recorded victimisations by type", "Oct 2025 – Sep 2026 (latest 12 months)", "Meshblock → SA2"),
+                *[(city.CFG["cv_source"][:1].upper() + city.CFG["cv_source"][1:], "Capital value (CV)",
+                   "One valuation, so no CV change" if not HAS_CV_CHANGE else f"{CVY} and the previous valuation", "Rating unit → SA2")] * HAS_CV,
+                ("NZ Police victimisations", "Recorded victimisations by type", f"{city.CFG['crime_period']} (latest 12 months)", "Meshblock → SA2"),
                 ("Ministry of Education schools directory", "School locations, type, year levels", f"Current at the data refresh ({DATA_REFRESHED})", "Point"),
                 ("OpenStreetMap (Geofabrik NZ extract, ODbL)", "Transport stops, GPs, halal food, playgrounds, parks, supermarkets, shopping centres, mosques",
                  f"Extract current at the data refresh ({DATA_REFRESHED})", "Point"),
@@ -1685,7 +1743,7 @@ def view_data():
                 (f"{CN} sales a year", f"**{ok.loc[year == full, 'sales_count'].sum() / 1000:.1f}k ({full})**", "HUD quarterly sales counts"),
             ])
     # The canonical metric reference; its agent-facing sections ("Rules of use", "Never say") are left out
-    with open("METRIC_RULES.md", encoding="utf-8") as fh:
+    with open(city.ROOT / "METRIC_RULES.md", encoding="utf-8") as fh:
         text = fh.read()
     for part in text.split("\n## ")[1:]:
         head, _, body = part.partition("\n")
@@ -1703,7 +1761,7 @@ def view_data():
 def view_home():
     """The NZ landing page: every city on a map, and a button under it that opens each city's dashboard."""
     card('<div class="hero"><div class="kicker">New Zealand</div><h1>NZ Property and Rental Analysis</h1>'
-         f'<p>Rent, council valuations, crime, schools and community, suburb by suburb, for {len(city.CITIES)} cities, all from free '
+         f'<p>Rent, crime, schools and community, plus council valuations where the council publishes them as open data (Auckland and Christchurch), suburb by suburb, for {len(city.CITIES)} cities, all from free '
          'public data. Pick a city under the map to open its dashboard.</p></div>')
     pts = pd.DataFrame([dict(key=k, City=c["name"], lat=c["map_center"][0], lon=c["map_center"][1], Residents=c["census_total"])
                         for k, c in city.CITIES.items()])
@@ -1831,7 +1889,7 @@ def view_simple():
     st.caption(f"Green = good for most families, amber = so-so, red = worse than most of {CN}, grey = for information.")
     show_warnings(r)
     if not on(r, "analysis_ready"):
-        st.warning("Few people live here (or it is mostly shops and offices), so these figures are not reliable.")
+        st.warning("Few people live here (or it is mostly shops and offices): too few residents or homes for these figures to pass sample checks.")
 
     rent = r["median_rent_weekly"]
     if pd.isna(rent):
@@ -1850,7 +1908,7 @@ def view_simple():
         c = r["cooling_pa"]
         word = "going up" if c > 1 else "going down" if c < -1 else "about flat"
         if r["sa2_code"] in JUMPY:
-            fact("grey", "Rent trend: unclear", f"The figure ({c:+.1f}% a year) is unreliable here: few rentals, or prices jump around between quarters.")
+            fact("grey", "Rent trend: unclear", f"The figure ({c:+.1f}% a year) fails sample checks here: few rentals, or prices jump around between quarters.")
         else:
             fact("grey", f"Rent trend: {word}", f"Over the last 2 years rent has moved {c:+.1f}% a year.")
 
@@ -1867,7 +1925,8 @@ def view_simple():
     crime_local_context(r, "simple")
 
     light, title = count_fact(r, "Primary schools (Year 1)", "year1_schools_in_area", "nearest_year1_school", "km_to_nearest_year1_school")
-    fact(light, title, "Being near a school does not mean you are in its zone; check the school's enrolment scheme.")
+    fact(light, title, "Being near a school does not mean you are in its zone; check the zone on the Ministry of Education map (link below).")
+    st.markdown(f"[Find your nearest school: Ministry of Education enrolment-zone map]({SCHOOL_ZONES})")
     light, title = count_fact(r, "Secondary schools", "secondary_schools_in_area", "nearest_secondary_school", "km_to_nearest_secondary_school")
     fact(light, title, f"Distance is measured in a straight line from {DIST_FROM}, not by road, so the trip is a bit longer.")
     light, title = count_fact(r, "GP clinics", "gp_clinics_in_area", "nearest_gp_clinic", "km_to_nearest_gp_clinic", mapped=True)
@@ -1903,6 +1962,21 @@ def suburb_word(sa2_name):
     return " ".join(words)
 
 
+SCHOOL_ZONES = "https://www.educationcounts.govt.nz/find-school"  # Ministry of Education map with enrolment zones (checked 12 Dec 2026)
+GEOMAPS = "https://geomapspublic.aucklandcouncil.govt.nz/viewer/index.html"  # Auckland Council GeoMaps (checked 12 Dec 2026)
+
+
+def home_type_rents(r):
+    """Rents for a 3-bed house and a 2-bed apartment or flat that pass sample checks, so inner-city studios don't make the
+    all-homes median look like a family rent."""
+    out = []
+    for dwelling, beds in (("House", "3"), ("Apartment", "2"), ("Flat", "2")):
+        h = with_home_rent(pd.DataFrame([r]), D, dwelling, beds).iloc[0]
+        if h["check"] == "ok":
+            out.append(f"{beds}-bed {dwelling.lower()} {money(h['rent'])}/wk ({h['lodged_bonds_4q']:,.0f} bonds)")
+    return out
+
+
 def listings_url(sa2_name, dwelling, beds, max_rent):
     """Trade Me rental search carrying the suburb word, budget, bedrooms and type (parameters checked on trademe.co.nz, Nov 2026)."""
     if SUB:
@@ -1923,6 +1997,7 @@ def listings_url(sa2_name, dwelling, beds, max_rent):
 
 def view_find():
     st.markdown("## Find a rental under my budget")
+    mosque_toggle("find")
     c = st.columns(3)
     max_rent = c[0].number_input("My budget ($ a week)", 200, 2000, 600, 10)
     dwelling = c[1].selectbox("Home type", ["House", "Apartment", "Flat", "ALL"], format_func=lambda x: "Any type" if x == "ALL" else x)
@@ -1989,7 +2064,8 @@ def view_find():
                 "Typical rent (wider area)": st.column_config.NumberColumn(format="$%.0f"),
                 "Live listings": st.column_config.LinkColumn(display_text="Search Trade Me")})
     methods_link("find")
-    caveat("Typical rent = new-tenancy bonds, average of published quarters in the last 12 months. "
+    caveat("'Search Trade Me' is a keyword search for the suburb name, so it can include nearby listings that mention it. "
+           "Typical rent = new-tenancy bonds, average of published quarters in the last 12 months. "
            f"{(n_none := (s['check'] == 'no estimate').sum())} area{'' if n_none == 1 else 's'} {'has' if n_none == 1 else 'have'} no published rent for this home, so they are not shown. Busy centres with very high "
            "crime are left out" + ("" if include_apt else ", and so are apartment and inner-city areas (area filter)") + ".")
     if MOSQUES:
@@ -2039,7 +2115,7 @@ def view_ask():
            "question and turns it into filters; every figure comes from this project's data through the same searches as the manual "
            f"pages. 'Why' questions (\"why is {city.CFG['ask']['why']} crime high?\") get a written answer from the area's figures, with possible reasons "
            "from general knowledge clearly labelled; they use 2 of your 30 AI requests. Mosque information is only in the manual "
-           "search (switch on Show nearby mosques). Not financial advice.")
+           "searches (switch on Show nearby mosques in Find a rental, Family screen or Explore suburb > Amenities). Not financial advice.")
     msgs = st.session_state.setdefault("ask_msgs", [])
     if msgs and st.session_state.get("ask_level") not in (None, LEVEL):  # geography switched: earlier names may not exist at this level
         st.session_state.get("ask_prefs", {}).pop("areas", None)
@@ -2055,6 +2131,7 @@ def view_ask():
     ex = city.CFG["ask"]
     q = st.chat_input(f"e.g. 3-bed houses under ${ex['rent']} a week, or compare {ex['compare']}")
     if not q:
+        clear_chat_button(msgs)
         return
     q = q[:500]
     with st.chat_message("user"):
@@ -2103,11 +2180,18 @@ def view_ask():
     msgs += [dict(role="user", text=q), dict(role="assistant", level=LEVEL, **r)]
     with st.chat_message("assistant"):
         show_reply(msgs[-1], len(msgs))
+    clear_chat_button(msgs)
+
+
+def clear_chat_button(msgs):
+    """Below the last answer: empties the chat and its remembered filters; the AI request count stays (usage caps)."""
+    if msgs:
+        st.button("Clear chat and filters", key="ask_clear", on_click=lambda: [st.session_state.pop(k, None) for k in ("ask_msgs", "ask_prefs")])
 
 
 with PAGE:
     {HOME: view_home, f"Ask {CN}": view_ask, "Suburb in plain English": view_simple, f"Rent in {CN}": view_rent, "Find a rental under my budget": view_find,
-     "Overview": view_overview, f"{CN}'s Story": view_story, "Explore suburb": view_explore, "Compare suburbs": view_compare, "Opportunity finder": view_opportunity,
+     "Overview": view_overview, f"{CN}'s Story": view_story, "Explore suburb": view_explore, "Compare suburbs": view_compare, "Yield & rent screen": view_opportunity,
      "Family screen": view_family, "Map lab": view_map, "Data & Methods": view_data, "Glossary": view_glossary}[view]()
 LOADING.empty()  # the switch note stays above the page until it has drawn
 
