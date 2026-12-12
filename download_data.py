@@ -498,7 +498,7 @@ elif __name__ == "__main__":
     crime()
     download(TENANCY + "detailed-quarterly-tenancy-q1-2020q3-november-2026.csv", nat / "rental" / "mbie_quarterly_sa2_2020_2026.csv")
     download(TENANCY + "detailed-quarterly-tenancy-93-to-19.zip", nat / "rental" / "mbie_quarterly_sa2_1993_2019.zip")
-    download(TENANCY + "detailed-monthly-tla-tenancy-november-2026.csv", nat / "rental" / "mbie_monthly_ta.csv")
+    download(TENANCY + "detailed-monthly-tla-tenancy-december-2026.csv", nat / "rental" / "mbie_monthly_ta.csv")
 
     download(ckan_url("c1923d33-e781-46c9-9ea1-d9b850082be4", "Schools Directory"), nat / "amenities" / "schools_directory.csv")
 

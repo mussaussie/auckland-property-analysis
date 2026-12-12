@@ -1,0 +1,14 @@
+# A real pass/fail check on every push and PR (the only check before was CodeRabbit, which reports "cancelled" when a PR is merged mid-review).
+name: tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt requests geopandas
+      - run: python search.py
+      - run: python -m unittest test_refresh test_city_dashboard

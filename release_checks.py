@@ -496,10 +496,17 @@ check("Tōtara Park 3-bed house: 45 source-area bonds and about 8 apportioned (r
 
 # Re-test 6 Dec 2026: Auckland Central cells that fail the checks are withheld, not shown with a "No" flag
 at = run("Rent in Auckland", suburb="Auckland Central", level="suburb")
-ac = [d.value for d in at.dataframe if "Passes sample checks?" in d.value.columns][0].set_index("Home")
+ac = [d.value for d in at.dataframe if "Sample check for this figure" in d.value.columns][0].set_index("Home")
 check("Auckland Central by-type rents: 3-bed apartment, 1-bed flat, 3- and 4-bed house withheld; passing cells still shown",
       ac.loc[["3-bedroom apartment", "1-bedroom flat", "3-bedroom house", "4-bedroom house"], "Typical rent a week"].eq("— insufficient data").all()
       and ac.loc["2-bedroom apartment", "Typical rent a week"].startswith("$"))
+# Re-check 12 Dec 2026: 4-bed apartment $285 below the 2-bed $584 is withheld; each cell says which rule it failed; the all-homes row
+# matches Explore suburb ($493, was compared with $487)
+check("Auckland Central: 4-bed apartment withheld by the bedroom-order rule, reasons per cell, all-homes row = median_rent_weekly",
+      ac.loc["4-bedroom apartment", "Typical rent a week"] == "— insufficient data"
+      and "smaller home" in ac.loc["4-bedroom apartment", "Sample check for this figure"]
+      and "unstable: quarters ranged" in ac.loc["3-bedroom apartment", "Sample check for this figure"]
+      and ac.loc["All homes, all sizes", "Typical rent a week"] == "$493")
 
 # rent quality: failing figures are never green or 'cheaper than most', everywhere they appear
 at = run("Suburb in plain English", suburb="Cornwallis", level="suburb")

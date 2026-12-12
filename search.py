@@ -88,6 +88,7 @@ def load_data(level="suburb"):
     else:
         by_type, community = by_sa2, pd.read_csv(f"{city.CLEAN}/community_by_sa2.csv")
         rent_ts = pd.read_csv(f"{city.CLEAN}/rent_timeseries_by_sa2.csv", parse_dates=["quarter"])
+    by_type = flag_bed_order(by_type)
     return dict(
         city=city.CITY,  # app.py refuses frames tagged for another city
         level=level, sa2=rows, rent_ts=rent_ts, by_type=by_type, community=community,
@@ -108,10 +109,25 @@ def rent_period(data):
 MIN_RENT_QUARTERS = 3
 
 
+BED_ORDER_TOLERANCE = 0.95
+
+
 def rent_sample_fails(frame):
     """Two quarters can pass the count and stability tests but not the coverage test."""
     return (frame["flag_thin_sample"].eq(True) | frame["flag_unstable_rent"].eq(True)
-            | frame["quarters"].fillna(0).lt(MIN_RENT_QUARTERS))
+            | frame["quarters"].fillna(0).lt(MIN_RENT_QUARTERS)
+            | (frame["flag_bed_order"].eq(True) if "flag_bed_order" in frame else False))
+
+
+def flag_bed_order(bt):
+    """flag_bed_order: a home renting for more than 5% less than a smaller home of the same type in the same area, whose figure passes
+    the checks (2 or more bedrooms). Re-check 12 Dec 2026: Auckland Central 4-bed apartment $285 (33 bonds, one rent area) sat below the 2-bed $584; a
+    bigger home's figure that low comes from different stock (e.g. student rooms), so it is withheld like a thin sample."""
+    n = bt["beds"].map({"1": 1, "2": 2, "3": 3, "4": 4, "5": 5, "5+": 5.5})
+    ok = bt["rent"].where(~rent_sample_fails(bt) & n.ge(2))  # not 1-bed: Tenancy Services warns those bedroom counts are misrecorded
+    order = n.sort_values().index
+    smaller_max = ok.loc[order].groupby([bt["sa2_code"], bt["dwelling"]]).transform(lambda s: s.cummax().ffill().shift())
+    return bt.assign(flag_bed_order=n.notna() & bt["rent"].lt(smaller_max.reindex(bt.index) * BED_ORDER_TOLERANCE))
 
 
 def default_inner_city(dwelling):
@@ -121,7 +137,8 @@ def default_inner_city(dwelling):
 def with_home_rent(df, data, dwelling, beds):
     """df (SA2 rows) plus the rent for one home (dwelling x beds) and its sample check: ok / verify / no estimate."""
     bt = data["by_type"]
-    cols = ["sa2_code", "rent", "rent_min_quarter", "rent_max_quarter", "lodged_bonds_4q", "quarters", "flag_thin_sample", "flag_unstable_rent"]
+    cols = ["sa2_code", "rent", "rent_min_quarter", "rent_max_quarter", "lodged_bonds_4q", "quarters", "flag_thin_sample", "flag_unstable_rent",
+            "flag_bed_order"]
     r = bt[(bt["dwelling"] == dwelling) & (bt["beds"] == beds)][cols + (["lodged_bonds_4q_in_suburb"] if "lodged_bonds_4q_in_suburb" in bt else [])]
     r = r.rename(columns={"lodged_bonds_4q_in_suburb": "bonds_apportioned"})  # this home's; the profile's column is all homes
     s = df.merge(r, on="sa2_code", how="left")
@@ -139,7 +156,10 @@ def check_note(r):
     if pd.isna(r.get("rent")):
         return "No published figure for this home"
     why = [w for w, f in (("thin sample: fewer than 30 new bonds", "flag_thin_sample"),
-                          ("unstable: highest quarter over 1.5x the lowest", "flag_unstable_rent")) if r.get(f) == True]  # noqa: E712 (numpy bools)
+                          (f"unstable: quarters ranged ${r.get('rent_min_quarter', np.nan):,.0f}–${r.get('rent_max_quarter', np.nan):,.0f}, "
+                           "highest over 1.5x the lowest", "flag_unstable_rent"),
+                          ("below the rent of a smaller home of this type here, so it likely covers different homes", "flag_bed_order"))
+           if r.get(f) == True]  # noqa: E712 (numpy bools)
     quarters = r.get("quarters")
     if pd.isna(quarters) or quarters < MIN_RENT_QUARTERS:
         why.append(f"fewer than {MIN_RENT_QUARTERS} published quarters")
