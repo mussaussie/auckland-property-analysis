@@ -29,9 +29,9 @@ class CityDashboardTests(unittest.TestCase):
     def test_overview_switch_reconciles_headlines(self):
         at = app("Overview", "auckland")
         for key, values in (
-            ("auckland", ("$643/wk", "$952,000", "1,656,486")),
-            ("christchurch", ("$550/wk", "$703,000", "391,383")),
-            ("auckland", ("$643/wk", "$952,000", "1,656,486")),
+            ("auckland", ("$647/wk", "$952,000", "1,656,486")),
+            ("christchurch", ("$553/wk", "$703,000", "391,383")),
+            ("auckland", ("$647/wk", "$952,000", "1,656,486")),
         ):
             at.selectbox(key="city").set_value(key).run()
             self.assertFalse(at.exception)

@@ -31,7 +31,7 @@ uses its own areas and the latest 6 months, so it can publish a figure this proj
 | Source | What | Period used | Geography |
 |---|---|---|---|
 | Stats NZ 2023 Census | Population, households, income, tenure, religion, ethnicity, census rent paid | Census night, 7 March 2023 (also 2013, 2018) | SA2 2023 |
-| MBIE / Tenancy Services bond data | New-tenancy rent, bonds lodged, active, closed | Quarterly to Jul–Sep 2026; monthly Auckland series Feb 1993 – Sep 2026 | 2018 SA2 (`rent_source_sa2`), Auckland |
+| MBIE / Tenancy Services bond data | New-tenancy rent, bonds lodged, active, closed | Quarterly to Jul–Sep 2026; monthly Auckland series Feb 1993 – Oct 2026 | 2018 SA2 (`rent_source_sa2`), Auckland |
 | Auckland Council rating valuations | Capital value (CV), land value | 1 June 2021 and 1 May 2024 | Rating unit → SA2 |
 | NZ Police victimisations | Recorded victimisations by type | Oct 2025 – Sep 2026 (latest 12 months) | Meshblock → SA2 |
 | Ministry of Education schools directory | School locations, type, co-ed status | Downloaded Nov 2026 | Point |
@@ -192,7 +192,7 @@ Crime context (30 November 2026): Explore's Crime insights, Suburb in plain Engl
 
 | Figure | Value | Source and definition |
 |---|---|---|
-| Auckland median weekly rent | **$643** | MBIE official monthly series, mean of the Jul, Aug, Sep 2026 monthly medians ($640, $650, $640). Use this, not an average of SA2 medians (which runs about $18 higher). |
+| Auckland median weekly rent | **$647** | MBIE official monthly series, mean of the Aug, Sep, Oct 2026 monthly medians ($650, $640, $650). Use this, not an average of SA2 medians (which runs about $18 higher). |
 | Census rent paid, Auckland | **$540** | Stats NZ published 2023 Census median, all renting households |
 | New-tenancy rent at census time | **$603** | Mean of six MBIE monthly medians, Oct 2022 – Mar 2023. Gap against $540: +11.7% ($63/wk) |
 | Typical SA2 rent gap | **+11.2% ($64/wk)** | 305 SA2s with 30+ new lodgements; +7.1% ($48) where under 5% of renters are in social housing |
