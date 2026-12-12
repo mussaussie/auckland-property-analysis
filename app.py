@@ -3,6 +3,7 @@
 Reads only data/clean/, the SA2 geojson (the Glossary is written for dashboard readers).
 Run: streamlit run app.py      Previous design: app_v1_2026-11-18.py
 """
+import base64
 import glob
 import html
 import io
@@ -1603,15 +1604,18 @@ def view_data():
                               + ["| " + " | ".join(r) + " |" for r in rows]).replace("$", "\\$"))
 
     st.markdown("#### Data sources: how this dashboard is built")
-    wide = '<div style="overflow-x:auto"><div style="min-width:760px">{}</div></div>'  # scrolls sideways on a phone, stays legible
-    st.html(wide.format(sources.svg(sources.diagram())))
+    def wide(svg):  # an <img>, as st.html's sanitiser on Cloud strips inline <svg>; scrolls sideways on a phone, stays legible
+        src = "data:image/svg+xml;base64," + base64.b64encode(svg.encode("utf-8")).decode()
+        return (f'<div style="overflow-x:auto"><img src="{src}" alt="{html.escape(sources.ALT)}" '
+                'style="width:100%;min-width:760px;display:block"></div>')
+    st.html(wide(sources.svg(sources.diagram())))
     st.markdown("One diagram for all three cities, generated from [`data/sources.yml`](https://github.com/mussaussie/auckland-property-analysis/"
                 f"blob/main/data/sources.yml), the manifest of every source (URLs checked {sources.M['checked']}). The table lists the "
                 f"sources {CN} uses.")
     table(("Source", "Used for", "What we did (file in data/)", "Date range and frequency", "Limitation", "Cities", "Accessed"),
           [(sources.link(s), s["used_for"], f"{s['what_we_did']} (`{s['file']}`)", f"{s['date_range']}. {s['update_frequency']}",
             s["limitations"], sources.cities(s), s["access_date"][city.CITY]) for s in sources.M["sources"] if city.CITY in s["access_date"]])
-    st.html(wide.format(sources.svg(sources.timeline())))
+    st.html(wide(sources.svg(sources.timeline())))
     st.markdown("Sources are dated differently; how each is labelled:\n\n" + "\n".join(
         f"- **{t['source']}** ({t['date']}): {t['label']}" for t in sources.M["temporal_mismatches"]))
     st.caption("For checking against other publishers (not used in any figure here): "
