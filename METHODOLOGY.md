@@ -484,7 +484,9 @@ visitors never share it); `?city=christchurch` in the link opens a city directly
   (Auckland's were reviewed by hand); the Al-Madinah and Zayed distances are blank (both schools are in Māngere).
 - Suburbs use the plain most-rating-units rule (Auckland's reviewed overrides and exclusions do not apply).
 - The census city median rent is the one rebuilt from the rent bands (File 6), not a published figure.
-- Schools and police records cover the whole region, so both are clipped to the city's SA2s.
+- Police records cover the whole region, so they are clipped to the city's SA2s. Schools: in-area counts and totals use the
+  city's own schools; the nearest school and the 2 km / 3 km counts use every open NZ school, so a border area finds the
+  school just over the line (13 Dec 2026: Mangawhai's nearest primary 15.0 km -> 1.4 km, Waiuku 2.6 -> 1.3 km).
 - The Story page (Auckland's charts and findings) is hidden.
 
 Some source

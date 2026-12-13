@@ -6,7 +6,7 @@ Used by build_suburbs.py. File 3 keeps its own copy of these rules for the SA2 f
 import geopandas as gpd
 import pandas as pd
 
-from city import CFG, CITY, DATA, SHARED
+from city import CITY, DATA, SHARED
 
 AM = DATA / "amenities"
 # Year levels each MoE school type serves (File 3); specialist schools, teen parent units and activity centres are left out
@@ -30,7 +30,8 @@ def load_points():
     """{key: (points, label column, count column or None)}; key also names the nearest_* / km_to_nearest_* columns."""
     s = pd.read_csv(SHARED / "amenities" / "schools_directory.csv", usecols=["Org_Name", "Org_Type", "Authority", "Enrolment_Scheme",
                                                           "Regional_Council", "Status", "Latitude", "Longitude"])
-    s = s[(s.Regional_Council == CFG["region"]) & (s.Status == "Open") & s.Org_Type.isin(YEARS)].dropna(subset=["Latitude", "Longitude"])
+    # every NZ school, so a border suburb (Mangawhai, Waiuku) finds the nearest one over the region line
+    s = s[(s.Status == "Open") & s.Org_Type.isin(YEARS)].dropna(subset=["Latitude", "Longitude"])
     yf, yt = s.Org_Type.map(YEARS).str[0], s.Org_Type.map(YEARS).str[1]
     schools = _pts(s, "Longitude", "Latitude")
     mq = pd.read_csv(AM / "mosques_osm_candidates.csv").query("status == 'keep'")
