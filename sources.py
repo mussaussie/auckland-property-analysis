@@ -15,8 +15,8 @@ YML = ROOT / "data" / "sources.yml"
 LOADED = time.time()  # app.py reloads this module when it or YML is newer (Streamlit Cloud keeps modules across deploys)
 M = yaml.safe_load(YML.read_text(encoding="utf-8"))
 SRC = {s["id"]: s for s in M["sources"]}
-CITIES = {"auckland": "A", "christchurch": "C", "wellington": "W"}
-NAMES = {"auckland": "Auckland", "christchurch": "Christchurch", "wellington": "Wellington"}
+CITIES = {"auckland": "A", "christchurch": "C", "wellington": "W", "hamilton": "H"}
+NAMES = {"auckland": "Auckland", "christchurch": "Christchurch", "wellington": "Wellington", "hamilton": "Hamilton"}
 INK, MUTED, LINE, ACCENT, PANEL = "#18222f", "#5b6573", "#c9d3cf", "#176b5b", "#e5f1ed"
 
 
@@ -25,7 +25,7 @@ def text(x, y, s, size=13, weight="normal", fill=INK, anchor="start"):
 
 
 def chips(x, y, cities):
-    """A / C / W: filled when the city uses it."""
+    """A / C / W / H: filled when the city uses it."""
     out = []
     for i, (c, letter) in enumerate(CITIES.items()):
         on = c in cities
@@ -39,11 +39,11 @@ def arrow(x1, y1, x2, y2):
 
 
 def diagram():
-    """Sources by group -> pipeline steps -> dashboard views, with A/C/W city chips."""
-    W, top = 1100, 76
-    body = [text(20, 28, "How the dashboard is built: sources → pipeline → views (all three cities)", 18, "bold"),
+    """Sources by group -> pipeline steps -> dashboard views, with A/C/W/H city chips."""
+    W, top = 1120, 76
+    body = [text(20, 28, "How the dashboard is built: sources → pipeline → views (all four cities)", 18, "bold"),
             text(20, 50, f"Generated from data/sources.yml · URLs checked {M['checked']} · "
-                 "A = Auckland, C = Christchurch, W = Wellington (filled = used)", 12, fill=MUTED)]
+                 "A = Auckland, C = Christchurch, W = Wellington, H = Hamilton (filled = used)", 12, fill=MUTED)]
     # Left: sources by group
     y, group_mid = top, []
     body.append(text(20, y, "SOURCES", 12, "bold", ACCENT))
@@ -54,7 +54,7 @@ def diagram():
         body.append(f'<rect x="20" y="{y}" width="400" height="{h}" rx="8" fill="{PANEL}" stroke="{LINE}"/>' + text(32, y + 20, g, 13, "bold"))
         for i, s in enumerate(items):
             ry = y + 42 + 22 * i
-            body.append(text(32, ry, s["short"]) + chips(352, ry, s["used_in"]["cities"]))
+            body.append(text(32, ry, s["short"]) + chips(344, ry, s["used_in"]["cities"]))
         group_mid.append(y + h / 2)
         y += h + 10
     left_bottom = y
@@ -82,8 +82,8 @@ def diagram():
     y += 12
     vtop = y
     for v in M["views"]:
-        body.append(f'<rect x="{x1}" y="{y}" width="250" height="26" rx="6" fill="white" stroke="{LINE}"/>'
-                    + text(x1 + 10, y + 18, v["name"]) + chips(x1 + 192, y + 18, v["cities"]))
+        body.append(f'<rect x="{x1}" y="{y}" width="270" height="26" rx="6" fill="white" stroke="{LINE}"/>'
+                    + text(x1 + 10, y + 18, v["name"]) + chips(x1 + 200, y + 18, v["cities"]))
         y += 32
     body.append(arrow(x0 + w, boxes[-1][0] + boxes[-1][1] / 2, x1 - 4, (vtop + y) / 2))
     return W, max(left_bottom, mid_bottom, y) + 10, "".join(body)

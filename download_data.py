@@ -378,7 +378,7 @@ def osm_mosques():
     g.loc[inst, ["status", "reason"]] = ["drop", "institutional prayer room (name/operator)"]
 
     # Within ~100 m of a verified mosque: the same site, already counted
-    if (am / "mosques_verified.csv").exists():  # Auckland only: the user's verified list
+    if (am / "mosques_verified.csv").exists():  # Auckland: the user's verified list; Hamilton: a site OSM tags otherwise
         v = pd.read_csv(am / "mosques_verified.csv").query("status == 'verified'")
         v = gpd.GeoDataFrame(v, geometry=gpd.points_from_xy(v.lon, v.lat), crs=4326).to_crs(2193)
         hit = gpd.sjoin_nearest(g[["geometry"]], v[["name", "geometry"]], max_distance=100, distance_col="m")

@@ -1,0 +1,953 @@
+sa2_code,sa2_name,area_type,population_2023,analysis_ready,group,group_type,count_2013,count_2018,count_2023,pct_2013,pct_2018,pct_2023,lq_2023,is_hub,share_change_pp_2013_2023
+175201,Te Rapa North,Affluent established suburbs,135.0,True,Asian,ethnicity,18.0,9.0,24.0,10.526,5.263,17.778,0.78,False,7.251
+175201,Te Rapa North,Affluent established suburbs,135.0,True,Born in Asia,birthplace,15.0,6.0,18.0,8.929,3.509,13.333,0.857,False,4.405
+175201,Te Rapa North,Affluent established suburbs,135.0,True,Born in Middle East/Africa,birthplace,0.0,0.0,9.0,0.0,0.0,6.667,1.56,False,6.667
+175201,Te Rapa North,Affluent established suburbs,135.0,True,Born in Pacific Is.,birthplace,3.0,0.0,3.0,1.786,0.0,2.222,0.688,False,0.437
+175201,Te Rapa North,Affluent established suburbs,135.0,True,Buddhist,religion,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,0.0
+175201,Te Rapa North,Affluent established suburbs,135.0,True,Christian,religion,78.0,60.0,42.0,46.429,35.088,31.111,0.961,False,-15.317
+175201,Te Rapa North,Affluent established suburbs,135.0,True,European,ethnicity,141.0,153.0,96.0,82.456,89.474,71.111,1.216,False,-11.345
+175201,Te Rapa North,Affluent established suburbs,135.0,True,Hindu,religion,6.0,3.0,3.0,3.571,1.754,2.222,0.507,False,-1.349
+175201,Te Rapa North,Affluent established suburbs,135.0,True,MELAA,ethnicity,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,0.0
+175201,Te Rapa North,Affluent established suburbs,135.0,True,Muslim,religion,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,0.0
+175201,Te Rapa North,Affluent established suburbs,135.0,True,Māori,ethnicity,15.0,33.0,24.0,8.772,19.298,17.778,0.699,False,9.006
+175201,Te Rapa North,Affluent established suburbs,135.0,True,No religion,religion,75.0,84.0,69.0,44.643,49.123,51.111,1.068,False,6.468
+175201,Te Rapa North,Affluent established suburbs,135.0,True,Pacific,ethnicity,9.0,0.0,3.0,5.263,0.0,2.222,0.327,False,-3.041
+175201,Te Rapa North,Affluent established suburbs,135.0,True,Samoan speakers,language,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,0.0
+175401,Burbush-Baverstock,Affluent established suburbs,1029.0,True,Asian,ethnicity,12.0,84.0,282.0,3.846,15.385,27.405,1.203,False,23.559
+175401,Burbush-Baverstock,Affluent established suburbs,1029.0,True,Born in Asia,birthplace,12.0,54.0,150.0,3.883,9.945,14.62,0.939,False,10.736
+175401,Burbush-Baverstock,Affluent established suburbs,1029.0,True,Born in Middle East/Africa,birthplace,3.0,9.0,51.0,0.971,1.657,4.971,1.163,False,4.0
+175401,Burbush-Baverstock,Affluent established suburbs,1029.0,True,Born in Pacific Is.,birthplace,3.0,12.0,60.0,0.971,2.21,5.848,1.809,False,4.877
+175401,Burbush-Baverstock,Affluent established suburbs,1029.0,True,Buddhist,religion,0.0,15.0,6.0,0.0,2.747,0.583,0.431,False,0.583
+175401,Burbush-Baverstock,Affluent established suburbs,1029.0,True,Christian,religion,150.0,189.0,321.0,49.02,34.615,31.195,0.963,False,-17.824
+175401,Burbush-Baverstock,Affluent established suburbs,1029.0,True,European,ethnicity,276.0,411.0,603.0,88.462,75.275,58.601,1.002,False,-29.861
+175401,Burbush-Baverstock,Affluent established suburbs,1029.0,True,Hindu,religion,0.0,12.0,84.0,0.0,2.198,8.163,1.864,False,8.163
+175401,Burbush-Baverstock,Affluent established suburbs,1029.0,True,MELAA,ethnicity,0.0,6.0,15.0,0.0,1.099,1.458,0.546,False,1.458
+175401,Burbush-Baverstock,Affluent established suburbs,1029.0,True,Muslim,religion,0.0,21.0,30.0,0.0,3.846,2.915,1.086,False,2.915
+175401,Burbush-Baverstock,Affluent established suburbs,1029.0,True,Māori,ethnicity,36.0,81.0,222.0,11.538,14.835,21.574,0.848,False,10.036
+175401,Burbush-Baverstock,Affluent established suburbs,1029.0,True,No religion,religion,144.0,258.0,450.0,47.059,47.253,43.732,0.914,False,-3.327
+175401,Burbush-Baverstock,Affluent established suburbs,1029.0,True,Pacific,ethnicity,0.0,9.0,75.0,0.0,1.648,7.289,1.073,False,7.289
+175401,Burbush-Baverstock,Affluent established suburbs,1029.0,True,Samoan speakers,language,0.0,0.0,6.0,0.0,0.0,0.583,0.666,False,0.583
+179202,Ruakura,Affluent established suburbs,1086.0,True,Asian,ethnicity,120.0,222.0,348.0,14.184,23.567,32.044,1.407,False,17.86
+179202,Ruakura,Affluent established suburbs,1086.0,True,Born in Asia,birthplace,90.0,171.0,243.0,10.676,18.269,22.5,1.446,False,11.824
+179202,Ruakura,Affluent established suburbs,1086.0,True,Born in Middle East/Africa,birthplace,21.0,45.0,36.0,2.491,4.808,3.333,0.78,False,0.842
+179202,Ruakura,Affluent established suburbs,1086.0,True,Born in Pacific Is.,birthplace,12.0,45.0,57.0,1.423,4.808,5.278,1.633,False,3.854
+179202,Ruakura,Affluent established suburbs,1086.0,True,Buddhist,religion,12.0,21.0,24.0,1.471,2.229,2.21,1.633,False,0.739
+179202,Ruakura,Affluent established suburbs,1086.0,True,Christian,religion,297.0,285.0,279.0,36.397,30.255,25.691,0.793,False,-10.706
+179202,Ruakura,Affluent established suburbs,1086.0,True,European,ethnicity,663.0,594.0,609.0,78.369,63.057,56.077,0.959,False,-22.291
+179202,Ruakura,Affluent established suburbs,1086.0,True,Hindu,religion,12.0,30.0,60.0,1.471,3.185,5.525,1.261,False,4.054
+179202,Ruakura,Affluent established suburbs,1086.0,True,MELAA,ethnicity,6.0,36.0,33.0,0.709,3.822,3.039,1.138,False,2.329
+179202,Ruakura,Affluent established suburbs,1086.0,True,Muslim,religion,3.0,18.0,36.0,0.368,1.911,3.315,1.235,False,2.947
+179202,Ruakura,Affluent established suburbs,1086.0,True,Māori,ethnicity,138.0,144.0,195.0,16.312,15.287,17.956,0.706,False,1.644
+179202,Ruakura,Affluent established suburbs,1086.0,True,No religion,religion,456.0,516.0,576.0,55.882,54.777,53.039,1.109,False,-2.844
+179202,Ruakura,Affluent established suburbs,1086.0,True,Pacific,ethnicity,30.0,60.0,69.0,3.546,6.369,6.354,0.935,False,2.807
+179202,Ruakura,Affluent established suburbs,1086.0,True,Samoan speakers,language,6.0,15.0,21.0,0.714,1.592,1.934,2.208,False,1.219
+181301,Peacocke,Affluent established suburbs,369.0,True,Asian,ethnicity,30.0,27.0,51.0,9.434,7.759,13.821,0.607,False,4.387
+181301,Peacocke,Affluent established suburbs,369.0,True,Born in Asia,birthplace,12.0,12.0,24.0,3.81,3.509,6.504,0.418,False,2.695
+181301,Peacocke,Affluent established suburbs,369.0,True,Born in Middle East/Africa,birthplace,6.0,9.0,9.0,1.905,2.632,2.439,0.571,False,0.534
+181301,Peacocke,Affluent established suburbs,369.0,True,Born in Pacific Is.,birthplace,3.0,0.0,9.0,0.952,0.0,2.439,0.755,False,1.487
+181301,Peacocke,Affluent established suburbs,369.0,True,Buddhist,religion,3.0,3.0,0.0,0.962,0.862,0.0,0.0,False,-0.962
+181301,Peacocke,Affluent established suburbs,369.0,True,Christian,religion,177.0,144.0,126.0,56.731,41.379,34.146,1.055,False,-22.584
+181301,Peacocke,Affluent established suburbs,369.0,True,European,ethnicity,273.0,315.0,288.0,85.849,90.517,78.049,1.335,False,-7.8
+181301,Peacocke,Affluent established suburbs,369.0,True,Hindu,religion,3.0,0.0,6.0,0.962,0.0,1.626,0.371,False,0.664
+181301,Peacocke,Affluent established suburbs,369.0,True,MELAA,ethnicity,6.0,3.0,3.0,1.887,0.862,0.813,0.305,False,-1.074
+181301,Peacocke,Affluent established suburbs,369.0,True,Muslim,religion,0.0,0.0,6.0,0.0,0.0,1.626,0.606,False,1.626
+181301,Peacocke,Affluent established suburbs,369.0,True,Māori,ethnicity,30.0,45.0,81.0,9.434,12.931,21.951,0.863,False,12.517
+181301,Peacocke,Affluent established suburbs,369.0,True,No religion,religion,111.0,171.0,210.0,35.577,49.138,56.911,1.19,False,21.334
+181301,Peacocke,Affluent established suburbs,369.0,True,Pacific,ethnicity,6.0,6.0,15.0,1.887,1.724,4.065,0.598,False,2.178
+181301,Peacocke,Affluent established suburbs,369.0,True,Samoan speakers,language,0.0,0.0,3.0,0.0,0.0,0.813,0.929,False,0.813
+176301,Te Rapa South,Apartments & inner city,213.0,True,Asian,ethnicity,3.0,15.0,12.0,2.632,12.821,5.634,0.247,False,3.002
+176301,Te Rapa South,Apartments & inner city,213.0,True,Born in Asia,birthplace,0.0,12.0,6.0,0.0,10.256,2.899,0.186,False,2.899
+176301,Te Rapa South,Apartments & inner city,213.0,True,Born in Middle East/Africa,birthplace,0.0,3.0,3.0,0.0,2.564,1.449,0.339,False,1.449
+176301,Te Rapa South,Apartments & inner city,213.0,True,Born in Pacific Is.,birthplace,0.0,3.0,3.0,0.0,2.564,1.449,0.448,False,1.449
+176301,Te Rapa South,Apartments & inner city,213.0,True,Buddhist,religion,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,0.0
+176301,Te Rapa South,Apartments & inner city,213.0,True,Christian,religion,48.0,36.0,126.0,43.243,30.769,59.155,1.827,False,15.912
+176301,Te Rapa South,Apartments & inner city,213.0,True,European,ethnicity,96.0,84.0,183.0,84.211,71.795,85.915,1.469,False,1.705
+176301,Te Rapa South,Apartments & inner city,213.0,True,Hindu,religion,0.0,0.0,3.0,0.0,0.0,1.408,0.322,False,1.408
+176301,Te Rapa South,Apartments & inner city,213.0,True,MELAA,ethnicity,3.0,0.0,3.0,2.632,0.0,1.408,0.528,False,-1.223
+176301,Te Rapa South,Apartments & inner city,213.0,True,Muslim,religion,0.0,6.0,0.0,0.0,5.128,0.0,0.0,False,0.0
+176301,Te Rapa South,Apartments & inner city,213.0,True,Māori,ethnicity,27.0,36.0,33.0,23.684,30.769,15.493,0.609,False,-8.191
+176301,Te Rapa South,Apartments & inner city,213.0,True,No religion,religion,57.0,66.0,66.0,51.351,56.41,30.986,0.648,False,-20.365
+176301,Te Rapa South,Apartments & inner city,213.0,True,Pacific,ethnicity,3.0,6.0,6.0,2.632,5.128,2.817,0.415,False,0.185
+176301,Te Rapa South,Apartments & inner city,213.0,True,Samoan speakers,language,0.0,3.0,0.0,0.0,2.564,0.0,0.0,False,0.0
+178600,Temple View,Affluent established suburbs,1305.0,True,Asian,ethnicity,63.0,87.0,105.0,5.556,7.342,8.046,0.353,False,2.49
+178600,Temple View,Affluent established suburbs,1305.0,True,Born in Asia,birthplace,18.0,18.0,18.0,1.613,1.527,1.389,0.089,False,-0.224
+178600,Temple View,Affluent established suburbs,1305.0,True,Born in Middle East/Africa,birthplace,0.0,3.0,6.0,0.0,0.254,0.463,0.108,False,0.463
+178600,Temple View,Affluent established suburbs,1305.0,True,Born in Pacific Is.,birthplace,27.0,30.0,48.0,2.419,2.545,3.704,1.146,False,1.284
+178600,Temple View,Affluent established suburbs,1305.0,True,Buddhist,religion,3.0,0.0,0.0,0.266,0.0,0.0,0.0,False,-0.266
+178600,Temple View,Affluent established suburbs,1305.0,True,Christian,religion,1041.0,1065.0,1038.0,92.287,89.873,79.54,2.456,True,-12.747
+178600,Temple View,Affluent established suburbs,1305.0,True,European,ethnicity,675.0,675.0,750.0,59.524,56.962,57.471,0.983,False,-2.053
+178600,Temple View,Affluent established suburbs,1305.0,True,Hindu,religion,0.0,12.0,12.0,0.0,1.013,0.92,0.21,False,0.92
+178600,Temple View,Affluent established suburbs,1305.0,True,MELAA,ethnicity,0.0,9.0,6.0,0.0,0.759,0.46,0.172,False,0.46
+178600,Temple View,Affluent established suburbs,1305.0,True,Muslim,religion,0.0,0.0,6.0,0.0,0.0,0.46,0.171,False,0.46
+178600,Temple View,Affluent established suburbs,1305.0,True,Māori,ethnicity,747.0,789.0,903.0,65.873,66.582,69.195,2.72,True,3.322
+178600,Temple View,Affluent established suburbs,1305.0,True,No religion,religion,78.0,84.0,183.0,6.915,7.089,14.023,0.293,False,7.108
+178600,Temple View,Affluent established suburbs,1305.0,True,Pacific,ethnicity,195.0,255.0,324.0,17.196,21.519,24.828,3.654,True,7.632
+178600,Temple View,Affluent established suburbs,1305.0,True,Samoan speakers,language,30.0,27.0,27.0,2.681,2.278,2.069,2.363,False,-0.612
+178901,Frankton Junction,Middle suburbs,675.0,True,Asian,ethnicity,54.0,150.0,183.0,14.876,23.474,27.111,1.19,False,12.235
+178901,Frankton Junction,Middle suburbs,675.0,True,Born in Asia,birthplace,39.0,105.0,138.0,10.744,16.827,20.721,1.331,False,9.977
+178901,Frankton Junction,Middle suburbs,675.0,True,Born in Middle East/Africa,birthplace,0.0,12.0,9.0,0.0,1.923,1.351,0.316,False,1.351
+178901,Frankton Junction,Middle suburbs,675.0,True,Born in Pacific Is.,birthplace,21.0,42.0,27.0,5.785,6.731,4.054,1.254,False,-1.731
+178901,Frankton Junction,Middle suburbs,675.0,True,Buddhist,religion,3.0,9.0,6.0,0.847,1.408,0.889,0.657,False,0.041
+178901,Frankton Junction,Middle suburbs,675.0,True,Christian,religion,135.0,222.0,234.0,38.136,34.742,34.667,1.071,False,-3.469
+178901,Frankton Junction,Middle suburbs,675.0,True,European,ethnicity,216.0,351.0,315.0,59.504,54.93,46.667,0.798,False,-12.837
+178901,Frankton Junction,Middle suburbs,675.0,True,Hindu,religion,9.0,36.0,33.0,2.542,5.634,4.889,1.116,False,2.347
+178901,Frankton Junction,Middle suburbs,675.0,True,MELAA,ethnicity,0.0,6.0,12.0,0.0,0.939,1.778,0.666,False,1.778
+178901,Frankton Junction,Middle suburbs,675.0,True,Muslim,religion,6.0,15.0,21.0,1.695,2.347,3.111,1.159,False,1.416
+178901,Frankton Junction,Middle suburbs,675.0,True,Māori,ethnicity,102.0,144.0,195.0,28.099,22.535,28.889,1.136,False,0.79
+178901,Frankton Junction,Middle suburbs,675.0,True,No religion,religion,177.0,282.0,312.0,50.0,44.131,46.222,0.966,False,-3.778
+178901,Frankton Junction,Middle suburbs,675.0,True,Pacific,ethnicity,30.0,69.0,72.0,8.264,10.798,10.667,1.57,False,2.402
+178901,Frankton Junction,Middle suburbs,675.0,True,Samoan speakers,language,12.0,30.0,18.0,3.306,4.695,2.667,3.045,False,-0.639
+175601,Rototuna North,Affluent established suburbs,2310.0,True,Asian,ethnicity,222.0,372.0,1062.0,33.79,44.444,45.974,2.018,True,12.184
+175601,Rototuna North,Affluent established suburbs,2310.0,True,Born in Asia,birthplace,150.0,252.0,711.0,22.831,30.325,30.94,1.988,False,8.109
+175601,Rototuna North,Affluent established suburbs,2310.0,True,Born in Middle East/Africa,birthplace,60.0,66.0,225.0,9.132,7.942,9.791,2.291,False,0.659
+175601,Rototuna North,Affluent established suburbs,2310.0,True,Born in Pacific Is.,birthplace,27.0,21.0,57.0,4.11,2.527,2.48,0.767,False,-1.629
+175601,Rototuna North,Affluent established suburbs,2310.0,True,Buddhist,religion,0.0,21.0,60.0,0.0,2.509,2.597,1.92,False,2.597
+175601,Rototuna North,Affluent established suburbs,2310.0,True,Christian,religion,276.0,294.0,810.0,43.192,35.125,35.065,1.083,False,-8.128
+175601,Rototuna North,Affluent established suburbs,2310.0,True,European,ethnicity,345.0,384.0,1050.0,52.511,45.878,45.455,0.777,False,-7.057
+175601,Rototuna North,Affluent established suburbs,2310.0,True,Hindu,religion,33.0,48.0,201.0,5.164,5.735,8.701,1.987,False,3.537
+175601,Rototuna North,Affluent established suburbs,2310.0,True,MELAA,ethnicity,39.0,39.0,93.0,5.936,4.659,4.026,1.508,False,-1.91
+175601,Rototuna North,Affluent established suburbs,2310.0,True,Muslim,religion,15.0,39.0,78.0,2.347,4.659,3.377,1.257,False,1.029
+175601,Rototuna North,Affluent established suburbs,2310.0,True,Māori,ethnicity,87.0,111.0,213.0,13.242,13.262,9.221,0.363,False,-4.021
+175601,Rototuna North,Affluent established suburbs,2310.0,True,No religion,religion,264.0,366.0,873.0,41.315,43.728,37.792,0.79,False,-3.522
+175601,Rototuna North,Affluent established suburbs,2310.0,True,Pacific,ethnicity,24.0,33.0,72.0,3.653,3.943,3.117,0.459,False,-0.536
+175601,Rototuna North,Affluent established suburbs,2310.0,True,Samoan speakers,language,0.0,0.0,12.0,0.0,0.0,0.519,0.593,False,0.519
+180200,Hamilton East,Outer suburbs & lifestyle blocks,3981.0,True,Asian,ethnicity,291.0,468.0,489.0,8.539,11.845,12.283,0.539,False,3.745
+180200,Hamilton East,Outer suburbs & lifestyle blocks,3981.0,True,Born in Asia,birthplace,216.0,345.0,348.0,6.36,8.826,8.808,0.566,False,2.447
+180200,Hamilton East,Outer suburbs & lifestyle blocks,3981.0,True,Born in Middle East/Africa,birthplace,93.0,105.0,150.0,2.739,2.686,3.797,0.888,False,1.058
+180200,Hamilton East,Outer suburbs & lifestyle blocks,3981.0,True,Born in Pacific Is.,birthplace,51.0,72.0,81.0,1.502,1.842,2.05,0.634,False,0.548
+180200,Hamilton East,Outer suburbs & lifestyle blocks,3981.0,True,Buddhist,religion,36.0,36.0,27.0,1.085,0.911,0.678,0.501,False,-0.407
+180200,Hamilton East,Outer suburbs & lifestyle blocks,3981.0,True,Christian,religion,1476.0,1422.0,1224.0,44.485,35.991,30.746,0.95,False,-13.739
+180200,Hamilton East,Outer suburbs & lifestyle blocks,3981.0,True,European,ethnicity,2742.0,2970.0,2865.0,80.458,75.171,71.967,1.231,False,-8.491
+180200,Hamilton East,Outer suburbs & lifestyle blocks,3981.0,True,Hindu,religion,57.0,48.0,69.0,1.718,1.215,1.733,0.396,False,0.015
+180200,Hamilton East,Outer suburbs & lifestyle blocks,3981.0,True,MELAA,ethnicity,72.0,117.0,162.0,2.113,2.961,4.069,1.524,False,1.957
+180200,Hamilton East,Outer suburbs & lifestyle blocks,3981.0,True,Muslim,religion,66.0,102.0,138.0,1.989,2.582,3.466,1.291,False,1.477
+180200,Hamilton East,Outer suburbs & lifestyle blocks,3981.0,True,Māori,ethnicity,552.0,735.0,840.0,16.197,18.603,21.1,0.83,False,4.903
+180200,Hamilton East,Outer suburbs & lifestyle blocks,3981.0,True,No religion,religion,1518.0,1965.0,2130.0,45.75,49.734,53.504,1.118,False,7.754
+180200,Hamilton East,Outer suburbs & lifestyle blocks,3981.0,True,Pacific,ethnicity,90.0,177.0,195.0,2.641,4.48,4.898,0.721,False,2.257
+180200,Hamilton East,Outer suburbs & lifestyle blocks,3981.0,True,Samoan speakers,language,6.0,9.0,24.0,0.177,0.228,0.603,0.689,False,0.425
+177700,Miropiko,Older suburbs,3306.0,True,Asian,ethnicity,165.0,255.0,333.0,5.355,8.004,10.073,0.442,False,4.717
+177700,Miropiko,Older suburbs,3306.0,True,Born in Asia,birthplace,120.0,198.0,246.0,3.929,6.268,7.475,0.48,False,3.546
+177700,Miropiko,Older suburbs,3306.0,True,Born in Middle East/Africa,birthplace,75.0,72.0,117.0,2.456,2.279,3.555,0.832,False,1.099
+177700,Miropiko,Older suburbs,3306.0,True,Born in Pacific Is.,birthplace,33.0,33.0,45.0,1.081,1.045,1.367,0.423,False,0.287
+177700,Miropiko,Older suburbs,3306.0,True,Buddhist,religion,27.0,24.0,21.0,0.906,0.753,0.635,0.47,False,-0.271
+177700,Miropiko,Older suburbs,3306.0,True,Christian,religion,1716.0,1371.0,1212.0,57.603,43.032,36.661,1.132,False,-20.943
+177700,Miropiko,Older suburbs,3306.0,True,European,ethnicity,2622.0,2616.0,2574.0,85.102,82.109,77.858,1.332,False,-7.244
+177700,Miropiko,Older suburbs,3306.0,True,Hindu,religion,33.0,36.0,45.0,1.108,1.13,1.361,0.311,False,0.253
+177700,Miropiko,Older suburbs,3306.0,True,MELAA,ethnicity,27.0,54.0,72.0,0.876,1.695,2.178,0.816,False,1.302
+177700,Miropiko,Older suburbs,3306.0,True,Muslim,religion,3.0,15.0,60.0,0.101,0.471,1.815,0.676,False,1.714
+177700,Miropiko,Older suburbs,3306.0,True,Māori,ethnicity,432.0,456.0,630.0,14.021,14.313,19.056,0.749,False,5.035
+177700,Miropiko,Older suburbs,3306.0,True,No religion,religion,1098.0,1482.0,1665.0,36.858,46.516,50.363,1.053,False,13.505
+177700,Miropiko,Older suburbs,3306.0,True,Pacific,ethnicity,72.0,138.0,165.0,2.337,4.331,4.991,0.735,False,2.654
+177700,Miropiko,Older suburbs,3306.0,True,Samoan speakers,language,6.0,15.0,30.0,0.197,0.471,0.907,1.036,False,0.71
+179201,Greenhill Park,Affluent established suburbs,1698.0,True,Asian,ethnicity,0.0,93.0,840.0,0.0,43.056,49.47,2.172,True,49.47
+179201,Greenhill Park,Affluent established suburbs,1698.0,True,Born in Asia,birthplace,0.0,60.0,543.0,0.0,27.778,32.092,2.062,True,32.092
+179201,Greenhill Park,Affluent established suburbs,1698.0,True,Born in Middle East/Africa,birthplace,0.0,6.0,108.0,0.0,2.778,6.383,1.493,False,6.383
+179201,Greenhill Park,Affluent established suburbs,1698.0,True,Born in Pacific Is.,birthplace,0.0,12.0,81.0,0.0,5.556,4.787,1.481,False,4.787
+179201,Greenhill Park,Affluent established suburbs,1698.0,True,Buddhist,religion,,6.0,45.0,,2.778,2.65,1.959,False,
+179201,Greenhill Park,Affluent established suburbs,1698.0,True,Christian,religion,9.0,69.0,465.0,50.0,31.944,27.385,0.846,False,-22.615
+179201,Greenhill Park,Affluent established suburbs,1698.0,True,European,ethnicity,18.0,117.0,729.0,100.0,54.167,42.933,0.734,False,-57.067
+179201,Greenhill Park,Affluent established suburbs,1698.0,True,Hindu,religion,,36.0,198.0,,16.667,11.661,2.662,False,
+179201,Greenhill Park,Affluent established suburbs,1698.0,True,MELAA,ethnicity,0.0,9.0,54.0,0.0,4.167,3.18,1.191,False,3.18
+179201,Greenhill Park,Affluent established suburbs,1698.0,True,Muslim,religion,,9.0,63.0,,4.167,3.71,1.382,False,
+179201,Greenhill Park,Affluent established suburbs,1698.0,True,Māori,ethnicity,6.0,12.0,180.0,33.333,5.556,10.601,0.417,False,-22.733
+179201,Greenhill Park,Affluent established suburbs,1698.0,True,No religion,religion,6.0,72.0,702.0,33.333,33.333,41.343,0.864,False,8.009
+179201,Greenhill Park,Affluent established suburbs,1698.0,True,Pacific,ethnicity,3.0,3.0,42.0,16.667,1.389,2.473,0.364,False,-14.193
+179201,Greenhill Park,Affluent established suburbs,1698.0,True,Samoan speakers,language,0.0,0.0,3.0,0.0,0.0,0.177,0.202,False,0.177
+175801,Flagstaff East,Older suburbs,4143.0,True,Asian,ethnicity,339.0,669.0,906.0,9.904,17.559,21.868,0.96,False,11.965
+175801,Flagstaff East,Older suburbs,4143.0,True,Born in Asia,birthplace,216.0,450.0,573.0,6.344,11.924,13.891,0.892,False,7.547
+175801,Flagstaff East,Older suburbs,4143.0,True,Born in Middle East/Africa,birthplace,180.0,204.0,264.0,5.286,5.405,6.4,1.497,False,1.114
+175801,Flagstaff East,Older suburbs,4143.0,True,Born in Pacific Is.,birthplace,45.0,42.0,66.0,1.322,1.113,1.6,0.495,False,0.278
+175801,Flagstaff East,Older suburbs,4143.0,True,Buddhist,religion,39.0,24.0,57.0,1.155,0.63,1.376,1.017,False,0.221
+175801,Flagstaff East,Older suburbs,4143.0,True,Christian,religion,1863.0,1554.0,1395.0,55.151,40.787,33.671,1.04,False,-21.48
+175801,Flagstaff East,Older suburbs,4143.0,True,European,ethnicity,2880.0,2910.0,2895.0,84.137,76.378,69.877,1.195,False,-14.26
+175801,Flagstaff East,Older suburbs,4143.0,True,Hindu,religion,63.0,102.0,162.0,1.865,2.677,3.91,0.893,False,2.045
+175801,Flagstaff East,Older suburbs,4143.0,True,MELAA,ethnicity,39.0,69.0,114.0,1.139,1.811,2.752,1.031,False,1.612
+175801,Flagstaff East,Older suburbs,4143.0,True,Muslim,religion,33.0,72.0,99.0,0.977,1.89,2.39,0.89,False,1.413
+175801,Flagstaff East,Older suburbs,4143.0,True,Māori,ethnicity,336.0,354.0,600.0,9.816,9.291,14.482,0.569,False,4.666
+175801,Flagstaff East,Older suburbs,4143.0,True,No religion,religion,1263.0,1755.0,1941.0,37.389,46.063,46.85,0.979,False,9.461
+175801,Flagstaff East,Older suburbs,4143.0,True,Pacific,ethnicity,66.0,72.0,126.0,1.928,1.89,3.041,0.448,False,1.113
+175801,Flagstaff East,Older suburbs,4143.0,True,Samoan speakers,language,6.0,9.0,18.0,0.177,0.236,0.434,0.496,False,0.258
+181200,Riverlea,Older suburbs,2679.0,True,Asian,ethnicity,375.0,570.0,528.0,14.916,20.541,19.709,0.865,False,4.792
+181200,Riverlea,Older suburbs,2679.0,True,Born in Asia,birthplace,264.0,420.0,393.0,10.577,15.385,14.769,0.949,False,4.192
+181200,Riverlea,Older suburbs,2679.0,True,Born in Middle East/Africa,birthplace,87.0,90.0,144.0,3.486,3.297,5.411,1.266,False,1.926
+181200,Riverlea,Older suburbs,2679.0,True,Born in Pacific Is.,birthplace,30.0,12.0,15.0,1.202,0.44,0.564,0.174,False,-0.638
+181200,Riverlea,Older suburbs,2679.0,True,Buddhist,religion,54.0,48.0,48.0,2.184,1.73,1.792,1.324,False,-0.393
+181200,Riverlea,Older suburbs,2679.0,True,Christian,religion,1125.0,960.0,792.0,45.51,34.595,29.563,0.913,False,-15.946
+181200,Riverlea,Older suburbs,2679.0,True,European,ethnicity,1998.0,2034.0,1896.0,79.475,73.297,70.773,1.21,False,-8.702
+181200,Riverlea,Older suburbs,2679.0,True,Hindu,religion,24.0,54.0,72.0,0.971,1.946,2.688,0.614,False,1.717
+181200,Riverlea,Older suburbs,2679.0,True,MELAA,ethnicity,39.0,54.0,93.0,1.551,1.946,3.471,1.3,False,1.92
+181200,Riverlea,Older suburbs,2679.0,True,Muslim,religion,57.0,75.0,96.0,2.306,2.703,3.583,1.335,False,1.278
+181200,Riverlea,Older suburbs,2679.0,True,Māori,ethnicity,222.0,291.0,396.0,8.831,10.486,14.782,0.581,False,5.951
+181200,Riverlea,Older suburbs,2679.0,True,No religion,religion,1131.0,1419.0,1464.0,45.752,51.135,54.647,1.142,False,8.895
+181200,Riverlea,Older suburbs,2679.0,True,Pacific,ethnicity,48.0,51.0,60.0,1.909,1.838,2.24,0.33,False,0.33
+181200,Riverlea,Older suburbs,2679.0,True,Samoan speakers,language,9.0,3.0,6.0,0.359,0.108,0.224,0.256,False,-0.135
+176500,Saint Andrews East,Older suburbs,2577.0,True,Asian,ethnicity,171.0,258.0,369.0,7.808,10.399,14.319,0.629,False,6.511
+176500,Saint Andrews East,Older suburbs,2577.0,True,Born in Asia,birthplace,93.0,186.0,246.0,4.282,7.579,9.613,0.618,False,5.331
+176500,Saint Andrews East,Older suburbs,2577.0,True,Born in Middle East/Africa,birthplace,54.0,78.0,81.0,2.486,3.178,3.165,0.741,False,0.679
+176500,Saint Andrews East,Older suburbs,2577.0,True,Born in Pacific Is.,birthplace,39.0,27.0,45.0,1.796,1.1,1.758,0.544,False,-0.037
+176500,Saint Andrews East,Older suburbs,2577.0,True,Buddhist,religion,12.0,18.0,18.0,0.562,0.726,0.698,0.516,False,0.137
+176500,Saint Andrews East,Older suburbs,2577.0,True,Christian,religion,1110.0,1005.0,891.0,51.966,40.508,34.575,1.068,False,-17.391
+176500,Saint Andrews East,Older suburbs,2577.0,True,European,ethnicity,1830.0,1992.0,1959.0,83.562,80.29,76.019,1.3,False,-7.543
+176500,Saint Andrews East,Older suburbs,2577.0,True,Hindu,religion,27.0,42.0,78.0,1.264,1.693,3.027,0.691,False,1.763
+176500,Saint Andrews East,Older suburbs,2577.0,True,MELAA,ethnicity,21.0,24.0,45.0,0.959,0.967,1.746,0.654,False,0.787
+176500,Saint Andrews East,Older suburbs,2577.0,True,Muslim,religion,12.0,3.0,6.0,0.562,0.121,0.233,0.087,False,-0.329
+176500,Saint Andrews East,Older suburbs,2577.0,True,Māori,ethnicity,243.0,396.0,441.0,11.096,15.961,17.113,0.673,False,6.017
+176500,Saint Andrews East,Older suburbs,2577.0,True,No religion,religion,900.0,1203.0,1326.0,42.135,48.489,51.455,1.076,False,9.32
+176500,Saint Andrews East,Older suburbs,2577.0,True,Pacific,ethnicity,54.0,87.0,96.0,2.466,3.507,3.725,0.548,False,1.26
+176500,Saint Andrews East,Older suburbs,2577.0,True,Samoan speakers,language,15.0,15.0,15.0,0.693,0.605,0.582,0.665,False,-0.11
+178100,Dinsdale South,Outer suburbs & lifestyle blocks,4107.0,True,Asian,ethnicity,279.0,369.0,576.0,7.956,9.304,14.025,0.616,False,6.069
+178100,Dinsdale South,Outer suburbs & lifestyle blocks,4107.0,True,Born in Asia,birthplace,153.0,201.0,333.0,4.389,5.122,8.156,0.524,False,3.767
+178100,Dinsdale South,Outer suburbs & lifestyle blocks,4107.0,True,Born in Middle East/Africa,birthplace,63.0,108.0,114.0,1.807,2.752,2.792,0.653,False,0.985
+178100,Dinsdale South,Outer suburbs & lifestyle blocks,4107.0,True,Born in Pacific Is.,birthplace,54.0,75.0,102.0,1.549,1.911,2.498,0.773,False,0.949
+178100,Dinsdale South,Outer suburbs & lifestyle blocks,4107.0,True,Buddhist,religion,33.0,27.0,45.0,0.96,0.681,1.096,0.81,False,0.136
+178100,Dinsdale South,Outer suburbs & lifestyle blocks,4107.0,True,Christian,religion,1626.0,1455.0,1155.0,47.295,36.687,28.123,0.869,False,-19.172
+178100,Dinsdale South,Outer suburbs & lifestyle blocks,4107.0,True,European,ethnicity,2757.0,2961.0,2808.0,78.614,74.66,68.371,1.169,False,-10.243
+178100,Dinsdale South,Outer suburbs & lifestyle blocks,4107.0,True,Hindu,religion,51.0,84.0,117.0,1.483,2.118,2.849,0.65,False,1.365
+178100,Dinsdale South,Outer suburbs & lifestyle blocks,4107.0,True,MELAA,ethnicity,30.0,42.0,60.0,0.855,1.059,1.461,0.547,False,0.605
+178100,Dinsdale South,Outer suburbs & lifestyle blocks,4107.0,True,Muslim,religion,21.0,27.0,84.0,0.611,0.681,2.045,0.762,False,1.434
+178100,Dinsdale South,Outer suburbs & lifestyle blocks,4107.0,True,Māori,ethnicity,759.0,1065.0,1176.0,21.642,26.853,28.634,1.126,False,6.992
+178100,Dinsdale South,Outer suburbs & lifestyle blocks,4107.0,True,No religion,religion,1506.0,2013.0,2259.0,43.805,50.756,55.004,1.15,False,11.199
+178100,Dinsdale South,Outer suburbs & lifestyle blocks,4107.0,True,Pacific,ethnicity,132.0,210.0,219.0,3.764,5.295,5.332,0.785,False,1.568
+178100,Dinsdale South,Outer suburbs & lifestyle blocks,4107.0,True,Samoan speakers,language,27.0,27.0,24.0,0.773,0.681,0.584,0.667,False,-0.189
+175501,Flagstaff South,Older suburbs,3495.0,True,Asian,ethnicity,243.0,801.0,1101.0,16.463,30.584,31.502,1.383,False,15.039
+175501,Flagstaff South,Older suburbs,3495.0,True,Born in Asia,birthplace,159.0,549.0,717.0,10.883,21.059,20.55,1.32,False,9.667
+175501,Flagstaff South,Older suburbs,3495.0,True,Born in Middle East/Africa,birthplace,60.0,114.0,183.0,4.107,4.373,5.245,1.227,False,1.138
+175501,Flagstaff South,Older suburbs,3495.0,True,Born in Pacific Is.,birthplace,12.0,24.0,39.0,0.821,0.921,1.118,0.346,False,0.296
+175501,Flagstaff South,Older suburbs,3495.0,True,Buddhist,religion,21.0,33.0,60.0,1.468,1.26,1.717,1.269,False,0.249
+175501,Flagstaff South,Older suburbs,3495.0,True,Christian,religion,702.0,864.0,1230.0,49.057,32.99,35.193,1.087,False,-13.863
+175501,Flagstaff South,Older suburbs,3495.0,True,European,ethnicity,1152.0,1719.0,2280.0,78.049,65.636,65.236,1.116,False,-12.813
+175501,Flagstaff South,Older suburbs,3495.0,True,Hindu,religion,33.0,81.0,147.0,2.306,3.093,4.206,0.96,False,1.9
+175501,Flagstaff South,Older suburbs,3495.0,True,MELAA,ethnicity,18.0,33.0,66.0,1.22,1.26,1.888,0.707,False,0.669
+175501,Flagstaff South,Older suburbs,3495.0,True,Muslim,religion,12.0,33.0,66.0,0.839,1.26,1.888,0.703,False,1.05
+175501,Flagstaff South,Older suburbs,3495.0,True,Māori,ethnicity,126.0,249.0,336.0,8.537,9.507,9.614,0.378,False,1.077
+175501,Flagstaff South,Older suburbs,3495.0,True,No religion,religion,609.0,1374.0,1632.0,42.558,52.463,46.695,0.976,False,4.138
+175501,Flagstaff South,Older suburbs,3495.0,True,Pacific,ethnicity,21.0,33.0,39.0,1.423,1.26,1.116,0.164,False,-0.307
+175501,Flagstaff South,Older suburbs,3495.0,True,Samoan speakers,language,6.0,6.0,0.0,0.412,0.229,0.0,0.0,False,-0.412
+179501,Hamilton Lake North,Middle suburbs,2475.0,True,Asian,ethnicity,282.0,498.0,651.0,15.137,22.372,26.303,1.155,False,11.166
+179501,Hamilton Lake North,Middle suburbs,2475.0,True,Born in Asia,birthplace,216.0,405.0,486.0,11.726,18.544,19.853,1.276,False,8.127
+179501,Hamilton Lake North,Middle suburbs,2475.0,True,Born in Middle East/Africa,birthplace,39.0,63.0,81.0,2.117,2.885,3.309,0.774,False,1.192
+179501,Hamilton Lake North,Middle suburbs,2475.0,True,Born in Pacific Is.,birthplace,48.0,45.0,81.0,2.606,2.06,3.309,1.024,False,0.703
+179501,Hamilton Lake North,Middle suburbs,2475.0,True,Buddhist,religion,21.0,12.0,24.0,1.176,0.539,0.97,0.717,False,-0.207
+179501,Hamilton Lake North,Middle suburbs,2475.0,True,Christian,religion,750.0,687.0,786.0,42.017,30.863,31.758,0.981,False,-10.259
+179501,Hamilton Lake North,Middle suburbs,2475.0,True,European,ethnicity,1284.0,1389.0,1347.0,68.921,62.399,54.424,0.931,False,-14.497
+179501,Hamilton Lake North,Middle suburbs,2475.0,True,Hindu,religion,81.0,117.0,144.0,4.538,5.256,5.818,1.328,False,1.28
+179501,Hamilton Lake North,Middle suburbs,2475.0,True,MELAA,ethnicity,27.0,42.0,78.0,1.449,1.887,3.152,1.18,False,1.702
+179501,Hamilton Lake North,Middle suburbs,2475.0,True,Muslim,religion,21.0,42.0,42.0,1.176,1.887,1.697,0.632,False,0.52
+179501,Hamilton Lake North,Middle suburbs,2475.0,True,Māori,ethnicity,369.0,453.0,561.0,19.807,20.35,22.667,0.891,False,2.86
+179501,Hamilton Lake North,Middle suburbs,2475.0,True,No religion,religion,813.0,1110.0,1155.0,45.546,49.865,46.667,0.976,False,1.12
+179501,Hamilton Lake North,Middle suburbs,2475.0,True,Pacific,ethnicity,87.0,102.0,174.0,4.67,4.582,7.03,1.035,False,2.36
+179501,Hamilton Lake North,Middle suburbs,2475.0,True,Samoan speakers,language,15.0,12.0,24.0,0.821,0.539,0.97,1.107,False,0.149
+176600,Queenwood (Hamilton City),Older suburbs,2436.0,True,Asian,ethnicity,192.0,294.0,375.0,8.731,12.343,15.394,0.676,False,6.663
+176600,Queenwood (Hamilton City),Older suburbs,2436.0,True,Born in Asia,birthplace,120.0,201.0,264.0,5.517,8.513,10.905,0.701,False,5.387
+176600,Queenwood (Hamilton City),Older suburbs,2436.0,True,Born in Middle East/Africa,birthplace,57.0,63.0,111.0,2.621,2.668,4.585,1.073,False,1.964
+176600,Queenwood (Hamilton City),Older suburbs,2436.0,True,Born in Pacific Is.,birthplace,15.0,33.0,27.0,0.69,1.398,1.115,0.345,False,0.426
+176600,Queenwood (Hamilton City),Older suburbs,2436.0,True,Buddhist,religion,24.0,24.0,33.0,1.114,1.008,1.355,1.001,False,0.24
+176600,Queenwood (Hamilton City),Older suburbs,2436.0,True,Christian,religion,1164.0,930.0,771.0,54.039,39.043,31.65,0.977,False,-22.389
+176600,Queenwood (Hamilton City),Older suburbs,2436.0,True,European,ethnicity,1890.0,1959.0,1845.0,85.948,82.242,75.739,1.295,False,-10.209
+176600,Queenwood (Hamilton City),Older suburbs,2436.0,True,Hindu,religion,18.0,33.0,30.0,0.836,1.385,1.232,0.281,False,0.396
+176600,Queenwood (Hamilton City),Older suburbs,2436.0,True,MELAA,ethnicity,18.0,21.0,27.0,0.819,0.882,1.108,0.415,False,0.29
+176600,Queenwood (Hamilton City),Older suburbs,2436.0,True,Muslim,religion,9.0,15.0,15.0,0.418,0.63,0.616,0.229,False,0.198
+176600,Queenwood (Hamilton City),Older suburbs,2436.0,True,Māori,ethnicity,219.0,306.0,399.0,9.959,12.846,16.379,0.644,False,6.42
+176600,Queenwood (Hamilton City),Older suburbs,2436.0,True,No religion,religion,870.0,1203.0,1353.0,40.39,50.504,55.542,1.161,False,15.152
+176600,Queenwood (Hamilton City),Older suburbs,2436.0,True,Pacific,ethnicity,27.0,72.0,102.0,1.228,3.023,4.187,0.616,False,2.959
+176600,Queenwood (Hamilton City),Older suburbs,2436.0,True,Samoan speakers,language,3.0,3.0,9.0,0.137,0.126,0.369,0.422,False,0.232
+181101,Fitzroy (Hamilton City),Outer suburbs & lifestyle blocks,3750.0,True,Asian,ethnicity,129.0,516.0,1191.0,7.107,18.24,31.76,1.394,False,24.653
+181101,Fitzroy (Hamilton City),Outer suburbs & lifestyle blocks,3750.0,True,Born in Asia,birthplace,72.0,282.0,726.0,4.007,10.011,19.548,1.256,False,15.541
+181101,Fitzroy (Hamilton City),Outer suburbs & lifestyle blocks,3750.0,True,Born in Middle East/Africa,birthplace,39.0,111.0,114.0,2.17,3.94,3.069,0.718,False,0.899
+181101,Fitzroy (Hamilton City),Outer suburbs & lifestyle blocks,3750.0,True,Born in Pacific Is.,birthplace,36.0,102.0,171.0,2.003,3.621,4.604,1.425,False,2.601
+181101,Fitzroy (Hamilton City),Outer suburbs & lifestyle blocks,3750.0,True,Buddhist,religion,6.0,9.0,33.0,0.341,0.318,0.88,0.65,False,0.539
+181101,Fitzroy (Hamilton City),Outer suburbs & lifestyle blocks,3750.0,True,Christian,religion,879.0,1254.0,1656.0,49.915,44.327,44.16,1.364,False,-5.755
+181101,Fitzroy (Hamilton City),Outer suburbs & lifestyle blocks,3750.0,True,European,ethnicity,1449.0,1971.0,2079.0,79.835,69.671,55.44,0.948,False,-24.395
+181101,Fitzroy (Hamilton City),Outer suburbs & lifestyle blocks,3750.0,True,Hindu,religion,12.0,99.0,216.0,0.681,3.499,5.76,1.315,False,5.079
+181101,Fitzroy (Hamilton City),Outer suburbs & lifestyle blocks,3750.0,True,MELAA,ethnicity,21.0,33.0,78.0,1.157,1.166,2.08,0.779,False,0.923
+181101,Fitzroy (Hamilton City),Outer suburbs & lifestyle blocks,3750.0,True,Muslim,religion,6.0,27.0,87.0,0.341,0.954,2.32,0.864,False,1.979
+181101,Fitzroy (Hamilton City),Outer suburbs & lifestyle blocks,3750.0,True,Māori,ethnicity,327.0,471.0,684.0,18.017,16.649,18.24,0.717,False,0.223
+181101,Fitzroy (Hamilton City),Outer suburbs & lifestyle blocks,3750.0,True,No religion,religion,762.0,1152.0,1329.0,43.271,40.721,35.44,0.741,False,-7.831
+181101,Fitzroy (Hamilton City),Outer suburbs & lifestyle blocks,3750.0,True,Pacific,ethnicity,84.0,147.0,216.0,4.628,5.196,5.76,0.848,False,1.132
+181101,Fitzroy (Hamilton City),Outer suburbs & lifestyle blocks,3750.0,True,Samoan speakers,language,3.0,3.0,15.0,0.167,0.106,0.4,0.457,False,0.233
+179502,Hamilton Lake South,Older suburbs,2148.0,True,Asian,ethnicity,342.0,417.0,486.0,19.064,21.753,22.626,0.993,False,3.562
+179502,Hamilton Lake South,Older suburbs,2148.0,True,Born in Asia,birthplace,228.0,294.0,351.0,12.752,15.531,16.643,1.069,False,3.891
+179502,Hamilton Lake South,Older suburbs,2148.0,True,Born in Middle East/Africa,birthplace,42.0,48.0,54.0,2.349,2.536,2.56,0.599,False,0.211
+179502,Hamilton Lake South,Older suburbs,2148.0,True,Born in Pacific Is.,birthplace,60.0,45.0,48.0,3.356,2.377,2.276,0.704,False,-1.08
+179502,Hamilton Lake South,Older suburbs,2148.0,True,Buddhist,religion,24.0,12.0,24.0,1.375,0.626,1.117,0.826,False,-0.257
+179502,Hamilton Lake South,Older suburbs,2148.0,True,Christian,religion,900.0,804.0,819.0,51.546,41.941,38.128,1.178,False,-13.418
+179502,Hamilton Lake South,Older suburbs,2148.0,True,European,ethnicity,1227.0,1290.0,1398.0,68.395,67.293,65.084,1.113,False,-3.311
+179502,Hamilton Lake South,Older suburbs,2148.0,True,Hindu,religion,63.0,69.0,87.0,3.608,3.599,4.05,0.925,False,0.442
+179502,Hamilton Lake South,Older suburbs,2148.0,True,MELAA,ethnicity,33.0,51.0,51.0,1.839,2.66,2.374,0.889,False,0.535
+179502,Hamilton Lake South,Older suburbs,2148.0,True,Muslim,religion,12.0,30.0,33.0,0.687,1.565,1.536,0.572,False,0.849
+179502,Hamilton Lake South,Older suburbs,2148.0,True,Māori,ethnicity,285.0,315.0,441.0,15.886,16.432,20.531,0.807,False,4.644
+179502,Hamilton Lake South,Older suburbs,2148.0,True,No religion,religion,657.0,813.0,981.0,37.629,42.41,45.67,0.955,False,8.042
+179502,Hamilton Lake South,Older suburbs,2148.0,True,Pacific,ethnicity,60.0,81.0,99.0,3.344,4.225,4.609,0.678,False,1.264
+179502,Hamilton Lake South,Older suburbs,2148.0,True,Samoan speakers,language,9.0,6.0,12.0,0.505,0.313,0.559,0.638,False,0.054
+179600,Peachgrove,Outer suburbs & lifestyle blocks,3618.0,True,Asian,ethnicity,528.0,693.0,903.0,16.296,18.857,24.959,1.096,False,8.662
+179600,Peachgrove,Outer suburbs & lifestyle blocks,3618.0,True,Born in Asia,birthplace,342.0,471.0,657.0,10.644,13.094,18.311,1.176,False,7.667
+179600,Peachgrove,Outer suburbs & lifestyle blocks,3618.0,True,Born in Middle East/Africa,birthplace,186.0,141.0,147.0,5.789,3.92,4.097,0.959,False,-1.692
+179600,Peachgrove,Outer suburbs & lifestyle blocks,3618.0,True,Born in Pacific Is.,birthplace,111.0,123.0,114.0,3.455,3.42,3.177,0.983,False,-0.277
+179600,Peachgrove,Outer suburbs & lifestyle blocks,3618.0,True,Buddhist,religion,48.0,24.0,51.0,1.572,0.653,1.41,1.042,False,-0.162
+179600,Peachgrove,Outer suburbs & lifestyle blocks,3618.0,True,Christian,religion,1431.0,1518.0,1257.0,46.857,41.306,34.743,1.073,False,-12.114
+179600,Peachgrove,Outer suburbs & lifestyle blocks,3618.0,True,European,ethnicity,2235.0,2391.0,2070.0,68.981,65.061,57.214,0.978,False,-11.768
+179600,Peachgrove,Outer suburbs & lifestyle blocks,3618.0,True,Hindu,religion,165.0,198.0,225.0,5.403,5.388,6.219,1.42,False,0.816
+179600,Peachgrove,Outer suburbs & lifestyle blocks,3618.0,True,MELAA,ethnicity,162.0,114.0,147.0,5.0,3.102,4.063,1.522,False,-0.937
+179600,Peachgrove,Outer suburbs & lifestyle blocks,3618.0,True,Muslim,religion,132.0,105.0,198.0,4.322,2.857,5.473,2.038,False,1.15
+179600,Peachgrove,Outer suburbs & lifestyle blocks,3618.0,True,Māori,ethnicity,489.0,732.0,759.0,15.093,19.918,20.978,0.825,False,5.886
+179600,Peachgrove,Outer suburbs & lifestyle blocks,3618.0,True,No religion,religion,1107.0,1455.0,1500.0,36.248,39.592,41.459,0.867,False,5.212
+179600,Peachgrove,Outer suburbs & lifestyle blocks,3618.0,True,Pacific,ethnicity,159.0,216.0,234.0,4.907,5.878,6.468,0.952,False,1.56
+179600,Peachgrove,Outer suburbs & lifestyle blocks,3618.0,True,Samoan speakers,language,15.0,21.0,27.0,0.475,0.571,0.746,0.852,False,0.271
+176101,Te Manatu,Older suburbs,4296.0,True,Asian,ethnicity,684.0,1254.0,1524.0,25.055,33.307,35.475,1.557,False,10.42
+176101,Te Manatu,Older suburbs,4296.0,True,Born in Asia,birthplace,459.0,837.0,1035.0,16.944,22.464,24.211,1.555,False,7.267
+176101,Te Manatu,Older suburbs,4296.0,True,Born in Middle East/Africa,birthplace,231.0,321.0,504.0,8.527,8.615,11.789,2.758,True,3.262
+176101,Te Manatu,Older suburbs,4296.0,True,Born in Pacific Is.,birthplace,48.0,99.0,102.0,1.772,2.657,2.386,0.738,False,0.614
+176101,Te Manatu,Older suburbs,4296.0,True,Buddhist,religion,54.0,66.0,66.0,2.02,1.753,1.536,1.136,False,-0.484
+176101,Te Manatu,Older suburbs,4296.0,True,Christian,religion,1272.0,1272.0,1440.0,47.587,33.785,33.52,1.035,False,-14.067
+176101,Te Manatu,Older suburbs,4296.0,True,European,ethnicity,1818.0,2160.0,2289.0,66.593,57.371,53.282,0.911,False,-13.311
+176101,Te Manatu,Older suburbs,4296.0,True,Hindu,religion,114.0,216.0,294.0,4.265,5.737,6.844,1.563,False,2.579
+176101,Te Manatu,Older suburbs,4296.0,True,MELAA,ethnicity,135.0,153.0,162.0,4.945,4.064,3.771,1.412,False,-1.174
+176101,Te Manatu,Older suburbs,4296.0,True,Muslim,religion,75.0,156.0,138.0,2.806,4.143,3.212,1.196,False,0.406
+176101,Te Manatu,Older suburbs,4296.0,True,Māori,ethnicity,246.0,429.0,603.0,9.011,11.394,14.036,0.552,False,5.025
+176101,Te Manatu,Older suburbs,4296.0,True,No religion,religion,1026.0,1641.0,1797.0,38.384,43.586,41.83,0.874,False,3.446
+176101,Te Manatu,Older suburbs,4296.0,True,Pacific,ethnicity,51.0,108.0,144.0,1.868,2.869,3.352,0.493,False,1.484
+176101,Te Manatu,Older suburbs,4296.0,True,Samoan speakers,language,3.0,18.0,21.0,0.111,0.478,0.489,0.558,False,0.377
+179300,Claudelands,Middle suburbs,2883.0,True,Asian,ethnicity,432.0,687.0,576.0,16.327,22.473,19.979,0.877,False,3.653
+179300,Claudelands,Middle suburbs,2883.0,True,Born in Asia,birthplace,339.0,564.0,441.0,12.856,18.706,15.539,0.998,False,2.684
+179300,Claudelands,Middle suburbs,2883.0,True,Born in Middle East/Africa,birthplace,102.0,84.0,114.0,3.868,2.786,4.017,0.94,False,0.149
+179300,Claudelands,Middle suburbs,2883.0,True,Born in Pacific Is.,birthplace,87.0,69.0,48.0,3.299,2.289,1.691,0.523,False,-1.608
+179300,Claudelands,Middle suburbs,2883.0,True,Buddhist,religion,48.0,42.0,30.0,1.856,1.374,1.041,0.769,False,-0.816
+179300,Claudelands,Middle suburbs,2883.0,True,Christian,religion,1089.0,927.0,753.0,42.111,30.324,26.119,0.807,False,-15.993
+179300,Claudelands,Middle suburbs,2883.0,True,European,ethnicity,1779.0,1854.0,1770.0,67.234,60.648,61.394,1.05,False,-5.839
+179300,Claudelands,Middle suburbs,2883.0,True,Hindu,religion,132.0,231.0,156.0,5.104,7.556,5.411,1.235,False,0.307
+179300,Claudelands,Middle suburbs,2883.0,True,MELAA,ethnicity,69.0,75.0,60.0,2.608,2.453,2.081,0.78,False,-0.527
+179300,Claudelands,Middle suburbs,2883.0,True,Muslim,religion,105.0,129.0,111.0,4.06,4.22,3.85,1.434,False,-0.21
+179300,Claudelands,Middle suburbs,2883.0,True,Māori,ethnicity,531.0,645.0,714.0,20.068,21.099,24.766,0.974,False,4.698
+179300,Claudelands,Middle suburbs,2883.0,True,No religion,religion,1059.0,1341.0,1527.0,40.951,43.867,52.966,1.107,False,12.014
+179300,Claudelands,Middle suburbs,2883.0,True,Pacific,ethnicity,114.0,156.0,180.0,4.308,5.103,6.243,0.919,False,1.935
+179300,Claudelands,Middle suburbs,2883.0,True,Samoan speakers,language,12.0,21.0,18.0,0.455,0.687,0.624,0.713,False,0.169
+179700,Hamilton East Village,Middle suburbs,3117.0,True,Asian,ethnicity,600.0,876.0,786.0,21.906,27.341,25.217,1.107,False,3.311
+179700,Hamilton East Village,Middle suburbs,3117.0,True,Born in Asia,birthplace,420.0,666.0,624.0,15.419,21.183,20.175,1.296,False,4.756
+179700,Hamilton East Village,Middle suburbs,3117.0,True,Born in Middle East/Africa,birthplace,105.0,96.0,96.0,3.855,3.053,3.104,0.726,False,-0.751
+179700,Hamilton East Village,Middle suburbs,3117.0,True,Born in Pacific Is.,birthplace,150.0,150.0,90.0,5.507,4.771,2.91,0.9,False,-2.597
+179700,Hamilton East Village,Middle suburbs,3117.0,True,Buddhist,religion,42.0,33.0,57.0,1.595,1.03,1.829,1.352,False,0.234
+179700,Hamilton East Village,Middle suburbs,3117.0,True,Christian,religion,1245.0,1236.0,1092.0,47.267,38.577,35.034,1.082,False,-12.233
+179700,Hamilton East Village,Middle suburbs,3117.0,True,European,ethnicity,1719.0,1845.0,1740.0,62.76,57.584,55.823,0.955,False,-6.937
+179700,Hamilton East Village,Middle suburbs,3117.0,True,Hindu,religion,192.0,261.0,183.0,7.289,8.146,5.871,1.34,False,-1.418
+179700,Hamilton East Village,Middle suburbs,3117.0,True,MELAA,ethnicity,51.0,69.0,99.0,1.862,2.154,3.176,1.19,False,1.314
+179700,Hamilton East Village,Middle suburbs,3117.0,True,Muslim,religion,51.0,93.0,87.0,1.936,2.903,2.791,1.039,False,0.855
+179700,Hamilton East Village,Middle suburbs,3117.0,True,Māori,ethnicity,483.0,585.0,768.0,17.634,18.258,24.639,0.969,False,7.005
+179700,Hamilton East Village,Middle suburbs,3117.0,True,No religion,religion,945.0,1257.0,1356.0,35.877,39.232,43.503,0.909,False,7.626
+179700,Hamilton East Village,Middle suburbs,3117.0,True,Pacific,ethnicity,144.0,162.0,192.0,5.257,5.056,6.16,0.907,False,0.902
+179700,Hamilton East Village,Middle suburbs,3117.0,True,Samoan speakers,language,15.0,27.0,21.0,0.553,0.843,0.674,0.769,False,0.121
+177200,Nawton East,Crowded family suburbs,4377.0,True,Asian,ethnicity,309.0,441.0,714.0,8.327,10.47,16.313,0.716,False,7.986
+177200,Nawton East,Crowded family suburbs,4377.0,True,Born in Asia,birthplace,156.0,261.0,426.0,4.238,6.268,9.827,0.631,False,5.589
+177200,Nawton East,Crowded family suburbs,4377.0,True,Born in Middle East/Africa,birthplace,42.0,54.0,57.0,1.141,1.297,1.315,0.308,False,0.174
+177200,Nawton East,Crowded family suburbs,4377.0,True,Born in Pacific Is.,birthplace,156.0,162.0,189.0,4.238,3.89,4.36,1.349,False,0.122
+177200,Nawton East,Crowded family suburbs,4377.0,True,Buddhist,religion,57.0,60.0,60.0,1.59,1.425,1.371,1.013,False,-0.219
+177200,Nawton East,Crowded family suburbs,4377.0,True,Christian,religion,1461.0,1338.0,1209.0,40.753,31.766,27.622,0.853,False,-13.131
+177200,Nawton East,Crowded family suburbs,4377.0,True,European,ethnicity,2400.0,2556.0,2352.0,64.673,60.684,53.735,0.919,False,-10.937
+177200,Nawton East,Crowded family suburbs,4377.0,True,Hindu,religion,81.0,123.0,171.0,2.259,2.92,3.907,0.892,False,1.647
+177200,Nawton East,Crowded family suburbs,4377.0,True,MELAA,ethnicity,24.0,42.0,57.0,0.647,0.997,1.302,0.488,False,0.656
+177200,Nawton East,Crowded family suburbs,4377.0,True,Muslim,religion,24.0,63.0,96.0,0.669,1.496,2.193,0.817,False,1.524
+177200,Nawton East,Crowded family suburbs,4377.0,True,Māori,ethnicity,1341.0,1677.0,1776.0,36.136,39.815,40.576,1.595,False,4.44
+177200,Nawton East,Crowded family suburbs,4377.0,True,No religion,religion,1641.0,2103.0,2271.0,45.774,49.929,51.885,1.085,False,6.111
+177200,Nawton East,Crowded family suburbs,4377.0,True,Pacific,ethnicity,294.0,393.0,459.0,7.922,9.33,10.487,1.544,False,2.564
+177200,Nawton East,Crowded family suburbs,4377.0,True,Samoan speakers,language,63.0,51.0,69.0,1.716,1.211,1.576,1.8,False,-0.139
+177901,Dinsdale North,Outer suburbs & lifestyle blocks,3993.0,True,Asian,ethnicity,279.0,378.0,585.0,8.108,9.821,14.651,0.643,False,6.543
+177901,Dinsdale North,Outer suburbs & lifestyle blocks,3993.0,True,Born in Asia,birthplace,168.0,207.0,360.0,4.904,5.42,9.077,0.583,False,4.173
+177901,Dinsdale North,Outer suburbs & lifestyle blocks,3993.0,True,Born in Middle East/Africa,birthplace,54.0,54.0,66.0,1.576,1.414,1.664,0.389,False,0.088
+177901,Dinsdale North,Outer suburbs & lifestyle blocks,3993.0,True,Born in Pacific Is.,birthplace,84.0,114.0,162.0,2.452,2.985,4.085,1.264,False,1.633
+177901,Dinsdale North,Outer suburbs & lifestyle blocks,3993.0,True,Buddhist,religion,54.0,36.0,36.0,1.604,0.935,0.902,0.666,False,-0.703
+177901,Dinsdale North,Outer suburbs & lifestyle blocks,3993.0,True,Christian,religion,1542.0,1326.0,1239.0,45.811,34.451,31.029,0.958,False,-14.782
+177901,Dinsdale North,Outer suburbs & lifestyle blocks,3993.0,True,European,ethnicity,2628.0,2787.0,2631.0,76.373,72.408,65.89,1.127,False,-10.483
+177901,Dinsdale North,Outer suburbs & lifestyle blocks,3993.0,True,Hindu,religion,69.0,99.0,114.0,2.05,2.572,2.855,0.652,False,0.805
+177901,Dinsdale North,Outer suburbs & lifestyle blocks,3993.0,True,MELAA,ethnicity,48.0,36.0,60.0,1.395,0.935,1.503,0.563,False,0.108
+177901,Dinsdale North,Outer suburbs & lifestyle blocks,3993.0,True,Muslim,religion,21.0,27.0,81.0,0.624,0.701,2.029,0.755,False,1.405
+177901,Dinsdale North,Outer suburbs & lifestyle blocks,3993.0,True,Māori,ethnicity,813.0,1164.0,1254.0,23.627,30.242,31.405,1.235,False,7.778
+177901,Dinsdale North,Outer suburbs & lifestyle blocks,3993.0,True,No religion,religion,1512.0,1977.0,2094.0,44.92,51.364,52.442,1.096,False,7.522
+177901,Dinsdale North,Outer suburbs & lifestyle blocks,3993.0,True,Pacific,ethnicity,168.0,240.0,327.0,4.882,6.235,8.189,1.205,False,3.307
+177901,Dinsdale North,Outer suburbs & lifestyle blocks,3993.0,True,Samoan speakers,language,15.0,24.0,42.0,0.437,0.624,1.052,1.201,False,0.614
+178000,Maeroa,Outer suburbs & lifestyle blocks,3789.0,True,Asian,ethnicity,258.0,450.0,489.0,8.261,12.077,12.906,0.567,False,4.644
+178000,Maeroa,Outer suburbs & lifestyle blocks,3789.0,True,Born in Asia,birthplace,147.0,297.0,321.0,4.757,8.068,8.56,0.55,False,3.803
+178000,Maeroa,Outer suburbs & lifestyle blocks,3789.0,True,Born in Middle East/Africa,birthplace,48.0,81.0,102.0,1.553,2.2,2.72,0.636,False,1.167
+178000,Maeroa,Outer suburbs & lifestyle blocks,3789.0,True,Born in Pacific Is.,birthplace,102.0,132.0,123.0,3.301,3.586,3.28,1.015,False,-0.021
+178000,Maeroa,Outer suburbs & lifestyle blocks,3789.0,True,Buddhist,religion,27.0,18.0,15.0,0.896,0.483,0.396,0.293,False,-0.501
+178000,Maeroa,Outer suburbs & lifestyle blocks,3789.0,True,Christian,religion,1326.0,1263.0,1107.0,44.024,33.897,29.216,0.902,False,-14.808
+178000,Maeroa,Outer suburbs & lifestyle blocks,3789.0,True,European,ethnicity,2277.0,2469.0,2427.0,72.911,66.264,64.054,1.095,False,-8.857
+178000,Maeroa,Outer suburbs & lifestyle blocks,3789.0,True,Hindu,religion,81.0,117.0,120.0,2.689,3.14,3.167,0.723,False,0.478
+178000,Maeroa,Outer suburbs & lifestyle blocks,3789.0,True,MELAA,ethnicity,42.0,69.0,93.0,1.345,1.852,2.454,0.919,False,1.11
+178000,Maeroa,Outer suburbs & lifestyle blocks,3789.0,True,Muslim,religion,36.0,69.0,102.0,1.195,1.852,2.692,1.003,False,1.497
+178000,Maeroa,Outer suburbs & lifestyle blocks,3789.0,True,Māori,ethnicity,858.0,1065.0,1203.0,27.474,28.583,31.75,1.248,False,4.276
+178000,Maeroa,Outer suburbs & lifestyle blocks,3789.0,True,No religion,religion,1395.0,1821.0,2028.0,46.315,48.873,53.523,1.119,False,7.209
+178000,Maeroa,Outer suburbs & lifestyle blocks,3789.0,True,Pacific,ethnicity,198.0,243.0,300.0,6.34,6.522,7.918,1.165,False,1.578
+178000,Maeroa,Outer suburbs & lifestyle blocks,3789.0,True,Samoan speakers,language,15.0,39.0,33.0,0.49,1.047,0.871,0.995,False,0.381
+176900,Huntington,Older suburbs,2511.0,True,Asian,ethnicity,465.0,606.0,633.0,19.399,23.543,25.209,1.107,False,5.81
+176900,Huntington,Older suburbs,2511.0,True,Born in Asia,birthplace,339.0,414.0,450.0,14.214,16.197,18.029,1.158,False,3.815
+176900,Huntington,Older suburbs,2511.0,True,Born in Middle East/Africa,birthplace,81.0,96.0,147.0,3.396,3.756,5.889,1.378,False,2.493
+176900,Huntington,Older suburbs,2511.0,True,Born in Pacific Is.,birthplace,36.0,30.0,30.0,1.509,1.174,1.202,0.372,False,-0.308
+176900,Huntington,Older suburbs,2511.0,True,Buddhist,religion,60.0,57.0,39.0,2.538,2.214,1.553,1.148,False,-0.985
+176900,Huntington,Older suburbs,2511.0,True,Christian,religion,1263.0,1104.0,975.0,53.426,42.89,38.829,1.199,False,-14.597
+176900,Huntington,Older suburbs,2511.0,True,European,ethnicity,1827.0,1869.0,1725.0,76.22,72.611,68.698,1.175,False,-7.523
+176900,Huntington,Older suburbs,2511.0,True,Hindu,religion,45.0,48.0,57.0,1.904,1.865,2.27,0.518,False,0.366
+176900,Huntington,Older suburbs,2511.0,True,MELAA,ethnicity,42.0,33.0,51.0,1.752,1.282,2.031,0.761,False,0.279
+176900,Huntington,Older suburbs,2511.0,True,Muslim,religion,57.0,45.0,60.0,2.411,1.748,2.389,0.89,False,-0.022
+176900,Huntington,Older suburbs,2511.0,True,Māori,ethnicity,171.0,216.0,264.0,7.134,8.392,10.514,0.413,False,3.38
+176900,Huntington,Older suburbs,2511.0,True,No religion,religion,891.0,1146.0,1188.0,37.69,44.522,47.312,0.989,False,9.621
+176900,Huntington,Older suburbs,2511.0,True,Pacific,ethnicity,42.0,33.0,60.0,1.752,1.282,2.389,0.352,False,0.637
+176900,Huntington,Older suburbs,2511.0,True,Samoan speakers,language,6.0,3.0,9.0,0.251,0.117,0.358,0.409,False,0.107
+177800,Porritt,Crowded family suburbs,2676.0,True,Asian,ethnicity,261.0,372.0,453.0,11.885,14.123,16.928,0.743,False,5.043
+177800,Porritt,Crowded family suburbs,2676.0,True,Born in Asia,birthplace,183.0,270.0,330.0,8.414,10.369,12.415,0.798,False,4.002
+177800,Porritt,Crowded family suburbs,2676.0,True,Born in Middle East/Africa,birthplace,96.0,123.0,132.0,4.414,4.724,4.966,1.162,False,0.552
+177800,Porritt,Crowded family suburbs,2676.0,True,Born in Pacific Is.,birthplace,78.0,117.0,99.0,3.586,4.493,3.725,1.152,False,0.138
+177800,Porritt,Crowded family suburbs,2676.0,True,Buddhist,religion,60.0,60.0,63.0,2.801,2.278,2.354,1.74,False,-0.447
+177800,Porritt,Crowded family suburbs,2676.0,True,Christian,religion,1077.0,1074.0,948.0,50.28,40.774,35.426,1.094,False,-14.854
+177800,Porritt,Crowded family suburbs,2676.0,True,European,ethnicity,1359.0,1449.0,1371.0,61.885,55.011,51.233,0.876,False,-10.652
+177800,Porritt,Crowded family suburbs,2676.0,True,Hindu,religion,48.0,45.0,63.0,2.241,1.708,2.354,0.538,False,0.113
+177800,Porritt,Crowded family suburbs,2676.0,True,MELAA,ethnicity,93.0,120.0,108.0,4.235,4.556,4.036,1.512,False,-0.199
+177800,Porritt,Crowded family suburbs,2676.0,True,Muslim,religion,63.0,96.0,75.0,2.941,3.645,2.803,1.044,False,-0.138
+177800,Porritt,Crowded family suburbs,2676.0,True,Māori,ethnicity,567.0,840.0,960.0,25.82,31.891,35.874,1.41,False,10.055
+177800,Porritt,Crowded family suburbs,2676.0,True,No religion,religion,795.0,1113.0,1251.0,37.115,42.255,46.749,0.977,False,9.634
+177800,Porritt,Crowded family suburbs,2676.0,True,Pacific,ethnicity,159.0,252.0,291.0,7.24,9.567,10.874,1.601,False,3.634
+177800,Porritt,Crowded family suburbs,2676.0,True,Samoan speakers,language,42.0,72.0,60.0,1.936,2.733,2.242,2.561,False,0.306
+177400,Forest Lake (Hamilton City),Outer suburbs & lifestyle blocks,2622.0,True,Asian,ethnicity,231.0,276.0,402.0,10.534,11.098,15.332,0.673,False,4.798
+177400,Forest Lake (Hamilton City),Outer suburbs & lifestyle blocks,2622.0,True,Born in Asia,birthplace,147.0,171.0,252.0,6.777,6.917,9.7,0.623,False,2.922
+177400,Forest Lake (Hamilton City),Outer suburbs & lifestyle blocks,2622.0,True,Born in Middle East/Africa,birthplace,30.0,42.0,60.0,1.383,1.699,2.309,0.54,False,0.926
+177400,Forest Lake (Hamilton City),Outer suburbs & lifestyle blocks,2622.0,True,Born in Pacific Is.,birthplace,39.0,60.0,60.0,1.798,2.427,2.309,0.715,False,0.511
+177400,Forest Lake (Hamilton City),Outer suburbs & lifestyle blocks,2622.0,True,Buddhist,religion,36.0,21.0,27.0,1.678,0.844,1.03,0.761,False,-0.649
+177400,Forest Lake (Hamilton City),Outer suburbs & lifestyle blocks,2622.0,True,Christian,religion,1014.0,960.0,858.0,47.273,38.601,32.723,1.011,False,-14.55
+177400,Forest Lake (Hamilton City),Outer suburbs & lifestyle blocks,2622.0,True,European,ethnicity,1707.0,1833.0,1776.0,77.839,73.703,67.735,1.158,False,-10.104
+177400,Forest Lake (Hamilton City),Outer suburbs & lifestyle blocks,2622.0,True,Hindu,religion,42.0,69.0,90.0,1.958,2.774,3.432,0.784,False,1.474
+177400,Forest Lake (Hamilton City),Outer suburbs & lifestyle blocks,2622.0,True,MELAA,ethnicity,15.0,42.0,42.0,0.684,1.689,1.602,0.6,False,0.918
+177400,Forest Lake (Hamilton City),Outer suburbs & lifestyle blocks,2622.0,True,Muslim,religion,24.0,36.0,30.0,1.119,1.448,1.144,0.426,False,0.025
+177400,Forest Lake (Hamilton City),Outer suburbs & lifestyle blocks,2622.0,True,Māori,ethnicity,405.0,558.0,711.0,18.468,22.437,27.117,1.066,False,8.649
+177400,Forest Lake (Hamilton City),Outer suburbs & lifestyle blocks,2622.0,True,No religion,religion,930.0,1164.0,1311.0,43.357,46.803,50.0,1.045,False,6.643
+177400,Forest Lake (Hamilton City),Outer suburbs & lifestyle blocks,2622.0,True,Pacific,ethnicity,72.0,117.0,153.0,3.283,4.704,5.835,0.859,False,2.552
+177400,Forest Lake (Hamilton City),Outer suburbs & lifestyle blocks,2622.0,True,Samoan speakers,language,12.0,6.0,12.0,0.552,0.241,0.458,0.523,False,-0.094
+178500,Fairview Downs,Outer suburbs & lifestyle blocks,3402.0,True,Asian,ethnicity,219.0,405.0,588.0,7.774,12.652,17.284,0.759,False,9.51
+178500,Fairview Downs,Outer suburbs & lifestyle blocks,3402.0,True,Born in Asia,birthplace,105.0,255.0,363.0,3.731,8.049,10.736,0.69,False,7.005
+178500,Fairview Downs,Outer suburbs & lifestyle blocks,3402.0,True,Born in Middle East/Africa,birthplace,105.0,144.0,141.0,3.731,4.545,4.17,0.976,False,0.439
+178500,Fairview Downs,Outer suburbs & lifestyle blocks,3402.0,True,Born in Pacific Is.,birthplace,111.0,93.0,129.0,3.945,2.936,3.815,1.181,False,-0.129
+178500,Fairview Downs,Outer suburbs & lifestyle blocks,3402.0,True,Buddhist,religion,30.0,42.0,51.0,1.1,1.312,1.499,1.108,False,0.399
+178500,Fairview Downs,Outer suburbs & lifestyle blocks,3402.0,True,Christian,religion,1209.0,1071.0,1002.0,44.334,33.458,29.453,0.91,False,-14.881
+178500,Fairview Downs,Outer suburbs & lifestyle blocks,3402.0,True,European,ethnicity,1857.0,1959.0,2019.0,65.921,61.2,59.347,1.015,False,-6.574
+178500,Fairview Downs,Outer suburbs & lifestyle blocks,3402.0,True,Hindu,religion,42.0,90.0,117.0,1.54,2.812,3.439,0.785,False,1.899
+178500,Fairview Downs,Outer suburbs & lifestyle blocks,3402.0,True,MELAA,ethnicity,84.0,102.0,120.0,2.982,3.187,3.527,1.321,False,0.545
+178500,Fairview Downs,Outer suburbs & lifestyle blocks,3402.0,True,Muslim,religion,90.0,117.0,111.0,3.3,3.655,3.263,1.215,False,-0.038
+178500,Fairview Downs,Outer suburbs & lifestyle blocks,3402.0,True,Māori,ethnicity,858.0,978.0,1017.0,30.458,30.553,29.894,1.175,False,-0.564
+178500,Fairview Downs,Outer suburbs & lifestyle blocks,3402.0,True,No religion,religion,1182.0,1515.0,1734.0,43.344,47.329,50.97,1.066,False,7.626
+178500,Fairview Downs,Outer suburbs & lifestyle blocks,3402.0,True,Pacific,ethnicity,210.0,231.0,324.0,7.455,7.216,9.524,1.402,False,2.069
+178500,Fairview Downs,Outer suburbs & lifestyle blocks,3402.0,True,Samoan speakers,language,24.0,24.0,27.0,0.855,0.75,0.794,0.906,False,-0.061
+181000,Resthill,Outer suburbs & lifestyle blocks,2439.0,True,Asian,ethnicity,171.0,510.0,567.0,8.865,20.91,23.247,1.021,False,14.383
+181000,Resthill,Outer suburbs & lifestyle blocks,2439.0,True,Born in Asia,birthplace,78.0,261.0,291.0,4.062,10.848,11.975,0.769,False,7.913
+181000,Resthill,Outer suburbs & lifestyle blocks,2439.0,True,Born in Middle East/Africa,birthplace,42.0,84.0,93.0,2.188,3.491,3.827,0.895,False,1.64
+181000,Resthill,Outer suburbs & lifestyle blocks,2439.0,True,Born in Pacific Is.,birthplace,63.0,123.0,123.0,3.281,5.112,5.062,1.566,False,1.78
+181000,Resthill,Outer suburbs & lifestyle blocks,2439.0,True,Buddhist,religion,15.0,15.0,15.0,0.792,0.615,0.615,0.455,False,-0.177
+181000,Resthill,Outer suburbs & lifestyle blocks,2439.0,True,Christian,religion,981.0,1032.0,858.0,51.823,42.312,35.178,1.086,False,-16.644
+181000,Resthill,Outer suburbs & lifestyle blocks,2439.0,True,European,ethnicity,1521.0,1659.0,1536.0,78.849,68.02,62.977,1.077,False,-15.873
+181000,Resthill,Outer suburbs & lifestyle blocks,2439.0,True,Hindu,religion,51.0,138.0,138.0,2.694,5.658,5.658,1.292,False,2.964
+181000,Resthill,Outer suburbs & lifestyle blocks,2439.0,True,MELAA,ethnicity,21.0,48.0,60.0,1.089,1.968,2.46,0.921,False,1.371
+181000,Resthill,Outer suburbs & lifestyle blocks,2439.0,True,Muslim,religion,9.0,27.0,48.0,0.475,1.107,1.968,0.733,False,1.493
+181000,Resthill,Outer suburbs & lifestyle blocks,2439.0,True,Māori,ethnicity,366.0,498.0,558.0,18.974,20.418,22.878,0.899,False,3.905
+181000,Resthill,Outer suburbs & lifestyle blocks,2439.0,True,No religion,religion,753.0,978.0,1143.0,39.778,40.098,46.863,0.98,False,7.085
+181000,Resthill,Outer suburbs & lifestyle blocks,2439.0,True,Pacific,ethnicity,66.0,120.0,117.0,3.421,4.92,4.797,0.706,False,1.376
+181000,Resthill,Outer suburbs & lifestyle blocks,2439.0,True,Samoan speakers,language,9.0,12.0,15.0,0.467,0.492,0.615,0.702,False,0.148
+180500,Bader,Crowded family suburbs,2718.0,True,Asian,ethnicity,234.0,261.0,423.0,11.624,10.211,15.563,0.683,False,3.938
+180500,Bader,Crowded family suburbs,2718.0,True,Born in Asia,birthplace,147.0,177.0,273.0,7.38,7.015,10.156,0.653,False,2.777
+180500,Bader,Crowded family suburbs,2718.0,True,Born in Middle East/Africa,birthplace,36.0,60.0,69.0,1.807,2.378,2.567,0.601,False,0.76
+180500,Bader,Crowded family suburbs,2718.0,True,Born in Pacific Is.,birthplace,105.0,93.0,141.0,5.271,3.686,5.246,1.623,False,-0.026
+180500,Bader,Crowded family suburbs,2718.0,True,Buddhist,religion,18.0,12.0,9.0,0.938,0.469,0.331,0.245,False,-0.606
+180500,Bader,Crowded family suburbs,2718.0,True,Christian,religion,882.0,903.0,912.0,45.938,35.329,33.554,1.036,False,-12.383
+180500,Bader,Crowded family suburbs,2718.0,True,European,ethnicity,1077.0,1245.0,1140.0,53.502,48.709,41.943,0.717,False,-11.56
+180500,Bader,Crowded family suburbs,2718.0,True,Hindu,religion,39.0,33.0,51.0,2.031,1.291,1.876,0.428,False,-0.155
+180500,Bader,Crowded family suburbs,2718.0,True,MELAA,ethnicity,30.0,24.0,60.0,1.49,0.939,2.208,0.827,False,0.717
+180500,Bader,Crowded family suburbs,2718.0,True,Muslim,religion,27.0,30.0,66.0,1.406,1.174,2.428,0.904,False,1.022
+180500,Bader,Crowded family suburbs,2718.0,True,Māori,ethnicity,828.0,1302.0,1323.0,41.133,50.939,48.675,1.914,False,7.543
+180500,Bader,Crowded family suburbs,2718.0,True,No religion,religion,822.0,1290.0,1323.0,42.812,50.469,48.675,1.018,False,5.863
+180500,Bader,Crowded family suburbs,2718.0,True,Pacific,ethnicity,201.0,270.0,390.0,9.985,10.563,14.349,2.112,True,4.364
+180500,Bader,Crowded family suburbs,2718.0,True,Samoan speakers,language,42.0,48.0,48.0,2.115,1.878,1.766,2.017,False,-0.349
+176201,Rototuna South West,Older suburbs,2193.0,True,Asian,ethnicity,321.0,453.0,501.0,16.042,20.885,22.845,1.003,False,6.803
+176201,Rototuna South West,Older suburbs,2193.0,True,Born in Asia,birthplace,225.0,306.0,330.0,11.346,14.167,15.089,0.969,False,3.743
+176201,Rototuna South West,Older suburbs,2193.0,True,Born in Middle East/Africa,birthplace,96.0,84.0,159.0,4.841,3.889,7.27,1.701,False,2.429
+176201,Rototuna South West,Older suburbs,2193.0,True,Born in Pacific Is.,birthplace,21.0,36.0,33.0,1.059,1.667,1.509,0.467,False,0.45
+176201,Rototuna South West,Older suburbs,2193.0,True,Buddhist,religion,24.0,21.0,18.0,1.223,0.968,0.821,0.607,False,-0.402
+176201,Rototuna South West,Older suburbs,2193.0,True,Christian,religion,1089.0,858.0,777.0,55.505,39.557,35.431,1.094,False,-20.074
+176201,Rototuna South West,Older suburbs,2193.0,True,European,ethnicity,1569.0,1572.0,1548.0,78.411,72.476,70.588,1.207,False,-7.823
+176201,Rototuna South West,Older suburbs,2193.0,True,Hindu,religion,57.0,63.0,63.0,2.905,2.905,2.873,0.656,False,-0.032
+176201,Rototuna South West,Older suburbs,2193.0,True,MELAA,ethnicity,18.0,42.0,75.0,0.9,1.936,3.42,1.281,False,2.52
+176201,Rototuna South West,Older suburbs,2193.0,True,Muslim,religion,15.0,24.0,51.0,0.765,1.107,2.326,0.866,False,1.561
+176201,Rototuna South West,Older suburbs,2193.0,True,Māori,ethnicity,183.0,207.0,231.0,9.145,9.544,10.534,0.414,False,1.388
+176201,Rototuna South West,Older suburbs,2193.0,True,No religion,religion,705.0,1017.0,1053.0,35.933,46.888,48.016,1.004,False,12.084
+176201,Rototuna South West,Older suburbs,2193.0,True,Pacific,ethnicity,36.0,48.0,48.0,1.799,2.213,2.189,0.322,False,0.39
+176201,Rototuna South West,Older suburbs,2193.0,True,Samoan speakers,language,0.0,15.0,6.0,0.0,0.692,0.274,0.312,False,0.274
+176000,Pukete East,Older suburbs,2433.0,True,Asian,ethnicity,141.0,255.0,294.0,6.386,10.801,12.084,0.531,False,5.698
+176000,Pukete East,Older suburbs,2433.0,True,Born in Asia,birthplace,87.0,156.0,189.0,3.994,6.633,7.846,0.504,False,3.851
+176000,Pukete East,Older suburbs,2433.0,True,Born in Middle East/Africa,birthplace,51.0,57.0,111.0,2.342,2.423,4.608,1.078,False,2.266
+176000,Pukete East,Older suburbs,2433.0,True,Born in Pacific Is.,birthplace,21.0,33.0,21.0,0.964,1.403,0.872,0.27,False,-0.092
+176000,Pukete East,Older suburbs,2433.0,True,Buddhist,religion,15.0,21.0,24.0,0.695,0.889,0.986,0.729,False,0.291
+176000,Pukete East,Older suburbs,2433.0,True,Christian,religion,909.0,768.0,723.0,42.142,32.529,29.716,0.918,False,-12.425
+176000,Pukete East,Older suburbs,2433.0,True,European,ethnicity,1899.0,1911.0,1890.0,86.005,80.94,77.682,1.329,False,-8.324
+176000,Pukete East,Older suburbs,2433.0,True,Hindu,religion,39.0,54.0,33.0,1.808,2.287,1.356,0.31,False,-0.452
+176000,Pukete East,Older suburbs,2433.0,True,MELAA,ethnicity,9.0,24.0,42.0,0.408,1.017,1.726,0.647,False,1.319
+176000,Pukete East,Older suburbs,2433.0,True,Muslim,religion,9.0,9.0,33.0,0.417,0.381,1.356,0.505,False,0.939
+176000,Pukete East,Older suburbs,2433.0,True,Māori,ethnicity,279.0,357.0,492.0,12.636,15.121,20.222,0.795,False,7.586
+176000,Pukete East,Older suburbs,2433.0,True,No religion,religion,1071.0,1314.0,1398.0,49.652,55.654,57.46,1.201,False,7.808
+176000,Pukete East,Older suburbs,2433.0,True,Pacific,ethnicity,33.0,81.0,93.0,1.495,3.431,3.822,0.563,False,2.328
+176000,Pukete East,Older suburbs,2433.0,True,Samoan speakers,language,3.0,18.0,15.0,0.138,0.762,0.617,0.704,False,0.479
+177100,Nawton West,Outer suburbs & lifestyle blocks,3756.0,True,Asian,ethnicity,552.0,663.0,765.0,16.327,18.1,20.367,0.894,False,4.041
+177100,Nawton West,Outer suburbs & lifestyle blocks,3756.0,True,Born in Asia,birthplace,294.0,330.0,384.0,8.797,9.076,10.314,0.663,False,1.517
+177100,Nawton West,Outer suburbs & lifestyle blocks,3756.0,True,Born in Middle East/Africa,birthplace,84.0,93.0,75.0,2.513,2.558,2.015,0.471,False,-0.499
+177100,Nawton West,Outer suburbs & lifestyle blocks,3756.0,True,Born in Pacific Is.,birthplace,138.0,168.0,207.0,4.129,4.62,5.56,1.72,False,1.431
+177100,Nawton West,Outer suburbs & lifestyle blocks,3756.0,True,Buddhist,religion,87.0,75.0,66.0,2.665,2.048,1.757,1.299,False,-0.908
+177100,Nawton West,Outer suburbs & lifestyle blocks,3756.0,True,Christian,religion,1398.0,1200.0,1125.0,42.831,32.76,29.952,0.925,False,-12.879
+177100,Nawton West,Outer suburbs & lifestyle blocks,3756.0,True,European,ethnicity,2298.0,2238.0,2232.0,67.968,61.097,59.425,1.016,False,-8.543
+177100,Nawton West,Outer suburbs & lifestyle blocks,3756.0,True,Hindu,religion,132.0,165.0,204.0,4.044,4.505,5.431,1.24,False,1.387
+177100,Nawton West,Outer suburbs & lifestyle blocks,3756.0,True,MELAA,ethnicity,57.0,54.0,63.0,1.686,1.474,1.677,0.628,False,-0.009
+177100,Nawton West,Outer suburbs & lifestyle blocks,3756.0,True,Muslim,religion,78.0,90.0,72.0,2.39,2.457,1.917,0.714,False,-0.473
+177100,Nawton West,Outer suburbs & lifestyle blocks,3756.0,True,Māori,ethnicity,732.0,1014.0,1161.0,21.65,27.682,30.911,1.215,False,9.26
+177100,Nawton West,Outer suburbs & lifestyle blocks,3756.0,True,No religion,religion,1317.0,1641.0,1791.0,40.349,44.799,47.684,0.997,False,7.334
+177100,Nawton West,Outer suburbs & lifestyle blocks,3756.0,True,Pacific,ethnicity,210.0,285.0,294.0,6.211,7.781,7.827,1.152,False,1.616
+177100,Nawton West,Outer suburbs & lifestyle blocks,3756.0,True,Samoan speakers,language,21.0,21.0,27.0,0.626,0.573,0.719,0.821,False,0.093
+177000,Western Heights (Hamilton City),Older suburbs,3018.0,True,Asian,ethnicity,435.0,576.0,618.0,17.576,19.773,20.477,0.899,False,2.901
+177000,Western Heights (Hamilton City),Older suburbs,3018.0,True,Born in Asia,birthplace,210.0,291.0,318.0,8.557,10.094,10.589,0.68,False,2.032
+177000,Western Heights (Hamilton City),Older suburbs,3018.0,True,Born in Middle East/Africa,birthplace,75.0,84.0,114.0,3.056,2.914,3.796,0.888,False,0.74
+177000,Western Heights (Hamilton City),Older suburbs,3018.0,True,Born in Pacific Is.,birthplace,63.0,108.0,120.0,2.567,3.746,3.996,1.236,False,1.429
+177000,Western Heights (Hamilton City),Older suburbs,3018.0,True,Buddhist,religion,69.0,45.0,36.0,2.815,1.545,1.193,0.882,False,-1.622
+177000,Western Heights (Hamilton City),Older suburbs,3018.0,True,Christian,religion,1173.0,1110.0,1002.0,47.858,38.105,33.201,1.025,False,-14.657
+177000,Western Heights (Hamilton City),Older suburbs,3018.0,True,European,ethnicity,1872.0,2106.0,1998.0,75.636,72.297,66.203,1.132,False,-9.434
+177000,Western Heights (Hamilton City),Older suburbs,3018.0,True,Hindu,religion,102.0,141.0,174.0,4.162,4.84,5.765,1.316,False,1.604
+177000,Western Heights (Hamilton City),Older suburbs,3018.0,True,MELAA,ethnicity,48.0,60.0,87.0,1.939,2.06,2.883,1.08,False,0.943
+177000,Western Heights (Hamilton City),Older suburbs,3018.0,True,Muslim,religion,39.0,54.0,57.0,1.591,1.854,1.889,0.703,False,0.297
+177000,Western Heights (Hamilton City),Older suburbs,3018.0,True,Māori,ethnicity,294.0,444.0,687.0,11.879,15.242,22.763,0.895,False,10.885
+177000,Western Heights (Hamilton City),Older suburbs,3018.0,True,No religion,religion,942.0,1248.0,1380.0,38.433,42.842,45.726,0.956,False,7.292
+177000,Western Heights (Hamilton City),Older suburbs,3018.0,True,Pacific,ethnicity,66.0,123.0,186.0,2.667,4.222,6.163,0.907,False,3.496
+177000,Western Heights (Hamilton City),Older suburbs,3018.0,True,Samoan speakers,language,12.0,24.0,18.0,0.488,0.824,0.596,0.681,False,0.109
+179401,Hamilton Central,Middle suburbs,597.0,True,Asian,ethnicity,90.0,153.0,147.0,20.548,25.758,24.623,1.081,False,4.075
+179401,Hamilton Central,Middle suburbs,597.0,True,Born in Asia,birthplace,69.0,132.0,108.0,15.972,22.917,18.274,1.174,False,2.302
+179401,Hamilton Central,Middle suburbs,597.0,True,Born in Middle East/Africa,birthplace,39.0,12.0,24.0,9.028,2.083,4.061,0.95,False,-4.967
+179401,Hamilton Central,Middle suburbs,597.0,True,Born in Pacific Is.,birthplace,9.0,12.0,15.0,2.083,2.083,2.538,0.785,False,0.455
+179401,Hamilton Central,Middle suburbs,597.0,True,Buddhist,religion,6.0,9.0,15.0,1.449,1.515,2.513,1.857,False,1.063
+179401,Hamilton Central,Middle suburbs,597.0,True,Christian,religion,168.0,216.0,201.0,40.58,36.364,33.668,1.04,False,-6.911
+179401,Hamilton Central,Middle suburbs,597.0,True,European,ethnicity,282.0,342.0,378.0,64.384,57.576,63.317,1.083,False,-1.067
+179401,Hamilton Central,Middle suburbs,597.0,True,Hindu,religion,27.0,36.0,24.0,6.522,6.061,4.02,0.918,False,-2.502
+179401,Hamilton Central,Middle suburbs,597.0,True,MELAA,ethnicity,42.0,21.0,21.0,9.589,3.535,3.518,1.318,False,-6.071
+179401,Hamilton Central,Middle suburbs,597.0,True,Muslim,religion,33.0,6.0,15.0,7.971,1.01,2.513,0.936,False,-5.458
+179401,Hamilton Central,Middle suburbs,597.0,True,Māori,ethnicity,48.0,114.0,114.0,10.959,19.192,19.095,0.751,False,8.137
+179401,Hamilton Central,Middle suburbs,597.0,True,No religion,religion,162.0,258.0,273.0,39.13,43.434,45.729,0.956,False,6.598
+179401,Hamilton Central,Middle suburbs,597.0,True,Pacific,ethnicity,9.0,30.0,27.0,2.055,5.051,4.523,0.666,False,2.468
+179401,Hamilton Central,Middle suburbs,597.0,True,Samoan speakers,language,0.0,3.0,6.0,0.0,0.505,1.005,1.148,False,1.005
+177600,Beerescourt,Outer suburbs & lifestyle blocks,2325.0,True,Asian,ethnicity,144.0,258.0,354.0,6.957,11.622,15.226,0.668,False,8.269
+177600,Beerescourt,Outer suburbs & lifestyle blocks,2325.0,True,Born in Asia,birthplace,93.0,171.0,249.0,4.545,7.787,10.779,0.693,False,6.234
+177600,Beerescourt,Outer suburbs & lifestyle blocks,2325.0,True,Born in Middle East/Africa,birthplace,27.0,36.0,63.0,1.32,1.639,2.727,0.638,False,1.408
+177600,Beerescourt,Outer suburbs & lifestyle blocks,2325.0,True,Born in Pacific Is.,birthplace,27.0,48.0,45.0,1.32,2.186,1.948,0.603,False,0.628
+177600,Beerescourt,Outer suburbs & lifestyle blocks,2325.0,True,Buddhist,religion,30.0,15.0,12.0,1.493,0.676,0.516,0.381,False,-0.976
+177600,Beerescourt,Outer suburbs & lifestyle blocks,2325.0,True,Christian,religion,1119.0,921.0,810.0,55.672,41.486,34.839,1.076,False,-20.833
+177600,Beerescourt,Outer suburbs & lifestyle blocks,2325.0,True,European,ethnicity,1725.0,1761.0,1668.0,83.333,79.324,71.742,1.227,False,-11.591
+177600,Beerescourt,Outer suburbs & lifestyle blocks,2325.0,True,Hindu,religion,21.0,54.0,75.0,1.045,2.432,3.226,0.737,False,2.181
+177600,Beerescourt,Outer suburbs & lifestyle blocks,2325.0,True,MELAA,ethnicity,12.0,27.0,42.0,0.58,1.216,1.806,0.677,False,1.227
+177600,Beerescourt,Outer suburbs & lifestyle blocks,2325.0,True,Muslim,religion,9.0,18.0,21.0,0.448,0.811,0.903,0.336,False,0.455
+177600,Beerescourt,Outer suburbs & lifestyle blocks,2325.0,True,Māori,ethnicity,285.0,354.0,510.0,13.768,15.946,21.935,0.862,False,8.167
+177600,Beerescourt,Outer suburbs & lifestyle blocks,2325.0,True,No religion,religion,783.0,1020.0,1158.0,38.955,45.946,49.806,1.041,False,10.851
+177600,Beerescourt,Outer suburbs & lifestyle blocks,2325.0,True,Pacific,ethnicity,57.0,99.0,132.0,2.754,4.459,5.677,0.836,False,2.924
+177600,Beerescourt,Outer suburbs & lifestyle blocks,2325.0,True,Samoan speakers,language,3.0,9.0,9.0,0.147,0.405,0.387,0.442,False,0.24
+180700,Hillcrest East (Hamilton City),Outer suburbs & lifestyle blocks,3225.0,True,Asian,ethnicity,735.0,858.0,1047.0,26.894,27.74,32.465,1.425,False,5.572
+180700,Hillcrest East (Hamilton City),Outer suburbs & lifestyle blocks,3225.0,True,Born in Asia,birthplace,606.0,696.0,840.0,22.271,22.902,26.266,1.688,False,3.995
+180700,Hillcrest East (Hamilton City),Outer suburbs & lifestyle blocks,3225.0,True,Born in Middle East/Africa,birthplace,135.0,165.0,156.0,4.961,5.429,4.878,1.141,False,-0.083
+180700,Hillcrest East (Hamilton City),Outer suburbs & lifestyle blocks,3225.0,True,Born in Pacific Is.,birthplace,96.0,108.0,96.0,3.528,3.554,3.002,0.929,False,-0.526
+180700,Hillcrest East (Hamilton City),Outer suburbs & lifestyle blocks,3225.0,True,Buddhist,religion,75.0,108.0,156.0,2.847,3.492,4.837,3.575,False,1.99
+180700,Hillcrest East (Hamilton City),Outer suburbs & lifestyle blocks,3225.0,True,Christian,religion,966.0,1050.0,822.0,36.674,33.948,25.488,0.787,False,-11.186
+180700,Hillcrest East (Hamilton City),Outer suburbs & lifestyle blocks,3225.0,True,European,ethnicity,1605.0,1770.0,1611.0,58.727,57.226,49.953,0.854,False,-8.773
+180700,Hillcrest East (Hamilton City),Outer suburbs & lifestyle blocks,3225.0,True,Hindu,religion,75.0,69.0,108.0,2.847,2.231,3.349,0.765,False,0.501
+180700,Hillcrest East (Hamilton City),Outer suburbs & lifestyle blocks,3225.0,True,MELAA,ethnicity,87.0,108.0,105.0,3.183,3.492,3.256,1.22,False,0.072
+180700,Hillcrest East (Hamilton City),Outer suburbs & lifestyle blocks,3225.0,True,Muslim,religion,99.0,129.0,192.0,3.759,4.171,5.953,2.217,False,2.195
+180700,Hillcrest East (Hamilton City),Outer suburbs & lifestyle blocks,3225.0,True,Māori,ethnicity,381.0,498.0,717.0,13.941,16.101,22.233,0.874,False,8.292
+180700,Hillcrest East (Hamilton City),Outer suburbs & lifestyle blocks,3225.0,True,No religion,religion,1260.0,1434.0,1596.0,47.836,46.363,49.488,1.035,False,1.652
+180700,Hillcrest East (Hamilton City),Outer suburbs & lifestyle blocks,3225.0,True,Pacific,ethnicity,147.0,186.0,195.0,5.379,6.014,6.047,0.89,False,0.668
+180700,Hillcrest East (Hamilton City),Outer suburbs & lifestyle blocks,3225.0,True,Samoan speakers,language,12.0,15.0,21.0,0.446,0.485,0.651,0.744,False,0.205
+176400,Saint Andrews West,Outer suburbs & lifestyle blocks,2997.0,True,Asian,ethnicity,246.0,339.0,453.0,9.382,11.771,15.115,0.664,False,5.733
+176400,Saint Andrews West,Outer suburbs & lifestyle blocks,2997.0,True,Born in Asia,birthplace,135.0,204.0,282.0,5.19,7.158,9.524,0.612,False,4.333
+176400,Saint Andrews West,Outer suburbs & lifestyle blocks,2997.0,True,Born in Middle East/Africa,birthplace,39.0,60.0,87.0,1.499,2.105,2.938,0.687,False,1.439
+176400,Saint Andrews West,Outer suburbs & lifestyle blocks,2997.0,True,Born in Pacific Is.,birthplace,90.0,96.0,84.0,3.46,3.368,2.837,0.878,False,-0.623
+176400,Saint Andrews West,Outer suburbs & lifestyle blocks,2997.0,True,Buddhist,religion,39.0,30.0,36.0,1.553,1.042,1.201,0.888,False,-0.352
+176400,Saint Andrews West,Outer suburbs & lifestyle blocks,2997.0,True,Christian,religion,1074.0,900.0,807.0,42.772,31.25,26.927,0.832,False,-15.845
+176400,Saint Andrews West,Outer suburbs & lifestyle blocks,2997.0,True,European,ethnicity,1872.0,1947.0,1836.0,71.396,67.604,61.261,1.048,False,-10.135
+176400,Saint Andrews West,Outer suburbs & lifestyle blocks,2997.0,True,Hindu,religion,66.0,102.0,120.0,2.628,3.542,4.004,0.914,False,1.376
+176400,Saint Andrews West,Outer suburbs & lifestyle blocks,2997.0,True,MELAA,ethnicity,24.0,39.0,45.0,0.915,1.354,1.502,0.562,False,0.586
+176400,Saint Andrews West,Outer suburbs & lifestyle blocks,2997.0,True,Muslim,religion,30.0,30.0,39.0,1.195,1.042,1.301,0.485,False,0.107
+176400,Saint Andrews West,Outer suburbs & lifestyle blocks,2997.0,True,Māori,ethnicity,702.0,852.0,1035.0,26.773,29.583,34.535,1.358,False,7.761
+176400,Saint Andrews West,Outer suburbs & lifestyle blocks,2997.0,True,No religion,religion,1158.0,1473.0,1605.0,46.117,51.146,53.554,1.12,False,7.436
+176400,Saint Andrews West,Outer suburbs & lifestyle blocks,2997.0,True,Pacific,ethnicity,147.0,183.0,228.0,5.606,6.354,7.608,1.12,False,2.001
+176400,Saint Andrews West,Outer suburbs & lifestyle blocks,2997.0,True,Samoan speakers,language,18.0,33.0,30.0,0.7,1.146,1.001,1.143,False,0.301
+180300,Melville South,Crowded family suburbs,2505.0,True,Asian,ethnicity,402.0,501.0,624.0,19.619,20.441,24.91,1.094,False,5.291
+180300,Melville South,Crowded family suburbs,2505.0,True,Born in Asia,birthplace,240.0,285.0,408.0,11.765,11.772,16.425,1.055,False,4.66
+180300,Melville South,Crowded family suburbs,2505.0,True,Born in Middle East/Africa,birthplace,48.0,54.0,60.0,2.353,2.23,2.415,0.565,False,0.063
+180300,Melville South,Crowded family suburbs,2505.0,True,Born in Pacific Is.,birthplace,123.0,132.0,120.0,6.029,5.452,4.831,1.495,False,-1.198
+180300,Melville South,Crowded family suburbs,2505.0,True,Buddhist,religion,72.0,54.0,33.0,3.647,2.203,1.317,0.974,False,-2.33
+180300,Melville South,Crowded family suburbs,2505.0,True,Christian,religion,837.0,921.0,852.0,42.401,37.576,34.012,1.05,False,-8.389
+180300,Melville South,Crowded family suburbs,2505.0,True,European,ethnicity,1182.0,1344.0,1152.0,57.687,54.835,45.988,0.786,False,-11.699
+180300,Melville South,Crowded family suburbs,2505.0,True,Hindu,religion,87.0,81.0,135.0,4.407,3.305,5.389,1.23,False,0.982
+180300,Melville South,Crowded family suburbs,2505.0,True,MELAA,ethnicity,48.0,60.0,78.0,2.343,2.448,3.114,1.166,False,0.771
+180300,Melville South,Crowded family suburbs,2505.0,True,Muslim,religion,27.0,60.0,72.0,1.368,2.448,2.874,1.07,False,1.506
+180300,Melville South,Crowded family suburbs,2505.0,True,Māori,ethnicity,585.0,789.0,930.0,28.551,32.191,37.126,1.46,False,8.575
+180300,Melville South,Crowded family suburbs,2505.0,True,No religion,religion,798.0,1008.0,1167.0,40.426,41.126,46.587,0.974,False,6.161
+180300,Melville South,Crowded family suburbs,2505.0,True,Pacific,ethnicity,135.0,207.0,255.0,6.589,8.446,10.18,1.498,False,3.591
+180300,Melville South,Crowded family suburbs,2505.0,True,Samoan speakers,language,24.0,48.0,45.0,1.178,1.958,1.796,2.052,False,0.618
+178800,Kahikatea,Crowded family suburbs,3522.0,True,Asian,ethnicity,201.0,444.0,642.0,7.657,12.814,18.228,0.8,False,10.571
+178800,Kahikatea,Crowded family suburbs,3522.0,True,Born in Asia,birthplace,96.0,252.0,405.0,3.695,7.356,11.588,0.745,False,7.893
+178800,Kahikatea,Crowded family suburbs,3522.0,True,Born in Middle East/Africa,birthplace,15.0,51.0,69.0,0.577,1.489,1.974,0.462,False,1.397
+178800,Kahikatea,Crowded family suburbs,3522.0,True,Born in Pacific Is.,birthplace,99.0,153.0,129.0,3.811,4.466,3.691,1.142,False,-0.12
+178800,Kahikatea,Crowded family suburbs,3522.0,True,Buddhist,religion,21.0,39.0,39.0,0.836,1.126,1.107,0.818,False,0.271
+178800,Kahikatea,Crowded family suburbs,3522.0,True,Christian,religion,990.0,1146.0,1026.0,39.427,33.074,29.131,0.9,False,-10.295
+178800,Kahikatea,Crowded family suburbs,3522.0,True,European,ethnicity,1719.0,1995.0,1932.0,65.486,57.576,54.855,0.938,False,-10.631
+178800,Kahikatea,Crowded family suburbs,3522.0,True,Hindu,religion,90.0,135.0,114.0,3.584,3.896,3.237,0.739,False,-0.347
+178800,Kahikatea,Crowded family suburbs,3522.0,True,MELAA,ethnicity,15.0,39.0,63.0,0.571,1.126,1.789,0.67,False,1.217
+178800,Kahikatea,Crowded family suburbs,3522.0,True,Muslim,religion,15.0,42.0,75.0,0.597,1.212,2.129,0.793,False,1.532
+178800,Kahikatea,Crowded family suburbs,3522.0,True,Māori,ethnicity,996.0,1356.0,1404.0,37.943,39.134,39.864,1.567,False,1.921
+178800,Kahikatea,Crowded family suburbs,3522.0,True,No religion,religion,1224.0,1749.0,1773.0,48.746,50.476,50.341,1.052,False,1.595
+178800,Kahikatea,Crowded family suburbs,3522.0,True,Pacific,ethnicity,222.0,363.0,330.0,8.457,10.476,9.37,1.379,False,0.913
+178800,Kahikatea,Crowded family suburbs,3522.0,True,Samoan speakers,language,51.0,84.0,42.0,1.959,2.424,1.193,1.362,False,-0.766
+175301,Flagstaff North West,Older suburbs,2046.0,True,Asian,ethnicity,33.0,357.0,810.0,25.581,32.249,39.589,1.738,False,14.008
+175301,Flagstaff North West,Older suburbs,2046.0,True,Born in Asia,birthplace,27.0,237.0,498.0,20.93,21.585,24.412,1.568,False,3.482
+175301,Flagstaff North West,Older suburbs,2046.0,True,Born in Middle East/Africa,birthplace,6.0,84.0,141.0,4.651,7.65,6.912,1.617,False,2.261
+175301,Flagstaff North West,Older suburbs,2046.0,True,Born in Pacific Is.,birthplace,0.0,15.0,36.0,0.0,1.366,1.765,0.546,False,1.765
+175301,Flagstaff North West,Older suburbs,2046.0,True,Buddhist,religion,3.0,12.0,33.0,2.326,1.084,1.613,1.192,False,-0.713
+175301,Flagstaff North West,Older suburbs,2046.0,True,Christian,religion,39.0,372.0,624.0,30.233,33.604,30.499,0.942,False,0.266
+175301,Flagstaff North West,Older suburbs,2046.0,True,European,ethnicity,93.0,705.0,1146.0,72.093,63.686,56.012,0.958,False,-16.081
+175301,Flagstaff North West,Older suburbs,2046.0,True,Hindu,religion,0.0,36.0,129.0,0.0,3.252,6.305,1.44,False,6.305
+175301,Flagstaff North West,Older suburbs,2046.0,True,MELAA,ethnicity,3.0,30.0,72.0,2.326,2.71,3.519,1.318,False,1.193
+175301,Flagstaff North West,Older suburbs,2046.0,True,Muslim,religion,3.0,24.0,48.0,2.326,2.168,2.346,0.874,False,0.02
+175301,Flagstaff North West,Older suburbs,2046.0,True,Māori,ethnicity,12.0,66.0,162.0,9.302,5.962,7.918,0.311,False,-1.384
+175301,Flagstaff North West,Older suburbs,2046.0,True,No religion,religion,78.0,564.0,987.0,60.465,50.949,48.24,1.008,False,-12.225
+175301,Flagstaff North West,Older suburbs,2046.0,True,Pacific,ethnicity,0.0,15.0,36.0,0.0,1.355,1.76,0.259,False,1.76
+175301,Flagstaff North West,Older suburbs,2046.0,True,Samoan speakers,language,0.0,0.0,6.0,0.0,0.0,0.293,0.335,False,0.293
+175302,Flagstaff North East,Older suburbs,3093.0,True,Asian,ethnicity,135.0,855.0,1377.0,19.149,37.206,44.52,1.955,False,25.371
+175302,Flagstaff North East,Older suburbs,3093.0,True,Born in Asia,birthplace,87.0,579.0,951.0,12.393,25.361,30.897,1.985,False,18.504
+175302,Flagstaff North East,Older suburbs,3093.0,True,Born in Middle East/Africa,birthplace,39.0,147.0,282.0,5.556,6.439,9.162,2.144,False,3.606
+175302,Flagstaff North East,Older suburbs,3093.0,True,Born in Pacific Is.,birthplace,15.0,45.0,72.0,2.137,1.971,2.339,0.724,False,0.202
+175302,Flagstaff North East,Older suburbs,3093.0,True,Buddhist,religion,21.0,36.0,57.0,3.03,1.567,1.843,1.362,False,-1.187
+175302,Flagstaff North East,Older suburbs,3093.0,True,Christian,religion,291.0,696.0,924.0,41.991,30.287,29.874,0.923,False,-12.117
+175302,Flagstaff North East,Older suburbs,3093.0,True,European,ethnicity,528.0,1305.0,1512.0,74.894,56.789,48.885,0.836,False,-26.009
+175302,Flagstaff North East,Older suburbs,3093.0,True,Hindu,religion,21.0,123.0,234.0,3.03,5.352,7.565,1.727,False,4.535
+175302,Flagstaff North East,Older suburbs,3093.0,True,MELAA,ethnicity,21.0,51.0,99.0,2.979,2.219,3.201,1.199,False,0.222
+175302,Flagstaff North East,Older suburbs,3093.0,True,Muslim,religion,12.0,60.0,72.0,1.732,2.611,2.328,0.867,False,0.596
+175302,Flagstaff North East,Older suburbs,3093.0,True,Māori,ethnicity,84.0,213.0,312.0,11.915,9.269,10.087,0.397,False,-1.828
+175302,Flagstaff North East,Older suburbs,3093.0,True,No religion,religion,324.0,1200.0,1452.0,46.753,52.219,46.945,0.981,False,0.191
+175302,Flagstaff North East,Older suburbs,3093.0,True,Pacific,ethnicity,30.0,39.0,99.0,4.255,1.697,3.201,0.471,False,-1.055
+175302,Flagstaff North East,Older suburbs,3093.0,True,Samoan speakers,language,6.0,3.0,12.0,0.858,0.131,0.388,0.443,False,-0.47
+177300,Chartwell,Crowded family suburbs,2586.0,True,Asian,ethnicity,297.0,405.0,444.0,13.147,16.187,17.169,0.754,False,4.022
+177300,Chartwell,Crowded family suburbs,2586.0,True,Born in Asia,birthplace,198.0,279.0,336.0,8.871,11.314,13.146,0.845,False,4.275
+177300,Chartwell,Crowded family suburbs,2586.0,True,Born in Middle East/Africa,birthplace,132.0,96.0,90.0,5.914,3.893,3.521,0.824,False,-2.393
+177300,Chartwell,Crowded family suburbs,2586.0,True,Born in Pacific Is.,birthplace,84.0,84.0,114.0,3.763,3.406,4.46,1.38,False,0.697
+177300,Chartwell,Crowded family suburbs,2586.0,True,Buddhist,religion,45.0,27.0,27.0,2.063,1.079,1.044,0.772,False,-1.019
+177300,Chartwell,Crowded family suburbs,2586.0,True,Christian,religion,1035.0,852.0,831.0,47.455,34.053,32.135,0.992,False,-15.321
+177300,Chartwell,Crowded family suburbs,2586.0,True,European,ethnicity,1362.0,1317.0,1356.0,60.292,52.638,52.436,0.897,False,-7.856
+177300,Chartwell,Crowded family suburbs,2586.0,True,Hindu,religion,51.0,84.0,87.0,2.338,3.357,3.364,0.768,False,1.026
+177300,Chartwell,Crowded family suburbs,2586.0,True,MELAA,ethnicity,132.0,102.0,96.0,5.843,4.077,3.712,1.39,False,-2.131
+177300,Chartwell,Crowded family suburbs,2586.0,True,Muslim,religion,138.0,120.0,87.0,6.327,4.796,3.364,1.253,False,-2.963
+177300,Chartwell,Crowded family suburbs,2586.0,True,Māori,ethnicity,564.0,858.0,873.0,24.967,34.293,33.759,1.327,False,8.792
+177300,Chartwell,Crowded family suburbs,2586.0,True,No religion,religion,771.0,1077.0,1233.0,35.351,43.046,47.68,0.997,False,12.329
+177300,Chartwell,Crowded family suburbs,2586.0,True,Pacific,ethnicity,135.0,225.0,264.0,5.976,8.993,10.209,1.503,False,4.233
+177300,Chartwell,Crowded family suburbs,2586.0,True,Samoan speakers,language,15.0,33.0,45.0,0.672,1.319,1.74,1.987,False,1.068
+180900,Glenview,Outer suburbs & lifestyle blocks,2442.0,True,Asian,ethnicity,222.0,345.0,567.0,11.212,15.112,23.219,1.019,False,12.007
+180900,Glenview,Outer suburbs & lifestyle blocks,2442.0,True,Born in Asia,birthplace,102.0,183.0,375.0,5.175,8.09,15.451,0.993,False,10.276
+180900,Glenview,Outer suburbs & lifestyle blocks,2442.0,True,Born in Middle East/Africa,birthplace,60.0,75.0,93.0,3.044,3.316,3.832,0.897,False,0.788
+180900,Glenview,Outer suburbs & lifestyle blocks,2442.0,True,Born in Pacific Is.,birthplace,90.0,81.0,69.0,4.566,3.581,2.843,0.88,False,-1.723
+180900,Glenview,Outer suburbs & lifestyle blocks,2442.0,True,Buddhist,religion,42.0,36.0,39.0,2.181,1.577,1.597,1.18,False,-0.584
+180900,Glenview,Outer suburbs & lifestyle blocks,2442.0,True,Christian,religion,885.0,801.0,801.0,45.95,35.085,32.801,1.013,False,-13.149
+180900,Glenview,Outer suburbs & lifestyle blocks,2442.0,True,European,ethnicity,1422.0,1569.0,1503.0,71.818,68.725,61.548,1.053,False,-10.27
+180900,Glenview,Outer suburbs & lifestyle blocks,2442.0,True,Hindu,religion,63.0,75.0,102.0,3.271,3.285,4.177,0.954,False,0.906
+180900,Glenview,Outer suburbs & lifestyle blocks,2442.0,True,MELAA,ethnicity,27.0,48.0,45.0,1.364,2.102,1.843,0.69,False,0.479
+180900,Glenview,Outer suburbs & lifestyle blocks,2442.0,True,Muslim,religion,24.0,36.0,51.0,1.246,1.577,2.088,0.778,False,0.842
+180900,Glenview,Outer suburbs & lifestyle blocks,2442.0,True,Māori,ethnicity,480.0,627.0,651.0,24.242,27.464,26.658,1.048,False,2.416
+180900,Glenview,Outer suburbs & lifestyle blocks,2442.0,True,No religion,religion,804.0,1095.0,1188.0,41.745,47.963,48.649,1.017,False,6.904
+180900,Glenview,Outer suburbs & lifestyle blocks,2442.0,True,Pacific,ethnicity,75.0,123.0,135.0,3.788,5.388,5.528,0.814,False,1.74
+180900,Glenview,Outer suburbs & lifestyle blocks,2442.0,True,Samoan speakers,language,12.0,21.0,9.0,0.609,0.92,0.369,0.421,False,-0.24
+180601,Hillcrest West (Hamilton City),Outer suburbs & lifestyle blocks,2973.0,True,Asian,ethnicity,498.0,696.0,834.0,20.57,24.733,28.052,1.232,False,7.482
+180601,Hillcrest West (Hamilton City),Outer suburbs & lifestyle blocks,2973.0,True,Born in Asia,birthplace,402.0,552.0,663.0,16.667,19.957,22.505,1.446,False,5.838
+180601,Hillcrest West (Hamilton City),Outer suburbs & lifestyle blocks,2973.0,True,Born in Middle East/Africa,birthplace,78.0,117.0,123.0,3.234,4.23,4.175,0.977,False,0.941
+180601,Hillcrest West (Hamilton City),Outer suburbs & lifestyle blocks,2973.0,True,Born in Pacific Is.,birthplace,39.0,93.0,93.0,1.617,3.362,3.157,0.977,False,1.54
+180601,Hillcrest West (Hamilton City),Outer suburbs & lifestyle blocks,2973.0,True,Buddhist,religion,78.0,69.0,57.0,3.304,2.452,1.917,1.417,False,-1.386
+180601,Hillcrest West (Hamilton City),Outer suburbs & lifestyle blocks,2973.0,True,Christian,religion,1035.0,945.0,942.0,43.837,33.582,31.685,0.979,False,-12.152
+180601,Hillcrest West (Hamilton City),Outer suburbs & lifestyle blocks,2973.0,True,European,ethnicity,1668.0,1740.0,1752.0,68.897,61.834,58.93,1.008,False,-9.967
+180601,Hillcrest West (Hamilton City),Outer suburbs & lifestyle blocks,2973.0,True,Hindu,religion,33.0,78.0,114.0,1.398,2.772,3.835,0.876,False,2.437
+180601,Hillcrest West (Hamilton City),Outer suburbs & lifestyle blocks,2973.0,True,MELAA,ethnicity,45.0,72.0,75.0,1.859,2.559,2.523,0.945,False,0.664
+180601,Hillcrest West (Hamilton City),Outer suburbs & lifestyle blocks,2973.0,True,Muslim,religion,48.0,69.0,90.0,2.033,2.452,3.027,1.127,False,0.994
+180601,Hillcrest West (Hamilton City),Outer suburbs & lifestyle blocks,2973.0,True,Māori,ethnicity,369.0,501.0,519.0,15.242,17.804,17.457,0.686,False,2.215
+180601,Hillcrest West (Hamilton City),Outer suburbs & lifestyle blocks,2973.0,True,No religion,religion,1071.0,1404.0,1449.0,45.362,49.893,48.739,1.019,False,3.377
+180601,Hillcrest West (Hamilton City),Outer suburbs & lifestyle blocks,2973.0,True,Pacific,ethnicity,99.0,171.0,198.0,4.089,6.077,6.66,0.98,False,2.571
+180601,Hillcrest West (Hamilton City),Outer suburbs & lifestyle blocks,2973.0,True,Samoan speakers,language,12.0,15.0,30.0,0.499,0.533,1.009,1.152,False,0.51
+176202,Rototuna South East,Older suburbs,2247.0,True,Asian,ethnicity,378.0,546.0,573.0,17.847,24.17,25.501,1.12,False,7.654
+176202,Rototuna South East,Older suburbs,2247.0,True,Born in Asia,birthplace,267.0,363.0,390.0,12.678,16.155,17.403,1.118,False,4.725
+176202,Rototuna South East,Older suburbs,2247.0,True,Born in Middle East/Africa,birthplace,84.0,111.0,165.0,3.989,4.94,7.363,1.723,False,3.374
+176202,Rototuna South East,Older suburbs,2247.0,True,Born in Pacific Is.,birthplace,15.0,27.0,30.0,0.712,1.202,1.339,0.414,False,0.626
+176202,Rototuna South East,Older suburbs,2247.0,True,Buddhist,religion,27.0,24.0,27.0,1.295,1.062,1.202,0.888,False,-0.093
+176202,Rototuna South East,Older suburbs,2247.0,True,Christian,religion,1104.0,942.0,816.0,52.95,41.7,36.315,1.122,False,-16.635
+176202,Rototuna South East,Older suburbs,2247.0,True,European,ethnicity,1605.0,1563.0,1506.0,75.779,69.19,67.023,1.146,False,-8.756
+176202,Rototuna South East,Older suburbs,2247.0,True,Hindu,religion,72.0,96.0,81.0,3.453,4.25,3.605,0.823,False,0.152
+176202,Rototuna South East,Older suburbs,2247.0,True,MELAA,ethnicity,24.0,63.0,63.0,1.133,2.789,2.804,1.05,False,1.671
+176202,Rototuna South East,Older suburbs,2247.0,True,Muslim,religion,30.0,54.0,54.0,1.439,2.39,2.403,0.895,False,0.964
+176202,Rototuna South East,Older suburbs,2247.0,True,Māori,ethnicity,216.0,240.0,270.0,10.198,10.624,12.016,0.472,False,1.818
+176202,Rototuna South East,Older suburbs,2247.0,True,No religion,religion,774.0,948.0,1047.0,37.122,41.965,46.595,0.974,False,9.473
+176202,Rototuna South East,Older suburbs,2247.0,True,Pacific,ethnicity,33.0,63.0,63.0,1.558,2.789,2.804,0.413,False,1.246
+176202,Rototuna South East,Older suburbs,2247.0,True,Samoan speakers,language,9.0,9.0,6.0,0.427,0.398,0.267,0.305,False,-0.16
+177500,Chedworth,Older suburbs,1923.0,True,Asian,ethnicity,186.0,276.0,378.0,11.191,15.157,19.657,0.863,False,8.465
+177500,Chedworth,Older suburbs,1923.0,True,Born in Asia,birthplace,129.0,207.0,279.0,7.776,11.5,14.6,0.938,False,6.824
+177500,Chedworth,Older suburbs,1923.0,True,Born in Middle East/Africa,birthplace,39.0,54.0,84.0,2.351,3.0,4.396,1.028,False,2.045
+177500,Chedworth,Older suburbs,1923.0,True,Born in Pacific Is.,birthplace,18.0,33.0,39.0,1.085,1.833,2.041,0.631,False,0.956
+177500,Chedworth,Older suburbs,1923.0,True,Buddhist,religion,24.0,27.0,15.0,1.473,1.483,0.78,0.577,False,-0.693
+177500,Chedworth,Older suburbs,1923.0,True,Christian,religion,885.0,831.0,669.0,54.328,45.634,34.789,1.074,False,-19.538
+177500,Chedworth,Older suburbs,1923.0,True,European,ethnicity,1377.0,1380.0,1311.0,82.852,75.783,68.175,1.166,False,-14.677
+177500,Chedworth,Older suburbs,1923.0,True,Hindu,religion,15.0,18.0,42.0,0.921,0.988,2.184,0.499,False,1.263
+177500,Chedworth,Older suburbs,1923.0,True,MELAA,ethnicity,12.0,33.0,33.0,0.722,1.812,1.716,0.643,False,0.994
+177500,Chedworth,Older suburbs,1923.0,True,Muslim,religion,12.0,27.0,39.0,0.737,1.483,2.028,0.755,False,1.291
+177500,Chedworth,Older suburbs,1923.0,True,Māori,ethnicity,159.0,228.0,321.0,9.567,12.521,16.693,0.656,False,7.126
+177500,Chedworth,Older suburbs,1923.0,True,No religion,religion,630.0,774.0,969.0,38.674,42.504,50.39,1.053,False,11.716
+177500,Chedworth,Older suburbs,1923.0,True,Pacific,ethnicity,57.0,66.0,84.0,3.43,3.624,4.368,0.643,False,0.939
+177500,Chedworth,Older suburbs,1923.0,True,Samoan speakers,language,9.0,9.0,12.0,0.545,0.494,0.624,0.713,False,0.079
+176800,Crawshaw,Crowded family suburbs,3261.0,True,Asian,ethnicity,180.0,270.0,378.0,6.637,8.31,11.592,0.509,False,4.954
+176800,Crawshaw,Crowded family suburbs,3261.0,True,Born in Asia,birthplace,66.0,102.0,168.0,2.455,3.184,5.204,0.334,False,2.749
+176800,Crawshaw,Crowded family suburbs,3261.0,True,Born in Middle East/Africa,birthplace,33.0,51.0,63.0,1.228,1.592,1.952,0.457,False,0.724
+176800,Crawshaw,Crowded family suburbs,3261.0,True,Born in Pacific Is.,birthplace,105.0,180.0,192.0,3.906,5.618,5.948,1.84,False,2.042
+176800,Crawshaw,Crowded family suburbs,3261.0,True,Buddhist,religion,24.0,21.0,30.0,0.926,0.646,0.92,0.68,False,-0.006
+176800,Crawshaw,Crowded family suburbs,3261.0,True,Christian,religion,942.0,939.0,789.0,36.343,28.901,24.195,0.747,False,-12.148
+176800,Crawshaw,Crowded family suburbs,3261.0,True,European,ethnicity,1506.0,1689.0,1608.0,55.531,51.985,49.31,0.843,False,-6.221
+176800,Crawshaw,Crowded family suburbs,3261.0,True,Hindu,religion,51.0,96.0,90.0,1.968,2.955,2.76,0.63,False,0.792
+176800,Crawshaw,Crowded family suburbs,3261.0,True,MELAA,ethnicity,39.0,72.0,84.0,1.438,2.216,2.576,0.965,False,1.138
+176800,Crawshaw,Crowded family suburbs,3261.0,True,Muslim,religion,33.0,36.0,51.0,1.273,1.108,1.564,0.582,False,0.291
+176800,Crawshaw,Crowded family suburbs,3261.0,True,Māori,ethnicity,1287.0,1632.0,1617.0,47.456,50.231,49.586,1.949,False,2.13
+176800,Crawshaw,Crowded family suburbs,3261.0,True,No religion,religion,1344.0,1809.0,1821.0,51.852,55.679,55.842,1.167,False,3.99
+176800,Crawshaw,Crowded family suburbs,3261.0,True,Pacific,ethnicity,249.0,384.0,420.0,9.181,11.819,12.879,1.896,False,3.698
+176800,Crawshaw,Crowded family suburbs,3261.0,True,Samoan speakers,language,36.0,60.0,39.0,1.342,1.847,1.196,1.366,False,-0.146
+175700,Pukete West,Outer suburbs & lifestyle blocks,2283.0,True,Asian,ethnicity,141.0,240.0,363.0,7.165,10.695,15.9,0.698,False,8.735
+175700,Pukete West,Outer suburbs & lifestyle blocks,2283.0,True,Born in Asia,birthplace,81.0,135.0,225.0,4.154,6.081,9.921,0.637,False,5.767
+175700,Pukete West,Outer suburbs & lifestyle blocks,2283.0,True,Born in Middle East/Africa,birthplace,51.0,81.0,84.0,2.615,3.649,3.704,0.867,False,1.088
+175700,Pukete West,Outer suburbs & lifestyle blocks,2283.0,True,Born in Pacific Is.,birthplace,39.0,54.0,57.0,2.0,2.432,2.513,0.778,False,0.513
+175700,Pukete West,Outer suburbs & lifestyle blocks,2283.0,True,Buddhist,religion,21.0,9.0,9.0,1.087,0.401,0.394,0.291,False,-0.693
+175700,Pukete West,Outer suburbs & lifestyle blocks,2283.0,True,Christian,religion,822.0,747.0,684.0,42.547,33.289,29.961,0.925,False,-12.586
+175700,Pukete West,Outer suburbs & lifestyle blocks,2283.0,True,European,ethnicity,1536.0,1653.0,1572.0,78.049,73.663,68.857,1.178,False,-9.192
+175700,Pukete West,Outer suburbs & lifestyle blocks,2283.0,True,Hindu,religion,42.0,48.0,93.0,2.174,2.139,4.074,0.93,False,1.9
+175700,Pukete West,Outer suburbs & lifestyle blocks,2283.0,True,MELAA,ethnicity,9.0,21.0,33.0,0.457,0.936,1.445,0.541,False,0.988
+175700,Pukete West,Outer suburbs & lifestyle blocks,2283.0,True,Muslim,religion,9.0,9.0,6.0,0.466,0.401,0.263,0.098,False,-0.203
+175700,Pukete West,Outer suburbs & lifestyle blocks,2283.0,True,Māori,ethnicity,426.0,546.0,597.0,21.646,24.332,26.15,1.028,False,4.503
+175700,Pukete West,Outer suburbs & lifestyle blocks,2283.0,True,No religion,religion,957.0,1206.0,1176.0,49.534,53.743,51.511,1.077,False,1.977
+175700,Pukete West,Outer suburbs & lifestyle blocks,2283.0,True,Pacific,ethnicity,117.0,144.0,171.0,5.945,6.417,7.49,1.103,False,1.545
+175700,Pukete West,Outer suburbs & lifestyle blocks,2283.0,True,Samoan speakers,language,27.0,21.0,21.0,1.385,0.936,0.92,1.051,False,-0.465
+175901,Rototuna West,Older suburbs,2778.0,True,Asian,ethnicity,522.0,699.0,753.0,20.592,25.027,27.106,1.19,False,6.514
+175901,Rototuna West,Older suburbs,2778.0,True,Born in Asia,birthplace,348.0,456.0,489.0,13.81,16.432,17.679,1.136,False,3.869
+175901,Rototuna West,Older suburbs,2778.0,True,Born in Middle East/Africa,birthplace,141.0,186.0,285.0,5.595,6.703,10.304,2.411,False,4.708
+175901,Rototuna West,Older suburbs,2778.0,True,Born in Pacific Is.,birthplace,51.0,48.0,48.0,2.024,1.73,1.735,0.537,False,-0.288
+175901,Rototuna West,Older suburbs,2778.0,True,Buddhist,religion,81.0,36.0,45.0,3.261,1.289,1.62,1.197,False,-1.641
+175901,Rototuna West,Older suburbs,2778.0,True,Christian,religion,1176.0,1044.0,930.0,47.343,37.379,33.477,1.034,False,-13.866
+175901,Rototuna West,Older suburbs,2778.0,True,European,ethnicity,1809.0,1887.0,1749.0,71.361,67.562,62.959,1.077,False,-8.402
+175901,Rototuna West,Older suburbs,2778.0,True,Hindu,religion,93.0,102.0,123.0,3.744,3.652,4.428,1.011,False,0.684
+175901,Rototuna West,Older suburbs,2778.0,True,MELAA,ethnicity,57.0,81.0,111.0,2.249,2.9,3.996,1.497,False,1.747
+175901,Rototuna West,Older suburbs,2778.0,True,Muslim,religion,54.0,69.0,75.0,2.174,2.47,2.7,1.005,False,0.526
+175901,Rototuna West,Older suburbs,2778.0,True,Māori,ethnicity,270.0,330.0,360.0,10.651,11.815,12.959,0.509,False,2.308
+175901,Rototuna West,Older suburbs,2778.0,True,No religion,religion,957.0,1299.0,1320.0,38.527,46.509,47.516,0.993,False,8.99
+175901,Rototuna West,Older suburbs,2778.0,True,Pacific,ethnicity,93.0,60.0,99.0,3.669,2.148,3.564,0.525,False,-0.105
+175901,Rototuna West,Older suburbs,2778.0,True,Samoan speakers,language,18.0,9.0,15.0,0.717,0.322,0.54,0.617,False,-0.177
+180800,Silverdale (Hamilton City),Middle suburbs,2079.0,True,Asian,ethnicity,393.0,480.0,528.0,21.061,22.989,25.397,1.115,False,4.336
+180800,Silverdale (Hamilton City),Middle suburbs,2079.0,True,Born in Asia,birthplace,303.0,393.0,411.0,16.317,19.096,20.029,1.287,False,3.713
+180800,Silverdale (Hamilton City),Middle suburbs,2079.0,True,Born in Middle East/Africa,birthplace,39.0,60.0,75.0,2.1,2.915,3.655,0.855,False,1.555
+180800,Silverdale (Hamilton City),Middle suburbs,2079.0,True,Born in Pacific Is.,birthplace,90.0,69.0,69.0,4.847,3.353,3.363,1.04,False,-1.484
+180800,Silverdale (Hamilton City),Middle suburbs,2079.0,True,Buddhist,religion,63.0,57.0,60.0,3.46,2.73,2.886,2.133,False,-0.574
+180800,Silverdale (Hamilton City),Middle suburbs,2079.0,True,Christian,religion,735.0,696.0,576.0,40.362,33.333,27.706,0.856,False,-12.657
+180800,Silverdale (Hamilton City),Middle suburbs,2079.0,True,European,ethnicity,1161.0,1263.0,1194.0,62.219,60.489,57.431,0.982,False,-4.787
+180800,Silverdale (Hamilton City),Middle suburbs,2079.0,True,Hindu,religion,48.0,45.0,69.0,2.636,2.155,3.319,0.758,False,0.683
+180800,Silverdale (Hamilton City),Middle suburbs,2079.0,True,MELAA,ethnicity,33.0,45.0,48.0,1.768,2.155,2.309,0.865,False,0.54
+180800,Silverdale (Hamilton City),Middle suburbs,2079.0,True,Muslim,religion,24.0,33.0,48.0,1.318,1.58,2.309,0.86,False,0.991
+180800,Silverdale (Hamilton City),Middle suburbs,2079.0,True,Māori,ethnicity,375.0,450.0,435.0,20.096,21.552,20.924,0.823,False,0.827
+180800,Silverdale (Hamilton City),Middle suburbs,2079.0,True,No religion,religion,837.0,1071.0,1101.0,45.964,51.293,52.958,1.107,False,6.994
+180800,Silverdale (Hamilton City),Middle suburbs,2079.0,True,Pacific,ethnicity,102.0,132.0,126.0,5.466,6.322,6.061,0.892,False,0.594
+180800,Silverdale (Hamilton City),Middle suburbs,2079.0,True,Samoan speakers,language,21.0,12.0,12.0,1.129,0.575,0.577,0.659,False,-0.552
+178301,Whitiora,Middle suburbs,2592.0,True,Asian,ethnicity,552.0,834.0,843.0,33.394,36.627,32.523,1.428,False,-0.871
+178301,Whitiora,Middle suburbs,2592.0,True,Born in Asia,birthplace,366.0,663.0,654.0,22.344,29.744,25.86,1.661,False,3.516
+178301,Whitiora,Middle suburbs,2592.0,True,Born in Middle East/Africa,birthplace,54.0,90.0,108.0,3.297,4.038,4.27,0.999,False,0.974
+178301,Whitiora,Middle suburbs,2592.0,True,Born in Pacific Is.,birthplace,159.0,123.0,117.0,9.707,5.518,4.626,1.431,False,-5.081
+178301,Whitiora,Middle suburbs,2592.0,True,Buddhist,religion,33.0,33.0,30.0,2.079,1.449,1.157,0.855,False,-0.922
+178301,Whitiora,Middle suburbs,2592.0,True,Christian,religion,624.0,657.0,732.0,39.319,28.854,28.241,0.872,False,-11.079
+178301,Whitiora,Middle suburbs,2592.0,True,European,ethnicity,834.0,1014.0,1029.0,50.454,44.532,39.699,0.679,False,-10.755
+178301,Whitiora,Middle suburbs,2592.0,True,Hindu,religion,231.0,279.0,261.0,14.556,12.253,10.069,2.299,False,-4.486
+178301,Whitiora,Middle suburbs,2592.0,True,MELAA,ethnicity,24.0,84.0,96.0,1.452,3.689,3.704,1.387,False,2.252
+178301,Whitiora,Middle suburbs,2592.0,True,Muslim,religion,51.0,63.0,117.0,3.214,2.767,4.514,1.681,False,1.3
+178301,Whitiora,Middle suburbs,2592.0,True,Māori,ethnicity,315.0,465.0,801.0,19.056,20.422,30.903,1.215,False,11.847
+178301,Whitiora,Middle suburbs,2592.0,True,No religion,religion,522.0,873.0,1008.0,32.892,38.34,38.889,0.813,False,5.997
+178301,Whitiora,Middle suburbs,2592.0,True,Pacific,ethnicity,81.0,117.0,210.0,4.9,5.138,8.102,1.193,False,3.202
+178301,Whitiora,Middle suburbs,2592.0,True,Samoan speakers,language,15.0,6.0,18.0,0.924,0.264,0.694,0.793,False,-0.23
+179100,Enderley South,Crowded family suburbs,2994.0,True,Asian,ethnicity,216.0,372.0,501.0,9.587,13.596,16.733,0.735,False,7.146
+179100,Enderley South,Crowded family suburbs,2994.0,True,Born in Asia,birthplace,159.0,258.0,354.0,7.124,9.609,12.004,0.771,False,4.88
+179100,Enderley South,Crowded family suburbs,2994.0,True,Born in Middle East/Africa,birthplace,48.0,81.0,99.0,2.151,3.017,3.357,0.785,False,1.207
+179100,Enderley South,Crowded family suburbs,2994.0,True,Born in Pacific Is.,birthplace,96.0,129.0,156.0,4.301,4.804,5.29,1.637,False,0.989
+179100,Enderley South,Crowded family suburbs,2994.0,True,Buddhist,religion,24.0,36.0,27.0,1.124,1.316,0.902,0.667,False,-0.222
+179100,Enderley South,Crowded family suburbs,2994.0,True,Christian,religion,1026.0,975.0,906.0,48.034,35.636,30.261,0.935,False,-17.773
+179100,Enderley South,Crowded family suburbs,2994.0,True,European,ethnicity,1140.0,1191.0,1269.0,50.599,43.531,42.385,0.725,False,-8.214
+179100,Enderley South,Crowded family suburbs,2994.0,True,Hindu,religion,36.0,84.0,159.0,1.685,3.07,5.311,1.213,False,3.625
+179100,Enderley South,Crowded family suburbs,2994.0,True,MELAA,ethnicity,72.0,63.0,102.0,3.196,2.303,3.407,1.276,False,0.211
+179100,Enderley South,Crowded family suburbs,2994.0,True,Muslim,religion,48.0,87.0,108.0,2.247,3.18,3.607,1.343,False,1.36
+179100,Enderley South,Crowded family suburbs,2994.0,True,Māori,ethnicity,879.0,1233.0,1293.0,39.015,45.066,43.186,1.698,False,4.172
+179100,Enderley South,Crowded family suburbs,2994.0,True,No religion,religion,840.0,1227.0,1431.0,39.326,44.846,47.796,0.999,False,8.47
+179100,Enderley South,Crowded family suburbs,2994.0,True,Pacific,ethnicity,234.0,318.0,354.0,10.386,11.623,11.824,1.74,False,1.437
+179100,Enderley South,Crowded family suburbs,2994.0,True,Samoan speakers,language,51.0,48.0,60.0,2.3,1.754,2.004,2.289,False,-0.296
+175902,Rototuna East,Older suburbs,2682.0,True,Asian,ethnicity,333.0,660.0,969.0,21.68,33.486,36.13,1.586,False,14.45
+175902,Rototuna East,Older suburbs,2682.0,True,Born in Asia,birthplace,234.0,447.0,660.0,15.324,22.783,24.691,1.586,False,9.367
+175902,Rototuna East,Older suburbs,2682.0,True,Born in Middle East/Africa,birthplace,84.0,141.0,276.0,5.501,7.187,10.325,2.416,False,4.824
+175902,Rototuna East,Older suburbs,2682.0,True,Born in Pacific Is.,birthplace,15.0,36.0,57.0,0.982,1.835,2.132,0.66,False,1.15
+175902,Rototuna East,Older suburbs,2682.0,True,Buddhist,religion,27.0,30.0,48.0,1.793,1.522,1.79,1.323,False,-0.003
+175902,Rototuna East,Older suburbs,2682.0,True,Christian,religion,771.0,678.0,879.0,51.195,34.399,32.774,1.012,False,-18.421
+175902,Rototuna East,Older suburbs,2682.0,True,European,ethnicity,1110.0,1203.0,1443.0,72.266,61.035,53.803,0.92,False,-18.462
+175902,Rototuna East,Older suburbs,2682.0,True,Hindu,religion,54.0,102.0,183.0,3.586,5.175,6.823,1.558,False,3.238
+175902,Rototuna East,Older suburbs,2682.0,True,MELAA,ethnicity,24.0,45.0,81.0,1.562,2.283,3.02,1.131,False,1.458
+175902,Rototuna East,Older suburbs,2682.0,True,Muslim,religion,36.0,81.0,108.0,2.39,4.11,4.027,1.5,False,1.636
+175902,Rototuna East,Older suburbs,2682.0,True,Māori,ethnicity,141.0,192.0,375.0,9.18,9.741,13.982,0.55,False,4.802
+175902,Rototuna East,Older suburbs,2682.0,True,No religion,religion,570.0,942.0,1140.0,37.849,47.793,42.506,0.889,False,4.657
+175902,Rototuna East,Older suburbs,2682.0,True,Pacific,ethnicity,15.0,45.0,108.0,0.977,2.283,4.027,0.593,False,3.05
+175902,Rototuna East,Older suburbs,2682.0,True,Samoan speakers,language,0.0,9.0,6.0,0.0,0.457,0.224,0.255,False,0.224
+178201,Fairfield North (Hamilton City),Crowded family suburbs,2412.0,True,Asian,ethnicity,108.0,147.0,258.0,5.769,6.499,10.697,0.47,False,4.927
+178201,Fairfield North (Hamilton City),Crowded family suburbs,2412.0,True,Born in Asia,birthplace,69.0,99.0,174.0,3.734,4.435,7.296,0.469,False,3.562
+178201,Fairfield North (Hamilton City),Crowded family suburbs,2412.0,True,Born in Middle East/Africa,birthplace,30.0,57.0,54.0,1.623,2.554,2.264,0.53,False,0.641
+178201,Fairfield North (Hamilton City),Crowded family suburbs,2412.0,True,Born in Pacific Is.,birthplace,57.0,96.0,126.0,3.084,4.301,5.283,1.635,False,2.199
+178201,Fairfield North (Hamilton City),Crowded family suburbs,2412.0,True,Buddhist,religion,21.0,21.0,15.0,1.182,0.928,0.622,0.46,False,-0.561
+178201,Fairfield North (Hamilton City),Crowded family suburbs,2412.0,True,Christian,religion,768.0,777.0,735.0,43.243,34.35,30.473,0.941,False,-12.771
+178201,Fairfield North (Hamilton City),Crowded family suburbs,2412.0,True,European,ethnicity,1056.0,1161.0,1128.0,56.41,51.326,46.766,0.8,False,-9.644
+178201,Fairfield North (Hamilton City),Crowded family suburbs,2412.0,True,Hindu,religion,15.0,15.0,45.0,0.845,0.663,1.866,0.426,False,1.021
+178201,Fairfield North (Hamilton City),Crowded family suburbs,2412.0,True,MELAA,ethnicity,45.0,69.0,96.0,2.404,3.05,3.98,1.491,False,1.576
+178201,Fairfield North (Hamilton City),Crowded family suburbs,2412.0,True,Muslim,religion,45.0,75.0,87.0,2.534,3.316,3.607,1.343,False,1.073
+178201,Fairfield North (Hamilton City),Crowded family suburbs,2412.0,True,Māori,ethnicity,825.0,1029.0,1071.0,44.071,45.491,44.403,1.746,False,0.332
+178201,Fairfield North (Hamilton City),Crowded family suburbs,2412.0,True,No religion,religion,765.0,1077.0,1203.0,43.074,47.613,49.876,1.043,False,6.801
+178201,Fairfield North (Hamilton City),Crowded family suburbs,2412.0,True,Pacific,ethnicity,168.0,288.0,321.0,8.974,12.732,13.308,1.959,False,4.334
+178201,Fairfield North (Hamilton City),Crowded family suburbs,2412.0,True,Samoan speakers,language,30.0,63.0,69.0,1.616,2.785,2.861,3.267,False,1.245
+176700,St James,Older suburbs,2025.0,True,Asian,ethnicity,303.0,483.0,621.0,18.1,24.923,30.667,1.346,False,12.566
+176700,St James,Older suburbs,2025.0,True,Born in Asia,birthplace,204.0,321.0,426.0,12.274,16.693,21.037,1.352,False,8.763
+176700,St James,Older suburbs,2025.0,True,Born in Middle East/Africa,birthplace,87.0,114.0,135.0,5.235,5.928,6.667,1.56,False,1.432
+176700,St James,Older suburbs,2025.0,True,Born in Pacific Is.,birthplace,18.0,27.0,33.0,1.083,1.404,1.63,0.504,False,0.547
+176700,St James,Older suburbs,2025.0,True,Buddhist,religion,12.0,27.0,15.0,0.73,1.393,0.741,0.548,False,0.011
+176700,St James,Older suburbs,2025.0,True,Christian,religion,783.0,726.0,693.0,47.628,37.461,34.222,1.057,False,-13.406
+176700,St James,Older suburbs,2025.0,True,European,ethnicity,1272.0,1368.0,1302.0,75.986,70.588,64.296,1.1,False,-11.689
+176700,St James,Older suburbs,2025.0,True,Hindu,religion,30.0,60.0,87.0,1.825,3.096,4.296,0.981,False,2.471
+176700,St James,Older suburbs,2025.0,True,MELAA,ethnicity,27.0,36.0,36.0,1.613,1.858,1.778,0.666,False,0.165
+176700,St James,Older suburbs,2025.0,True,Muslim,religion,33.0,42.0,75.0,2.007,2.167,3.704,1.379,False,1.696
+176700,St James,Older suburbs,2025.0,True,Māori,ethnicity,153.0,198.0,222.0,9.14,10.217,10.963,0.431,False,1.823
+176700,St James,Older suburbs,2025.0,True,No religion,religion,714.0,927.0,984.0,43.431,47.833,48.593,1.016,False,5.162
+176700,St James,Older suburbs,2025.0,True,Pacific,ethnicity,33.0,39.0,51.0,1.971,2.012,2.519,0.371,False,0.547
+176700,St James,Older suburbs,2025.0,True,Samoan speakers,language,3.0,3.0,6.0,0.179,0.155,0.296,0.338,False,0.117
+180000,Hamilton East Cook,Outer suburbs & lifestyle blocks,2175.0,True,Asian,ethnicity,225.0,333.0,432.0,12.058,16.276,19.862,0.872,False,7.804
+180000,Hamilton East Cook,Outer suburbs & lifestyle blocks,2175.0,True,Born in Asia,birthplace,147.0,240.0,309.0,8.02,11.923,14.325,0.92,False,6.306
+180000,Hamilton East Cook,Outer suburbs & lifestyle blocks,2175.0,True,Born in Middle East/Africa,birthplace,57.0,69.0,78.0,3.11,3.428,3.616,0.846,False,0.506
+180000,Hamilton East Cook,Outer suburbs & lifestyle blocks,2175.0,True,Born in Pacific Is.,birthplace,90.0,69.0,69.0,4.91,3.428,3.199,0.99,False,-1.711
+180000,Hamilton East Cook,Outer suburbs & lifestyle blocks,2175.0,True,Buddhist,religion,24.0,12.0,18.0,1.382,0.587,0.828,0.612,False,-0.554
+180000,Hamilton East Cook,Outer suburbs & lifestyle blocks,2175.0,True,Christian,religion,732.0,675.0,666.0,42.142,32.991,30.621,0.946,False,-11.521
+180000,Hamilton East Cook,Outer suburbs & lifestyle blocks,2175.0,True,European,ethnicity,1191.0,1215.0,1164.0,63.826,59.384,53.517,0.915,False,-10.309
+180000,Hamilton East Cook,Outer suburbs & lifestyle blocks,2175.0,True,Hindu,religion,39.0,75.0,96.0,2.245,3.666,4.414,1.008,False,2.169
+180000,Hamilton East Cook,Outer suburbs & lifestyle blocks,2175.0,True,MELAA,ethnicity,48.0,93.0,81.0,2.572,4.545,3.724,1.395,False,1.152
+180000,Hamilton East Cook,Outer suburbs & lifestyle blocks,2175.0,True,Muslim,religion,51.0,75.0,66.0,2.936,3.666,3.034,1.13,False,0.098
+180000,Hamilton East Cook,Outer suburbs & lifestyle blocks,2175.0,True,Māori,ethnicity,528.0,570.0,720.0,28.296,27.859,33.103,1.301,False,4.808
+180000,Hamilton East Cook,Outer suburbs & lifestyle blocks,2175.0,True,No religion,religion,804.0,1035.0,1104.0,46.287,50.587,50.759,1.061,False,4.472
+180000,Hamilton East Cook,Outer suburbs & lifestyle blocks,2175.0,True,Pacific,ethnicity,153.0,195.0,201.0,8.199,9.531,9.241,1.36,False,1.042
+180000,Hamilton East Cook,Outer suburbs & lifestyle blocks,2175.0,True,Samoan speakers,language,18.0,36.0,18.0,0.997,1.76,0.828,0.945,False,-0.169
+178701,Swarbrick,Middle suburbs,3114.0,True,Asian,ethnicity,255.0,579.0,810.0,11.318,19.714,26.012,1.142,False,14.693
+178701,Swarbrick,Middle suburbs,3114.0,True,Born in Asia,birthplace,162.0,390.0,546.0,7.287,13.528,17.722,1.139,False,10.434
+178701,Swarbrick,Middle suburbs,3114.0,True,Born in Middle East/Africa,birthplace,48.0,81.0,81.0,2.159,2.81,2.629,0.615,False,0.47
+178701,Swarbrick,Middle suburbs,3114.0,True,Born in Pacific Is.,birthplace,81.0,114.0,144.0,3.644,3.954,4.674,1.446,False,1.03
+178701,Swarbrick,Middle suburbs,3114.0,True,Buddhist,religion,30.0,30.0,39.0,1.383,1.021,1.252,0.926,False,-0.131
+178701,Swarbrick,Middle suburbs,3114.0,True,Christian,religion,897.0,942.0,954.0,41.355,32.074,30.636,0.946,False,-10.72
+178701,Swarbrick,Middle suburbs,3114.0,True,European,ethnicity,1347.0,1521.0,1515.0,59.787,51.788,48.651,0.832,False,-11.136
+178701,Swarbrick,Middle suburbs,3114.0,True,Hindu,religion,54.0,114.0,177.0,2.49,3.882,5.684,1.298,False,3.194
+178701,Swarbrick,Middle suburbs,3114.0,True,MELAA,ethnicity,48.0,72.0,51.0,2.13,2.451,1.638,0.613,False,-0.493
+178701,Swarbrick,Middle suburbs,3114.0,True,Muslim,religion,57.0,78.0,114.0,2.628,2.656,3.661,1.363,False,1.033
+178701,Swarbrick,Middle suburbs,3114.0,True,Māori,ethnicity,822.0,1041.0,1050.0,36.485,35.444,33.719,1.326,False,-2.766
+178701,Swarbrick,Middle suburbs,3114.0,True,No religion,religion,969.0,1350.0,1380.0,44.675,45.965,44.316,0.926,False,-0.359
+178701,Swarbrick,Middle suburbs,3114.0,True,Pacific,ethnicity,174.0,243.0,276.0,7.723,8.274,8.863,1.305,False,1.14
+178701,Swarbrick,Middle suburbs,3114.0,True,Samoan speakers,language,54.0,57.0,45.0,2.423,1.941,1.445,1.65,False,-0.978
+178400,Enderley North,Crowded family suburbs,2481.0,True,Asian,ethnicity,156.0,222.0,318.0,7.951,8.799,12.817,0.563,False,4.866
+178400,Enderley North,Crowded family suburbs,2481.0,True,Born in Asia,birthplace,81.0,126.0,201.0,4.128,5.103,8.211,0.528,False,4.082
+178400,Enderley North,Crowded family suburbs,2481.0,True,Born in Middle East/Africa,birthplace,84.0,63.0,69.0,4.281,2.552,2.819,0.659,False,-1.463
+178400,Enderley North,Crowded family suburbs,2481.0,True,Born in Pacific Is.,birthplace,123.0,150.0,132.0,6.269,6.075,5.392,1.668,False,-0.877
+178400,Enderley North,Crowded family suburbs,2481.0,True,Buddhist,religion,36.0,24.0,30.0,1.932,0.951,1.209,0.894,False,-0.723
+178400,Enderley North,Crowded family suburbs,2481.0,True,Christian,religion,783.0,948.0,855.0,42.029,37.574,34.462,1.064,False,-7.567
+178400,Enderley North,Crowded family suburbs,2481.0,True,European,ethnicity,897.0,1059.0,1050.0,45.719,41.974,42.322,0.724,False,-3.397
+178400,Enderley North,Crowded family suburbs,2481.0,True,Hindu,religion,24.0,42.0,48.0,1.288,1.665,1.935,0.442,False,0.646
+178400,Enderley North,Crowded family suburbs,2481.0,True,MELAA,ethnicity,105.0,87.0,99.0,5.352,3.448,3.99,1.495,False,-1.361
+178400,Enderley North,Crowded family suburbs,2481.0,True,Muslim,religion,93.0,69.0,87.0,4.992,2.735,3.507,1.306,False,-1.485
+178400,Enderley North,Crowded family suburbs,2481.0,True,Māori,ethnicity,828.0,1227.0,1188.0,42.202,48.633,47.884,1.883,False,5.682
+178400,Enderley North,Crowded family suburbs,2481.0,True,No religion,religion,756.0,1137.0,1149.0,40.58,45.065,46.312,0.968,False,5.732
+178400,Enderley North,Crowded family suburbs,2481.0,True,Pacific,ethnicity,267.0,363.0,369.0,13.609,14.388,14.873,2.189,True,1.264
+178400,Enderley North,Crowded family suburbs,2481.0,True,Samoan speakers,language,54.0,72.0,84.0,2.655,2.854,3.386,3.867,False,0.731
+180100,Melville North,Middle suburbs,3147.0,True,Asian,ethnicity,639.0,957.0,1245.0,28.249,34.524,39.561,1.737,False,11.312
+180100,Melville North,Middle suburbs,3147.0,True,Born in Asia,birthplace,465.0,711.0,945.0,20.722,26.13,30.376,1.952,False,9.654
+180100,Melville North,Middle suburbs,3147.0,True,Born in Middle East/Africa,birthplace,87.0,69.0,96.0,3.877,2.536,3.086,0.722,False,-0.791
+180100,Melville North,Middle suburbs,3147.0,True,Born in Pacific Is.,birthplace,111.0,117.0,117.0,4.947,4.3,3.761,1.164,False,-1.186
+180100,Melville North,Middle suburbs,3147.0,True,Buddhist,religion,33.0,42.0,48.0,1.507,1.515,1.525,1.127,False,0.018
+180100,Melville North,Middle suburbs,3147.0,True,Christian,religion,1128.0,1173.0,1338.0,51.507,42.316,42.517,1.313,False,-8.99
+180100,Melville North,Middle suburbs,3147.0,True,European,ethnicity,1179.0,1287.0,1281.0,52.122,46.429,40.705,0.696,False,-11.417
+180100,Melville North,Middle suburbs,3147.0,True,Hindu,religion,114.0,147.0,198.0,5.205,5.303,6.292,1.437,False,1.086
+180100,Melville North,Middle suburbs,3147.0,True,MELAA,ethnicity,51.0,48.0,63.0,2.255,1.732,2.002,0.75,False,-0.253
+180100,Melville North,Middle suburbs,3147.0,True,Muslim,religion,63.0,60.0,57.0,2.877,2.165,1.811,0.675,False,-1.065
+180100,Melville North,Middle suburbs,3147.0,True,Māori,ethnicity,504.0,693.0,828.0,22.281,25.0,26.311,1.034,False,4.03
+180100,Melville North,Middle suburbs,3147.0,True,No religion,religion,696.0,1059.0,1155.0,31.781,38.203,36.702,0.767,False,4.921
+180100,Melville North,Middle suburbs,3147.0,True,Pacific,ethnicity,156.0,186.0,231.0,6.897,6.71,7.34,1.08,False,0.444
+180100,Melville North,Middle suburbs,3147.0,True,Samoan speakers,language,24.0,18.0,18.0,1.071,0.649,0.572,0.653,False,-0.499
+180400,Deanwell,Crowded family suburbs,2076.0,True,Asian,ethnicity,444.0,441.0,573.0,23.567,20.617,27.601,1.212,False,4.034
+180400,Deanwell,Crowded family suburbs,2076.0,True,Born in Asia,birthplace,231.0,243.0,345.0,12.419,11.457,16.691,1.072,False,4.272
+180400,Deanwell,Crowded family suburbs,2076.0,True,Born in Middle East/Africa,birthplace,54.0,57.0,51.0,2.903,2.687,2.467,0.577,False,-0.436
+180400,Deanwell,Crowded family suburbs,2076.0,True,Born in Pacific Is.,birthplace,120.0,120.0,117.0,6.452,5.658,5.66,1.751,False,-0.791
+180400,Deanwell,Crowded family suburbs,2076.0,True,Buddhist,religion,81.0,42.0,42.0,4.463,1.964,2.023,1.495,False,-2.44
+180400,Deanwell,Crowded family suburbs,2076.0,True,Christian,religion,732.0,729.0,666.0,40.331,34.081,32.081,0.991,False,-8.25
+180400,Deanwell,Crowded family suburbs,2076.0,True,European,ethnicity,1077.0,1182.0,1044.0,57.166,55.259,50.289,0.86,False,-6.877
+180400,Deanwell,Crowded family suburbs,2076.0,True,Hindu,religion,141.0,138.0,132.0,7.769,6.452,6.358,1.452,False,-1.41
+180400,Deanwell,Crowded family suburbs,2076.0,True,MELAA,ethnicity,15.0,45.0,45.0,0.796,2.104,2.168,0.812,False,1.371
+180400,Deanwell,Crowded family suburbs,2076.0,True,Muslim,religion,21.0,33.0,75.0,1.157,1.543,3.613,1.345,False,2.456
+180400,Deanwell,Crowded family suburbs,2076.0,True,Māori,ethnicity,492.0,681.0,618.0,26.115,31.837,29.769,1.17,False,3.654
+180400,Deanwell,Crowded family suburbs,2076.0,True,No religion,religion,741.0,975.0,951.0,40.826,45.582,45.809,0.958,False,4.983
+180400,Deanwell,Crowded family suburbs,2076.0,True,Pacific,ethnicity,90.0,135.0,135.0,4.777,6.311,6.503,0.957,False,1.726
+180400,Deanwell,Crowded family suburbs,2076.0,True,Samoan speakers,language,15.0,12.0,12.0,0.805,0.561,0.578,0.66,False,-0.227
+178202,Fairfield South (Hamilton City),Crowded family suburbs,2268.0,True,Asian,ethnicity,93.0,189.0,303.0,5.429,8.898,13.36,0.587,False,7.931
+178202,Fairfield South (Hamilton City),Crowded family suburbs,2268.0,True,Born in Asia,birthplace,60.0,129.0,201.0,3.521,6.125,9.005,0.579,False,5.484
+178202,Fairfield South (Hamilton City),Crowded family suburbs,2268.0,True,Born in Middle East/Africa,birthplace,54.0,54.0,75.0,3.169,2.564,3.36,0.786,False,0.191
+178202,Fairfield South (Hamilton City),Crowded family suburbs,2268.0,True,Born in Pacific Is.,birthplace,51.0,63.0,111.0,2.993,2.991,4.973,1.539,False,1.98
+178202,Fairfield South (Hamilton City),Crowded family suburbs,2268.0,True,Buddhist,religion,12.0,21.0,21.0,0.721,0.989,0.926,0.684,False,0.205
+178202,Fairfield South (Hamilton City),Crowded family suburbs,2268.0,True,Christian,religion,735.0,675.0,651.0,44.144,31.78,28.704,0.886,False,-15.44
+178202,Fairfield South (Hamilton City),Crowded family suburbs,2268.0,True,European,ethnicity,1149.0,1251.0,1254.0,67.075,58.898,55.291,0.946,False,-11.784
+178202,Fairfield South (Hamilton City),Crowded family suburbs,2268.0,True,Hindu,religion,9.0,12.0,48.0,0.541,0.565,2.116,0.483,False,1.576
+178202,Fairfield South (Hamilton City),Crowded family suburbs,2268.0,True,MELAA,ethnicity,51.0,66.0,108.0,2.977,3.107,4.762,1.784,False,1.785
+178202,Fairfield South (Hamilton City),Crowded family suburbs,2268.0,True,Muslim,religion,48.0,81.0,108.0,2.883,3.814,4.762,1.773,False,1.879
+178202,Fairfield South (Hamilton City),Crowded family suburbs,2268.0,True,Māori,ethnicity,588.0,828.0,786.0,34.326,38.983,34.656,1.362,False,0.33
+178202,Fairfield South (Hamilton City),Crowded family suburbs,2268.0,True,No religion,religion,726.0,1059.0,1161.0,43.604,49.859,51.19,1.07,False,7.587
+178202,Fairfield South (Hamilton City),Crowded family suburbs,2268.0,True,Pacific,ethnicity,129.0,189.0,267.0,7.531,8.898,11.772,1.733,False,4.242
+178202,Fairfield South (Hamilton City),Crowded family suburbs,2268.0,True,Samoan speakers,language,27.0,36.0,33.0,1.587,1.695,1.455,1.662,False,-0.132
+179001,Kirikiriroa,Middle suburbs,822.0,True,Asian,ethnicity,63.0,135.0,210.0,18.261,25.568,25.547,1.122,False,7.287
+179001,Kirikiriroa,Middle suburbs,822.0,True,Born in Asia,birthplace,45.0,108.0,147.0,13.158,20.809,18.081,1.162,False,4.923
+179001,Kirikiriroa,Middle suburbs,822.0,True,Born in Middle East/Africa,birthplace,6.0,15.0,51.0,1.754,2.89,6.273,1.468,False,4.519
+179001,Kirikiriroa,Middle suburbs,822.0,True,Born in Pacific Is.,birthplace,12.0,18.0,21.0,3.509,3.468,2.583,0.799,False,-0.926
+179001,Kirikiriroa,Middle suburbs,822.0,True,Buddhist,religion,0.0,3.0,18.0,0.0,0.568,2.19,1.619,False,2.19
+179001,Kirikiriroa,Middle suburbs,822.0,True,Christian,religion,150.0,177.0,192.0,45.045,33.523,23.358,0.721,False,-21.687
+179001,Kirikiriroa,Middle suburbs,822.0,True,European,ethnicity,225.0,300.0,426.0,65.217,56.818,51.825,0.886,False,-13.393
+179001,Kirikiriroa,Middle suburbs,822.0,True,Hindu,religion,27.0,33.0,51.0,8.108,6.25,6.204,1.417,False,-1.904
+179001,Kirikiriroa,Middle suburbs,822.0,True,MELAA,ethnicity,6.0,15.0,39.0,1.739,2.841,4.745,1.777,False,3.005
+179001,Kirikiriroa,Middle suburbs,822.0,True,Muslim,religion,9.0,18.0,36.0,2.703,3.409,4.38,1.631,False,1.677
+179001,Kirikiriroa,Middle suburbs,822.0,True,Māori,ethnicity,60.0,108.0,225.0,17.391,20.455,27.372,1.076,False,9.981
+179001,Kirikiriroa,Middle suburbs,822.0,True,No religion,religion,120.0,231.0,420.0,36.036,43.75,51.095,1.068,False,15.059
+179001,Kirikiriroa,Middle suburbs,822.0,True,Pacific,ethnicity,12.0,18.0,33.0,3.478,3.409,4.015,0.591,False,0.536
+179001,Kirikiriroa,Middle suburbs,822.0,True,Samoan speakers,language,0.0,3.0,6.0,0.0,0.568,0.73,0.834,False,0.73
+179901,Greensboro,Middle suburbs,4098.0,True,Asian,ethnicity,558.0,990.0,1344.0,21.112,27.138,32.796,1.44,False,11.684
+179901,Greensboro,Middle suburbs,4098.0,True,Born in Asia,birthplace,450.0,816.0,1071.0,17.104,22.781,26.523,1.704,False,9.419
+179901,Greensboro,Middle suburbs,4098.0,True,Born in Middle East/Africa,birthplace,120.0,207.0,168.0,4.561,5.779,4.16,0.973,False,-0.401
+179901,Greensboro,Middle suburbs,4098.0,True,Born in Pacific Is.,birthplace,231.0,252.0,198.0,8.78,7.035,4.903,1.517,False,-3.877
+179901,Greensboro,Middle suburbs,4098.0,True,Buddhist,religion,42.0,87.0,108.0,1.675,2.385,2.635,1.948,False,0.961
+179901,Greensboro,Middle suburbs,4098.0,True,Christian,religion,912.0,1062.0,1158.0,36.364,29.112,28.258,0.873,False,-8.106
+179901,Greensboro,Middle suburbs,4098.0,True,European,ethnicity,1443.0,1761.0,1725.0,54.597,48.273,42.094,0.72,False,-12.503
+179901,Greensboro,Middle suburbs,4098.0,True,Hindu,religion,117.0,225.0,306.0,4.665,6.168,7.467,1.705,False,2.802
+179901,Greensboro,Middle suburbs,4098.0,True,MELAA,ethnicity,105.0,198.0,171.0,3.973,5.428,4.173,1.563,False,0.2
+179901,Greensboro,Middle suburbs,4098.0,True,Muslim,religion,132.0,240.0,198.0,5.263,6.579,4.832,1.799,False,-0.432
+179901,Greensboro,Middle suburbs,4098.0,True,Māori,ethnicity,594.0,783.0,1173.0,22.474,21.464,28.624,1.125,False,6.149
+179901,Greensboro,Middle suburbs,4098.0,True,No religion,religion,1134.0,1635.0,1872.0,45.215,44.819,45.681,0.955,False,0.466
+179901,Greensboro,Middle suburbs,4098.0,True,Pacific,ethnicity,297.0,396.0,435.0,11.237,10.855,10.615,1.562,False,-0.622
+179901,Greensboro,Middle suburbs,4098.0,True,Samoan speakers,language,33.0,72.0,54.0,1.275,1.974,1.318,1.505,False,0.043
+179801,Hamilton West,Middle suburbs,1209.0,True,Asian,ethnicity,282.0,327.0,369.0,29.102,26.847,30.521,1.34,False,1.419
+179801,Hamilton West,Middle suburbs,1209.0,True,Born in Asia,birthplace,228.0,267.0,285.0,23.75,22.139,23.75,1.526,False,0.0
+179801,Hamilton West,Middle suburbs,1209.0,True,Born in Middle East/Africa,birthplace,48.0,27.0,66.0,5.0,2.239,5.5,1.287,False,0.5
+179801,Hamilton West,Middle suburbs,1209.0,True,Born in Pacific Is.,birthplace,24.0,33.0,39.0,2.5,2.736,3.25,1.006,False,0.75
+179801,Hamilton West,Middle suburbs,1209.0,True,Buddhist,religion,21.0,15.0,21.0,2.222,1.232,1.737,1.284,False,-0.485
+179801,Hamilton West,Middle suburbs,1209.0,True,Christian,religion,495.0,492.0,402.0,52.381,40.394,33.251,1.027,False,-19.13
+179801,Hamilton West,Middle suburbs,1209.0,True,European,ethnicity,582.0,744.0,672.0,60.062,61.084,55.583,0.951,False,-4.479
+179801,Hamilton West,Middle suburbs,1209.0,True,Hindu,religion,54.0,102.0,102.0,5.714,8.374,8.437,1.926,False,2.722
+179801,Hamilton West,Middle suburbs,1209.0,True,MELAA,ethnicity,36.0,15.0,33.0,3.715,1.232,2.73,1.022,False,-0.986
+179801,Hamilton West,Middle suburbs,1209.0,True,Muslim,religion,27.0,15.0,39.0,2.857,1.232,3.226,1.201,False,0.369
+179801,Hamilton West,Middle suburbs,1209.0,True,Māori,ethnicity,135.0,219.0,237.0,13.932,17.98,19.603,0.771,False,5.671
+179801,Hamilton West,Middle suburbs,1209.0,True,No religion,religion,282.0,432.0,492.0,29.841,35.468,40.695,0.851,False,10.854
+179801,Hamilton West,Middle suburbs,1209.0,True,Pacific,ethnicity,21.0,51.0,57.0,2.167,4.187,4.715,0.694,False,2.547
+179801,Hamilton West,Middle suburbs,1209.0,True,Samoan speakers,language,0.0,3.0,6.0,0.0,0.246,0.496,0.567,False,0.496

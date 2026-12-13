@@ -1611,8 +1611,9 @@ REFERENCES = [  # outside series for checking, not used in any figure here
 ]
 SOURCE_LINE = ('<div class="caveat">Sources: <a href="{0}" target="_blank">MBIE rental bonds</a> · <a href="{1}" target="_blank">HUD sale prices</a> · '
                '<a href="{2}" target="_blank">Stats NZ 2023 Census</a> · council valuations where published. Links, files and access dates: Data &amp; Methods. '
-               'Cities are not like-for-like: valuation dates differ (Auckland 1 May 2024, Christchurch 1 Aug 2025; Wellington has no open valuations) and each city’s sale-price '
-               'high falls in a different quarter.</div>').format(*(sources.SRC[k]["url"] for k in ("mbie_bonds", "hud_sales", "census")))
+               'Cities are not like-for-like: valuation dates differ (Auckland 1 May 2024, Christchurch 1 Aug 2025; {3} have no open valuations) and each city’s sale-price '
+               'high falls in a different quarter.</div>').format(*(sources.SRC[k]["url"] for k in ("mbie_bonds", "hud_sales", "census")),
+                                                                   " and ".join(c["name"] for c in city.CITIES.values() if not c["cv"]))
 
 
 def view_data():
@@ -1646,6 +1647,12 @@ def view_data():
                 "the investor screen and the Yield & rent screen are not shown, and each SA2 is placed in the LINZ suburb holding most "
                 "of its land area (other cities use where their rated properties sit). SA2s with fewer than 30 dwellings are marked "
                 "non-residential; the rating-units-per-dwelling check used elsewhere is not available.")
+    if city.CITY == "hamilton":
+        md_card("Hamilton coverage", "Hamilton City territorial authority only; Waikato District (for example Ngāruawāhia) "
+                "and Waipā (Cambridge, Te Awamutu) are separate councils and not included. Hamilton City Council publishes no bulk "
+                "open valuation file, so capital values, yield, the investor screen and the Yield & rent screen are not shown, and each "
+                "SA2 is placed in the LINZ suburb holding most of its land area. Hamilton has no coast, so its oldest area type is "
+                "called 'Older suburbs'.")
     if city.CITY == "christchurch":
         md_card("Christchurch coverage", "Christchurch City territorial authority, including Banks Peninsula; not all of Greater "
                 "Christchurch (for example, Selwyn and Waimakariri are not included). The Residents tile is the official 2023 "

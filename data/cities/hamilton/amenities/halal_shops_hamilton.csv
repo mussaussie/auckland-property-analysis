@@ -1,0 +1,6 @@
+kind,osm_id,name,amenity,shop,healthcare,healthcare:speciality,diet:halal,cuisine,lat,lon
+eatery,2506905712,Breeze Indian Restaurant,restaurant,,,,yes,indian,-37.790379,175.284692
+eatery,2672529577,Shivani Restaurant,restaurant,,,,yes,indian,-37.81119,175.282497
+butcher,3062573691,Firdaus Halal Meat,,butcher,,,yes,,-37.772507,175.294028
+butcher,12501045622,Muzammil Halal Meats,,butcher,,,yes,,-37.765191,175.279025
+shop,229240921,Woolworths,,supermarket,,,yes,,-37.793845,175.287072

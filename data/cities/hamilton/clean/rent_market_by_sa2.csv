@@ -1,0 +1,69 @@
+sa2_code,sa2_name,area_type,turnover_pct,rent_spread,lodged_4q,boom_pa,cooling_pa,rent_source_sa2,flag_borrowed_rent,analysis_ready
+175201,Te Rapa North,Affluent established suburbs,,,,,,175200,False,True
+175401,Burbush-Baverstock,Affluent established suburbs,,,,8.5,-3.34,175400,False,True
+179202,Ruakura,Affluent established suburbs,36.62,1.12,114.0,9.33,-0.05,179200,True,True
+181301,Peacocke,Affluent established suburbs,,,,,,181300,False,True
+176301,Te Rapa South,Apartments & inner city,,,,,,176300,False,True
+178600,Temple View,Affluent established suburbs,,,,,-5.9,178600,False,True
+178901,Frankton Junction,Middle suburbs,25.43,1.15,81.0,7.74,1.67,178900,False,True
+175601,Rototuna North,Affluent established suburbs,29.25,1.2,141.0,4.02,2.56,175600,False,True
+180200,Hamilton East,Outer suburbs & lifestyle blocks,26.86,1.23,153.0,5.61,0.6,180200,False,True
+177700,Miropiko,Older suburbs,30.7,1.28,123.0,5.2,0.93,177700,False,True
+179201,Greenhill Park,Affluent established suburbs,36.62,1.12,114.0,9.33,-0.05,179200,True,True
+175801,Flagstaff East,Older suburbs,28.09,1.25,78.0,5.68,-0.04,175800,False,True
+181200,Riverlea,Older suburbs,25.58,1.23,78.0,4.78,0.62,181200,False,True
+176500,Saint Andrews East,Older suburbs,28.09,1.19,84.0,5.28,0.1,176500,False,True
+178100,Dinsdale South,Outer suburbs & lifestyle blocks,28.31,1.19,84.0,5.25,2.45,178100,False,True
+175501,Flagstaff South,Older suburbs,33.33,1.21,60.0,6.42,-1.66,175500,False,True
+179501,Hamilton Lake North,Middle suburbs,31.79,1.56,333.0,6.35,3.85,179500,True,True
+176600,Queenwood (Hamilton City),Older suburbs,26.98,1.23,93.0,6.73,2.26,176600,False,True
+181101,Fitzroy (Hamilton City),Outer suburbs & lifestyle blocks,32.04,1.14,102.0,5.76,-0.35,181100,False,True
+179502,Hamilton Lake South,Older suburbs,31.79,1.56,333.0,6.35,3.85,179500,True,True
+179600,Peachgrove,Outer suburbs & lifestyle blocks,26.11,1.42,153.0,7.06,1.65,179600,False,True
+176101,Te Manatu,Older suburbs,36.12,1.23,165.0,4.5,4.36,176100,False,True
+179300,Claudelands,Middle suburbs,28.87,1.54,225.0,6.95,4.4,179300,False,True
+179700,Hamilton East Village,Middle suburbs,28.42,1.53,300.0,3.85,2.51,179700,False,True
+177200,Nawton East,Crowded family suburbs,23.23,1.14,102.0,5.07,0.63,177200,False,True
+177901,Dinsdale North,Outer suburbs & lifestyle blocks,22.86,1.16,108.0,4.42,0.66,177900,True,True
+178000,Maeroa,Outer suburbs & lifestyle blocks,25.84,1.28,159.0,5.61,2.13,178000,False,True
+176900,Huntington,Older suburbs,,,,5.57,3.17,176900,False,True
+177800,Porritt,Crowded family suburbs,33.92,1.17,105.0,5.02,1.38,177800,False,True
+177400,Forest Lake (Hamilton City),Outer suburbs & lifestyle blocks,28.57,1.15,84.0,5.79,0.23,177400,False,True
+178500,Fairview Downs,Outer suburbs & lifestyle blocks,30.15,1.14,90.0,5.74,-0.36,178500,False,True
+181000,Resthill,Outer suburbs & lifestyle blocks,23.31,1.26,63.0,5.69,0.36,181000,False,True
+180500,Bader,Crowded family suburbs,26.53,1.16,81.0,5.78,0.71,180500,False,True
+176201,Rototuna South West,Older suburbs,32.46,1.13,84.0,4.53,0.62,176200,True,True
+176000,Pukete East,Older suburbs,29.58,1.35,69.0,5.57,-1.8,176000,False,True
+177100,Nawton West,Outer suburbs & lifestyle blocks,21.05,1.1,54.0,6.59,-0.38,177100,False,True
+177000,Western Heights (Hamilton City),Older suburbs,20.93,1.18,30.0,4.66,4.13,177000,False,True
+179401,Hamilton Central,Middle suburbs,52.06,1.72,108.0,5.14,1.25,179400,False,True
+177600,Beerescourt,Outer suburbs & lifestyle blocks,34.2,1.17,135.0,4.65,1.47,177600,False,True
+180700,Hillcrest East (Hamilton City),Outer suburbs & lifestyle blocks,33.95,1.95,246.0,4.19,-1.34,180700,False,True
+176400,Saint Andrews West,Outer suburbs & lifestyle blocks,23.91,1.14,87.0,6.01,1.99,176400,False,True
+180300,Melville South,Crowded family suburbs,35.36,1.7,129.0,6.67,0.52,180300,False,True
+178800,Kahikatea,Crowded family suburbs,29.91,1.28,168.0,6.07,1.15,178800,False,True
+175301,Flagstaff North West,Older suburbs,36.43,1.47,177.0,6.18,-2.29,175300,True,True
+175302,Flagstaff North East,Older suburbs,36.43,1.47,177.0,6.18,-2.29,175300,True,True
+177300,Chartwell,Crowded family suburbs,23.6,1.12,69.0,6.8,-0.61,177300,False,True
+180900,Glenview,Outer suburbs & lifestyle blocks,33.33,1.28,117.0,5.54,-1.43,180900,False,True
+180601,Hillcrest West (Hamilton City),Outer suburbs & lifestyle blocks,33.49,2.2,180.0,5.44,-1.03,180600,False,True
+176202,Rototuna South East,Older suburbs,32.46,1.13,84.0,4.53,0.62,176200,True,True
+177500,Chedworth,Older suburbs,35.24,1.24,75.0,5.35,1.42,177500,False,True
+176800,Crawshaw,Crowded family suburbs,21.67,1.12,78.0,6.72,-0.99,176800,False,True
+175700,Pukete West,Outer suburbs & lifestyle blocks,25.1,1.22,63.0,5.55,0.72,175700,False,True
+175901,Rototuna West,Older suburbs,24.65,1.18,111.0,5.64,-0.08,175900,True,True
+180800,Silverdale (Hamilton City),Middle suburbs,33.92,2.18,195.0,2.77,3.98,180800,False,True
+178301,Whitiora,Middle suburbs,33.33,1.48,309.0,6.97,3.68,178300,False,True
+179100,Enderley South,Crowded family suburbs,28.63,1.2,147.0,5.18,-0.05,179100,False,True
+175902,Rototuna East,Older suburbs,24.65,1.18,111.0,5.64,-0.08,175900,True,True
+178201,Fairfield North (Hamilton City),Crowded family suburbs,29.79,1.16,189.0,6.12,1.38,178200,True,True
+176700,St James,Older suburbs,33.49,1.18,54.0,5.36,-0.87,176700,False,True
+180000,Hamilton East Cook,Outer suburbs & lifestyle blocks,28.09,1.26,90.0,4.48,0.51,180000,False,True
+178701,Swarbrick,Middle suburbs,22.86,1.16,108.0,4.42,0.66,177900,True,True
+178400,Enderley North,Crowded family suburbs,19.72,1.14,48.0,7.05,2.89,178400,False,True
+180100,Melville North,Middle suburbs,34.14,2.0,324.0,5.95,2.1,180100,False,True
+180400,Deanwell,Crowded family suburbs,20.41,1.14,51.0,6.78,2.54,180400,False,True
+178202,Fairfield South (Hamilton City),Crowded family suburbs,29.79,1.16,189.0,6.12,1.38,178200,True,True
+179001,Kirikiriroa,Middle suburbs,35.56,1.19,57.0,2.6,-0.6,179000,False,True
+179901,Greensboro,Middle suburbs,42.55,1.95,882.0,4.79,-3.44,179900,False,True
+179801,Hamilton West,Middle suburbs,33.73,1.65,183.0,2.66,2.06,179800,False,True

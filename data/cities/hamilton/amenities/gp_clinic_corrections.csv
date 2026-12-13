@@ -1,0 +1,23 @@
+osm_id,name,decision,reason,evidence
+1060542247,Tui Medical Centre,keep,"General practice (Tui Medical Rototuna, a separate branch 3.6-4.0 km from the other Tui points)",name; Healthpoint listings 13 Dec 2026
+1661647014,Flagstaff Medical Centre,keep,General practice,name + healthcare tag
+2456752484,Tui Medical,keep,"General practice (Tui Medical branch; 3.6-3.8 km from the other Tui points, not a duplicate)",name; Healthpoint listings 13 Dec 2026
+2499996987,Anglesea Clinic Accident & Medical,keep,Accident and medical clinic with GP services (Hamilton's after-hours clinic),name; Healthpoint listings 13 Dec 2026
+2718605283,Hillcrest Medical Centre,keep,General practice,name + healthcare tag
+3678265740,Avalon Medical,keep,General practice,name + healthcare tag
+3789913925,Grey Street Family Health Centre,keep,General practice,name + healthcare tag
+4704825051,River Road Family Practice,keep,General practice,name + healthcare tag
+4971720128,Westend Health Centre,keep,General practice,name + healthcare tag
+5102045694,Tui Medical,keep,"General practice (Tui Medical branch; 3.6-4.0 km from the other Tui points, not a duplicate)",name; Healthpoint listings 13 Dec 2026
+10657367500,Te Kohao Health Ltd,keep,"General practice (Te Kohao Health - Miro O Te Ora, enrolling)",Healthpoint 13 Dec 2026
+11370391790,Student Health Service,drop,Student health centre (University of Waikato students/staff); not a general practice for residents,name + healthcare:speciality
+11884905230,Sport & Spine Chiropractor,drop,Chiropractic (allied health); not a general practice,name
+15554680,South City Health,keep,General practice,name + healthcare tag
+167314040,Hamilton East Medical Centre,keep,General practice,name + healthcare tag
+179073958,Dinsdale Medical Centre,keep,General practice,name + healthcare tag
+237791155,Five Cross Roads Medical Centre,keep,General practice,name + healthcare tag
+237795605,Fairfield Medical Centre,keep,General practice,name + healthcare tag
+242173037,Redicare Medical Centre,keep,General practice,name + healthcare tag
+356260800,Glenview Medical Centre,keep,General practice,name + healthcare tag
+357378693,Clarence Medical Centre,keep,General practice,name + healthcare tag
+386583361,Parkwood Medical Centre,keep,General practice,name + healthcare tag

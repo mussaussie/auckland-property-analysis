@@ -1,0 +1,595 @@
+sa2_code,rent_source_sa2,dwelling,beds,rent,active_bonds,quarters,rent_min_quarter,rent_max_quarter,lodged_bonds_4q,flag_thin_sample,flag_unstable_rent,data_note
+175201,175200,ALL,1,545.0,9,1,545.0,545.0,6,True,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+175201,175200,ALL,ALL,545.0,24,1,545.0,545.0,9,True,False,
+175201,175200,House,1,545.0,9,1,545.0,545.0,6,True,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+175201,175200,House,ALL,545.0,21,1,545.0,545.0,6,True,False,
+175401,175400,ALL,ALL,725.0,51,2,650.0,800.0,12,True,False,
+175401,175400,House,ALL,725.0,51,2,650.0,800.0,12,True,False,
+179202,179200,ALL,1,702.0,54,4,670.0,740.0,54,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+179202,179200,ALL,3,712.5,60,4,660.0,750.0,30,False,False,
+179202,179200,ALL,4,750.0,42,1,750.0,750.0,6,True,False,
+179202,179200,ALL,ALL,710.0,222,4,700.0,720.0,114,False,False,
+179202,179200,House,1,708.25,48,4,695.0,740.0,51,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+179202,179200,House,3,712.5,60,4,660.0,750.0,30,False,False,
+179202,179200,House,4,750.0,42,1,750.0,750.0,6,True,False,
+179202,179200,House,ALL,712.5,210,4,700.0,720.0,111,False,False,
+181301,181300,ALL,1,685.5,24,2,683.0,688.0,18,True,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+181301,181300,ALL,3,670.0,15,1,670.0,670.0,6,True,False,
+181301,181300,ALL,ALL,685.0,57,3,670.0,695.0,39,False,False,
+181301,181300,House,1,685.5,21,2,683.0,688.0,18,True,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+181301,181300,House,3,670.0,15,1,670.0,670.0,6,True,False,
+181301,181300,House,ALL,683.33,54,3,670.0,695.0,36,False,False,
+178600,178600,ALL,1,310.0,18,1,310.0,310.0,9,True,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+178600,178600,ALL,ALL,490.0,72,1,490.0,490.0,12,True,False,
+178600,178600,House,1,460.0,12,1,460.0,460.0,6,True,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+178600,178600,House,ALL,575.0,63,1,575.0,575.0,9,True,False,
+178901,178900,ALL,1,530.0,105,4,520.0,550.0,51,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+178901,178900,ALL,ALL,536.25,261,4,525.0,550.0,81,False,False,
+178901,178900,House,1,530.0,57,4,520.0,550.0,51,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+178901,178900,House,ALL,538.75,177,4,530.0,550.0,66,False,False,
+175601,175600,ALL,1,686.25,63,4,620.0,735.0,69,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+175601,175600,ALL,2,580.0,75,2,580.0,580.0,12,True,False,
+175601,175600,ALL,3,675.0,81,2,670.0,680.0,15,True,False,
+175601,175600,ALL,4,786.67,96,3,760.0,820.0,18,True,False,
+175601,175600,ALL,ALL,700.25,381,4,683.0,730.0,141,False,False,
+175601,175600,House,1,720.75,54,4,690.0,750.0,54,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+175601,175600,House,2,580.0,75,1,580.0,580.0,6,True,False,
+175601,175600,House,3,675.0,78,2,670.0,680.0,15,True,False,
+175601,175600,House,4,786.67,96,3,760.0,820.0,18,True,False,
+175601,175600,House,ALL,710.75,369,4,690.0,745.0,123,False,False,
+175601,175600,Room,ALL,300.0,9,1,300.0,300.0,6,True,False,
+180200,180200,ALL,1,575.75,108,4,535.0,600.0,75,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+180200,180200,ALL,2,545.0,144,4,525.0,555.0,30,False,False,
+180200,180200,ALL,3,610.25,177,4,573.0,650.0,33,False,False,
+180200,180200,ALL,ALL,587.0,516,4,555.0,600.0,153,False,False,
+180200,180200,House,1,584.5,75,4,548.0,600.0,69,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+180200,180200,House,2,546.25,102,4,525.0,560.0,30,False,False,
+180200,180200,House,3,610.25,174,4,573.0,650.0,33,False,False,
+180200,180200,House,ALL,589.5,438,4,560.0,600.0,144,False,False,
+177700,177700,ALL,1,598.25,72,4,580.0,635.0,69,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+177700,177700,ALL,2,540.0,81,2,500.0,580.0,15,True,False,
+177700,177700,ALL,3,667.5,120,2,620.0,715.0,15,True,False,
+177700,177700,ALL,4,695.0,54,1,695.0,695.0,6,True,False,
+177700,177700,ALL,ALL,613.25,339,4,595.0,650.0,123,False,False,
+177700,177700,House,1,619.5,57,4,598.0,650.0,51,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+177700,177700,House,2,580.0,63,2,560.0,600.0,12,True,False,
+177700,177700,House,3,667.5,117,2,620.0,715.0,15,True,False,
+177700,177700,House,4,695.0,51,1,695.0,695.0,6,True,False,
+177700,177700,House,ALL,625.0,306,4,600.0,650.0,102,False,False,
+179201,179200,ALL,1,702.0,54,4,670.0,740.0,54,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+179201,179200,ALL,3,712.5,60,4,660.0,750.0,30,False,False,
+179201,179200,ALL,4,750.0,42,1,750.0,750.0,6,True,False,
+179201,179200,ALL,ALL,710.0,222,4,700.0,720.0,114,False,False,
+179201,179200,House,1,708.25,48,4,695.0,740.0,51,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+179201,179200,House,3,712.5,60,4,660.0,750.0,30,False,False,
+179201,179200,House,4,750.0,42,1,750.0,750.0,6,True,False,
+179201,179200,House,ALL,712.5,210,4,700.0,720.0,111,False,False,
+175801,175800,ALL,1,672.5,42,4,570.0,740.0,42,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+175801,175800,ALL,3,660.0,105,1,660.0,660.0,6,True,False,
+175801,175800,ALL,ALL,705.25,264,4,680.0,728.0,78,False,False,
+175801,175800,House,1,710.0,33,4,685.0,770.0,33,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+175801,175800,House,3,660.0,105,1,660.0,660.0,6,True,False,
+175801,175800,House,ALL,729.5,252,4,700.0,750.0,69,False,False,
+175801,175800,Room,1,300.0,9,1,300.0,300.0,6,True,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+175801,175800,Room,ALL,300.0,9,1,300.0,300.0,6,True,False,
+181200,181200,ALL,1,533.75,66,4,420.0,600.0,33,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+181200,181200,ALL,3,630.0,108,3,620.0,640.0,24,True,False,
+181200,181200,ALL,ALL,591.25,291,4,550.0,620.0,78,False,False,
+181200,181200,House,1,571.67,24,3,505.0,610.0,21,True,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+181200,181200,House,3,630.0,105,3,620.0,640.0,24,True,False,
+181200,181200,House,ALL,600.0,228,4,565.0,640.0,66,False,False,
+176500,176500,ALL,1,601.67,51,3,585.0,620.0,39,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+176500,176500,ALL,2,500.0,57,1,500.0,500.0,6,True,False,
+176500,176500,ALL,3,647.5,84,2,625.0,670.0,15,True,False,
+176500,176500,ALL,ALL,602.5,225,4,595.0,620.0,84,False,False,
+176500,176500,House,1,601.67,45,3,585.0,620.0,39,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+176500,176500,House,2,500.0,48,1,500.0,500.0,6,True,False,
+176500,176500,House,3,647.5,81,2,625.0,670.0,15,True,False,
+176500,176500,House,ALL,605.75,207,4,595.0,620.0,84,False,False,
+178100,178100,ALL,1,567.5,42,4,510.0,600.0,33,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+178100,178100,ALL,2,520.0,72,1,520.0,520.0,6,True,False,
+178100,178100,ALL,3,630.0,156,3,620.0,635.0,30,False,False,
+178100,178100,ALL,ALL,603.75,321,4,580.0,630.0,84,False,False,
+178100,178100,House,1,578.25,39,4,553.0,600.0,33,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+178100,178100,House,3,630.0,153,3,620.0,635.0,30,False,False,
+178100,178100,House,ALL,610.0,300,4,580.0,630.0,81,False,False,
+175501,175500,ALL,1,744.0,18,2,690.0,798.0,15,True,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+175501,175500,ALL,ALL,793.75,150,4,760.0,825.0,60,False,False,
+175501,175500,House,1,744.0,18,2,690.0,798.0,15,True,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+175501,175500,House,ALL,795.0,147,4,760.0,830.0,60,False,False,
+179501,179500,ALL,1,500.0,279,4,460.0,520.0,189,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+179501,179500,ALL,2,509.5,279,4,500.0,525.0,66,False,False,
+179501,179500,ALL,3,628.75,216,4,595.0,650.0,51,False,False,
+179501,179500,ALL,4,675.0,57,1,675.0,675.0,6,True,False,
+179501,179500,ALL,5+,690.0,12,1,690.0,690.0,6,True,False,
+179501,179500,ALL,ALL,550.0,885,4,500.0,615.0,333,False,False,
+179501,179500,Apartment,2,507.67,69,3,500.0,523.0,24,True,False,
+179501,179500,Apartment,ALL,480.75,111,4,430.0,500.0,45,False,False,
+179501,179500,Flat,1,370.0,57,1,370.0,370.0,6,True,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+179501,179500,Flat,2,435.0,102,2,420.0,450.0,12,True,False,
+179501,179500,Flat,ALL,427.5,153,2,415.0,440.0,18,True,False,
+179501,179500,House,1,562.5,165,4,540.0,610.0,156,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+179501,179500,House,2,530.0,108,2,520.0,540.0,21,True,False,
+179501,179500,House,3,628.75,204,4,595.0,650.0,51,False,False,
+179501,179500,House,5+,690.0,12,1,690.0,690.0,6,True,False,
+179501,179500,House,ALL,587.5,585,4,550.0,630.0,258,False,False,
+179501,179500,Room,1,250.0,36,1,250.0,250.0,6,True,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+179501,179500,Room,ALL,250.0,36,1,250.0,250.0,6,True,False,
+176600,176600,ALL,1,640.0,36,3,635.0,645.0,33,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+176600,176600,ALL,3,661.67,108,3,620.0,720.0,21,True,False,
+176600,176600,ALL,4,765.0,57,1,765.0,765.0,9,True,False,
+176600,176600,ALL,ALL,668.25,264,4,640.0,700.0,93,False,False,
+176600,176600,House,1,636.67,33,3,620.0,645.0,33,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+176600,176600,House,3,661.67,108,3,620.0,720.0,21,True,False,
+176600,176600,House,4,765.0,57,1,765.0,765.0,9,True,False,
+176600,176600,House,ALL,668.25,258,4,640.0,698.0,87,False,False,
+181101,181100,ALL,1,640.75,39,4,620.0,655.0,36,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+181101,181100,ALL,3,632.5,114,4,610.0,660.0,36,False,False,
+181101,181100,ALL,4,720.0,60,1,720.0,720.0,6,True,False,
+181101,181100,ALL,ALL,637.5,270,4,620.0,655.0,102,False,False,
+181101,181100,House,1,643.25,36,4,630.0,655.0,36,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+181101,181100,House,3,635.0,111,4,610.0,660.0,36,False,False,
+181101,181100,House,4,720.0,60,1,720.0,720.0,6,True,False,
+181101,181100,House,ALL,638.75,261,4,620.0,655.0,99,False,False,
+179502,179500,ALL,1,500.0,279,4,460.0,520.0,189,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+179502,179500,ALL,2,509.5,279,4,500.0,525.0,66,False,False,
+179502,179500,ALL,3,628.75,216,4,595.0,650.0,51,False,False,
+179502,179500,ALL,4,675.0,57,1,675.0,675.0,6,True,False,
+179502,179500,ALL,5+,690.0,12,1,690.0,690.0,6,True,False,
+179502,179500,ALL,ALL,550.0,885,4,500.0,615.0,333,False,False,
+179502,179500,Apartment,2,507.67,69,3,500.0,523.0,24,True,False,
+179502,179500,Apartment,ALL,480.75,111,4,430.0,500.0,45,False,False,
+179502,179500,Flat,1,370.0,57,1,370.0,370.0,6,True,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+179502,179500,Flat,2,435.0,102,2,420.0,450.0,12,True,False,
+179502,179500,Flat,ALL,427.5,153,2,415.0,440.0,18,True,False,
+179502,179500,House,1,562.5,165,4,540.0,610.0,156,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+179502,179500,House,2,530.0,108,2,520.0,540.0,21,True,False,
+179502,179500,House,3,628.75,204,4,595.0,650.0,51,False,False,
+179502,179500,House,5+,690.0,12,1,690.0,690.0,6,True,False,
+179502,179500,House,ALL,587.5,585,4,550.0,630.0,258,False,False,
+179502,179500,Room,1,250.0,36,1,250.0,250.0,6,True,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+179502,179500,Room,ALL,250.0,36,1,250.0,250.0,6,True,False,
+179600,179600,ALL,1,497.5,153,4,430.0,575.0,81,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+179600,179600,ALL,2,549.0,87,2,548.0,550.0,15,True,False,
+179600,179600,ALL,3,635.0,147,2,620.0,650.0,15,True,False,
+179600,179600,ALL,4,706.67,75,3,680.0,720.0,18,True,False,
+179600,179600,ALL,ALL,583.75,504,4,560.0,605.0,153,False,False,
+179600,179600,Apartment,ALL,300.0,21,1,300.0,300.0,6,True,False,
+179600,179600,House,1,574.5,60,4,530.0,650.0,63,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+179600,179600,House,2,550.0,72,1,550.0,550.0,9,True,False,
+179600,179600,House,3,635.0,147,2,620.0,650.0,15,True,False,
+179600,179600,House,4,706.67,75,3,680.0,720.0,18,True,False,
+179600,179600,House,ALL,623.75,393,4,610.0,640.0,129,False,False,
+179600,179600,Room,1,350.0,36,1,350.0,350.0,6,True,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+179600,179600,Room,ALL,350.0,36,1,350.0,350.0,6,True,False,
+176101,176100,ALL,1,763.33,45,3,750.0,780.0,45,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+176101,176100,ALL,2,608.33,75,3,560.0,700.0,30,False,False,
+176101,176100,ALL,3,682.67,123,3,660.0,708.0,18,True,False,
+176101,176100,ALL,4,765.0,138,4,750.0,780.0,33,False,False,
+176101,176100,ALL,ALL,733.75,459,4,715.0,750.0,165,False,False,
+176101,176100,House,1,763.33,45,3,750.0,780.0,45,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+176101,176100,House,2,606.67,72,3,560.0,700.0,30,False,False,
+176101,176100,House,3,682.67,120,3,660.0,708.0,18,True,False,
+176101,176100,House,4,765.0,135,4,750.0,780.0,33,False,False,
+176101,176100,House,ALL,735.0,450,4,720.0,750.0,159,False,False,
+179300,179300,ALL,1,414.5,297,4,380.0,450.0,129,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+179300,179300,ALL,2,441.25,264,4,410.0,470.0,54,False,False,
+179300,179300,ALL,3,673.33,102,3,650.0,685.0,18,True,False,
+179300,179300,ALL,4,690.0,51,1,690.0,690.0,6,True,False,
+179300,179300,ALL,ALL,445.0,726,4,400.0,480.0,225,False,False,
+179300,179300,Apartment,2,453.33,51,3,410.0,480.0,24,True,False,
+179300,179300,Apartment,ALL,456.67,87,3,425.0,495.0,30,False,False,
+179300,179300,Flat,1,350.0,144,1,350.0,350.0,6,True,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+179300,179300,Flat,2,450.0,183,1,450.0,450.0,6,True,False,
+179300,179300,Flat,ALL,405.0,303,2,380.0,430.0,21,True,False,
+179300,179300,House,1,429.0,123,4,398.0,460.0,108,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+179300,179300,House,2,425.0,69,3,390.0,465.0,21,True,False,
+179300,179300,House,3,673.33,99,3,650.0,685.0,18,True,False,
+179300,179300,House,4,690.0,51,1,690.0,690.0,6,True,False,
+179300,179300,House,ALL,476.25,351,4,420.0,510.0,165,False,False,
+179700,179700,ALL,1,421.25,423,4,385.0,450.0,207,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+179700,179700,ALL,2,449.33,297,3,440.0,463.0,36,False,False,
+179700,179700,ALL,3,627.0,138,3,600.0,648.0,24,True,False,
+179700,179700,ALL,ALL,455.25,987,4,443.0,465.0,300,False,False,
+179700,179700,Apartment,2,440.0,63,1,440.0,440.0,6,True,False,
+179700,179700,Apartment,ALL,420.0,108,2,400.0,440.0,15,True,False,
+179700,179700,Flat,1,375.0,213,1,375.0,375.0,15,True,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+179700,179700,Flat,2,428.0,189,1,428.0,428.0,12,True,False,
+179700,179700,Flat,ALL,400.0,414,1,400.0,400.0,27,True,False,
+179700,179700,House,1,441.25,192,4,425.0,450.0,180,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+179700,179700,House,2,500.0,117,1,500.0,500.0,6,True,False,
+179700,179700,House,3,632.5,120,2,630.0,635.0,15,True,False,
+179700,179700,House,ALL,484.5,516,4,460.0,535.0,246,False,False,
+177200,177200,ALL,1,548.25,57,4,513.0,560.0,42,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+177200,177200,ALL,2,517.5,66,2,505.0,530.0,15,True,False,
+177200,177200,ALL,3,583.25,222,4,570.0,605.0,33,False,False,
+177200,177200,ALL,ALL,564.5,408,4,550.0,578.0,102,False,False,
+177200,177200,House,1,548.25,51,4,513.0,560.0,42,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+177200,177200,House,2,540.0,54,2,530.0,550.0,15,True,False,
+177200,177200,House,3,583.25,219,4,570.0,605.0,33,False,False,
+177200,177200,House,ALL,564.5,387,4,550.0,578.0,102,False,False,
+177901,177900,ALL,1,566.5,96,4,558.0,583.0,51,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+177901,177900,ALL,3,606.0,177,3,570.0,650.0,27,True,False,
+177901,177900,ALL,ALL,573.75,414,4,560.0,580.0,108,False,False,
+177901,177900,House,1,567.25,72,4,558.0,583.0,51,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+177901,177900,House,3,606.0,174,3,570.0,650.0,27,True,False,
+177901,177900,House,ALL,573.75,366,4,560.0,580.0,105,False,False,
+178000,178000,ALL,1,530.75,135,4,420.0,588.0,84,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+178000,178000,ALL,2,536.5,165,2,513.0,560.0,21,True,False,
+178000,178000,ALL,3,598.25,195,4,590.0,613.0,39,False,False,
+178000,178000,ALL,ALL,575.75,564,4,550.0,590.0,159,False,False,
+178000,178000,Flat,ALL,445.0,135,1,445.0,445.0,6,True,False,
+178000,178000,House,1,577.67,90,3,565.0,588.0,75,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+178000,178000,House,2,555.0,72,2,550.0,560.0,15,True,False,
+178000,178000,House,3,598.25,186,4,590.0,613.0,36,False,False,
+178000,178000,House,ALL,586.25,411,4,575.0,595.0,141,False,False,
+176900,176900,ALL,1,820.0,6,1,820.0,820.0,6,True,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+176900,176900,ALL,ALL,798.33,84,3,760.0,835.0,21,True,False,
+176900,176900,House,1,820.0,6,1,820.0,820.0,6,True,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+176900,176900,House,ALL,798.33,84,3,760.0,835.0,21,True,False,
+177800,177800,ALL,1,567.5,84,4,530.0,610.0,57,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+177800,177800,ALL,2,570.0,63,1,570.0,570.0,6,True,False,
+177800,177800,ALL,3,605.0,114,2,600.0,610.0,15,True,False,
+177800,177800,ALL,ALL,575.0,294,4,560.0,590.0,105,False,False,
+177800,177800,House,1,587.5,63,4,580.0,610.0,54,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+177800,177800,House,2,565.0,48,1,565.0,565.0,6,True,False,
+177800,177800,House,3,605.0,114,2,600.0,610.0,15,True,False,
+177800,177800,House,ALL,590.75,261,4,580.0,610.0,93,False,False,
+177400,177400,ALL,1,577.5,42,4,540.0,645.0,42,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+177400,177400,ALL,2,550.0,87,1,550.0,550.0,6,True,False,
+177400,177400,ALL,3,611.67,114,3,600.0,625.0,18,True,False,
+177400,177400,ALL,ALL,587.75,291,4,563.0,633.0,84,False,False,
+177400,177400,House,1,579.5,36,4,545.0,645.0,39,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+177400,177400,House,2,550.0,69,1,550.0,550.0,6,True,False,
+177400,177400,House,3,611.67,114,3,600.0,625.0,18,True,False,
+177400,177400,House,ALL,590.25,267,4,563.0,640.0,84,False,False,
+178500,178500,ALL,1,581.25,36,4,570.0,600.0,36,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+178500,178500,ALL,2,570.0,27,1,570.0,570.0,6,True,False,
+178500,178500,ALL,3,615.75,159,4,590.0,678.0,27,True,False,
+178500,178500,ALL,ALL,592.0,294,4,570.0,600.0,90,False,False,
+178500,178500,House,1,581.25,33,4,570.0,600.0,36,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+178500,178500,House,2,570.0,24,1,570.0,570.0,6,True,False,
+178500,178500,House,3,639.0,153,2,600.0,678.0,15,True,False,
+178500,178500,House,ALL,593.75,282,4,575.0,600.0,84,False,False,
+181000,181000,ALL,1,586.67,42,3,540.0,650.0,24,True,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+181000,181000,ALL,2,530.0,54,1,530.0,530.0,6,True,False,
+181000,181000,ALL,3,675.0,81,1,675.0,675.0,6,True,False,
+181000,181000,ALL,4,700.0,36,1,700.0,700.0,6,True,False,
+181000,181000,ALL,ALL,600.0,240,4,550.0,660.0,63,False,False,
+181000,181000,House,1,603.33,33,3,540.0,660.0,21,True,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+181000,181000,House,3,675.0,81,1,675.0,675.0,6,True,False,
+181000,181000,House,4,700.0,36,1,700.0,700.0,6,True,False,
+181000,181000,House,ALL,609.5,213,4,550.0,670.0,54,False,False,
+180500,180500,ALL,1,533.25,45,4,508.0,560.0,42,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+180500,180500,ALL,3,553.33,150,3,530.0,580.0,21,True,False,
+180500,180500,ALL,ALL,535.0,294,4,500.0,560.0,81,False,False,
+180500,180500,House,1,541.25,42,4,520.0,560.0,39,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+180500,180500,House,3,553.33,150,3,530.0,580.0,21,True,False,
+180500,180500,House,ALL,542.5,282,4,530.0,560.0,78,False,False,
+176201,176200,ALL,1,711.67,33,3,680.0,750.0,33,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+176201,176200,ALL,3,690.0,81,2,685.0,695.0,15,True,False,
+176201,176200,ALL,4,742.5,117,4,730.0,750.0,24,True,False,
+176201,176200,ALL,ALL,717.5,285,4,700.0,750.0,84,False,False,
+176201,176200,House,1,706.67,33,3,680.0,750.0,30,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+176201,176200,House,3,690.0,78,2,685.0,695.0,15,True,False,
+176201,176200,House,4,742.5,117,4,730.0,750.0,24,True,False,
+176201,176200,House,ALL,716.25,282,4,700.0,750.0,84,False,False,
+176000,176000,ALL,1,597.5,24,2,575.0,620.0,18,True,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+176000,176000,ALL,2,198.0,33,1,198.0,198.0,9,True,False,
+176000,176000,ALL,3,626.25,111,4,620.0,635.0,27,True,False,
+176000,176000,ALL,ALL,602.75,210,4,585.0,620.0,69,False,False,
+176000,176000,Apartment,2,192.0,9,1,192.0,192.0,9,True,False,
+176000,176000,Apartment,ALL,192.0,9,1,192.0,192.0,9,True,False,
+176000,176000,House,1,597.5,24,2,575.0,620.0,18,True,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+176000,176000,House,3,626.25,108,4,620.0,635.0,27,True,False,
+176000,176000,House,ALL,614.5,198,4,585.0,635.0,60,False,False,
+177100,177100,ALL,1,600.0,30,3,580.0,620.0,21,True,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+177100,177100,ALL,3,604.0,138,2,578.0,630.0,15,True,False,
+177100,177100,ALL,ALL,592.5,237,4,580.0,625.0,54,False,False,
+177100,177100,House,1,600.0,27,3,580.0,620.0,21,True,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+177100,177100,House,3,604.0,138,2,578.0,630.0,15,True,False,
+177100,177100,House,ALL,592.5,228,4,580.0,625.0,51,False,False,
+177000,177000,ALL,1,685.0,18,1,685.0,685.0,9,True,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+177000,177000,ALL,ALL,707.5,129,4,670.0,740.0,30,False,False,
+177000,177000,House,1,685.0,18,1,685.0,685.0,9,True,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+177000,177000,House,ALL,707.5,129,4,670.0,740.0,30,False,False,
+179401,179400,ALL,1,342.5,126,4,140.0,490.0,72,False,True,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+179401,179400,ALL,2,541.0,63,3,530.0,563.0,21,True,False,
+179401,179400,ALL,ALL,458.25,228,4,400.0,493.0,108,False,False,
+179401,179400,Apartment,1,450.0,21,1,450.0,450.0,6,True,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+179401,179400,Apartment,2,541.0,51,3,530.0,563.0,18,True,False,
+179401,179400,Apartment,ALL,500.75,84,4,450.0,530.0,39,False,False,
+179401,179400,Boarding House,1,210.0,30,2,140.0,280.0,21,True,True,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+179401,179400,Boarding House,ALL,210.0,33,2,140.0,280.0,21,True,True,
+179401,179400,House,1,510.0,36,3,495.0,535.0,30,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+179401,179400,House,ALL,537.5,57,4,500.0,590.0,36,False,False,
+179401,179400,Room,1,140.0,66,1,140.0,140.0,6,True,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+179401,179400,Room,ALL,140.0,69,1,140.0,140.0,6,True,False,
+177600,177600,ALL,1,585.0,78,4,580.0,590.0,66,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+177600,177600,ALL,2,570.0,42,1,570.0,570.0,6,True,False,
+177600,177600,ALL,3,616.0,120,3,595.0,630.0,27,True,False,
+177600,177600,ALL,4,670.0,36,1,670.0,670.0,6,True,False,
+177600,177600,ALL,ALL,592.0,291,4,580.0,603.0,135,False,False,
+177600,177600,House,1,588.75,69,4,580.0,605.0,63,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+177600,177600,House,3,616.0,120,3,595.0,630.0,27,True,False,
+177600,177600,House,4,670.0,36,1,670.0,670.0,6,True,False,
+177600,177600,House,ALL,595.0,276,4,580.0,615.0,132,False,False,
+180700,180700,ALL,1,488.75,183,4,445.0,570.0,144,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+180700,180700,ALL,3,608.25,216,4,590.0,620.0,36,False,False,
+180700,180700,ALL,4,629.0,96,2,620.0,638.0,12,True,False,
+180700,180700,ALL,ALL,528.75,645,4,470.0,580.0,246,False,False,
+180700,180700,Apartment,1,290.0,9,1,290.0,290.0,6,True,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+180700,180700,Apartment,ALL,290.0,30,1,290.0,290.0,6,True,False,
+180700,180700,House,1,568.75,84,4,515.0,600.0,90,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+180700,180700,House,3,590.75,207,4,553.0,625.0,30,False,False,
+180700,180700,House,4,629.0,93,2,620.0,638.0,12,True,False,
+180700,180700,House,ALL,585.0,489,4,580.0,600.0,168,False,False,
+180700,180700,Room,1,262.5,78,4,255.0,270.0,48,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+180700,180700,Room,ALL,260.0,90,4,250.0,270.0,57,False,False,
+176400,176400,ALL,1,598.25,42,4,590.0,620.0,36,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+176400,176400,ALL,3,598.75,162,4,580.0,620.0,30,False,False,
+176400,176400,ALL,ALL,602.0,282,4,588.0,615.0,87,False,False,
+176400,176400,House,1,600.75,39,4,590.0,620.0,36,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+176400,176400,House,3,598.75,156,4,580.0,620.0,30,False,False,
+176400,176400,House,ALL,607.0,270,4,595.0,620.0,87,False,False,
+180300,180300,ALL,1,381.25,93,4,345.0,420.0,75,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+180300,180300,ALL,3,583.25,183,4,560.0,620.0,42,False,False,
+180300,180300,ALL,ALL,536.25,378,4,515.0,550.0,129,False,False,
+180300,180300,Apartment,1,336.67,12,3,330.0,350.0,18,True,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+180300,180300,Apartment,ALL,342.5,15,4,330.0,360.0,24,True,False,
+180300,180300,House,1,469.0,60,4,353.0,550.0,51,False,True,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+180300,180300,House,3,583.25,180,4,560.0,620.0,42,False,False,
+180300,180300,House,ALL,556.25,324,4,540.0,570.0,102,False,False,
+178800,178800,ALL,1,548.25,96,4,535.0,568.0,72,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+178800,178800,ALL,2,493.33,90,3,480.0,510.0,21,True,False,
+178800,178800,ALL,3,575.0,216,4,535.0,600.0,48,False,False,
+178800,178800,ALL,5+,200.0,27,2,200.0,200.0,15,True,False,
+178800,178800,ALL,ALL,550.75,486,4,520.0,570.0,168,False,False,
+178800,178800,House,1,549.5,72,4,535.0,568.0,69,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+178800,178800,House,2,505.0,60,2,500.0,510.0,12,True,False,
+178800,178800,House,3,575.0,216,4,535.0,600.0,48,False,False,
+178800,178800,House,5+,200.0,27,2,200.0,200.0,15,True,False,
+178800,178800,House,ALL,555.75,432,4,530.0,575.0,162,False,False,
+175301,175300,ALL,1,623.25,87,4,390.0,713.0,99,False,True,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+175301,175300,ALL,3,680.0,45,1,680.0,680.0,6,True,False,
+175301,175300,ALL,4,778.75,135,4,750.0,800.0,27,True,False,
+175301,175300,ALL,ALL,722.0,393,4,698.0,740.0,177,False,False,
+175301,175300,House,1,765.0,60,4,740.0,800.0,66,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+175301,175300,House,3,680.0,42,1,680.0,680.0,6,True,False,
+175301,175300,House,4,778.75,132,4,750.0,800.0,27,True,False,
+175301,175300,House,ALL,757.0,357,4,740.0,770.0,135,False,False,
+175301,175300,Room,1,316.67,24,3,290.0,330.0,30,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+175301,175300,Room,ALL,315.0,33,3,290.0,340.0,33,False,False,
+175302,175300,ALL,1,623.25,87,4,390.0,713.0,99,False,True,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+175302,175300,ALL,3,680.0,45,1,680.0,680.0,6,True,False,
+175302,175300,ALL,4,778.75,135,4,750.0,800.0,27,True,False,
+175302,175300,ALL,ALL,722.0,393,4,698.0,740.0,177,False,False,
+175302,175300,House,1,765.0,60,4,740.0,800.0,66,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+175302,175300,House,3,680.0,42,1,680.0,680.0,6,True,False,
+175302,175300,House,4,778.75,132,4,750.0,800.0,27,True,False,
+175302,175300,House,ALL,757.0,357,4,740.0,770.0,135,False,False,
+175302,175300,Room,1,316.67,24,3,290.0,330.0,30,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+175302,175300,Room,ALL,315.0,33,3,290.0,340.0,33,False,False,
+177300,177300,ALL,1,601.25,45,4,585.0,630.0,42,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+177300,177300,ALL,3,612.5,126,2,605.0,620.0,15,True,False,
+177300,177300,ALL,ALL,605.0,240,4,590.0,620.0,69,False,False,
+177300,177300,House,1,601.25,42,4,585.0,630.0,42,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+177300,177300,House,3,612.5,123,2,605.0,620.0,15,True,False,
+177300,177300,House,ALL,605.0,231,4,590.0,620.0,69,False,False,
+180900,180900,ALL,1,523.75,66,4,400.0,595.0,57,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+180900,180900,ALL,2,540.0,60,1,540.0,540.0,6,True,False,
+180900,180900,ALL,3,586.67,123,3,575.0,595.0,24,True,False,
+180900,180900,ALL,ALL,557.0,312,4,495.0,595.0,117,False,False,
+180900,180900,House,1,542.5,54,4,465.0,595.0,54,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+180900,180900,House,2,540.0,45,1,540.0,540.0,6,True,False,
+180900,180900,House,3,586.67,123,3,575.0,595.0,24,True,False,
+180900,180900,House,ALL,559.5,285,4,500.0,595.0,108,False,False,
+180601,180600,ALL,1,443.75,123,4,275.0,530.0,96,False,True,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+180601,180600,ALL,2,545.0,69,2,510.0,580.0,15,True,False,
+180601,180600,ALL,3,598.33,156,3,580.0,630.0,27,True,False,
+180601,180600,ALL,4,645.0,69,2,640.0,650.0,12,True,False,
+180601,180600,ALL,ALL,538.75,477,4,475.0,600.0,180,False,False,
+180601,180600,House,1,515.0,54,4,290.0,615.0,57,False,True,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+180601,180600,House,2,545.0,54,2,510.0,580.0,15,True,False,
+180601,180600,House,3,598.33,153,3,580.0,630.0,27,True,False,
+180601,180600,House,4,645.0,63,2,640.0,650.0,12,True,False,
+180601,180600,House,ALL,595.25,378,4,575.0,620.0,135,False,False,
+180601,180600,Room,1,270.0,48,2,270.0,270.0,24,True,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+180601,180600,Room,ALL,270.0,54,3,270.0,270.0,33,False,False,
+176202,176200,ALL,1,711.67,33,3,680.0,750.0,33,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+176202,176200,ALL,3,690.0,81,2,685.0,695.0,15,True,False,
+176202,176200,ALL,4,742.5,117,4,730.0,750.0,24,True,False,
+176202,176200,ALL,ALL,717.5,285,4,700.0,750.0,84,False,False,
+176202,176200,House,1,706.67,33,3,680.0,750.0,30,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+176202,176200,House,3,690.0,78,2,685.0,695.0,15,True,False,
+176202,176200,House,4,742.5,117,4,730.0,750.0,24,True,False,
+176202,176200,House,ALL,716.25,282,4,700.0,750.0,84,False,False,
+177500,177500,ALL,1,622.5,36,4,590.0,660.0,33,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+177500,177500,ALL,3,650.0,72,1,650.0,650.0,6,True,False,
+177500,177500,ALL,4,730.0,33,1,730.0,730.0,6,True,False,
+177500,177500,ALL,ALL,630.0,174,4,620.0,650.0,75,False,False,
+177500,177500,House,1,641.25,27,4,630.0,670.0,27,True,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+177500,177500,House,3,650.0,72,1,650.0,650.0,6,True,False,
+177500,177500,House,4,730.0,33,1,730.0,730.0,6,True,False,
+177500,177500,House,ALL,647.5,162,4,625.0,665.0,66,False,False,
+177500,177500,Room,1,230.0,6,1,230.0,230.0,6,True,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+177500,177500,Room,ALL,230.0,6,1,230.0,230.0,6,True,False,
+176800,176800,ALL,1,569.5,39,4,558.0,595.0,33,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+176800,176800,ALL,3,568.67,204,3,563.0,573.0,21,True,False,
+176800,176800,ALL,ALL,559.5,333,4,550.0,580.0,78,False,False,
+176800,176800,House,1,568.75,36,4,555.0,595.0,30,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+176800,176800,House,3,568.67,198,3,563.0,573.0,21,True,False,
+176800,176800,House,ALL,561.25,312,4,550.0,580.0,69,False,False,
+175700,175700,ALL,1,617.67,33,3,580.0,653.0,30,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+175700,175700,ALL,3,586.67,108,3,500.0,660.0,18,True,False,
+175700,175700,ALL,ALL,613.75,192,4,595.0,650.0,63,False,False,
+175700,175700,House,1,617.67,33,3,580.0,653.0,30,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+175700,175700,House,3,586.67,108,3,500.0,660.0,18,True,False,
+175700,175700,House,ALL,617.0,192,4,600.0,650.0,63,False,False,
+175901,175900,ALL,1,732.0,42,4,698.0,780.0,42,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+175901,175900,ALL,2,580.0,42,1,580.0,580.0,6,True,False,
+175901,175900,ALL,3,670.0,75,1,670.0,670.0,9,True,False,
+175901,175900,ALL,4,771.25,174,4,750.0,780.0,30,False,False,
+175901,175900,ALL,ALL,737.5,375,4,710.0,760.0,111,False,False,
+175901,175900,House,1,745.0,39,4,700.0,780.0,39,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+175901,175900,House,2,580.0,42,1,580.0,580.0,6,True,False,
+175901,175900,House,3,670.0,72,1,670.0,670.0,9,True,False,
+175901,175900,House,4,768.33,180,3,750.0,780.0,24,True,False,
+175901,175900,House,ALL,742.5,366,4,710.0,760.0,108,False,False,
+180800,180800,ALL,1,357.0,141,4,280.0,455.0,102,False,True,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+180800,180800,ALL,2,483.0,48,1,483.0,483.0,6,True,False,
+180800,180800,ALL,3,617.5,141,4,550.0,770.0,45,False,False,
+180800,180800,ALL,ALL,482.5,441,4,450.0,535.0,195,False,False,
+180800,180800,Apartment,ALL,685.0,24,2,430.0,940.0,12,True,True,
+180800,180800,Flat,1,240.0,24,1,240.0,240.0,6,True,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+180800,180800,Flat,ALL,240.0,42,1,240.0,240.0,6,True,False,
+180800,180800,House,1,520.75,72,4,500.0,540.0,63,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+180800,180800,House,3,565.0,132,3,550.0,585.0,36,False,False,
+180800,180800,House,ALL,549.5,321,4,540.0,568.0,132,False,False,
+180800,180800,Room,1,260.0,30,2,260.0,260.0,18,True,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+180800,180800,Room,ALL,262.5,51,4,260.0,270.0,36,False,False,
+178301,178300,ALL,1,450.0,396,4,410.0,500.0,222,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+178301,178300,ALL,2,491.25,252,4,435.0,595.0,54,False,False,
+178301,178300,ALL,3,645.0,126,1,645.0,645.0,9,True,False,
+178301,178300,ALL,ALL,466.25,885,4,425.0,535.0,309,False,False,
+178301,178300,Apartment,1,480.0,54,3,415.0,550.0,24,True,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+178301,178300,Apartment,2,450.0,60,1,450.0,450.0,6,True,False,
+178301,178300,Apartment,ALL,481.25,129,4,415.0,600.0,51,False,False,
+178301,178300,Flat,1,365.0,135,1,365.0,365.0,9,True,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+178301,178300,Flat,2,427.5,117,2,400.0,455.0,12,True,False,
+178301,178300,Flat,ALL,419.0,252,2,383.0,455.0,21,True,False,
+178301,178300,House,1,460.0,183,4,430.0,500.0,174,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+178301,178300,House,2,535.0,93,3,480.0,595.0,21,True,False,
+178301,178300,House,3,640.0,102,1,640.0,640.0,6,True,False,
+178301,178300,House,ALL,482.5,483,4,440.0,540.0,225,False,False,
+178301,178300,Room,1,260.0,51,1,260.0,260.0,6,True,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+178301,178300,Room,ALL,260.0,54,1,260.0,260.0,6,True,False,
+179100,179100,ALL,1,518.75,69,4,500.0,555.0,63,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+179100,179100,ALL,2,532.5,105,4,500.0,550.0,39,False,False,
+179100,179100,ALL,3,615.0,135,2,580.0,650.0,15,True,False,
+179100,179100,ALL,ALL,545.75,399,4,530.0,568.0,147,False,False,
+179100,179100,Apartment,2,560.0,24,1,560.0,560.0,6,True,False,
+179100,179100,Apartment,ALL,560.0,39,1,560.0,560.0,6,True,False,
+179100,179100,House,1,531.25,54,4,515.0,550.0,54,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+179100,179100,House,2,520.0,72,3,500.0,540.0,18,True,False,
+179100,179100,House,3,620.0,129,2,580.0,660.0,12,True,False,
+179100,179100,House,ALL,549.5,333,4,538.0,560.0,111,False,False,
+175902,175900,ALL,1,732.0,42,4,698.0,780.0,42,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+175902,175900,ALL,2,580.0,42,1,580.0,580.0,6,True,False,
+175902,175900,ALL,3,670.0,75,1,670.0,670.0,9,True,False,
+175902,175900,ALL,4,771.25,174,4,750.0,780.0,30,False,False,
+175902,175900,ALL,ALL,737.5,375,4,710.0,760.0,111,False,False,
+175902,175900,House,1,745.0,39,4,700.0,780.0,39,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+175902,175900,House,2,580.0,42,1,580.0,580.0,6,True,False,
+175902,175900,House,3,670.0,72,1,670.0,670.0,9,True,False,
+175902,175900,House,4,768.33,180,3,750.0,780.0,24,True,False,
+175902,175900,House,ALL,742.5,366,4,710.0,760.0,108,False,False,
+178201,178200,ALL,1,570.75,96,4,540.0,583.0,81,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+178201,178200,ALL,2,531.5,117,4,515.0,558.0,39,False,False,
+178201,178200,ALL,3,598.25,246,4,555.0,635.0,51,False,False,
+178201,178200,ALL,4,660.0,54,1,660.0,660.0,6,True,False,
+178201,178200,ALL,ALL,583.25,549,4,573.0,600.0,189,False,False,
+178201,178200,House,1,574.5,87,4,555.0,583.0,78,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+178201,178200,House,2,536.0,108,4,518.0,558.0,30,False,False,
+178201,178200,House,3,599.5,240,4,560.0,635.0,51,False,False,
+178201,178200,House,4,660.0,54,1,660.0,660.0,6,True,False,
+178201,178200,House,ALL,587.5,528,4,575.0,600.0,180,False,False,
+176700,176700,ALL,1,782.5,18,2,780.0,785.0,12,True,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+176700,176700,ALL,4,752.5,72,2,740.0,765.0,12,True,False,
+176700,176700,ALL,ALL,737.0,159,4,710.0,760.0,54,False,False,
+176700,176700,House,1,782.5,15,2,780.0,785.0,12,True,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+176700,176700,House,4,752.5,72,2,740.0,765.0,12,True,False,
+176700,176700,House,ALL,740.0,150,4,710.0,760.0,51,False,False,
+180000,180000,ALL,1,577.5,51,4,545.0,620.0,36,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+180000,180000,ALL,2,544.0,78,2,530.0,558.0,12,True,False,
+180000,180000,ALL,3,575.0,84,2,550.0,600.0,12,True,False,
+180000,180000,ALL,4,655.0,69,1,655.0,655.0,6,True,False,
+180000,180000,ALL,ALL,568.25,306,4,550.0,600.0,90,False,False,
+180000,180000,House,1,582.5,36,4,550.0,620.0,33,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+180000,180000,House,2,565.0,54,1,565.0,565.0,6,True,False,
+180000,180000,House,3,575.0,81,2,550.0,600.0,12,True,False,
+180000,180000,House,4,655.0,69,1,655.0,655.0,6,True,False,
+180000,180000,House,ALL,573.25,270,4,560.0,600.0,78,False,False,
+178701,177900,ALL,1,566.5,96,4,558.0,583.0,51,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+178701,177900,ALL,3,606.0,177,3,570.0,650.0,27,True,False,
+178701,177900,ALL,ALL,573.75,414,4,560.0,580.0,108,False,False,
+178701,177900,House,1,567.25,72,4,558.0,583.0,51,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+178701,177900,House,3,606.0,174,3,570.0,650.0,27,True,False,
+178701,177900,House,ALL,573.75,366,4,560.0,580.0,105,False,False,
+178400,178400,ALL,1,642.5,33,2,615.0,670.0,12,True,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+178400,178400,ALL,3,598.0,108,1,598.0,598.0,6,True,False,
+178400,178400,ALL,ALL,618.75,219,4,595.0,660.0,48,False,False,
+178400,178400,House,1,645.0,24,2,615.0,675.0,12,True,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+178400,178400,House,3,598.0,105,1,598.0,598.0,6,True,False,
+178400,178400,House,ALL,620.0,201,4,595.0,665.0,48,False,False,
+180100,180100,ALL,1,338.25,324,4,310.0,363.0,213,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+180100,180100,ALL,2,547.5,180,4,500.0,585.0,42,False,False,
+180100,180100,ALL,3,602.5,216,4,575.0,650.0,33,False,False,
+180100,180100,ALL,ALL,448.25,831,4,358.0,500.0,324,False,False,
+180100,180100,Apartment,1,301.67,36,3,280.0,340.0,21,True,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+180100,180100,Apartment,ALL,324.33,60,3,285.0,360.0,27,True,False,
+180100,180100,Flat,1,405.0,51,1,405.0,405.0,6,True,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+180100,180100,Flat,ALL,420.0,90,1,420.0,420.0,9,True,False,
+180100,180100,House,1,427.0,159,4,363.0,500.0,162,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+180100,180100,House,2,545.0,132,3,525.0,555.0,30,False,False,
+180100,180100,House,3,602.5,204,4,575.0,650.0,33,False,False,
+180100,180100,House,ALL,519.0,594,4,488.0,550.0,252,False,False,
+180100,180100,Room,1,252.5,84,2,235.0,270.0,12,True,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+180100,180100,Room,ALL,261.67,90,3,235.0,280.0,18,True,False,
+180400,180400,ALL,1,606.67,30,3,600.0,620.0,21,True,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+180400,180400,ALL,3,580.0,126,1,580.0,580.0,6,True,False,
+180400,180400,ALL,ALL,603.25,219,4,593.0,620.0,51,False,False,
+180400,180400,House,1,608.33,24,3,600.0,625.0,21,True,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+180400,180400,House,3,580.0,126,1,580.0,580.0,6,True,False,
+180400,180400,House,ALL,603.25,201,4,593.0,620.0,51,False,False,
+178202,178200,ALL,1,570.75,96,4,540.0,583.0,81,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+178202,178200,ALL,2,531.5,117,4,515.0,558.0,39,False,False,
+178202,178200,ALL,3,598.25,246,4,555.0,635.0,51,False,False,
+178202,178200,ALL,4,660.0,54,1,660.0,660.0,6,True,False,
+178202,178200,ALL,ALL,583.25,549,4,573.0,600.0,189,False,False,
+178202,178200,House,1,574.5,87,4,555.0,583.0,78,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+178202,178200,House,2,536.0,108,4,518.0,558.0,30,False,False,
+178202,178200,House,3,599.5,240,4,560.0,635.0,51,False,False,
+178202,178200,House,4,660.0,54,1,660.0,660.0,6,True,False,
+178202,178200,House,ALL,587.5,528,4,575.0,600.0,180,False,False,
+179001,179000,ALL,1,572.67,45,3,568.0,580.0,33,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+179001,179000,ALL,ALL,557.0,108,4,505.0,580.0,57,False,False,
+179001,179000,House,1,572.67,33,3,568.0,580.0,33,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+179001,179000,House,ALL,562.5,69,4,500.0,595.0,45,False,False,
+179901,179900,ALL,1,308.75,732,4,290.0,325.0,585,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+179901,179900,ALL,2,481.5,279,4,450.0,503.0,63,False,False,
+179901,179900,ALL,3,582.5,282,4,560.0,600.0,93,False,False,
+179901,179900,ALL,4,632.5,174,4,600.0,660.0,51,False,False,
+179901,179900,ALL,5,280.0,36,1,280.0,280.0,6,True,False,
+179901,179900,ALL,5+,950.0,90,1,950.0,950.0,18,True,False,
+179901,179900,ALL,ALL,355.0,1764,4,320.0,400.0,882,False,False,
+179901,179900,Apartment,1,279.33,51,3,263.0,300.0,27,True,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+179901,179900,Apartment,3,675.0,36,1,675.0,675.0,6,True,False,
+179901,179900,Apartment,4,860.0,39,2,680.0,1040.0,12,True,True,
+179901,179900,Apartment,5+,975.0,21,1,975.0,975.0,9,True,False,
+179901,179900,Apartment,ALL,500.0,183,4,280.0,660.0,81,False,True,
+179901,179900,Boarding House,1,285.0,36,3,275.0,290.0,33,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+179901,179900,Boarding House,ALL,305.0,48,4,290.0,350.0,39,False,False,
+179901,179900,Flat,2,455.0,171,2,450.0,460.0,24,True,False,
+179901,179900,Flat,ALL,444.0,309,2,443.0,445.0,30,False,False,
+179901,179900,House,1,336.25,357,4,320.0,350.0,366,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+179901,179900,House,2,522.0,90,4,490.0,573.0,27,True,False,
+179901,179900,House,3,575.0,231,4,560.0,595.0,75,False,False,
+179901,179900,House,4,538.75,129,4,295.0,650.0,39,False,True,
+179901,179900,House,5,280.0,33,1,280.0,280.0,6,True,False,
+179901,179900,House,5+,795.0,69,1,795.0,795.0,9,True,False,
+179901,179900,House,ALL,438.25,996,4,358.0,500.0,552,False,False,
+179901,179900,Room,1,299.0,198,4,280.0,330.0,147,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+179901,179900,Room,ALL,304.5,276,4,280.0,330.0,174,False,False,
+179801,179800,ALL,1,420.0,201,4,380.0,450.0,126,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+179801,179800,ALL,2,535.0,123,3,470.0,570.0,24,True,False,
+179801,179800,ALL,3,616.5,84,2,593.0,640.0,15,True,False,
+179801,179800,ALL,ALL,457.0,447,4,450.0,470.0,183,False,False,
+179801,179800,Apartment,1,361.5,33,2,328.0,395.0,15,True,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+179801,179800,Apartment,ALL,398.75,72,4,350.0,470.0,30,False,False,
+179801,179800,Flat,2,470.0,75,1,470.0,470.0,6,True,False,
+179801,179800,Flat,ALL,450.0,129,1,450.0,450.0,12,True,False,
+179801,179800,House,1,477.0,96,4,450.0,500.0,90,False,False,Tenancy Services (Nov 2026): a sharp rise in bonds recorded as one-bedroom may not reflect the real bedroom count; read one-bedroom counts and rents with caution. tenancy.govt.nz rental bond data
+179801,179800,House,2,470.0,42,1,470.0,470.0,6,True,False,
+179801,179800,House,3,617.5,69,2,595.0,640.0,12,True,False,
+179801,179800,House,ALL,520.75,237,4,450.0,565.0,135,False,False,
