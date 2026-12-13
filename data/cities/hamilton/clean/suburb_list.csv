@@ -1,0 +1,45 @@
+suburb_id,suburb_name,suburb_type,n_sa2,sa2_codes,suburb_source_sa2,flag_shared_rural_sa2,caveat,population_2023,population_estimate
+8812.0,Avalon,Suburb,0,176301,176301,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",213.0,19.0
+89.0,Bader,Suburb,1,180500,,False,,2718.0,2941.0
+2135.0,Baverstock,Locality,0,175401,175401,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",1029.0,744.0
+109.0,Beerescourt,Suburb,1,177600,,False,,2325.0,2591.0
+2300.0,Burbush,Locality,1,175401,,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",1029.0,540.0
+216.0,Chartwell,Suburb,4,177300;177700;177800;179201,,False,,10266.0,11813.0
+221.0,Chedworth,Suburb,1,177500,,False,,1923.0,1267.0
+233.0,Claudelands,Suburb,1,179300,,False,,2883.0,3581.0
+285.0,Deanwell,Suburb,1,180400,,False,,2076.0,1513.0
+291.0,Dinsdale,Suburb,3,177901;178100;178800,,False,,11622.0,10315.0
+346.0,Enderley,Suburb,2,178400;179100,,False,,5475.0,4796.0
+360.0,Fairfield,Suburb,2,178201;178202,,False,,4680.0,7531.0
+367.0,Fairview Downs,Suburb,1,178500,,False,,3402.0,3114.0
+384.0,Fitzroy,Suburb,1,181101,,False,,3750.0,2524.0
+388.0,Flagstaff,Suburb,4,175301;175302;175501;175801,,False,,12777.0,13897.0
+392.0,Forest Lake,Suburb,1,177400,,False,,2622.0,2475.0
+2157.0,Frankton,Suburb,2,178701;178901,,False,,3789.0,9508.0
+444.0,Glenview,Suburb,2,180900;181000,,False,,4881.0,6878.0
+460.0,Grandview Heights,Suburb,1,177000,,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",3018.0,2317.0
+2034.0,Hamilton Central,Suburb,3,179001;179401;179801,,False,,2628.0,3192.0
+4065.0,Hamilton East,Suburb,5,179600;179700;179901;180000;180200,,False,,16989.0,18803.0
+2298.0,Hamilton Lake,Suburb,2,179501;179502,,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",4623.0,2702.0
+503.0,Harrowfield,Suburb,0,176600,176600,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",2436.0,510.0
+540.0,Hillcrest,Suburb,2,180601;180700,,False,,6198.0,9675.0
+575.0,Horotiu,Locality,1,175201,,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",135.0,1307.0
+8687.0,Huntington,Suburb,3,176101;176700;176900,,False,,8832.0,8995.0
+790.0,Maeroa,Suburb,1,178000,,False,,3789.0,2847.0
+914.0,Melville,Suburb,2,180100;180300,,False,,5652.0,7433.0
+2367.0,Nawton,Suburb,3,176800;177100;177200,,False,,11394.0,12623.0
+8963.0,Peacocke,Suburb,1,181301,,False,,369.0,320.0
+1319.0,Pukete,Suburb,2,175700;176000,,False,,4716.0,5048.0
+1349.0,Queenwood,Suburb,1,176600,,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",2436.0,1860.0
+1408.0,Riverlea,Suburb,1,181200,,False,,2679.0,1328.0
+1440.0,Rototuna,Suburb,2,176201;176202,,False,,4440.0,4478.0
+1441.0,Rototuna North,Suburb,3,175601;175901;175902,,False,,7770.0,9024.0
+1449.0,Ruakura,Suburb,1,179202,,False,,1086.0,228.0
+1490.0,Silverdale,Suburb,1,180800,,False,,2079.0,2545.0
+1524.0,St Andrews,Suburb,2,176400;176500,,False,,5574.0,6023.0
+1643.0,Te Rapa,Suburb,1,176301,,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",213.0,377.0
+1642.0,Te Rapa Park,Suburb,0,175201,175201,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",135.0,29.0
+2445.0,Temple View,Suburb,1,178600,,False,,1305.0,2039.0
+1788.0,Waikato Hospital,Suburb,0,179502,179502,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",2148.0,4.0
+1911.0,Western Heights,Suburb,0,177000,177000,True,"Shares figures with neighbouring localities: the data covers the whole statistical area, not this place alone.",3018.0,1153.0
+1941.0,Whitiora,Suburb,1,178301,,False,,2592.0,3165.0

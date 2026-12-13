@@ -1,0 +1,3 @@
+status,reason,osm_id,name,address,operator,denomination,mapped_as,lat,lon
+keep,,222843028,Jamia Masjid,"921 Heaphy Terrace, Claudelands",,sunni,building/area,-37.775093,175.284357
+keep,,11191907237,Masjid - Khadijah Rototuna Islamic Centre,240 Thomas Road,,sunni,point,-37.730981,175.263213

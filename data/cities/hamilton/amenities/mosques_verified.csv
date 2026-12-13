@@ -1,0 +1,2 @@
+listed_name,status,name,address,lat,lon,address_source,point_source,note
+Hamilton West Islamic Centre (Bandon St),verified,Hamilton West Islamic Centre - Masjid Al Madeena,"45 Bandon Street, Frankton",-37.7921871,175.2592137,https://muslimdirectory.co.nz/listings/category/islamic-resource-centers-services/page/2/,OpenStreetMap node 12501069629 (tagged amenity=community_centre),Added 13 Dec 2026: OSM tags it a community centre so the mosque filter missed it; Waikato Herald 2019 reported the Frankton mosque being built here

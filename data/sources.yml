@@ -1,4 +1,4 @@
-# Stocktake of every data source the dashboard uses (Auckland, Christchurch, Wellington).
+# Stocktake of every data source the dashboard uses (Auckland, Christchurch, Wellington, Hamilton).
 # app.py (Data & Methods), docs/data-sources.svg and the README "Data sources" table are all generated from this file.
 # When it changes, run `python sources.py` and commit the regenerated image and README in the same commit
 # (test_refresh.py fails if they drift).
@@ -22,7 +22,7 @@ temporal_mismatches:
     date: Quarterly; headline 2026 Q2, 2026 Q3 provisional
     label: The headline skips the provisional quarter; when shown, it is labelled "provisional, may be revised".
   - source: Council valuations
-    date: Auckland 1 May 2024 (and 1 June 2021); Christchurch 1 August 2025; Wellington none open
+    date: Auckland 1 May 2024 (and 1 June 2021); Christchurch 1 August 2025; Wellington and Hamilton none open
     label: Capital values and yields name their valuation year, and the Comparing cities note says cities are not like-for-like.
 
 groups: [Money, People, Safety and place, Amenities]
@@ -37,13 +37,13 @@ sources:
     update_frequency: Quarterly (SA2 file); monthly (council-area file)
     geographic_unit: 2018 SA2 (quarterly); council area (monthly)
     date_range: Area rents Oct 2025 – Sep 2026 (November 2026 release); monthly series to Oct 2026 (December 2026 release)
-    access_date: {auckland: 18 Nov 2026; monthly 12 Dec 2026, christchurch: 6 Dec 2026; monthly 12 Dec 2026, wellington: 8 Dec 2026; monthly 12 Dec 2026}
+    access_date: {auckland: 18 Nov 2026; monthly 12 Dec 2026, christchurch: 6 Dec 2026; monthly 12 Dec 2026, wellington: 8 Dec 2026; monthly 12 Dec 2026, hamilton: 13 Dec 2026}
     limitations: New tenancies only (not what sitting tenants pay); counts randomly rounded and small samples suppressed.
     used_for: Area rents, bonds, city rent trend and headline
     what_we_did: Moved 2018 SA2 rents to 2023 SA2s; an area rent is shown only with 30+ bonds, 3+ quarters and a steady price, otherwise withheld; headline = mean of the last 3 monthly medians.
     file: rental/mbie_quarterly_sa2_2020_2026.csv, rental/mbie_monthly_ta.csv
     used_in:
-      cities: [auckland, christchurch, wellington]
+      cities: [auckland, christchurch, wellington, hamilton]
       views: [Overview, Story, Ask, Rent, Explore suburb, Compare suburbs, Yield & rent screen, Map lab, Suburb in plain English, Find a rental, Family screen]
 
   - id: hud_sales
@@ -55,13 +55,13 @@ sources:
     update_frequency: Quarterly
     geographic_unit: Council area (territorial authority)
     date_range: 1993 Q1 – 2026 Q2 settled (headline 2026 Q2); 2026 Q3 provisional
-    access_date: {auckland: 5 Dec 2026, christchurch: 6 Dec 2026, wellington: 8 Dec 2026}
+    access_date: {auckland: 5 Dec 2026, christchurch: 6 Dec 2026, wellington: 8 Dec 2026, hamilton: 13 Dec 2026}
     limitations: Council-area-wide only, so no suburb sale prices; the latest quarter can be revised.
     used_for: Council-area median sale price and sales count
     what_we_did: Kept each city's council area; marked a quarter provisional when its sales fall under 75% of the previous 4 quarters' average.
     file: property_prices/hud_ta_sales_rents.zip (TA.csv)
     used_in:
-      cities: [auckland, christchurch, wellington]
+      cities: [auckland, christchurch, wellington, hamilton]
       views: [Overview, Story, Data & Methods]
 
   - id: auckland_cv
@@ -109,13 +109,13 @@ sources:
     update_frequency: Every 5 years
     geographic_unit: 2023 SA2
     date_range: Census night, 7 March 2023 (also 2013 and 2018)
-    access_date: {auckland: 18 Nov 2026, christchurch: 6 Dec 2026, wellington: 8 Dec 2026}
+    access_date: {auckland: 18 Nov 2026, christchurch: 6 Dec 2026, wellington: 8 Dec 2026, hamilton: 13 Dec 2026}
     limitations: Three and a half years old; counts randomly rounded to base 3.
     used_for: Population, households, income, tenure, religion, ethnicity
     what_we_did: Joined on SA2 code; suburb shares come from summed counts.
     file: census/census_2013_2018_2023_*_sa2.csv
     used_in:
-      cities: [auckland, christchurch, wellington]
+      cities: [auckland, christchurch, wellington, hamilton]
       views: [Overview, Story, Explore suburb, Compare suburbs, Map lab, Suburb in plain English, Family screen]
 
   - id: nzdep
@@ -127,13 +127,13 @@ sources:
     update_frequency: After each census
     geographic_unit: 2023 SA2 (population-weighted average)
     date_range: 2023 Census
-    access_date: {auckland: 29 Nov 2026, christchurch: 29 Nov 2026, wellington: 29 Nov 2026}
+    access_date: {auckland: 29 Nov 2026, christchurch: 29 Nov 2026, wellington: 29 Nov 2026, hamilton: 29 Nov 2026}
     limitations: Describes the area, not any household; the 1–10 decile is a ranking, not a scale.
     used_for: Deprivation decile by area
     what_we_did: Saved by hand (the site blocks scripts); suburb figure = population-weighted average of its SA2 scores.
     file: census/nzdep2023_sa2.txt
     used_in:
-      cities: [auckland, christchurch, wellington]
+      cities: [auckland, christchurch, wellington, hamilton]
       views: [Explore suburb, Compare suburbs, Map lab, Family screen]
 
   - id: police
@@ -144,14 +144,14 @@ sources:
     format: CSV export from Tableau
     update_frequency: Monthly
     geographic_unit: Meshblock
-    date_range: Latest 12 months (Auckland Oct 2025 – Sep 2026; Christchurch and Wellington Nov 2025 – Oct 2026)
-    access_date: {auckland: 18 Nov 2026, christchurch: 6 Dec 2026, wellington: 8 Dec 2026}
+    date_range: Latest 12 months (Auckland Oct 2025 – Sep 2026; Christchurch, Wellington and Hamilton Nov 2025 – Oct 2026)
+    access_date: {auckland: 18 Nov 2026, christchurch: 6 Dec 2026, wellington: 8 Dec 2026, hamilton: 13 Dec 2026}
     limitations: Recorded victimisations only; rates per resident run high in busy centres, where visitors are counted in the crimes.
     used_for: Recorded crime and crime rating
     what_we_did: Summed meshblocks to SA2 and suburb; divided by 2023 Census residents; rated low, moderate or high within the city.
     file: crime/police_victimisations_<city>_meshblock.csv
     used_in:
-      cities: [auckland, christchurch, wellington]
+      cities: [auckland, christchurch, wellington, hamilton]
       views: [Overview, Story, Ask, Explore suburb, Compare suburbs, Yield & rent screen, Map lab, Suburb in plain English, Find a rental, Family screen]
 
   - id: sa2_boundaries
@@ -163,13 +163,13 @@ sources:
     update_frequency: Yearly
     geographic_unit: SA2 polygon
     date_range: 2023 SA2s (2018 SA2s to move MBIE rents)
-    access_date: {auckland: 15 Nov 2026, christchurch: 6 Dec 2026, wellington: 8 Dec 2026}
+    access_date: {auckland: 15 Nov 2026, christchurch: 6 Dec 2026, wellington: 8 Dec 2026, hamilton: 13 Dec 2026}
     limitations: SA2 names are close to suburb names but boundaries differ.
     used_for: The area unit every source is joined to
     what_we_did: Kept SA2s whose inside point falls in the council area; overlapped 2018 and 2023 SA2s to move MBIE rents.
     file: boundaries/<city>_sa2_2023.geojson, boundaries/nz_sa2_2018.geojson
     used_in:
-      cities: [auckland, christchurch, wellington]
+      cities: [auckland, christchurch, wellington, hamilton]
       views: [Overview, Explore suburb, Compare suburbs, Map lab, Data & Methods]
 
   - id: linz_suburbs
@@ -181,13 +181,13 @@ sources:
     update_frequency: Updated as boundaries change
     geographic_unit: Suburb or locality polygon
     date_range: Current at access
-    access_date: {auckland: 18 Nov 2026, christchurch: 6 Dec 2026, wellington: 8 Dec 2026}
+    access_date: {auckland: 18 Nov 2026, christchurch: 6 Dec 2026, wellington: 8 Dec 2026, hamilton: 13 Dec 2026}
     limitations: Suburb figures are built from SA2s, so medians are approximate.
     used_for: Suburb boundaries
-    what_we_did: Placed each SA2 in the suburb holding most of its rating units (Wellington, most of its land area).
+    what_we_did: Placed each SA2 in the suburb holding most of its rating units (Wellington and Hamilton, most of its land area).
     file: boundaries/<city>_suburbs_linz.geojson
     used_in:
-      cities: [auckland, christchurch, wellington]
+      cities: [auckland, christchurch, wellington, hamilton]
       views: [Overview, Explore suburb, Compare suburbs, Map lab, Suburb in plain English, Find a rental, Family screen]
 
   - id: moe_schools
@@ -199,13 +199,13 @@ sources:
     update_frequency: Kept current by the Ministry
     geographic_unit: Point
     date_range: Current at access
-    access_date: {auckland: 18 Nov 2026, christchurch: 6 Dec 2026, wellington: 8 Dec 2026}
+    access_date: {auckland: 18 Nov 2026, christchurch: 6 Dec 2026, wellington: 8 Dec 2026, hamilton: 13 Dec 2026}
     limitations: Being near a school does not mean being in its enrolment zone.
     used_for: School locations and year levels
     what_we_did: Counted schools inside each area by year levels served; named the nearest by straight-line distance.
     file: amenities/schools_directory.csv
     used_in:
-      cities: [auckland, christchurch, wellington]
+      cities: [auckland, christchurch, wellington, hamilton]
       views: [Overview, Ask, Explore suburb, Map lab, Suburb in plain English, Find a rental, Family screen]
 
   - id: osm
@@ -217,13 +217,13 @@ sources:
     update_frequency: Daily extract
     geographic_unit: Point
     date_range: "Extract current at access (Auckland: dated 17 Nov 2026)"
-    access_date: {auckland: 24 Nov 2026, christchurch: 6 Dec 2026, wellington: 8 Dec 2026}
+    access_date: {auckland: 24 Nov 2026, christchurch: 6 Dec 2026, wellington: 8 Dec 2026, hamilton: 13 Dec 2026}
     limitations: Anyone can edit it; good but not complete, so "none mapped" never means "none".
-    used_for: GPs, halal food, parks, playgrounds, supermarkets, shopping centres, mosques; transport stops (Christchurch, Wellington)
+    used_for: GPs, halal food, parks, playgrounds, supermarkets, shopping centres, mosques; transport stops (Christchurch, Wellington, Hamilton)
     what_we_did: Filtered by tag; Auckland GPs hand-checked and mosques reviewed one by one; counted inside each area and named the nearest.
     file: amenities/osm/new-zealand-latest.osm.pbf
     used_in:
-      cities: [auckland, christchurch, wellington]
+      cities: [auckland, christchurch, wellington, hamilton]
       views: [Overview, Ask, Explore suburb, Map lab, Suburb in plain English, Family screen]
 
   - id: at_gtfs
@@ -275,18 +275,18 @@ pipeline:
     detail: Gross yield = rent × 52 ÷ CV; crime per 1,000 residents; screen score (yield, growth, risk, equal weight)
 
 views:
-  - {name: Overview, cities: [auckland, christchurch, wellington]}
+  - {name: Overview, cities: [auckland, christchurch, wellington, hamilton]}
   - {name: Story, cities: [auckland]}
-  - {name: Ask, cities: [auckland, christchurch, wellington]}
-  - {name: Rent, cities: [auckland, christchurch, wellington]}
-  - {name: Explore suburb, cities: [auckland, christchurch, wellington]}
-  - {name: Compare suburbs, cities: [auckland, christchurch, wellington]}
+  - {name: Ask, cities: [auckland, christchurch, wellington, hamilton]}
+  - {name: Rent, cities: [auckland, christchurch, wellington, hamilton]}
+  - {name: Explore suburb, cities: [auckland, christchurch, wellington, hamilton]}
+  - {name: Compare suburbs, cities: [auckland, christchurch, wellington, hamilton]}
   - {name: Yield & rent screen, cities: [auckland, christchurch]}
-  - {name: Map lab, cities: [auckland, christchurch, wellington]}
-  - {name: Suburb in plain English, cities: [auckland, christchurch, wellington]}
-  - {name: Find a rental, cities: [auckland, christchurch, wellington]}
-  - {name: Family screen, cities: [auckland, christchurch, wellington]}
-  - {name: Data & Methods, cities: [auckland, christchurch, wellington]}
+  - {name: Map lab, cities: [auckland, christchurch, wellington, hamilton]}
+  - {name: Suburb in plain English, cities: [auckland, christchurch, wellington, hamilton]}
+  - {name: Find a rental, cities: [auckland, christchurch, wellington, hamilton]}
+  - {name: Family screen, cities: [auckland, christchurch, wellington, hamilton]}
+  - {name: Data & Methods, cities: [auckland, christchurch, wellington, hamilton]}
 
 timeline:
   - {label: Census, when: 7 Mar 2023}

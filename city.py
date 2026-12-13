@@ -46,6 +46,16 @@ CITIES = {
                        stops="mapped stops from OpenStreetMap", crime_period="Nov 2025 – Oct 2026",
                        ask=dict(rent=600, compare="Berhampore and Wadestown", why="Wellington Central", area="Berhampore",
                                 split="Karori North and Karori South")),
+    # cv=None: Hamilton City Council publishes no valuation file on data.govt.nz (checked 13 Dec 2026; lookup site only)
+    "hamilton": dict(name="Hamilton", tas=["Hamilton City"], region="Waikato Region", linz_ta="Hamilton City", cv=None,
+                     inland=True,  # File 3 names its oldest area type "Older suburbs", not "Older & coastal"
+                     map_center=(-37.79, 175.28), trade_me="waikato/hamilton", census_total=174741,
+                     cv_year="", cv_source="not published as open data for Hamilton City",
+                     default_suburb="Hamilton Central", default_sa2="Hamilton Central",
+                     sources="NZ Police, HUD, MoE, OpenStreetMap transport stops",
+                     stops="mapped stops from OpenStreetMap", crime_period="Nov 2025 – Oct 2026",
+                     ask=dict(rent=580, compare="Hamilton East and Glenview", why="Chartwell", area="Glenview",
+                              split="Dinsdale North and Dinsdale South")),
 }
 
 ROOT = Path(__file__).parent
