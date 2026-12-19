@@ -289,7 +289,7 @@ ALL_RENT = _all.set_index("sa2_code").rename(columns={"lodged_bonds_4q_in_suburb
 DIST_FROM = ("a point inside the suburb's LINZ boundary (its representative point, not the centre)" if SUB
              else "the SA2's representative point (a point inside it, not the centre)")
 RENT_PERIOD = rent_period(D)
-DATA_REFRESHED = "13 December 2026"  # last rebuild of data/clean (git log -1 -- data/clean); release_checks.py compares
+DATA_REFRESHED = "19 December 2026"  # last rebuild of data/clean (git log -1 -- data/clean); release_checks.py compares
 # File 8 backtest, shown beside every forecast: the selected model ("auckland") against the unchanged-rent benchmark ("naive")
 @st.cache_data
 def backtest(city_key, stamp):
@@ -315,8 +315,8 @@ FC_NOTE = (f"{FC_LABEL}: {CN}'s damped rent trend applied to this area's current
            f"Oct 2024–Sep 2026), errors for unchanged rent versus the trend model were "
            f"{_bt[LATEST, 1, 'naive']:.1f}% against {_bt[LATEST, 1, 'auckland']:.1f}% "
            f"at one year, {_bt[LATEST, 2, 'naive']:.1f}% against {_bt[LATEST, 2, 'auckland']:.1f}% at two. "
-           # File 8 Step 5 output (bands from 2012-2023 origins scored on 2024-26)
-           f"Range = 10th to 90th percentile of past errors; ranges built from the 2012–2023 tests held "
+           # File 8 Step 5 output (bands from tests ending by Sep 2024, scored on 2024-26)
+           f"Range = 10th to 90th percentile of past errors; ranges built from tests that ended by Sep 2024 held "
            f"{FC_COVERAGE:.0f}% of 2024–26 outcomes, "
            "so treat them as a guide, not a guarantee."
            + (f" Suburb scenarios reuse the SA2 model's {CN} growth factors and error ranges on the suburb's current rent; "
@@ -742,7 +742,7 @@ STORY = [
         ("08_auckland_outlook", "The two-year scenario",
          f"Experimental Auckland-trend scenario: {pct(_AKL_FC['change_y1_pct'])} for {_AKL_FC['year1_period']} and "
          f"{pct(_AKL_FC['change_y2_pct'])} for {_AKL_FC['year2_period']}, the same % for every area.",
-         "Ranges built from past errors held 79% of 2024–26 outcomes. Never rank areas by forecast growth."),
+         "Ranges built from past errors held 72% of 2024–26 outcomes. Never rank areas by forecast growth."),
     ]),
 ]
 
