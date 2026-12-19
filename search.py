@@ -92,6 +92,10 @@ def load_data(level="suburb"):
     h3 = by_type[(by_type["dwelling"] == "House") & (by_type["beds"] == "3")]
     rows.loc[rows["sa2_code"].isin(h3.loc[rent_sample_fails(h3), "sa2_code"]), "flag_verify_3bed_house"] = True
     rows.loc[rows["flag_verify_3bed_house"].eq(True), "rent_3bed_house"] = np.nan
+    # gross yield rests on the all-homes rent: withheld where that rent fails (ranks and scenarios are already blank in the files)
+    allh = by_type[(by_type["dwelling"] == "ALL") & (by_type["beds"] == "ALL")]
+    rows["flag_rent_fails"] = rows["sa2_code"].isin(allh.loc[rent_sample_fails(allh), "sa2_code"])
+    rows.loc[rows["flag_rent_fails"], "gross_yield_pct"] = np.nan
     return dict(
         city=city.CITY,  # app.py refuses frames tagged for another city
         level=level, sa2=rows, rent_ts=rent_ts, by_type=by_type, community=community,
@@ -220,7 +224,7 @@ def rental_search(data, max_rent, dwelling="House", beds="3", include_apt=None):
 if __name__ == "__main__":
     s = load_data()
     sub = s["sa2"]
-    assert sub["sa2_code"].is_unique and len(sub) == 295 and sub["ranked"].eq(True).sum() == 180 and sub["analysis_ready"].sum() == 289
+    assert sub["sa2_code"].is_unique and len(sub) == 295 and sub["ranked"].eq(True).sum() == 167 and sub["analysis_ready"].sum() == 289
     assert s["rent_ts"]["sa2_code"].isin(sub["sa2_code"]).all() and s["by_type"]["sa2_code"].isin(sub["sa2_code"]).all()
     z = rental_search(s, 700, "House", "3")
     assert len(z["areas"]) and set(z["matches"]["check"]) <= {"ok"} and z["matches"]["rent"].le(700).all()

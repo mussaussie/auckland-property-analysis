@@ -1,43 +1,43 @@
-suburb_id,suburb_name,rent_now,forecast_rent_y1,y1_low,y1_high,change_y1_pct,forecast_rent_y2,y2_low,y2_high,change_y2_pct,lodged_4q,flag_thin_sample,flag_shared_rent_area,suburb_source_sa2,analysis_ready,model,year1_period,year2_period
-89.0,Bader,535.0,537.7,515.8,575.1,0.5,540.5,508.0,603.8,1.0,81.0,False,False,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
-2135.0,Baverstock,725.0,728.6,555.2,838.1,0.5,732.4,543.4,848.6,1.0,12.0,True,False,175401,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
-109.0,Beerescourt,592.0,595.0,570.7,636.3,0.5,598.1,562.1,668.2,1.0,135.0,False,False,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
-2300.0,Burbush,725.0,728.6,555.2,838.1,0.5,732.4,543.4,848.6,1.0,12.0,True,False,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
-216.0,Chartwell,622.4,625.5,600.0,669.0,0.5,628.8,591.0,702.5,1.0,411.0,False,True,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
-221.0,Chedworth,630.0,633.2,607.4,677.2,0.5,636.5,598.2,711.1,1.0,75.0,False,False,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
-233.0,Claudelands,445.0,447.2,429.0,478.3,0.5,449.6,422.6,502.3,1.0,225.0,False,False,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
-285.0,Deanwell,603.2,606.3,581.6,648.4,0.5,609.4,572.8,680.9,1.0,51.0,False,False,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
-291.0,Dinsdale,568.9,571.7,548.4,611.5,0.5,574.7,540.2,642.1,1.0,360.0,False,True,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
-346.0,Enderley,563.4,566.2,543.1,605.6,0.5,569.1,534.9,635.8,1.0,195.0,False,False,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
-360.0,Fairfield,583.2,586.2,562.3,626.9,0.5,589.2,553.8,658.3,1.0,189.0,False,False,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
-367.0,Fairview Downs,592.0,595.0,570.7,636.3,0.5,598.1,562.1,668.2,1.0,90.0,False,False,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
-384.0,Fitzroy,637.5,640.7,614.6,685.3,0.5,644.0,605.3,719.5,1.0,102.0,False,False,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
-388.0,Flagstaff,729.6,733.3,703.4,784.3,0.5,737.1,692.8,823.5,1.0,315.0,False,False,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
-392.0,Forest Lake,587.8,590.7,566.6,631.8,0.5,593.8,558.1,663.4,1.0,84.0,False,False,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
-2157.0,Frankton,552.7,555.5,532.8,594.1,0.5,558.4,524.8,623.8,1.0,189.0,False,True,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
-444.0,Glenview,573.4,576.3,552.8,616.4,0.5,579.3,544.5,647.2,1.0,180.0,False,False,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
-460.0,Grandview Heights,707.5,711.1,682.1,760.5,0.5,714.8,671.8,798.5,1.0,30.0,False,False,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
-2034.0,Hamilton Central,473.7,476.1,456.7,509.2,0.5,478.5,449.8,534.6,1.0,348.0,False,False,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
-4065.0,Hamilton East,431.6,433.8,416.1,463.9,0.5,436.0,409.8,487.1,1.0,1578.0,False,False,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
-2298.0,Hamilton Lake,550.0,552.8,530.2,591.2,0.5,555.7,522.3,620.8,1.0,333.0,False,False,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
-503.0,Harrowfield,668.2,671.6,644.2,718.3,0.5,675.1,634.5,754.2,1.0,93.0,False,False,176600,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
-540.0,Hillcrest,533.6,536.3,514.4,573.5,0.5,539.1,506.7,602.2,1.0,426.0,False,False,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
-575.0,Horotiu,545.0,547.7,417.4,630.0,0.5,550.6,408.5,637.9,1.0,9.0,True,False,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
-8687.0,Huntington,739.7,743.4,713.1,795.1,0.5,747.2,702.3,834.8,1.0,240.0,False,False,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
-790.0,Maeroa,575.8,578.6,555.1,618.9,0.5,581.7,546.7,649.8,1.0,159.0,False,False,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
-914.0,Melville,474.1,476.5,457.1,509.6,0.5,479.0,450.2,535.1,1.0,453.0,False,False,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
-2367.0,Nawton,568.4,571.3,548.0,611.0,0.5,574.3,539.7,641.6,1.0,234.0,False,False,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
-8963.0,Peacocke,685.0,688.4,660.4,736.3,0.5,692.0,650.4,773.1,1.0,39.0,False,False,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
-1319.0,Pukete,606.2,609.2,584.4,651.6,0.5,612.4,575.6,684.2,1.0,132.0,False,False,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
-1349.0,Queenwood,668.2,671.6,644.2,718.3,0.5,675.1,634.5,754.2,1.0,93.0,False,False,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
-1408.0,Riverlea,591.2,594.2,570.0,635.5,0.5,597.3,561.4,667.3,1.0,78.0,False,False,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
-1440.0,Rototuna,717.5,721.1,691.7,771.2,0.5,724.9,681.3,809.8,1.0,84.0,False,False,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
-1441.0,Rototuna North,715.0,718.6,689.3,768.6,0.5,722.3,678.9,807.0,1.0,252.0,False,False,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
-1449.0,Ruakura,710.0,713.6,684.5,763.2,0.5,717.3,674.2,801.4,1.0,114.0,False,True,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
-1490.0,Silverdale,482.5,484.9,465.2,518.6,0.5,487.5,458.2,544.6,1.0,195.0,False,False,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
-1524.0,St Andrews,602.6,605.6,581.0,647.8,0.5,608.8,572.2,680.2,1.0,171.0,False,False,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
-1642.0,Te Rapa Park,545.0,547.7,417.4,630.0,0.5,550.6,408.5,637.9,1.0,9.0,True,False,175201,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
-2445.0,Temple View,490.0,492.5,375.2,566.5,0.5,495.0,367.3,573.5,1.0,12.0,True,False,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
-1788.0,Waikato Hospital,550.0,552.8,530.2,591.2,0.5,555.7,522.3,620.8,1.0,333.0,False,False,179502,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
-1911.0,Western Heights,707.5,711.1,682.1,760.5,0.5,714.8,671.8,798.5,1.0,30.0,False,False,177000,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
-1941.0,Whitiora,466.2,468.6,449.5,501.2,0.5,471.0,442.7,526.2,1.0,309.0,False,False,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+suburb_id,suburb_name,rent_now,forecast_rent_y1,y1_low,y1_high,change_y1_pct,forecast_rent_y2,y2_low,y2_high,change_y2_pct,lodged_4q,flag_thin_sample,flag_rent_fails,flag_shared_rent_area,suburb_source_sa2,analysis_ready,model,year1_period,year2_period
+89.0,Bader,535.0,537.7,515.8,575.1,0.5,540.5,508.0,603.8,1.0,81.0,False,False,False,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+2135.0,Baverstock,725.0,,,,,,,,,12.0,True,True,False,175401,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+109.0,Beerescourt,592.0,595.0,570.7,636.3,0.5,598.1,562.1,668.2,1.0,135.0,False,False,False,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+2300.0,Burbush,725.0,,,,,,,,,12.0,True,True,False,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+216.0,Chartwell,622.4,625.5,600.0,669.0,0.5,628.8,591.0,702.5,1.0,411.0,False,False,True,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+221.0,Chedworth,630.0,633.2,607.4,677.2,0.5,636.5,598.2,711.1,1.0,75.0,False,False,False,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+233.0,Claudelands,445.0,447.2,429.0,478.3,0.5,449.6,422.6,502.3,1.0,225.0,False,False,False,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+285.0,Deanwell,603.2,606.3,581.6,648.4,0.5,609.4,572.8,680.9,1.0,51.0,False,False,False,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+291.0,Dinsdale,568.9,571.7,548.4,611.5,0.5,574.7,540.2,642.1,1.0,360.0,False,False,True,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+346.0,Enderley,563.4,566.2,543.1,605.6,0.5,569.1,534.9,635.8,1.0,195.0,False,False,False,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+360.0,Fairfield,583.2,586.2,562.3,626.9,0.5,589.2,553.8,658.3,1.0,189.0,False,False,False,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+367.0,Fairview Downs,592.0,595.0,570.7,636.3,0.5,598.1,562.1,668.2,1.0,90.0,False,False,False,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+384.0,Fitzroy,637.5,640.7,614.6,685.3,0.5,644.0,605.3,719.5,1.0,102.0,False,False,False,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+388.0,Flagstaff,729.6,733.3,703.4,784.3,0.5,737.1,692.8,823.5,1.0,315.0,False,False,False,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+392.0,Forest Lake,587.8,590.7,566.6,631.8,0.5,593.8,558.1,663.4,1.0,84.0,False,False,False,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+2157.0,Frankton,552.7,555.5,532.8,594.1,0.5,558.4,524.8,623.8,1.0,189.0,False,False,True,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+444.0,Glenview,573.4,576.3,552.8,616.4,0.5,579.3,544.5,647.2,1.0,180.0,False,False,False,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+460.0,Grandview Heights,707.5,711.1,682.1,760.5,0.5,714.8,671.8,798.5,1.0,30.0,False,False,False,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+2034.0,Hamilton Central,473.7,476.1,456.7,509.2,0.5,478.5,449.8,534.6,1.0,348.0,False,False,False,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+4065.0,Hamilton East,431.6,433.8,416.1,463.9,0.5,436.0,409.8,487.1,1.0,1578.0,False,False,False,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+2298.0,Hamilton Lake,550.0,552.8,530.2,591.2,0.5,555.7,522.3,620.8,1.0,333.0,False,False,False,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+503.0,Harrowfield,668.2,671.6,644.2,718.3,0.5,675.1,634.5,754.2,1.0,93.0,False,False,False,176600,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+540.0,Hillcrest,533.6,536.3,514.4,573.5,0.5,539.1,506.7,602.2,1.0,426.0,False,False,False,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+575.0,Horotiu,545.0,,,,,,,,,9.0,True,True,False,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+8687.0,Huntington,739.7,743.4,713.1,795.1,0.5,747.3,702.3,834.8,1.0,240.0,False,False,False,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+790.0,Maeroa,575.8,578.6,555.1,618.9,0.5,581.7,546.7,649.8,1.0,159.0,False,False,False,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+914.0,Melville,474.1,476.5,457.1,509.6,0.5,479.0,450.2,535.1,1.0,453.0,False,False,False,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+2367.0,Nawton,568.4,571.3,548.0,611.0,0.5,574.3,539.7,641.6,1.0,234.0,False,False,False,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+8963.0,Peacocke,685.0,688.4,660.4,736.3,0.5,692.0,650.4,773.1,1.0,39.0,False,False,False,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+1319.0,Pukete,606.2,609.2,584.4,651.6,0.5,612.4,575.6,684.2,1.0,132.0,False,False,False,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+1349.0,Queenwood,668.2,671.6,644.2,718.3,0.5,675.1,634.5,754.2,1.0,93.0,False,False,False,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+1408.0,Riverlea,591.2,594.2,570.0,635.5,0.5,597.3,561.4,667.3,1.0,78.0,False,False,False,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+1440.0,Rototuna,717.5,721.1,691.7,771.2,0.5,724.9,681.3,809.8,1.0,84.0,False,False,False,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+1441.0,Rototuna North,715.0,718.6,689.3,768.6,0.5,722.3,678.9,807.0,1.0,252.0,False,False,False,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+1449.0,Ruakura,710.0,713.6,684.5,763.2,0.5,717.3,674.2,801.4,1.0,114.0,False,False,True,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+1490.0,Silverdale,482.5,484.9,465.2,518.6,0.5,487.5,458.2,544.6,1.0,195.0,False,False,False,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+1524.0,St Andrews,602.6,605.6,581.0,647.8,0.5,608.8,572.2,680.2,1.0,171.0,False,False,False,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+1642.0,Te Rapa Park,545.0,,,,,,,,,9.0,True,True,False,175201,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+2445.0,Temple View,490.0,,,,,,,,,12.0,True,True,False,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+1788.0,Waikato Hospital,550.0,552.8,530.2,591.2,0.5,555.7,522.3,620.8,1.0,333.0,False,False,False,179502,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+1911.0,Western Heights,707.5,711.1,682.1,760.5,0.5,714.8,671.8,798.5,1.0,30.0,False,False,False,177000,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028
+1941.0,Whitiora,466.2,468.6,449.5,501.2,0.5,471.0,442.7,526.2,1.0,309.0,False,False,False,,True,auckland,Oct 2026 - Sep 2027,Oct 2027 - Sep 2028

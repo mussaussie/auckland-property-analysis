@@ -277,11 +277,14 @@ The dashboard and the AI agent should use these exact definitions and figures. C
   (section 6); the cheapest `ok` 3-bed house estimates start at about $608 (Pukekohe).
 
 ### File 4: investment screen
-- **Who is ranked: 481 of 530.** Complete cases only: the 34 missing an input are listed with `missing_inputs` (29 lack only
+- **Who is ranked: 452 of 530.** Complete cases only: the 34 missing an input are listed with `missing_inputs` (29 lack only
   rent volatility, 3 only 10-year rent growth, 1 both, 1 population change). **New developments** (`is_new_development`:
   population more than doubled 2018–23 **and** rent borrowed from a 2018 source SA2 shared with other SA2s) are also listed,
   not ranked: 15 complete ones; their 10-year growth and volatility describe the source area's older housing. Every unranked
-  row has `not_ranked_reason`. An SA2 that doubled with its own rent series stays ranked with `flag_rapid_growth` (Long Bay).
+  row has `not_ranked_reason`. **Failing rents** (`flag_rent_fails`, the dashboard's `search.rent_sample_fails` on the
+  all-homes rent: under 30 new bonds, unsteady price or under 3 published quarters) are listed, not ranked: 29 complete ones
+  (since 19 Dec 2026; none was in the top 20, so the top 20 is unchanged). Their gross yield is withheld on the dashboard and
+  File 8 publishes no scenario for them (102 SA2 and 82 suburb rows across the four cities). An SA2 that doubled with its own rent series stays ranked with `flag_rapid_growth` (Long Bay).
 - `lodged_3bed_house_4q` and `flag_verify_3bed_house` (File 2) are carried next to `rent_3bed_house`: 6 of the top 20 are
   marked verify (21–27 new lodgements a year).
 - Capping population growth does not fix new developments: scores are percentile ranks, so a cap at 30% leaves the top 20
@@ -289,10 +292,10 @@ The dashboard and the AI agent should use these exact definitions and figures. C
 - **Shared bonds** (`bonds_per_sa2`): a source SA2's active bonds split by each SA2's rented households, households × (1 −
   owner-occupied share), stored as `bond_share`. Against the previous even split: top 20 differs by 1 (Papakura Eastburn in,
   Wellsford out), Spearman 0.999. Rented households include social housing, which private bonds don't cover.
-- Missing-data rule against the old skip-missing average, over the same 481: top 20 shares 18, Spearman **0.9998**, median
-  shift 1 place, maximum 11.
+- Missing-data rule against the old skip-missing average, over the same 452: top 20 shares 20, Spearman **1.0000**, median
+  shift 0 places, maximum 5 (18 of 20 before failing rents were set aside).
 - **Recent rent** (`rent_change_2y_pa`, File 5's annualised change over the last 2 years) is shown, not scored. Top 20:
-  median −1.4% a year, 15 of 20 falling; other ranked SA2s −0.7%, 59% falling; 1 of the top 20 is among the 100 fastest-falling.
+  median −1.4% a year, 15 of 20 falling; other ranked SA2s −0.7%, 59% falling; 2 of the top 20 are among the 100 fastest-falling.
 - Labels: **gross yield (2024 CV proxy)**: new-tenancy rent ÷ 2024 council capital value, which lags sale prices.
   **Recorded victimisations per 1,000 residents**: police-recorded, latest 12 months; it overstates risk in town centres and
   malls where few people live.
@@ -395,7 +398,7 @@ SA2 view stays one click away ("Show figures for" in the sidebar) and each subur
    hotspot SA2s stay `flag_crime_hotspot` with no rate) and re-rated across suburbs; nearest =
    minimum over the parts; rent = rent-area medians weighted by new lodgements × the suburb's share of each rent area's renters;
    communities from summed counts over summed denominators (each SA2's denominator backed out of count / share).
-3. **Re-scored, not copied:** the File 4 screen is run again across suburbs (180 ranked); File 8's Auckland factors and bands are
+3. **Re-scored, not copied:** the File 4 screen is run again across suburbs (167 ranked; 13 with failing rents listed); File 8's Auckland factors and bands are
    applied to suburb rent; File 6's gap uses the approximate census median. Shared places are never ranked, so no SA2 counts twice.
 4. **Checks:** own-row totals equal SA2 totals (population, households, crime, schools, mosques, GPs); rent shares sum to 1 per
    rent area; single-SA2 suburbs reproduce the SA2 files; `release_checks.py` checks chat = manual = shared search at suburb level.
