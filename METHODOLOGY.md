@@ -441,7 +441,7 @@ benchmarks that borrowed rows could move. Fixes (SA2 source files and reviewed m
    reasons under "Possible reasons, not shown by this data" (no numbers, no places not in the sheet). The figures table is shown
    under the answer; each "why" question costs 2 requests.
 9. **Distinct rent areas.** Counted as the MBIE source ids with a positive weight behind the rows (`search.rent_areas`), not as
-   unique combinations of ids: the default Opportunity result has 319 source areas (98 combinations).
+   unique combinations of ids: the default Opportunity result has 307 source areas (319 before failing rents were set aside, 19 Dec 2026).
 
 ## 12. Living standard: deprivation (29 Nov 2026)
 

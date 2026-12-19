@@ -605,8 +605,8 @@ _p = pd.read_csv(f"{CLEAN}/suburb_profiles.csv").set_index("suburb_name")
 check("Huntington Park and Mangawhai caveat column leads with their warning",
       _p.loc["Huntington Park", "caveat"].startswith("Statistical coverage is tiny") and _p.loc["Mangawhai", "caveat"].startswith("Mostly outside Auckland"))
 at = run("Yield & rent screen", level="suburb")
-check("Opportunity 'MBIE rent areas' counts the source ids behind the matches (319), not id combinations (98)",
-      not at.exception and kpi(at, "MBIE rent areas")[0] == "319", str(kpi(at, "MBIE rent areas")))
+check("Opportunity 'MBIE rent areas' counts the source ids behind the matches (307 since failing rents left the screen), not id combinations",
+      not at.exception and kpi(at, "MBIE rent areas")[0] == "307", str(kpi(at, "MBIE rent areas")))
 at = run("Explore suburb", "Newmarket", level="suburb")
 check("Commercial / mixed units badge (rating units > 1.4 per dwelling) on Explore: Newmarket",
       not at.exception and "Commercial / mixed units" in "".join(m.value for m in at.markdown), f"{(_p.units_per_dwelling > 1.4).sum()} suburbs carry it")
