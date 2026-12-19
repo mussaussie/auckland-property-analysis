@@ -75,7 +75,6 @@ def load_data(level="suburb"):
     rows["independent"] = rows["coverage"].ne("borrowed") if sub else True
     # A rent that fails the sample checks is withheld, never shown or searched on (re-test 6 Dec 2026: Auckland Central 4-bed
     # house $1,500 from 6 bonds was shown with a "No" flag). The flag stays so pages can say why the figure is missing.
-    rows.loc[rows["flag_verify_3bed_house"].eq(True), "rent_3bed_house"] = np.nan
     by_sa2 = pd.read_csv(f"{city.CLEAN}/rent_by_type_sa2.csv", dtype={"beds": str})
     if sub:
         by_type = pd.read_csv(f"{city.CLEAN}/suburb_rent_by_type.csv", dtype={"beds": str}).rename(columns={"suburb_id": "sa2_code"})
@@ -89,6 +88,10 @@ def load_data(level="suburb"):
         by_type, community = by_sa2, pd.read_csv(f"{city.CLEAN}/community_by_sa2.csv")
         rent_ts = pd.read_csv(f"{city.CLEAN}/rent_timeseries_by_sa2.csv", parse_dates=["quarter"])
     by_type = flag_bed_order(by_type)
+    # the profile's 3-bed figure takes the same checks as rental search (Auckland Central suburb $912 and Wigram $675 had 2 quarters)
+    h3 = by_type[(by_type["dwelling"] == "House") & (by_type["beds"] == "3")]
+    rows.loc[rows["sa2_code"].isin(h3.loc[rent_sample_fails(h3), "sa2_code"]), "flag_verify_3bed_house"] = True
+    rows.loc[rows["flag_verify_3bed_house"].eq(True), "rent_3bed_house"] = np.nan
     return dict(
         city=city.CITY,  # app.py refuses frames tagged for another city
         level=level, sa2=rows, rent_ts=rent_ts, by_type=by_type, community=community,

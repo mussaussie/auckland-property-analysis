@@ -520,6 +520,22 @@ check("Auckland Central: 4-bed apartment withheld by the bedroom-order rule, rea
       and "smaller home" in ac.loc["4-bedroom apartment", "Sample check for this figure"]
       and "unstable: quarters ranged" in ac.loc["3-bedroom apartment", "Sample check for this figure"]
       and ac.loc["All homes, all sizes", "Typical rent a week"] == "$493")
+# Review 19 Dec 2026: the profile 3-bed house rent takes the rental-search checks (Auckland Central $912, Wigram $675: 2 quarters)
+leaks = []
+for name in city.CITIES:
+    city.use(name)
+    for lvl in ("suburb", "sa2"):
+        d = search.load_data(lvl)
+        bt = d["by_type"]
+        h3 = bt[(bt["dwelling"] == "House") & (bt["beds"] == "3")]
+        bad = d["sa2"]["rent_3bed_house"].notna() & d["sa2"]["sa2_code"].isin(h3.loc[search.rent_sample_fails(h3), "sa2_code"])
+        leaks += [f"{name} {lvl}: {n}" for n in d["sa2"].loc[bad, "sa2_name"]]
+city.use("auckland")
+check("Profile 3-bed house rent never shown where rental search withholds it (4 cities, both levels)", not leaks, "; ".join(leaks))
+at = run("Explore suburb", suburb="Auckland Central", level="suburb")
+c = ask(A(intent="area_info", areas=["Auckland Central"]), level="suburb")
+check("Auckland Central suburb: 3-bed house rent withheld on Explore and in chat ($912 from 2 quarters)",
+      "$912" not in text(at) and "$912" not in text(c))
 
 # rent quality: failing figures are never green or 'cheaper than most', everywhere they appear
 at = run("Suburb in plain English", suburb="Cornwallis", level="suburb")
