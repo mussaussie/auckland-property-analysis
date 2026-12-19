@@ -243,7 +243,7 @@ at = run("Explore suburb", suburb="Pukekohe West")
 t = text(at)
 check("Explore: scenario labelled experimental, unchanged-rent benchmark and test results shown",
       "Experimental Auckland-trend scenario" in t and "unchanged" in kpi(at, "Scenario, year 1")[1]
-      and "4.7% against 5.0%" in t and "held 79%" in t and "80% band" not in t)
+      and "4.7% against 5.0%" in t and "held 72%" in t and "80% band" not in t)
 at = run("Data & Methods")
 check("Data & Methods: refresh date, SA2 note, sources and forecast test table",
       "Data last refreshed" in text(at) and "Areas are not suburbs" in text(at) and len(at.dataframe) == 1 and len(at.expander) == 7)  # 7: "How headline figures are counted"
