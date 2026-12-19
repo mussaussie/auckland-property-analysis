@@ -730,7 +730,7 @@ STORY = [
          "A research screen, not investment advice. 6 of the top 20 have a 3-bed rent that fails sample checks."),
         ("04_weight_sensitivity", "The ranking holds under different weights",
          "Rank correlation is 0.97 between the Balanced, Income-focused and Cautious weightings; 13 areas are top 20 under all three.",
-         "Scores are relative to the 481 ranked areas, not absolute quality."),
+         "Scores are relative to the 452 ranked areas, not absolute quality."),
         ("04_score_map", "Screen scores on the map",
          "Scores are highest in the south and lowest in affluent established suburbs (median score 35).",
          "Read the score as past performance: 15 of the top 20 saw rent fall over the last two years."),

@@ -530,8 +530,14 @@ for name in city.CITIES:
         h3 = bt[(bt["dwelling"] == "House") & (bt["beds"] == "3")]
         bad = d["sa2"]["rent_3bed_house"].notna() & d["sa2"]["sa2_code"].isin(h3.loc[search.rent_sample_fails(h3), "sa2_code"])
         leaks += [f"{name} {lvl}: {n}" for n in d["sa2"].loc[bad, "sa2_name"]]
+        # review 19 Dec 2026 (P0.2): a rent that fails the sample checks has no rank, scenario or yield
+        allh = bt[(bt["dwelling"] == "ALL") & (bt["beds"] == "ALL")]
+        f = d["sa2"][d["sa2"]["sa2_code"].isin(allh.loc[search.rent_sample_fails(allh), "sa2_code"])]
+        shown = f[["rank_Balanced", "forecast_rent_y1", "y1_low", "forecast_rent_y2", "gross_yield_pct"]].notna().any(axis=1)
+        leaks += [f"{name} {lvl}: {n} ranked/forecast/yield" for n in f.loc[shown, "sa2_name"]]
 city.use("auckland")
-check("Profile 3-bed house rent never shown where rental search withholds it (4 cities, both levels)", not leaks, "; ".join(leaks))
+check("Failing rents withheld: no profile 3-bed figure, rank, scenario or yield on a rent that fails the checks (4 cities, both levels)",
+      not leaks, "; ".join(leaks))
 at = run("Explore suburb", suburb="Auckland Central", level="suburb")
 c = ask(A(intent="area_info", areas=["Auckland Central"]), level="suburb")
 check("Auckland Central suburb: 3-bed house rent withheld on Explore and in chat ($912 from 2 quarters)",
@@ -599,8 +605,8 @@ _p = pd.read_csv(f"{CLEAN}/suburb_profiles.csv").set_index("suburb_name")
 check("Huntington Park and Mangawhai caveat column leads with their warning",
       _p.loc["Huntington Park", "caveat"].startswith("Statistical coverage is tiny") and _p.loc["Mangawhai", "caveat"].startswith("Mostly outside Auckland"))
 at = run("Yield & rent screen", level="suburb")
-check("Opportunity 'MBIE rent areas' counts the source ids behind the matches (319), not id combinations (98)",
-      not at.exception and kpi(at, "MBIE rent areas")[0] == "319", str(kpi(at, "MBIE rent areas")))
+check("Opportunity 'MBIE rent areas' counts the source ids behind the matches (307 since failing rents left the screen), not id combinations",
+      not at.exception and kpi(at, "MBIE rent areas")[0] == "307", str(kpi(at, "MBIE rent areas")))
 at = run("Explore suburb", "Newmarket", level="suburb")
 check("Commercial / mixed units badge (rating units > 1.4 per dwelling) on Explore: Newmarket",
       not at.exception and "Commercial / mixed units" in "".join(m.value for m in at.markdown), f"{(_p.units_per_dwelling > 1.4).sum()} suburbs carry it")

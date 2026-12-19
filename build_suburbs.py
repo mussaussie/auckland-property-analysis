@@ -7,6 +7,7 @@ import geopandas as gpd
 import numpy as np
 import pandas as pd
 
+import search
 from city import CFG, CITY, CLEAN, DATA, ROOT, SA2_FILE, SHARED
 # Reviewed 26 Nov 2026 (data/boundaries/sa2_to_suburb_review.csv). An override needs census residents (2023 SA1 counts,
 # split by where rating units sit) to disagree with the rating-unit pick AND council address labels to agree with the
@@ -355,7 +356,8 @@ def screen(prof):
     measures = [x for x in measures if u[x[0]].notna().any()]  # no CV change where only one valuation is published (Christchurch)
     cols = [c for c, _, _ in measures]
     u["missing_inputs"] = u[cols].isna().apply(lambda r: ", ".join(r.index[r]), axis=1)
-    ok = (u.missing_inputs == "") & ~u.is_new_development
+    u["flag_rent_fails"] = u.flag_rent_fails.fillna(False).astype(bool)
+    ok = (u.missing_inputs == "") & ~u.is_new_development & ~u.flag_rent_fails
     r = u[ok].copy()
     for c, _, hb in measures:
         r[f"s_{c}"] = r[c].rank(pct=True, ascending=hb) * 100
@@ -366,15 +368,18 @@ def screen(prof):
         r[f"rank_{name}"] = r[f"score_{name}"].rank(ascending=False, method="min").astype(int)
     r["risk_tier"] = pd.qcut(r.risk_score, 3, labels=["Higher risk", "Middle", "Lower risk"])
     res = pd.concat([r, u[~ok]]).assign(ranked=lambda d: d.suburb_id.isin(r.suburb_id))
-    res["not_ranked_reason"] = np.select([res.ranked, res.missing_inputs != ""], ["", "missing: " + res.missing_inputs],
-                                         "new development: rent history comes from rent areas shared with other suburbs")
+    res["not_ranked_reason"] = np.select([res.ranked, res.missing_inputs != "", res.is_new_development],
+                                         ["", "missing: " + res.missing_inputs,
+                                          "new development: rent history comes from rent areas shared with other suburbs"],
+                                         "rent fails sample checks (under 30 new bonds, unsteady price or under 3 published quarters), so it is not scored")
     keep = ["suburb_id", "suburb_name", "area_type", "median_cv_2024", "median_rent_weekly", "rent_3bed_house", "lodged_3bed_house_4q",
             "flag_verify_3bed_house", *allcols, "rent_change_2y_pa", *[f"s_{c}" for c in cols], "value_score", "growth_score",
             "risk_score", "risk_tier", "score_Balanced", "score_Income-focused", "score_Cautious", "rank_Balanced",
-            "rank_Income-focused", "rank_Cautious", "flag_shared_rent_area", "is_new_development", "flag_rapid_growth",
+            "rank_Income-focused", "rank_Cautious", "flag_shared_rent_area", "flag_rent_fails", "is_new_development", "flag_rapid_growth",
             "ranked", "missing_inputs", "not_ranked_reason"]
     res = res[keep].sort_values(["ranked", "rank_Balanced"], ascending=[False, True])
     assert res.suburb_id.is_unique and res.loc[res.ranked, "score_Balanced"].between(0, 100).all()
+    assert not (res.ranked & res.flag_rent_fails).any()
     return res
 
 
@@ -405,17 +410,22 @@ def forecast(prof):
     band = big.groupby("flag_thin_sample")[["y1_low", "y1_high", "y2_low", "y2_high", "forecast_rent_y1", "forecast_rent_y2"]].apply(lambda d: pd.Series(
         {k: (d[k] / d[f"forecast_rent_y{k[1]}"]).median() for k in ["y1_low", "y1_high", "y2_low", "y2_high"]}))
     o = prof.loc[prof.median_rent_weekly.notna(), ["suburb_id", "suburb_name", "median_rent_weekly", "lodged_bonds_4q",
-                                                   "flag_thin_sample", "flag_shared_rent_area", "suburb_source_sa2", "analysis_ready"]]
+                                                   "flag_thin_sample", "flag_rent_fails", "flag_shared_rent_area", "suburb_source_sa2", "analysis_ready"]]
     o = o.rename(columns={"median_rent_weekly": "rent_now", "lodged_bonds_4q": "lodged_4q"})
+    o["flag_rent_fails"] = o.flag_rent_fails.fillna(False).astype(bool)
     o["forecast_rent_y1"], o["forecast_rent_y2"] = o.rent_now * g1, o.rent_now * g2
     b = band.reindex(o.flag_thin_sample.astype(bool).values).set_index(o.index)
     for k in band.columns:
         o[k] = o[f"forecast_rent_y{k[1]}"] * b[k]
     o["change_y1_pct"], o["change_y2_pct"] = 100 * (g1 - 1), 100 * (g2 - 1)
+    # no scenario on a rent that fails the sample checks: the row keeps rent_now, the forecast and range are blank
+    o.loc[o.flag_rent_fails, ["forecast_rent_y1", "y1_low", "y1_high", "change_y1_pct", "forecast_rent_y2", "y2_low", "y2_high",
+                              "change_y2_pct"]] = np.nan
     o["model"], o["year1_period"], o["year2_period"] = f.model.iloc[0], f.year1_period.iloc[0], f.year2_period.iloc[0]
-    assert (o.y1_low <= o.forecast_rent_y1).all() and (o.forecast_rent_y1 <= o.y1_high).all()
+    s = o.dropna(subset=["forecast_rent_y1"])
+    assert (s.y1_low <= s.forecast_rent_y1).all() and (s.forecast_rent_y1 <= s.y1_high).all() and not s.flag_rent_fails.any()
     return o[["suburb_id", "suburb_name", "rent_now", "forecast_rent_y1", "y1_low", "y1_high", "change_y1_pct", "forecast_rent_y2",
-              "y2_low", "y2_high", "change_y2_pct", "lodged_4q", "flag_thin_sample", "flag_shared_rent_area", "suburb_source_sa2",
+              "y2_low", "y2_high", "change_y2_pct", "lodged_4q", "flag_thin_sample", "flag_rent_fails", "flag_shared_rent_area", "suburb_source_sa2",
               "analysis_ready", "model", "year1_period", "year2_period"]]
 
 
@@ -601,6 +611,7 @@ if __name__ == "__main__":
     core["median_rent_weekly"], core["lodged_bonds_4q"], core["rent_areas"] = allr.rent, allr.lodged_bonds_4q, allr.rent_areas
     core["lodged_bonds_4q_in_suburb"], core["active_bonds_in_suburb"] = allr.lodged_bonds_4q_in_suburb, allr.active_bonds_in_suburb
     core["flag_thin_sample"], core["flag_unstable_rent"] = allr.flag_thin_sample, allr.flag_unstable_rent
+    core["flag_rent_fails"] = search.rent_sample_fails(allr)  # the dashboard's rule: not ranked, no scenario (review 19 Dec 2026)
     core["rent_3bed_house"], core["lodged_3bed_house_4q"] = h3.rent, h3.lodged_bonds_4q
     core["flag_verify_3bed_house"] = h3.flag_thin_sample | h3.flag_unstable_rent
     core["gross_yield_pct"] = 100 * core.median_rent_weekly * 52 / core.median_cv_2024
