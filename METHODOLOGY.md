@@ -373,7 +373,9 @@ The dashboard and the AI agent should use these exact definitions and figures. C
 - Bands: 10th–90th percentile of the chosen model's errors over the 13 origins, split by thin sample (< 30 new bonds in 4
   quarters). Built only from tests whose outcomes ended by Sep 2024 (year 1: 2012–2023 origins; year 2: 2012–2022, since the 2023
   origin's year 2 is Oct 2024 – Sep 2025), they covered 72% of 2024–26 outcomes (78% at year 1, 66% at year 2). An earlier
-  version kept the 2023 origin's year 2 and reported 79%.
+  version kept the 2023 origin's year 2 and reported 79%. File 8 asserts that scaling every rent after Sep 2024 leaves these
+  bands unchanged. The 2024–26 test also helped choose the model, so its scores are a retrospective comparison, not an
+  independent test; the first independent year is Oct 2026 – Sep 2027.
 
 ### Not done (and why)
 - **Renter-only affordability.** The census pull has no household income by tenure, so no renter rent-to-income ratio. A
