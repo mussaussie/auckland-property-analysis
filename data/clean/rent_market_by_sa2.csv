@@ -4,18 +4,18 @@ sa2_code,sa2_name,area_type,turnover_pct,rent_spread,lodged_4q,boom_pa,cooling_p
 110300,Inlet Kaipara Harbour South,,,,,,,110300,False,False
 141400,Inlet Manukau Harbour,,,,,,,141400,False,False
 110400,Cape Rodney,Older & coastal,26.26,1.28,45.0,7.84,0.41,110400,False,True
-110700,South Head,Older & coastal,,,,4.06,-1.14,110700,False,True
+110700,South Head,Older & coastal,,,,,,110700,False,True
 111801,Barrier Islands,Older & coastal,,,,,,111800,False,True
 110800,Kaipara Hills,Outer suburbs & lifestyle blocks,,,,,,110800,False,True
 111200,Puhoi Valley,Outer suburbs & lifestyle blocks,30.27,1.34,51.0,8.03,-3.35,111200,False,True
-149901,Āwhitu,Older & coastal,28.12,1.34,39.0,4.28,-4.46,149900,False,True
-110201,Okahukura Peninsula,Older & coastal,,,,10.12,-3.11,110200,False,True
-162701,Kawakawa Bay-Orere,Older & coastal,25.4,1.36,33.0,2.55,5.05,162700,False,True
+149901,Āwhitu,Older & coastal,28.12,1.34,39.0,,-4.46,149900,False,True
+110201,Okahukura Peninsula,Older & coastal,,,,,,110200,False,True
+162701,Kawakawa Bay-Orere,Older & coastal,25.4,1.36,33.0,,,162700,False,True
 112001,Inlets other Auckland,,,,,,,112000,False,False
-128000,Waitākere Ranges South,Older & coastal,,,,15.68,-14.69,128000,False,True
+128000,Waitākere Ranges South,Older & coastal,,,,,,128000,False,True
 166400,Ararimu,Outer suburbs & lifestyle blocks,,,,,,166400,False,True
-111602,Kaukapakapa Rural,Outer suburbs & lifestyle blocks,25.53,1.43,27.0,5.23,0.18,111600,True,True
-151700,Waiheke East,Older & coastal,,,,19.73,-6.91,151700,False,True
+111602,Kaukapakapa Rural,Outer suburbs & lifestyle blocks,25.53,1.43,27.0,,,111600,True,True
+151700,Waiheke East,Older & coastal,,,,,,151700,False,True
 117100,Waitākere Ranges North,Outer suburbs & lifestyle blocks,,,,,,117100,False,True
 161400,Kingseat-Karaka,Outer suburbs & lifestyle blocks,23.05,1.23,81.0,3.66,5.91,161400,False,True
 110900,Dome Valley-Matakana,Outer suburbs & lifestyle blocks,35.96,1.46,27.0,6.76,0.45,110900,False,True
@@ -24,23 +24,23 @@ sa2_code,sa2_name,area_type,turnover_pct,rent_spread,lodged_4q,boom_pa,cooling_p
 165200,Hunua,Outer suburbs & lifestyle blocks,,,,,,165200,False,True
 114300,Gulf Islands,Older & coastal,,,,,,114300,False,True
 112101,Wainui-Waiwera,Older & coastal,31.75,1.45,45.0,6.1,9.53,112100,True,True
-112301,Helensville Rural,Outer suburbs & lifestyle blocks,24.1,1.27,27.0,5.65,-6.81,112300,False,True
-113201,Waipatukahu,Outer suburbs & lifestyle blocks,,,,5.26,,113200,False,True
+112301,Helensville Rural,Outer suburbs & lifestyle blocks,24.1,1.27,27.0,,,112300,False,True
+113201,Waipatukahu,Outer suburbs & lifestyle blocks,,,,,,113200,False,True
 162400,Glenbrook,Outer suburbs & lifestyle blocks,24.44,1.27,57.0,7.62,-0.06,162400,False,True
-112600,Waikoukou Valley,Outer suburbs & lifestyle blocks,,,,11.17,-14.92,112600,False,True
+112600,Waikoukou Valley,Outer suburbs & lifestyle blocks,,,,,,112600,False,True
 162901,Clevedon,Outer suburbs & lifestyle blocks,27.72,1.36,36.0,10.19,-3.48,162900,False,True
 113700,Riverhead Forest,,,,,,,113700,False,False
 111500,Tawharanui Peninsula,Older & coastal,,,,3.54,13.64,111500,False,True
 162300,Ardmore,Outer suburbs & lifestyle blocks,,,,,,162300,False,True
-112500,Waitoki,Outer suburbs & lifestyle blocks,27.07,1.63,36.0,3.17,8.44,112500,False,True
+112500,Waitoki,Outer suburbs & lifestyle blocks,27.07,1.63,36.0,,,112500,False,True
 165101,Ramarama,Outer suburbs & lifestyle blocks,32.94,1.33,51.0,2.63,5.82,165100,False,True
-165001,Puni,Outer suburbs & lifestyle blocks,,,,6.98,-3.47,165000,False,True
+165001,Puni,Outer suburbs & lifestyle blocks,,,,,,165000,False,True
 147300,Bays Waiheke Island,,,,,,,147300,False,False
-115300,Muriwai Valley-Bethells Beach,Outer suburbs & lifestyle blocks,,,,,10.42,115300,False,True
-159801,Karaka Creek,Outer suburbs & lifestyle blocks,,,,7.55,-17.86,159800,False,True
-163803,Patumāhoe Rural,Outer suburbs & lifestyle blocks,18.92,1.32,36.0,2.53,1.6,163800,True,True
+115300,Muriwai Valley-Bethells Beach,Outer suburbs & lifestyle blocks,,,,,,115300,False,True
+159801,Karaka Creek,Outer suburbs & lifestyle blocks,,,,,,159800,False,True
+163803,Patumāhoe Rural,Outer suburbs & lifestyle blocks,18.92,1.32,36.0,,,163800,True,True
 113500,Dairy Flat West,Outer suburbs & lifestyle blocks,,,,4.69,6.04,113500,False,True
-166301,Bombay Hills,Outer suburbs & lifestyle blocks,,,,7.01,-1.98,166300,False,True
+166301,Bombay Hills,Outer suburbs & lifestyle blocks,,,,,,166300,False,True
 114801,Ōkura Bush,Outer suburbs & lifestyle blocks,,,,6.11,5.07,114800,False,True
 116401,Taupaki,Outer suburbs & lifestyle blocks,,,,6.12,-5.55,116400,False,True
 114701,Kumeū Rural West,Outer suburbs & lifestyle blocks,28.11,1.37,39.0,1.88,3.72,114700,False,True
@@ -49,13 +49,13 @@ sa2_code,sa2_name,area_type,turnover_pct,rent_spread,lodged_4q,boom_pa,cooling_p
 111400,Sandspit,Older & coastal,,,,,,111400,False,True
 115501,Coatesville,Outer suburbs & lifestyle blocks,,,,7.05,-3.66,115500,True,True
 113402,Dairy Flat North,Outer suburbs & lifestyle blocks,23.66,1.27,177.0,5.64,-7.38,113400,True,True
-130000,Oratia,Outer suburbs & lifestyle blocks,,,,,-3.13,130000,False,True
+130000,Oratia,Outer suburbs & lifestyle blocks,,,,,,130000,False,True
 116101,Kumeū Rural East,Outer suburbs & lifestyle blocks,20.11,1.38,51.0,1.9,2.36,116100,False,True
-111901,Mahurangi Peninsula,Older & coastal,,,,9.44,-4.92,111900,False,True
-121100,Swanson Rural,Outer suburbs & lifestyle blocks,,,,4.71,-5.31,121100,False,True
+111901,Mahurangi Peninsula,Older & coastal,,,,,-4.92,111900,False,True
+121100,Swanson Rural,Outer suburbs & lifestyle blocks,,,,,,121100,False,True
 124700,Henderson Valley,Outer suburbs & lifestyle blocks,,,,,,124700,False,True
-118001,Waitākere,Outer suburbs & lifestyle blocks,,,,2.6,3.43,118000,False,True
-115601,Dairy Flat South,Outer suburbs & lifestyle blocks,,,,11.05,0.6,115600,False,True
+118001,Waitākere,Outer suburbs & lifestyle blocks,,,,,3.43,118000,False,True
+115601,Dairy Flat South,Outer suburbs & lifestyle blocks,,,,,,115600,False,True
 116601,Pāremoremo East,Outer suburbs & lifestyle blocks,,,,7.05,-3.66,115500,True,True
 117001,Whenuapai,Outer suburbs & lifestyle blocks,25.58,1.24,234.0,4.1,-0.17,117000,True,True
 164601,Runciman,Outer suburbs & lifestyle blocks,22.86,1.38,90.0,0.81,-1.47,164600,True,True
@@ -65,22 +65,22 @@ sa2_code,sa2_name,area_type,turnover_pct,rent_spread,lodged_4q,boom_pa,cooling_p
 114101,Silverdale South (Auckland),Outer suburbs & lifestyle blocks,28.21,1.35,39.0,7.66,-8.73,114100,True,True
 116300,Pāremoremo West,Outer suburbs & lifestyle blocks,,,,,,116300,False,True
 166200,Buckland,Outer suburbs & lifestyle blocks,33.33,1.26,24.0,,,166200,False,True
-144600,Oneroa West,Older & coastal,40.0,1.41,42.0,2.78,8.07,144600,False,True
+144600,Oneroa West,Older & coastal,40.0,1.41,42.0,,,144600,False,True
 164602,Drury South Crossing,Outer suburbs & lifestyle blocks,22.86,1.38,90.0,0.81,-1.47,164600,True,True
 157600,Wiri West,,51.96,1.23,174.0,4.8,-4.36,157600,False,False
-152300,East Tamaki,,,,,6.74,-5.86,152300,False,False
+152300,East Tamaki,,,,,,,152300,False,False
 165400,Anselmi Ridge,Older & coastal,24.19,1.25,78.0,5.01,-6.62,165400,False,True
 156400,Te Puru,Outer suburbs & lifestyle blocks,39.57,1.42,126.0,3.77,-1.91,156400,False,True
 157400,Maraetai,Outer suburbs & lifestyle blocks,29.18,1.3,60.0,5.06,1.68,157400,False,True
-158900,Tuscany Heights,Outer suburbs & lifestyle blocks,,,,3.26,-1.15,158900,False,True
+158900,Tuscany Heights,Outer suburbs & lifestyle blocks,,,,,-1.15,158900,False,True
 145900,Penrose,,,,,5.25,-1.97,145900,False,False
 120101,Birdwood West,Outer suburbs & lifestyle blocks,,,,,-21.43,120100,False,True
 116000,Army Bay,Older & coastal,24.32,1.23,33.0,6.83,-1.85,116000,False,True
 151100,Onetangi,Older & coastal,63.16,2.35,66.0,-3.59,-4.6,151100,False,True
 118600,North Harbour,,31.21,1.34,45.0,7.47,-3.74,118600,False,False
 161600,Takanini North,Crowded family suburbs,25.14,1.44,117.0,5.06,-5.02,161600,False,True
-111601,Kaukapakapa,Outer suburbs & lifestyle blocks,25.53,1.43,27.0,5.23,0.18,111600,True,True
-124100,Piha,Older & coastal,,,,0.48,19.24,124100,False,True
+111601,Kaukapakapa,Outer suburbs & lifestyle blocks,25.53,1.43,27.0,,,111600,True,True
+124100,Piha,Older & coastal,,,,,,124100,False,True
 113401,Milldale,Outer suburbs & lifestyle blocks,23.66,1.27,177.0,5.64,-7.38,113400,True,True
 136700,Titirangi South,Outer suburbs & lifestyle blocks,25.0,1.4,54.0,8.84,-4.06,136700,False,True
 110501,Wellsford,Older & coastal,30.51,1.23,60.0,5.69,-1.95,110500,False,True
@@ -89,18 +89,18 @@ sa2_code,sa2_name,area_type,turnover_pct,rent_spread,lodged_4q,boom_pa,cooling_p
 115001,Kumeū-Huapai North,Outer suburbs & lifestyle blocks,28.13,1.42,183.0,1.87,-0.12,115000,True,True
 111300,Warkworth East,Older & coastal,33.33,1.31,159.0,4.71,1.07,111300,False,True
 159301,The Gardens (Auckland),Outer suburbs & lifestyle blocks,20.55,1.37,51.0,5.84,-3.61,159300,False,True
-137500,Laingholm,Outer suburbs & lifestyle blocks,,,,8.4,-2.72,137500,False,True
+137500,Laingholm,Outer suburbs & lifestyle blocks,,,,,,137500,False,True
 112401,Helensville,Older & coastal,28.19,1.22,60.0,4.24,2.31,112400,False,True
 116701,Albany Heights,Middle suburbs,35.65,1.72,192.0,1.66,-0.19,116700,False,True
 148700,Ostend,Older & coastal,49.56,1.63,54.0,7.27,-3.69,148700,False,True
 165301,Pukekohe North,Middle suburbs,23.78,1.2,180.0,6.99,-2.43,165300,True,True
 111700,Snells Beach,Older & coastal,29.43,1.34,96.0,4.26,0.76,111700,False,True
-146900,Oneroa East-Palm Beach,Older & coastal,40.58,1.52,39.0,1.19,8.75,146900,False,True
+146900,Oneroa East-Palm Beach,Older & coastal,40.58,1.52,39.0,,,146900,False,True
 119400,Greenhithe South,Outer suburbs & lifestyle blocks,33.16,1.7,48.0,10.53,1.18,119400,False,True
 162500,Hingaia,Older & coastal,27.96,1.26,57.0,3.25,-0.52,162500,False,True
 134600,Waima-Woodlands Park,Outer suburbs & lifestyle blocks,20.44,1.22,33.0,3.4,-1.02,134600,False,True
 117003,Massey Red Hills,Outer suburbs & lifestyle blocks,25.58,1.24,234.0,4.1,-0.17,117000,True,True
-113800,Silverdale Central (Auckland),,32.0,1.32,60.0,11.17,-0.6,113800,False,False
+113800,Silverdale Central (Auckland),,32.0,1.32,60.0,,-0.6,113800,False,False
 147700,Mount Wellington Industrial,,,,,,,147700,False,False
 163400,Karaka Lakes,Outer suburbs & lifestyle blocks,33.79,1.23,126.0,1.8,-0.96,163400,False,True
 117300,Albany Central,Apartments & inner city,34.81,1.19,189.0,7.93,2.96,117300,False,True
@@ -109,7 +109,7 @@ sa2_code,sa2_name,area_type,turnover_pct,rent_spread,lodged_4q,boom_pa,cooling_p
 126300,Chatswood,Outer suburbs & lifestyle blocks,31.3,1.41,45.0,4.87,-2.22,126300,False,True
 164302,Drury East,Middle suburbs,24.88,1.2,147.0,6.52,-1.73,164300,True,True
 145500,Onehunga-Te Papapa Industrial,,23.14,1.16,75.0,3.19,0.24,145500,False,False
-114500,Muriwai,Outer suburbs & lifestyle blocks,,,,-0.82,,114500,False,True
+114500,Muriwai,Outer suburbs & lifestyle blocks,,,,,,114500,False,True
 115400,Tindalls-Matakatia,Older & coastal,,,,7.59,5.2,115400,False,True
 119201,Hobsonville,Outer suburbs & lifestyle blocks,25.81,1.21,48.0,3.95,-1.57,119200,False,True
 116500,Long Bay,Outer suburbs & lifestyle blocks,34.06,1.5,120.0,1.56,-4.77,116500,False,True
@@ -120,7 +120,7 @@ sa2_code,sa2_name,area_type,turnover_pct,rent_spread,lodged_4q,boom_pa,cooling_p
 123500,Wairau Valley,,,,,,,123500,False,False
 115002,Kumeū-Huapai South,Outer suburbs & lifestyle blocks,28.13,1.42,183.0,1.87,-0.12,115000,True,True
 163902,Harbour View Heights,Outer suburbs & lifestyle blocks,25.24,1.18,54.0,4.8,-3.18,163900,True,True
-156000,Botany Junction,,,,,1.05,,156000,False,False
+156000,Botany Junction,,,,,,,156000,False,False
 113300,Millwater South,Outer suburbs & lifestyle blocks,30.88,1.3,126.0,1.72,4.78,113300,False,True
 159401,Clarks Beach,Older & coastal,20.0,1.25,48.0,4.25,4.34,159400,False,True
 128700,Rosebank Peninsula,,,,,,,128700,False,False
@@ -145,7 +145,7 @@ sa2_code,sa2_name,area_type,turnover_pct,rent_spread,lodged_4q,boom_pa,cooling_p
 113900,Red Beach West,Older & coastal,32.99,1.32,69.0,4.22,2.02,113900,False,True
 149600,Ōtāhuhu Industrial,,,,,,,149600,False,False
 130700,Narrow Neck,Affluent established suburbs,26.0,1.6,84.0,2.97,4.62,130700,False,True
-163801,Patumāhoe,Outer suburbs & lifestyle blocks,18.92,1.32,36.0,2.53,1.6,163800,True,True
+163801,Patumāhoe,Outer suburbs & lifestyle blocks,18.92,1.32,36.0,,,163800,True,True
 125300,Te Atatū Peninsula East,Outer suburbs & lifestyle blocks,16.81,1.36,42.0,7.3,-1.68,125300,False,True
 150700,Pakuranga Heights East,Middle suburbs,27.18,1.16,108.0,5.69,-1.35,150700,False,True
 115700,Gulf Harbour North,Outer suburbs & lifestyle blocks,24.71,1.26,51.0,5.72,-3.43,115700,False,True
@@ -171,13 +171,13 @@ sa2_code,sa2_name,area_type,turnover_pct,rent_spread,lodged_4q,boom_pa,cooling_p
 158603,Ormiston South East,Outer suburbs & lifestyle blocks,33.51,1.44,294.0,3.54,-2.61,158600,True,True
 114000,Red Beach East,Older & coastal,26.32,1.31,72.0,3.89,-1.47,114000,False,True
 153800,Somerville,Outer suburbs & lifestyle blocks,23.66,1.15,78.0,4.26,-1.27,153800,False,True
-153500,Ōtara West,Crowded family suburbs,16.67,1.12,63.0,3.51,-1.02,153500,False,True
+153500,Ōtara West,Crowded family suburbs,16.67,1.12,63.0,,-1.02,153500,False,True
 143301,Ellerslie Central,Affluent established suburbs,27.27,1.4,162.0,3.97,-1.94,143300,False,True
 163700,Rosehill,Crowded family suburbs,29.73,1.23,123.0,7.15,-1.57,163700,False,True
 164100,Papakura Industrial,,,,,,,164100,False,False
 112701,Orewa North,Older & coastal,32.92,1.42,159.0,5.32,-1.83,112700,True,True
 155000,Sunkist Bay,Outer suburbs & lifestyle blocks,35.47,1.38,90.0,5.42,1.92,155000,False,True
-154400,Ōtara Central,Crowded family suburbs,13.01,2.57,36.0,-14.83,37.72,154400,False,True
+154400,Ōtara Central,Crowded family suburbs,13.01,2.57,36.0,,37.72,154400,False,True
 132200,Mount Albert North,Middle suburbs,20.14,1.43,111.0,2.97,-2.05,132200,False,True
 130200,Saint Marys Bay,Affluent established suburbs,33.73,2.08,120.0,0.67,-2.76,130200,False,True
 125701,Henderson Lincoln South,Middle suburbs,18.82,1.23,84.0,5.76,-1.91,125700,False,True
@@ -189,11 +189,11 @@ sa2_code,sa2_name,area_type,turnover_pct,rent_spread,lodged_4q,boom_pa,cooling_p
 134700,Kaurilands,Outer suburbs & lifestyle blocks,19.51,1.23,51.0,3.57,0.0,134700,False,True
 158602,Bremner Ridge,Outer suburbs & lifestyle blocks,33.51,1.44,294.0,3.54,-2.61,158600,True,True
 156901,Baverstock,Outer suburbs & lifestyle blocks,24.28,1.2,69.0,4.15,-2.26,156900,False,True
-112200,Parakai,Older & coastal,,,,3.89,-0.56,112200,False,True
+112200,Parakai,Older & coastal,,,,,-0.56,112200,False,True
 139201,Orakei West,Affluent established suburbs,25.66,1.64,93.0,2.29,7.04,139200,False,True
 113000,Orewa Central,Older & coastal,34.22,1.23,141.0,4.47,2.03,113000,False,True
 150200,Māngere Central,Crowded family suburbs,20.16,1.15,69.0,5.92,-2.9,150200,False,True
-114201,Waimauku,Outer suburbs & lifestyle blocks,32.88,1.36,24.0,4.3,-13.0,114200,False,True
+114201,Waimauku,Outer suburbs & lifestyle blocks,32.88,1.36,24.0,,,114200,False,True
 119100,Greenhithe East,Outer suburbs & lifestyle blocks,27.49,1.36,72.0,3.16,0.96,119100,False,True
 153000,Grange,Crowded family suburbs,41.45,1.7,51.0,7.51,-4.45,153000,False,True
 124800,Te Atatū Peninsula West,Middle suburbs,28.66,1.22,168.0,2.64,-1.19,124800,False,True
@@ -260,7 +260,7 @@ sa2_code,sa2_name,area_type,turnover_pct,rent_spread,lodged_4q,boom_pa,cooling_p
 148000,Eastern Beach,Affluent established suburbs,28.15,1.38,57.0,4.35,0.49,148000,False,True
 135000,Avondale South (Auckland),Middle suburbs,21.11,1.34,174.0,5.4,-0.45,135000,False,True
 122901,Massey South,Middle suburbs,21.32,1.22,114.0,4.29,-1.3,122900,True,True
-127200,Akoranga,Older & coastal,,,,2.87,-0.84,127200,False,True
+127200,Akoranga,Older & coastal,,,,,,127200,False,True
 151301,Highland Park (Auckland),Middle suburbs,28.17,1.19,150.0,3.38,-0.24,151300,False,True
 143600,Hillsborough South (Auckland),Outer suburbs & lifestyle blocks,,,,3.02,5.97,143600,False,True
 124401,Birkdale South,Middle suburbs,23.61,1.22,117.0,3.89,1.21,124400,False,True
@@ -332,14 +332,14 @@ sa2_code,sa2_name,area_type,turnover_pct,rent_spread,lodged_4q,boom_pa,cooling_p
 151500,Pakuranga Heights South West,Middle suburbs,19.78,1.3,93.0,4.89,0.34,151500,False,True
 123100,Glenfield West,Middle suburbs,31.03,1.2,102.0,3.61,0.32,123100,False,True
 145101,Glendowie South West,Affluent established suburbs,32.84,1.42,99.0,6.19,0.37,145100,True,True
-127801,Henderson Valley Park,Crowded family suburbs,20.56,1.12,39.0,4.69,-3.17,127800,False,True
+127801,Henderson Valley Park,Crowded family suburbs,20.56,1.12,39.0,,,127800,False,True
 130500,Kelston North,Middle suburbs,28.41,1.64,93.0,4.89,-8.3,130500,False,True
 137202,Blockhouse Bay Central,Middle suburbs,23.36,1.29,123.0,4.06,-2.12,138900,True,True
 117500,Glamorgan,Middle suburbs,29.79,1.31,96.0,5.2,0.48,117500,False,True
 139700,Mount Roskill North,Middle suburbs,31.82,1.5,111.0,0.98,3.15,139700,False,True
 119500,Murrays Bay West,Outer suburbs & lifestyle blocks,31.51,1.54,69.0,4.04,0.91,119500,False,True
 125000,Rānui South East,Middle suburbs,25.43,1.84,84.0,3.42,4.73,125000,False,True
-150000,Harania North,Crowded family suburbs,22.95,1.19,33.0,6.5,-3.7,150000,False,True
+150000,Harania North,Crowded family suburbs,22.95,1.19,33.0,,,150000,False,True
 141600,Remuera Waiata,Affluent established suburbs,28.21,2.02,72.0,0.33,-4.1,141600,False,True
 130601,Avondale Rosebank (Auckland),Middle suburbs,25.0,1.29,111.0,3.92,-0.51,130600,False,True
 139601,Mount Roskill West,Middle suburbs,24.13,1.21,111.0,6.01,-1.23,139600,False,True
@@ -355,7 +355,7 @@ sa2_code,sa2_name,area_type,turnover_pct,rent_spread,lodged_4q,boom_pa,cooling_p
 145300,Mount Wellington North West,Older & coastal,23.49,1.29,111.0,5.52,-0.4,145300,False,True
 120500,Mairangi Bay North,Affluent established suburbs,26.27,1.53,87.0,2.32,4.97,120500,False,True
 123600,Forrest Hill East,Affluent established suburbs,28.32,1.31,129.0,4.3,1.21,123600,False,True
-112800,Hatfields Beach,Outer suburbs & lifestyle blocks,,,,2.63,-7.62,112800,False,True
+112800,Hatfields Beach,Outer suburbs & lifestyle blocks,,,,,-7.62,112800,False,True
 141101,Mission Bay,Affluent established suburbs,33.02,1.65,219.0,4.31,-1.66,141100,True,True
 126401,Te Atatū South-Edmonton,Middle suburbs,20.84,1.21,144.0,4.34,-1.79,126400,False,True
 135500,Ōwairaka West,Middle suburbs,26.3,1.33,216.0,3.01,2.04,135500,False,True
@@ -530,7 +530,7 @@ sa2_code,sa2_name,area_type,turnover_pct,rent_spread,lodged_4q,boom_pa,cooling_p
 148800,Half Moon Bay North East,Outer suburbs & lifestyle blocks,24.41,1.19,63.0,5.33,2.94,148800,False,True
 129800,Westmere North,Affluent established suburbs,28.21,1.36,39.0,3.28,1.69,129800,False,True
 136501,New Lynn South,Middle suburbs,23.01,1.36,183.0,5.67,-1.29,136500,True,True
-146700,Panmure West,,,,,2.12,-7.08,146700,False,False
+146700,Panmure West,,,,,,,146700,False,False
 153301,Māngere East,Crowded family suburbs,29.74,1.27,93.0,4.9,-2.06,153300,False,True
 149701,Bucklands Beach Murvale,Middle suburbs,24.02,1.27,189.0,4.47,-0.78,149700,True,True
 143400,Royal Oak East (Auckland),Middle suburbs,24.85,1.36,141.0,2.1,-1.65,143400,False,True
@@ -543,7 +543,7 @@ sa2_code,sa2_name,area_type,turnover_pct,rent_spread,lodged_4q,boom_pa,cooling_p
 163901,Papakura East,Crowded family suburbs,25.24,1.18,54.0,4.8,-3.18,163900,True,True
 136100,Grafton,Apartments & inner city,53.65,1.74,309.0,-9.7,0.0,136100,False,True
 141102,Mission Bay Eastridge,Affluent established suburbs,33.02,1.65,219.0,4.31,-1.66,141100,True,True
-153600,Aorere Central,Crowded family suburbs,17.18,1.18,39.0,5.2,0.52,153600,False,True
+153600,Aorere Central,Crowded family suburbs,17.18,1.18,39.0,,0.52,153600,False,True
 124600,Glenfield East,Middle suburbs,30.29,1.2,93.0,4.64,0.79,124600,False,True
 142202,Greenlane Central,Affluent established suburbs,28.84,1.79,159.0,5.41,1.72,142200,True,True
 155601,Papatoetoe North East,Crowded family suburbs,24.2,1.22,135.0,7.49,-1.87,155600,True,True
@@ -562,7 +562,7 @@ sa2_code,sa2_name,area_type,turnover_pct,rent_spread,lodged_4q,boom_pa,cooling_p
 136001,Eden Terrace,Apartments & inner city,37.06,1.59,603.0,3.24,-0.47,136000,True,True
 136900,Eden Valley,Affluent established suburbs,24.91,1.67,132.0,2.63,2.1,136900,False,True
 127701,Te Atatū South-McLeod North,Middle suburbs,23.68,1.17,285.0,3.52,-5.75,127700,True,True
-157200,Rongomai East,Crowded family suburbs,,,,5.37,-2.07,157200,False,True
+157200,Rongomai East,Crowded family suburbs,,,,,,157200,False,True
 133500,Grey Lynn East,Apartments & inner city,36.94,1.36,192.0,0.01,0.02,133500,False,True
 148300,Bucklands Beach Central,Affluent established suburbs,23.62,1.37,60.0,2.02,5.01,148300,False,True
 138302,New Windsor East,Middle suburbs,25.68,1.24,138.0,4.61,-1.94,138300,True,True
@@ -591,7 +591,7 @@ sa2_code,sa2_name,area_type,turnover_pct,rent_spread,lodged_4q,boom_pa,cooling_p
 132002,Avondale North East (Auckland),Middle suburbs,25.23,1.36,171.0,5.8,-1.62,132000,True,True
 160201,Weymouth West,Crowded family suburbs,25.21,1.14,93.0,4.9,-1.47,160200,True,True
 163501,Papakura Kelvin,Crowded family suburbs,25.38,1.18,147.0,7.69,-1.41,163500,True,True
-156800,Rongomai West,Crowded family suburbs,16.67,1.13,27.0,2.86,3.08,156800,False,True
+156800,Rongomai West,Crowded family suburbs,16.67,1.13,27.0,,,156800,False,True
 139802,Mount Roskill Nirvana,Middle suburbs,25.97,1.22,135.0,3.18,0.59,139800,True,True
 159201,Homai West,Crowded family suburbs,26.63,1.2,213.0,5.18,-1.88,159200,True,True
 149702,Bucklands Beach South,Middle suburbs,24.02,1.27,189.0,4.47,-0.78,149700,True,True
@@ -601,7 +601,7 @@ sa2_code,sa2_name,area_type,turnover_pct,rent_spread,lodged_4q,boom_pa,cooling_p
 158001,Donegal Park West,Middle suburbs,23.48,1.44,111.0,4.49,0.38,158000,True,True
 154600,Botany Central,,,,,,,154600,False,False
 155701,Ōtara South West,Crowded family suburbs,17.39,1.14,48.0,6.73,-2.53,155700,True,True
-159700,Clendon Park East,Crowded family suburbs,25.81,1.15,36.0,6.3,-3.03,159700,False,True
+159700,Clendon Park East,Crowded family suburbs,25.81,1.15,36.0,,,159700,False,True
 135800,St Lukes,Middle suburbs,26.21,1.21,171.0,2.48,2.78,135800,False,True
 132400,Victoria Park,Apartments & inner city,46.11,1.36,657.0,-0.15,0.82,132400,False,True
 145700,Stonefields East,Affluent established suburbs,31.2,1.34,78.0,3.67,1.18,145700,False,True
@@ -614,8 +614,8 @@ sa2_code,sa2_name,area_type,turnover_pct,rent_spread,lodged_4q,boom_pa,cooling_p
 112102,Ara Hill,Outer suburbs & lifestyle blocks,31.75,1.45,45.0,6.1,9.53,112100,True,True
 150302,Ōtāhuhu North East,Crowded family suburbs,23.72,1.44,180.0,2.84,1.68,150300,True,True
 144201,Ellerslie West,Middle suburbs,44.62,1.36,120.0,,-1.12,144200,False,True
-153200,Aorere North,Crowded family suburbs,19.72,1.46,36.0,6.49,-9.32,153200,False,True
-152600,Massey Road South,Crowded family suburbs,20.92,1.08,30.0,3.63,4.16,152600,False,True
+153200,Aorere North,Crowded family suburbs,19.72,1.46,36.0,,-9.32,153200,False,True
+152600,Massey Road South,Crowded family suburbs,20.92,1.08,30.0,,4.16,152600,False,True
 138502,Newmarket Park,Affluent established suburbs,26.8,1.39,285.0,5.46,-5.46,138500,True,True
 136002,Grafton West,,37.06,1.59,603.0,3.24,-0.47,136000,True,False
 134100,Queen Street South West,Apartments & inner city,54.47,1.56,546.0,-0.95,-0.83,134100,False,True

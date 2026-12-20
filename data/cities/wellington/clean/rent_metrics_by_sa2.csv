@@ -1,7 +1,7 @@
 sa2_code,sa2_name,median_rent_weekly,active_bonds,rent_1y_ago,rent_5y_ago,rent_10y_ago,rent_change_1y_pct,rent_change_5y_pct,rent_change_10y_pct,rent_cagr_10y_pct,rent_3bed_house,bonds_3bed_house,lodged_3bed_house_4q,flag_verify_3bed_house,rent_2023_weekly,median_household_income,rent_to_income_pct,rent_source_sa2,flag_borrowed_rent,analysis_ready
-247501,Mākara-Ohariu,670.0,45.0,567.5,,,18.06,,,,,,,,765.0,148200.0,26.84,247500,False,True
+247501,Mākara-Ohariu,670.0,45.0,,,,,,,,,,,,765.0,148200.0,26.84,247500,False,True
 248200,Takapu-Horokiwi,,,,,,,,,,,,,,,142400.0,,248200,False,True
-248000,Grenada North,613.75,117.0,635.0,621.5,372.0,-3.35,-1.25,64.99,5.13,,,,,660.0,159000.0,21.58,248000,False,True
+248000,Grenada North,613.75,117.0,635.0,,372.0,-3.35,,64.99,5.13,,,,,660.0,159000.0,21.58,248000,False,True
 252700,Ōwhiro Bay,697.75,138.0,704.5,623.25,453.75,-0.96,11.95,53.77,4.4,750.0,42.0,6.0,True,707.0,140800.0,26.11,252700,False,True
 249701,Newlands South,662.5,444.0,645.75,630.75,411.25,2.59,5.03,61.09,4.88,699.5,162.0,45.0,False,642.0,138100.0,24.17,249700,True,True
 247800,Tawa South,663.25,201.0,675.0,586.5,444.0,-1.74,13.09,49.38,4.09,680.0,48.0,6.0,True,699.0,150500.0,24.15,247800,False,True

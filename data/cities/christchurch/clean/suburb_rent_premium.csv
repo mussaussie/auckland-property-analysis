@@ -1,5 +1,5 @@
 suburb_id,suburb_name,census_median_rent_weekly_approx,flag_shared_rent_area,suburb_source_sa2,analysis_ready,bond_rent_census_time,rent_quarters_census_time,lodged_census_time,rent_premium_pct,rent_premium_dollars,social_pct,kainga_ora_pct,private_landlord_pct,in_premium_analysis
-3.0,Addington,391.73,False,,True,359.49,2.0,339.0,-8.23,-32.24,19.18,10.93,80.0,True
+3.0,Addington,391.31,False,,True,359.49,2.0,339.0,-8.13,-31.82,19.18,10.93,80.0,True
 8958.0,Aidanfield,610.0,False,,True,665.0,2.0,21.0,9.02,55.0,0.0,0.0,100.0,False
 10.0,Akaroa,318.0,False,,True,,,,,,7.69,0.0,80.77,False
 8832.0,Allandale,340.0,False,332200,True,,,,,,0.0,0.0,100.0,False

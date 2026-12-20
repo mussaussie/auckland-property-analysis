@@ -1,7 +1,7 @@
 sa2_code,sa2_name,area_type,turnover_pct,rent_spread,lodged_4q,boom_pa,cooling_pa,rent_source_sa2,flag_borrowed_rent,analysis_ready
-247501,Mākara-Ohariu,Affluent established suburbs,,,,3.23,-3.83,247500,False,True
+247501,Mākara-Ohariu,Affluent established suburbs,,,,,,247500,False,True
 248200,Takapu-Horokiwi,Affluent established suburbs,,,,,,248200,False,True
-248000,Grenada North,Outer suburbs & lifestyle blocks,20.13,1.26,30.0,11.93,-8.1,248000,False,True
+248000,Grenada North,Outer suburbs & lifestyle blocks,20.13,1.26,30.0,,-8.1,248000,False,True
 252700,Ōwhiro Bay,Outer suburbs & lifestyle blocks,26.09,1.4,48.0,4.87,-0.48,252700,False,True
 249701,Newlands South,Outer suburbs & lifestyle blocks,30.87,1.29,156.0,5.95,-2.33,249700,True,True
 247800,Tawa South,Outer suburbs & lifestyle blocks,31.37,1.16,84.0,3.97,-3.14,247800,False,True
@@ -69,7 +69,7 @@ sa2_code,sa2_name,area_type,turnover_pct,rent_spread,lodged_4q,boom_pa,cooling_p
 254100,Miramar North,Crowded family suburbs,26.49,1.29,33.0,1.07,1.62,254100,False,True
 251100,Kelburn,Middle suburbs,31.39,1.95,138.0,2.07,0.27,251100,False,True
 254200,Kilbirnie East,Crowded family suburbs,23.53,1.48,45.0,7.31,-8.04,254200,False,True
-254500,Southgate,Older & coastal,,,,7.92,-2.75,254500,False,True
+254500,Southgate,Older & coastal,,,,,,254500,False,True
 250902,Thorndon South,Apartments & inner city,34.74,1.66,420.0,3.45,1.74,250900,True,True
 253102,Hataitai North East,Middle suburbs,33.82,1.5,246.0,4.13,-2.56,253100,True,True
 252400,Mount Cook East,Apartments & inner city,40.76,3.18,468.0,4.97,-21.03,252400,False,True
