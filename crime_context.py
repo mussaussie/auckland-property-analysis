@@ -1,6 +1,8 @@
 """Crime context from all assigned SA2s, including hotspots omitted from a suburb headline."""
 import time
 
+import city
+
 LOADED = time.time()  # app.py reloads this module when its file is newer (Streamlit Cloud keeps modules across deploys)
 
 
@@ -10,14 +12,16 @@ TYPES = {
     "Sexual offences": "crime_sexual_offences",
 }
 
-CRIME_NOTE = (
-    "NZ Police recorded victimisations, October 2025–September 2026. Rates use 2023 census residents. "
-    "Victimisations are counted where they happened; visitors can also be victims. "
-    "These are not the percentage of residents victimised or a street-level safety rating. "
-    "The source excludes incidents inside dwellings except burglary. The data does not identify "
-    "whether theft happened in a supermarket, shopping centre or home. "
-    "Suburb breakdowns use whole assigned statistical areas, whose boundaries can extend beyond the suburb."
-)
+def crime_note():
+    """The city's own 12 months (city.py crime_period), read at call time so a city switch updates it."""
+    return (
+        f"NZ Police recorded victimisations, {city.CFG['crime_period']}. Rates use 2023 census residents. "
+        "Victimisations are counted where they happened; visitors can also be victims. "
+        "These are not the percentage of residents victimised or a street-level safety rating. "
+        "The source excludes incidents inside dwellings except burglary. The data does not identify "
+        "whether theft happened in a supermarket, shopping centre or home. "
+        "Suburb breakdowns use whole assigned statistical areas, whose boundaries can extend beyond the suburb."
+    )
 
 
 def crime_parts(row, sa2):

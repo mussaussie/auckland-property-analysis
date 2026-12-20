@@ -108,7 +108,7 @@ def load_data(level="suburb"):
 
 
 def rent_period(data):
-    """Months covered by the area rents: the last 4 quarters, e.g. 'Oct 2025–Sep 2026'."""
+    """Months covered by the area rents: the last 4 quarters, as 'Mon YYYY–Mon YYYY'."""
     last = data["rent_ts"]["quarter"].max()  # quarter start: 2026-07-01 = Jul-Sep 2026
     return f"{last - pd.DateOffset(months=9):%b %Y}–{last + pd.DateOffset(months=2):%b %Y}"
 

@@ -6,6 +6,7 @@ Exit code 0 = all checks passed. Expected values come from METRIC_RULES.md (cano
 import gc
 import html
 import io
+import os
 import re
 import subprocess
 import sys
@@ -79,8 +80,12 @@ check("Data & Methods refresh date matches the last data/clean commit",
 ui_src = app_src + "".join(open(f, encoding="utf-8").read() for f in ("chat.py", "crime_context.py", "search.py"))
 check("No 'reliable' / 'unreliable' wording in UI copy (METRIC_RULES: say 'passes / fails sample checks')",
       not re.search(r"\b(un)?reliable\b", ui_src, re.I), re.findall(r".{30}\b(?:un)?reliable\b.{10}", ui_src, re.I)[:3])
-check("No hardcoded crime period or forecast % in app.py / chat.py (they come from city.py and the File 8 CSV)",
-      not re.search(r"Oct 2025|Nov 2025|−0\.3% for|−0\.6% to", app_src + open("chat.py", encoding="utf-8").read()))
+check("No hardcoded crime period or forecast % in the UI code (they come from city.py and the File 8 CSV)",
+      not re.search(r"Oct(ober)? 2025|Nov(ember)? 2025|−0\.3% for|−0\.6% to", ui_src))
+docs = {k: open(f"docs/{k}/README.md", encoding="utf-8").read() for k in city.CITIES if os.path.exists(f"docs/{k}/README.md")}
+check("Each city's docs README gives that city's crime period",
+      all(city.CITIES[k]["crime_period"] in d for k, d in docs.items() if "NZ Police victimisations (" in d),
+      [k for k, d in docs.items() if "NZ Police victimisations (" in d and city.CITIES[k]["crime_period"] not in d])
 for key, cfg in city.CITIES.items():  # raw Police files are not in git: checked only where they exist
     raw = (city.SHARED if key == "auckland" else city.SHARED / "cities" / key) / "crime" / f"police_victimisations_{key}_meshblock.csv"
     if raw.exists():

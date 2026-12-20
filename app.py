@@ -38,7 +38,7 @@ import sources
 for _m in (city, search, crime_context, chat, sources):  # dependency order
     if max(os.path.getmtime(f) for f in (_m.__file__, getattr(_m, "YML", _m.__file__))) > getattr(_m, "LOADED", 0):
         importlib.reload(_m)
-from crime_context import CRIME_NOTE, TYPES as CRIME_TYPES, crime_explanation, crime_parts  # noqa: E402 (after the reload above)
+from crime_context import crime_note, TYPES as CRIME_TYPES, crime_explanation, crime_parts  # noqa: E402 (after the reload above)
 from search import _sa2_rows, with_home_rent, check_note, load_data, rent_areas, rent_period, rental_search, default_inner_city, rent_sample_fails  # noqa: E402
 
 # The visitor's city: the sidebar picker (key "city"), first from the link (?city=christchurch), else CITY env / Auckland
@@ -299,7 +299,7 @@ def backtest(city_key, stamp):
 _bt = backtest(city.CITY, STAMP)
 LATEST, ROLLING = "trained to Sep 2024", "13 origins 2012-2024"
 FC_LABEL = f"Experimental {CN}-trend scenario"
-FC_COVERAGE = pd.read_csv(f"{CLEAN}/rent_forecast_coverage.csv")["cover_pct"].iloc[0]
+FC_COVERAGE = pd.read_csv(f"{CLEAN}/rent_forecast_coverage.csv").iloc[0]  # combined, year 1 and year 2 (File 8 Step 5)
 HAS_CV_CHANGE = BENCH["cv_change_2021_2024_pct"].notna().any()
 RISK_INPUTS = "crime, rent volatility, " + ("CV fall, " if HAS_CV_CHANGE else "") + "rental depth"
 INPUT_COUNT = 7 if HAS_CV_CHANGE else 6
@@ -317,7 +317,7 @@ FC_NOTE = (f"{FC_LABEL}: {CN}'s damped rent trend applied to this area's current
            f"at one year, {_bt[LATEST, 2, 'naive']:.1f}% against {_bt[LATEST, 2, 'auckland']:.1f}% at two. "
            # File 8 Step 5 output (bands from tests ending by Sep 2024, scored on 2024-26)
            f"Range = 10th to 90th percentile of past errors; ranges built from tests that ended by Sep 2024 held "
-           f"{FC_COVERAGE:.0f}% of 2024–26 outcomes, "
+           f"{FC_COVERAGE.cover_pct:.0f}% of 2024–26 outcomes ({FC_COVERAGE.cover_y1_pct:.0f}% at one year, {FC_COVERAGE.cover_y2_pct:.0f}% at two), "
            "so treat them as a guide, not a guarantee."
            + (f" Suburb scenarios reuse the SA2 model's {CN} growth factors and error ranges on the suburb's current rent; "
               "no accuracy has been measured for suburbs." if SUB else ""))
@@ -951,7 +951,7 @@ def report_sections(r):
             ("Context", note) for note in crime_explanation(r, parts)] + [
             (str(p.sa2_name), f"{p.crime_total:,.0f} recorded victimisations; "
              + (f"{p.crime_per_1000_residents:.1f} per 1,000 residents" if pd.notna(p.crime_per_1000_residents) else "rate unavailable"))
-            for _, p in parts.iterrows()] + [("Limits", CRIME_NOTE)]))
+            for _, p in parts.iterrows()] + [("Limits", crime_note())]))
     if not y.empty:
         note = f" ({JUMPY_NOTE})" if r["sa2_code"] in JUMPY else ""
         out.insert(1, ("Year-to-year rent", [("Best year", f"{y['growth'].idxmax()}: {y['growth'].max():+.1f}%{note}"),
@@ -1015,7 +1015,7 @@ def crime_local_context(r, key):
             st.write(note)
     else:
         caveat("This is one statistical area. The data cannot establish the risk at a particular street or address.")
-    caveat(CRIME_NOTE)
+    caveat(crime_note())
     caveat(f"Low, Moderate and High are thirds of comparable {CN} areas in this app, not official Police safety ratings. "
            "A high rate alone does not explain why incidents occurred. Use the sidebar's searchable suburb picker for any locality; "
            f"choose SA2 areas under 'Show figures for' to search smaller statistical areas across {CN}.")
@@ -1673,7 +1673,7 @@ def view_data():
         return (f'<div style="overflow-x:auto"><img src="{src}" alt="{html.escape(alt)}" '
                 'style="width:100%;min-width:760px;display:block"></div>')
     st.html(wide(sources.svg(sources.diagram()), sources.ALT))
-    st.markdown("One diagram for all three cities, generated from [`data/sources.yml`](https://github.com/mussaussie/auckland-property-analysis/"
+    st.markdown("One diagram for all four cities, generated from [`data/sources.yml`](https://github.com/mussaussie/auckland-property-analysis/"
                 f"blob/main/data/sources.yml), the manifest of every source (URLs checked {sources.M['checked']}). The table lists the "
                 f"sources {CN} uses.")
     table(("Source", "Used for", "What we did (file in data/)", "Date range and frequency", "Limitation", "Cities", "Accessed"),
@@ -1688,7 +1688,8 @@ def view_data():
             "rent_3bed_house": "3-bed house rent $/wk", "median_cv_2024": f"Median CV {CVY}", "gross_yield_pct": "Gross yield %",
             "crime_per_1000_residents": "Crime per 1,000", "nzdep2023": "NZDep2023 decile", "analysis_ready": "Analysis-ready"}
     keep = {k: v for k, v in keep.items() if HAS_CV or not CV_LABEL.search(v)}
-    out = S[list(keep)].rename(columns=keep).round({"Rent $/wk (all homes)": 0, "3-bed house rent $/wk": 0, f"Median CV {CVY}": 0,
+    out = S[list(keep)].assign(median_rent_weekly=S["median_rent_weekly"].mask(S["flag_rent_fails"] == True))  # noqa: E712 (as the caveat says)
+    out = out.rename(columns=keep).round({"Rent $/wk (all homes)": 0, "3-bed house rent $/wk": 0, f"Median CV {CVY}": 0,
                                                     "Gross yield %": 2, "Crime per 1,000": 1})
     if HAS_CV:  # as on screen, not 925000 (re-check 12 Dec 2026); spreadsheets still read "$925,000" as a number
         out[f"Median CV {CVY}"] = out[f"Median CV {CVY}"].map(lambda v: f"${v:,.0f}" if pd.notna(v) else "")
@@ -1760,8 +1761,8 @@ def view_data():
     st.markdown("#### Rent scenario: tested against unchanged rent")
     b = _bt.unstack("model")[["auckland", "naive"]].reset_index()
     b["test"] = b["test"].map({LATEST: "Trained to Sep 2024, scored Oct 2024–Sep 2026", ROLLING: "Average of 13 tests, Sep 2012–Sep 2024 starts"})
-    dataframe(b.rename(columns={"test": "Test period", "h": "Years ahead", "auckland": f"{CN}-trend scenario, mean error %",
-                                   "naive": "Unchanged rent, mean error %"}), hide_index=True, use_container_width=True)
+    dataframe(b.rename(columns={"test": "Test period", "h": "Years ahead", "auckland": f"{CN}-trend scenario, mean absolute % error (MAPE)",
+                                   "naive": "Unchanged rent, mean absolute % error (MAPE)"}), hide_index=True, use_container_width=True)
     caveat(FC_NOTE)
 
 
