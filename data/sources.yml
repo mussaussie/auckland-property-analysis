@@ -35,12 +35,12 @@ sources:
     url: https://www.tenancy.govt.nz/about-tenancy-services/data-and-statistics/rental-bond-data/
     format: CSV
     update_frequency: Quarterly (SA2 file); monthly (council-area file)
-    geographic_unit: 2018 SA2 (quarterly); council area (monthly)
+    geographic_unit: SA2 2019 (quarterly; same codes and boundaries as SA2 2018 in all four cities, checked 20 Dec 2026); council area (monthly)
     date_range: Area rents Oct 2025 – Sep 2026 (November 2026 release); monthly series to Oct 2026 (December 2026 release)
     access_date: {auckland: 18 Nov 2026; monthly 12 Dec 2026, christchurch: 6 Dec 2026; monthly 12 Dec 2026, wellington: 8 Dec 2026; monthly 12 Dec 2026, hamilton: 13 Dec 2026}
     limitations: New tenancies only (not what sitting tenants pay); counts randomly rounded and small samples suppressed.
     used_for: Area rents, bonds, city rent trend and headline
-    what_we_did: Moved 2018 SA2 rents to 2023 SA2s; an area rent is shown only with 30+ bonds, 3+ quarters and a steady price, otherwise withheld; headline = mean of the last 3 monthly medians.
+    what_we_did: Moved SA2 2019 rents to 2023 SA2s through the identical 2018 boundaries; an area rent is shown only with 30+ bonds, 3+ quarters and a steady price, otherwise withheld; headline = mean of the last 3 monthly medians.
     file: rental/mbie_quarterly_sa2_2020_2026.csv, rental/mbie_monthly_ta.csv
     used_in:
       cities: [auckland, christchurch, wellington, hamilton]
@@ -166,7 +166,7 @@ sources:
     access_date: {auckland: 15 Nov 2026, christchurch: 6 Dec 2026, wellington: 8 Dec 2026, hamilton: 13 Dec 2026}
     limitations: SA2 names are close to suburb names but boundaries differ.
     used_for: The area unit every source is joined to
-    what_we_did: Kept SA2s whose inside point falls in the council area; overlapped 2018 and 2023 SA2s to move MBIE rents.
+    what_we_did: Kept SA2s whose inside point falls in the council area; overlapped 2018 and 2023 SA2s to move MBIE rents (MBIE uses SA2 2019, which only split two Waikato District areas outside the four cities).
     file: boundaries/<city>_sa2_2023.geojson, boundaries/nz_sa2_2018.geojson
     used_in:
       cities: [auckland, christchurch, wellington, hamilton]
@@ -268,7 +268,7 @@ pipeline:
   - step: Clean
     detail: Fix codes and types, keep each city's council area, flag non-residential areas
   - step: Join to SA2 / suburb
-    detail: 2018 → 2023 SA2, meshblock → SA2, rating unit and point → SA2, SA2 → LINZ suburb
+    detail: 2018/2019 → 2023 SA2, meshblock → SA2, rating unit and point → SA2, SA2 → LINZ suburb
   - step: Sample checks and withholding
     detail: Rents need 30+ bonds, 3+ quarters and a steady price, else withheld; low-volume sale quarters marked provisional
   - step: Derived figures

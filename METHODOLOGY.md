@@ -44,7 +44,7 @@ The format of each notebook copies Adelaide: a Purpose and Steps intro, `# STEP 
 | Term | Meaning | Why it matters here |
 |---|---|---|
 | **SA2** (Statistical Area 2) | Stats NZ's neighbourhood unit, typically 2,000–4,000 residents. Auckland has 633 (2023 boundaries). | Our "suburb". Names are close to suburb names, but big suburbs are split (Ponsonby East / West). Adelaide used SAL suburbs; in NZ, SA2 is the unit every free source can be joined on. |
-| **2018 vs 2023 SA2** | Stats NZ redrew some boundaries for the 2023 census. | MBIE rent still uses 2018 codes. Section 4.4 explains the fix. |
+| **2018 vs 2023 SA2** | Stats NZ redrew some boundaries for the 2023 census. | MBIE rent uses SA2 2019 codes, the same as 2018 in the four cities. Section 4.4 explains the fix. |
 | **Meshblock** | The smallest Stats NZ area (a few dozen homes). | Police crime comes at meshblock level, which we sum up to SA2. |
 | **Capital value (CV)** | Auckland Council's valuation of a property for rates: land + improvements. | Our stand-in for price, because sale prices by suburb are paid data (REINZ, QV, CoreLogic). CV is not a sale price. |
 | **Land value (LV)** | The land part of the CV. | `land_share_of_cv_pct` shows how much of the value is land (high = older houses on big sections). |
@@ -118,8 +118,9 @@ The script reads specific column codes from four census tables (the `CENSUS` dic
 **Why median, not mean:** one $50m office block would drag a mean up; the median is the middle property.
 
 ### 4.4 Rent (the trickiest join)
-- MBIE publishes rent by **2018** SA2 code, but our master uses **2023** codes. Only 357 of 633 matched directly.
-- Fix: for each 2023 SA2, find which 2018 SA2 its representative point falls inside, and use that 2018 area's rent.
+- MBIE publishes rent by **SA2 2019** code (Tenancy Services' label), but our master uses **2023** codes. Only 357 of 633 matched directly.
+- Fix: for each 2023 SA2, find which 2018 SA2 its representative point falls inside, and use that area's rent.
+- 2018 boundaries stand in for 2019 (checked 20 Dec 2026). Stats NZ's ArcGIS service has no SA2 2019 layer, so a mirror was used (Eagle GIS "NZ Statistical Area 2 boundaries 2019", clipped and generalised). The only codes new in 2019 are 170801/170802 (Rangiriri split) and 171801/171802 (Te Uku split), both in Waikato District, outside all four cities; every other MBIE `Location Id` is a 2018 code. Re-assigning by the 2019 polygons gives the same rent area for 1,000 of the 1,010 SA2s in the four cities; the other 10 are inlets, harbours and ocean areas outside the clipped 2019 coastline, none with a rent. So no rent changes and no code change.
 - Consequence: when a 2018 SA2 was later split into several 2023 SA2s, all of them get the **same rent**. The 2018 code used is kept as `rent_source_sa2` in master and every rent export, and is the key for de-duplicating rent areas, sample counts and bond allocation. 142 SA2s share a source SA2 with another SA2 and are flagged later as `flag_borrowed_rent`.
 - Only rows where `Dwelling Type = ALL` and `Number Of Beds = ALL` are kept, so rent is for all homes combined, not a 3-bedroom house.
 
