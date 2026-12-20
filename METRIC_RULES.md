@@ -31,7 +31,7 @@ uses its own areas and the latest 6 months, so it can publish a figure this proj
 | Source | What | Period used | Geography |
 |---|---|---|---|
 | Stats NZ 2023 Census | Population, households, income, tenure, religion, ethnicity, census rent paid | Census night, 7 March 2023 (also 2013, 2018) | SA2 2023 |
-| MBIE / Tenancy Services bond data | New-tenancy rent, bonds lodged, active, closed | Quarterly to Jul–Sep 2026; monthly Auckland series Feb 1993 – Oct 2026 | 2018 SA2 (`rent_source_sa2`), Auckland |
+| MBIE / Tenancy Services bond data | New-tenancy rent, bonds lodged, active, closed | Quarterly to Jul–Sep 2026; monthly Auckland series Feb 1993 – Oct 2026 | SA2 2019, same as 2018 here (`rent_source_sa2`), Auckland |
 | Auckland Council rating valuations | Capital value (CV), land value | 1 June 2021 and 1 May 2024 | Rating unit → SA2 |
 | NZ Police victimisations | Recorded victimisations by type | Oct 2025 – Sep 2026 (latest 12 months) | Meshblock → SA2 |
 | Ministry of Education schools directory | School locations, type, co-ed status | Downloaded Nov 2026 | Point |
