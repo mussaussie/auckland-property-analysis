@@ -333,7 +333,7 @@ def city_trend_facts(data):
 
 def fact_sheet(data, rows):
     """Plain-text facts for the named areas plus city-wide medians (analysis-ready, independently represented areas)."""
-    from crime_context import CRIME_NOTE, crime_explanation, crime_parts
+    from crime_context import crime_note, crime_explanation, crime_parts
     from search import _sa2_rows
     s = data["sa2"]
     akl = s[s["analysis_ready"] & s["independent"]]
@@ -362,7 +362,7 @@ def fact_sheet(data, rows):
         parts = crime_parts(r, sa2) if unit(data) == "suburb" else s[s["sa2_code"] == r["sa2_code"]].set_index("sa2_code")
         lines += [f"- Crime context: {n}" for n in crime_explanation(r, parts)]
         lines += [f"- Note: {r[c]}" for c in ("special_note", "coverage_note") if r.get(c)]
-    lines += [f"\nCrime definition: {CRIME_NOTE}", f"\nNever say:\n{never_say()}"]
+    lines += [f"\nCrime definition: {crime_note()}", f"\nNever say:\n{never_say()}"]
     return "\n".join(lines)
 
 
@@ -530,7 +530,7 @@ def answer(data, ask, prefs):
     extra = list(assumed)
     if p.get("max_rent"):
         b = p["max_rent"]
-        t.insert(3, f"Within ${b:,}/wk?", ["No published figure" if c == "no estimate" else "No" if r > b else
+        t.insert(3, f"Within ${b:,}/wk?", ["No published figure" if c == "no estimate" else "Withheld (fails sample checks)" if c == "verify" else "No" if r > b else
                                           "Yes, passes sample checks" if c == "ok" else "Under budget, but fails sample checks"
                                           for r, c in zip(rows["rent"], rows["check"])])
     if split:

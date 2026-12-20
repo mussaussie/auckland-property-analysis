@@ -297,7 +297,7 @@ timeline:
 
 not_included:
   - name: Ministry for the Environment flood and coastal hazard data
-    why: Hazard maps are published council by council in different formats and dates, so one comparable layer for all three cities needs its own project.
+    why: Hazard maps are published council by council in different formats and dates, so one comparable layer for all four cities needs its own project.
   - name: NZTA Crash Analysis System
     why: Road crashes describe roads, not where people live; joining them to areas fairly needs traffic volumes we do not have.
   - name: Ministry of Health facilities

@@ -613,7 +613,7 @@ if __name__ == "__main__":
     core["flag_thin_sample"], core["flag_unstable_rent"] = allr.flag_thin_sample, allr.flag_unstable_rent
     core["flag_rent_fails"] = search.rent_sample_fails(allr)  # the dashboard's rule: not ranked, no scenario (review 19 Dec 2026)
     core["rent_3bed_house"], core["lodged_3bed_house_4q"] = h3.rent, h3.lodged_bonds_4q
-    core["flag_verify_3bed_house"] = h3.flag_thin_sample | h3.flag_unstable_rent
+    core["flag_verify_3bed_house"] = search.rent_sample_fails(h3)  # count, stability and 3+ quarters, as all-homes rent
     core["gross_yield_pct"] = 100 * core.median_rent_weekly * 52 / core.median_cv_2024
     core = core.join(rent_trends(rq))
     core = core.join(area_type(mem))

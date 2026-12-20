@@ -38,6 +38,6 @@ community and deprivation measures.
 ## Data used
 
 Stats NZ 2023 Census; MBIE Tenancy Services bonds (November 2026 release); Christchurch City Council rating valuations
-(1 August 2025, CC BY 4.0); NZ Police victimisations (Oct 2025 – Sep 2026); HUD Urban Development sale prices; Ministry of
+(1 August 2025, CC BY 4.0); NZ Police victimisations (Nov 2025 – Oct 2026); HUD Urban Development sale prices; Ministry of
 Education schools; University of Otago NZDep2023; OpenStreetMap. All re-downloaded and checked on 6 Dec 2026. Links and file
 names are in the dashboard's **Data & Methods** page.
