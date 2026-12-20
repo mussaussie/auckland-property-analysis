@@ -450,7 +450,7 @@ The dashboard is for choosing where to live, not for investors, so living-standa
 zones next). First: **NZDep2023**, the University of Otago's index of socioeconomic deprivation (CC BY 4.0).
 
 1. **What it is.** A score from nine 2023 Census variables (income, benefits, employment, qualifications, home ownership,
-   single-parent families, crowding, damp/mould, no internet or car access) for each SA1, then averaged by population for each
+   single-parent families, crowding, damp/mould, no internet access at home) for each SA1, then averaged by population for each
    SA2. Deciles are tenths of New Zealand's SA2s: 1 least deprived, 10 most. It is a ranking, not a measure.
 2. **Source.** `NZDep2023_WgtAvSA2-text.txt` from Otago. Their server refuses scripts (HTTP 403), so it is a manual download to
    `data/census/nzdep2023_sa2.txt` (noted in `download_data.py`). `living.py` writes `data/clean/living_by_sa2.csv`

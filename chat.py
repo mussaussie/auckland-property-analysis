@@ -339,7 +339,7 @@ def fact_sheet(data, rows):
     akl = s[s["analysis_ready"] & s["independent"]]
     period, rm = rent_period(data), data["rent_m"].tail(3)
     lines = [f"Geography: {'LINZ suburbs (figures from the Stats NZ SA2 areas assigned to each)' if unit(data) == 'suburb' else 'Stats NZ SA2 areas'}.",
-             f"{city.NAME}-wide typical rent: ${rm['median_rent'].mean():,.0f}/wk, average of MBIE monthly medians, "
+             f"{city.NAME}-wide typical rent: ${rm['median_rent'].mean():,.0f}/wk, three-month average of MBIE monthly medians, "
              f"{rm['month'].iloc[0]:%b}-{rm['month'].iloc[-1]:%b %Y}."]
     if rows.empty:  # city-wide "why" (e.g. "why is rent falling?"): the city's own trend, rent and sales
         lines += city_trend_facts(data)

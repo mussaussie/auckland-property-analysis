@@ -305,7 +305,7 @@ RISK_INPUTS = "crime, rent volatility, " + ("CV fall, " if HAS_CV_CHANGE else ""
 INPUT_COUNT = 7 if HAS_CV_CHANGE else 6
 MOSQUE_SOURCE = city.mosque_note()
 NZDEP_NOTE = ("Deprivation: NZDep2023 (University of Otago, CC BY 4.0), built from nine 2023 Census answers (income, benefits, jobs, "
-              "qualifications, home ownership, single parents, crowding, damp, car and internet access). It describes the area, not any "
+              "qualifications, home ownership, single parents, crowding, damp or mould, no internet at home). It describes the area, not any "
               "household, and the 1–10 scale is a ranking: 10 is not twice as deprived as 5."
               + (" Suburb figure: population-weighted average of its SA2 scores, placed in the national SA2 deciles (approximate)." if SUB else ""))
 FC_NOTE = (f"{FC_LABEL}: {CN}'s damped rent trend applied to this area's current rent, so every area gets the same % change. "
@@ -581,7 +581,7 @@ def view_overview():
     if sales["provisional"].any():
         t = sales[sales["provisional"]].iloc[-1]
         caveat(f"HUD's {qtr(t)} median, {money(t['median_sale_price'])}, is provisional (low sales volume; may be revised), so the headline "
-               "uses the latest settled quarter under the project’s low-volume rule. REINZ and QV publish different series that are not in "
+               "uses the latest quarter that passes the project’s low-volume rule (a project estimate, not a HUD status). REINZ and QV publish different series that are not in "
                "this data, so they can show a different latest price or record.")
     st.markdown(SOURCE_LINE, unsafe_allow_html=True)
 
@@ -657,7 +657,7 @@ STORY = [
          "2026 is part-year. The data does not show why rent cooled."),
         ("01_rent_trend", "Rent flattened after 2024",
          "The bond-weighted average of area medians grew about 2–6% a year up to 2024, then went flat (−0.8% in 2025, +0.4% so far in 2026). A different measure from the city-wide median in the previous chart (−0.1% and −1.1%), so the figures differ.",
-         "A bond-weighted average of area medians; the headline figure is $647/wk, the average of MBIE's monthly Auckland medians, Aug–Oct 2026."),
+         "A bond-weighted average of area medians; the headline figure is $647/wk, the three-month average of MBIE's monthly Auckland medians, Aug–Oct 2026."),
         ("05_sale_prices", "Sale prices fell; rent did not",
          "Historical chart, not current figures: from 2021 Q4 to 2025 Q4 the Auckland median sale price fell about a fifth while rent rose 8.8%. The current sale price and its change from the peak are on the Overview (HUD's latest file, which revises past quarters).",
          "The archived Urban Development TA.csv behind this chart is Auckland-wide: no suburb sale prices. HUD revises past quarters, so later files differ slightly."),
@@ -1730,7 +1730,7 @@ def view_data():
                 ("OpenStreetMap (Geofabrik NZ extract, ODbL)", "Transport stops, GPs, halal food, playgrounds, parks, supermarkets, shopping centres, mosques",
                  f"Extract current at the data refresh ({DATA_REFRESHED})", "Point"),
                 ("HUD archived Urban Development dataset (TA.csv)", "Median sale price, sales count",
-                 f"Quarterly, {qtr(sales.iloc[0])} to {qtr(ok.iloc[-1])} settled"
+                 f"Quarterly, {qtr(sales.iloc[0])} to {qtr(ok.iloc[-1])}"
                  + (f"; {prov.iloc[-1].year} Q{prov.iloc[-1].quarter} provisional, left out under the project’s low-volume rule" if len(prov) else ""),
                  f"{city.CFG['tas'][0]}-wide"),
                 ("University of Otago NZDep2023 (CC BY 4.0)", "Socioeconomic deprivation index", "2023 Census", "SA2 2023"),
@@ -1740,13 +1740,13 @@ def view_data():
         with st.expander(f"{CN} headline figures", expanded=True):
             table(("Figure", "Value", "Source and definition"), [
                 (f"{CN} median weekly rent", f"**${last3['median_rent'].mean():,.0f}**",
-                 f"MBIE monthly series, mean of the {last3['month'].iloc[0]:%b}–{last3['month'].iloc[-1]:%b %Y} monthly medians"),
+                 f"MBIE monthly series, three-month average of the {last3['month'].iloc[0]:%b}–{last3['month'].iloc[-1]:%b %Y} monthly medians"),
                 *[(f"Median SA2 CV {CVY}", f"**{money(AR['median_cv_2024'].median())}**", f"{len(AR)} analysis-ready SA2s; a council valuation, not a price"),
                   ("Median SA2 gross yield", f"**{AR['gross_yield_pct'].median():.1f}%**", f"Annual rent ÷ {CVY} CV; not a net return")] * HAS_CV,
                 ("Median area rent-to-income ratio", f"**{AR['rent_to_income_pct'].median():.1f}%**", "Area-level, not rental stress"),
                 ("Population 2023", f"**{city.CFG['census_total']:,}**", "Stats NZ 2023 Census, official council-area total"),
                 (f"{CN} median sale price", f"**{money(ok['median_sale_price'].iloc[-1])} ({qtr(ok.iloc[-1])})**",
-                 "HUD, latest settled quarter under the project’s rule; council-area wide, never a suburb price"),
+                 "HUD, latest quarter passing the project’s low-volume rule (not HUD-confirmed); council-area wide, never a suburb price"),
                 (f"{CN} sales a year", f"**{ok.loc[year == full, 'sales_count'].sum() / 1000:.1f}k ({full})**", "HUD quarterly sales counts"),
             ])
     # The canonical metric reference; its agent-facing sections ("Rules of use", "Never say") are left out
