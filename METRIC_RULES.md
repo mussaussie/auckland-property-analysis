@@ -194,7 +194,7 @@ Crime context (30 November 2026): Explore's Crime insights, Suburb in plain Engl
 
 | Figure | Value | Source and definition |
 |---|---|---|
-| Auckland median weekly rent | **$647** | MBIE official monthly series, mean of the Aug, Sep, Oct 2026 monthly medians ($650, $640, $650). Use this, not an average of SA2 medians (which runs about $18 higher). |
+| Auckland median weekly rent | **$647** | MBIE official monthly series, three-month average of monthly medians (Aug, Sep, Oct 2026: $650, $640, $650). Use this, not an average of SA2 medians (which runs about $18 higher). |
 | Census rent paid, Auckland | **$540** | Stats NZ published 2023 Census median, all renting households |
 | New-tenancy rent at census time | **$603** | Mean of six MBIE monthly medians, Oct 2022 – Mar 2023. Gap against $540: +11.7% ($63/wk) |
 | Typical SA2 rent gap | **+11.2% ($64/wk)** | 305 SA2s with 30+ new lodgements; +7.1% ($48) where under 5% of renters are in social housing |
