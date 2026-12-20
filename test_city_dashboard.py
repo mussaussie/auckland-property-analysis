@@ -67,7 +67,7 @@ class CityDashboardTests(unittest.TestCase):
             for link in links:
                 url = urlparse(link)
                 self.assertIn("/rent/canterbury/christchurch-city/", url.path)
-                self.assertEqual(parse_qs(url.query)["price_max"], ["600"])
+                self.assertEqual(parse_qs(url.query)["price_max"], [str(at.number_input[0].value)])  # the budget the page starts at
                 self.assertEqual(parse_qs(url.query)["bedrooms_min"], ["3"])
                 self.assertEqual(parse_qs(url.query)["property_type"], ["house"])
 

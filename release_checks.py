@@ -110,13 +110,13 @@ check("NZ home: the Christchurch button opens the Christchurch Overview",
       at.session_state["city"] == "christchurch" and at.session_state["view"] == "Overview" and "Christchurch property, suburb by suburb" in text(at))
 
 # Reference family search (METRIC_RULES): 3-bed house <= $580 -> none under budget (the 4 failing figures are withheld since 6 Dec 2026), 138 no estimate
-at = run("Family screen")
+at = run("Family screen", setup=lambda a: widget(a.number_input, "Budget ($/wk)").set_value(580))  # the reference case, not the default
 under, under_cap = kpi(at, "Under budget")
 check("Reference family search: none under budget, failing figures withheld (counted), 138 no rent figure",
       (under, kpi(at, "No rent figure")[0]) == ("0", "138") and int(kpi(at, "Figure withheld")[0]) > 0,
       f"{under} / {kpi(at, 'Figure withheld')[0]} / {kpi(at, 'No rent figure')[0]} / {under_cap}")
 house_n = kpi(at, "Areas pass other filters")[0]
-apt = run("Family screen", setup=lambda a: widget(a.selectbox, "Dwelling").set_value("Apartment"))
+apt = run("Family screen", setup=lambda a: (widget(a.number_input, "Budget ($/wk)").set_value(580), widget(a.selectbox, "Dwelling").set_value("Apartment")))
 ready = sa2[sa2["analysis_ready"] & ~sa2["flag_crime_hotspot"]]
 areas = pd.read_csv(f"{CLEAN}/area_profiles_by_sa2.csv")[["sa2_code", "area_type"]]
 ready = ready.drop(columns=[c for c in ["area_type"] if c in ready]).merge(areas, on="sa2_code")
@@ -125,7 +125,7 @@ check("Apartment inclusion: house search leaves out apartment & inner-city areas
       f"house {house_n}, apartment {kpi(apt, 'Areas pass other filters')[0]}, ready non-hotspot {len(ready)}")
 
 # Zero-match budget search with broader-rent fallbacks kept apart (review case: $600, 3-bed house -> 0 matches, 13 to investigate)
-at = run("Find a rental under my budget")
+at = run("Find a rental under my budget", setup=lambda a: widget(a.number_input, "My budget ($ a week)").set_value(600))  # review case
 t = text(at)
 fb = [d.value for d in at.dataframe if "Rent covers" in d.value.columns]
 check("Zero-match search: $600 3-bed house has no budget matches and says so",
@@ -288,7 +288,7 @@ def table(at, col):
 
 home3 = "Rent $/wk (3-bedroom house)"
 c = ask(A(intent="rental_search", max_rent=600, dwelling="House", beds="3"))
-m = run("Find a rental under my budget")
+m = run("Find a rental under my budget", setup=lambda a: widget(a.number_input, "My budget ($ a week)").set_value(600))
 cf, mf = table(c, "Rent covers"), table(m, "Rent covers")
 check("Chat = manual, zero-match $600 3-bed house: says no match, same 13 areas and broader rents",
       not c.exception and "No area matches" in text(c) and home3 not in " ".join(map(str, sum((list(d.value.columns) for d in c.dataframe), [])))
@@ -610,8 +610,8 @@ _p = pd.read_csv(f"{CLEAN}/suburb_profiles.csv").set_index("suburb_name")
 check("Huntington Park and Mangawhai caveat column leads with their warning",
       _p.loc["Huntington Park", "caveat"].startswith("Statistical coverage is tiny") and _p.loc["Mangawhai", "caveat"].startswith("Mostly outside Auckland"))
 at = run("Yield & rent screen", level="suburb")
-check("Opportunity 'MBIE rent areas' counts the source ids behind the matches (307 since failing rents left the screen), not id combinations",
-      not at.exception and kpi(at, "MBIE rent areas")[0] == "307", str(kpi(at, "MBIE rent areas")))
+check("Opportunity 'MBIE rent areas' counts the source ids behind the matches (359 at the full-range defaults since 20 Dec 2026), not id combinations",
+      not at.exception and kpi(at, "MBIE rent areas")[0] == "359", str(kpi(at, "MBIE rent areas")))
 at = run("Explore suburb", "Newmarket", level="suburb")
 check("Commercial / mixed units badge (rating units > 1.4 per dwelling) on Explore: Newmarket",
       not at.exception and "Commercial / mixed units" in "".join(m.value for m in at.markdown), f"{(_p.units_per_dwelling > 1.4).sum()} suburbs carry it")

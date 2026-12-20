@@ -141,11 +141,12 @@ Crime context (30 November 2026): Explore's Crime insights, Suburb in plain Engl
 
 | Item | Rule | Caveat to state |
 |---|---|---|
-| Who is ranked | `ranked` = analysis-ready, not a crime hotspot, 50%+ separate houses, has rent and CV, **all seven inputs**, not a new development, all-homes rent passes the sample checks (`flag_rent_fails` false: 30+ new bonds, steady price, 3+ published quarters): **452 of 530** | Unranked rows give `not_ranked_reason`. Show them listed, not hidden. |
+| Who is ranked | `ranked` = analysis-ready, not a crime hotspot, 50%+ separate houses, has rent and CV, **all seven inputs**, not a new development, all-homes rent passes the sample checks (`flag_rent_fails` false: 30+ new bonds, steady price, 3+ published quarters): **450 of 530** | Unranked rows give `not_ranked_reason`. Show them listed, not hidden. |
 | New development | `is_new_development` = population more than doubled 2018–23 **and** `flag_borrowed_rent` (15 complete SA2s) | Badge: "New development zone – historical rent metrics reflect the 2018 parent area". |
 | Rapid growth | `flag_rapid_growth` = population more than doubled **without** borrowed rent (Long Bay) | Ranked. Badge: "Rapid growth". |
-| Scores | `s_*` = percentile rank within the 452 (100 = best for an investor); `value_score`, `growth_score`, `risk_score` = group means; `score_Balanced` / `score_Income-focused` / `score_Cautious` = weights (⅓,⅓,⅓), (½,¼,¼), (¼,¼,½) | **A research screen, not investment advice.** Scores are relative to the 452, not absolute quality. Gross yield is withheld where the rent fails the sample checks. |
+| Scores | `s_*` = percentile rank within the 450 (100 = best for an investor); `value_score`, `growth_score`, `risk_score` = group means; `score_Balanced` / `score_Income-focused` / `score_Cautious` = weights (⅓,⅓,⅓), (½,¼,¼), (¼,¼,½) | **A research screen, not investment advice.** Scores are relative to the 452, not absolute quality. Gross yield is withheld where the rent fails the sample checks. |
 | Ranks | `rank_Balanced`, `rank_Income-focused`, `rank_Cautious` | Show the rank range across the three weightings, not one "best" list. |
+| Risk tier | `risk_tier` = thirds of `risk_score` (Higher risk / Middle / Lower risk), except that an area in the worst tenth of ranked areas for crime per 1,000 residents is never "Lower risk" (moved to Middle; since 20 Dec 2026: Papatoetoe and Takanini suburbs, 4 Auckland SA2s) | Low volatility and many bonds can outweigh high crime in `risk_score`; say a Lower risk tier is relative to this screen, not a safety rating. |
 | Top-20 context | 16 distinct rent areas (11 of 20 share rent); 16 above-median crime; 6 with a 3-bed rent marked verify; 15 of 20 saw rent fall over the last 2 years (median −1.4% a year against −0.7% for the rest) | Read the score as past performance next to `rent_change_2y_pa`. |
 
 ### Population and community

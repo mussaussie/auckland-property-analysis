@@ -277,6 +277,8 @@ OWN = S[S["independent"]]
 # Benchmarks (percentiles, quick lists, medians, map colours) use independently represented rows only, so adding or removing a
 # place that borrows a parent SA2 can't move another suburb's figure. Borrowed places keep their wider-area warning.
 BENCH = READY[READY["independent"]]
+# budget pages open at the typical passing 3-bed house rent, so the first view is not empty (review 20 Dec: $580/$600 gave 0)
+TYPICAL_3BED = int(round(S.loc[S["flag_verify_3bed_house"] != True, "rent_3bed_house"].median(), -1))  # noqa: E712
 AREAS_DESC = "LINZ suburbs and localities" if SUB else "Stats NZ SA2 areas"
 AREA_NOTE = ("Suburbs are LINZ suburbs built from Stats NZ SA2 areas; suburb rents are a lodgement-weighted mean of MBIE rent-area "
              "medians and census medians are weighted means of SA2 medians, so both are approximate."
@@ -369,10 +371,10 @@ def badges(r):
         out.append((f"Crime: {rating}", {"Low": "ok", "Moderate": "warn", "High": "bad"}[rating]))
     if on(r, "flag_crime_hotspot"): out.append(("Crime hotspot: rate not comparable", "bad"))
     if on(r, "has_hotspot_sa2") and not on(r, "flag_crime_hotspot"): out.append(("Contains a busy commercial area (excluded from crime rate)", "info"))
+    if r.get("units_per_dwelling", 0) > 1.4: out.append(("Commercial / mixed units", "warn"))  # early: cards show 3 badges, and CV/yield mix in non-homes; rating units well above homes: shops, offices
     if r.get("coverage") == "borrowed": out.append(("Wider-area estimate—covers neighbouring places", "warn"))
     if on(r, "flag_shared_rent_area" if SUB else "flag_borrowed_rent"): out.append(("Shares rent figures with a neighbour", "warn"))
     if rent_fails(r): out.append(("Rent fails sample checks", "warn"))
-    if r.get("units_per_dwelling", 0) > 1.4: out.append(("Commercial / mixed units", "warn"))  # rating units well above homes: shops, offices
     if on(r, "flag_verify_3bed_house"): out.append(("3-bed rent: insufficient data", "warn"))
     if on(r, "is_new_development"): out.append(("New development: rent history from 2018 parent area", "info"))
     if on(r, "flag_rapid_growth"): out.append(("Rapid growth", "info"))
@@ -1328,12 +1330,17 @@ def view_compare():
 def view_opportunity():
     st.markdown("## Yield & rent screen (research)")
     st.warning("**THIS IS NOT FINANCIAL OR INVESTMENT ADVICE. IT IS A FREE, OPEN-SOURCE OVERVIEW FOR GENERAL GUIDANCE ONLY. DO YOUR OWN CHECKS AND TALK TO A LICENSED FINANCIAL ADVISER BEFORE YOU BUY.**")
+    base = BENCH.dropna(subset=["median_cv_2024", "gross_yield_pct", "crime_per_1000_residents", "rent_cagr_10y_pct"])
+    cv_top = int(np.ceil(base["median_cv_2024"].max() / 50_000) * 50_000)
+    y_low = float(np.floor(base["gross_yield_pct"].min() * 4) / 4)
+    crime_top = int(np.ceil(base["crime_per_1000_residents"].max() / 10) * 10) + 10  # "< top" keeps the highest area
     c = st.columns(3)
-    budget = c[0].slider(f"Max capital value (CV {CVY})", 500_000, 3_000_000, 3_000_000, 50_000, format="$%d")
-    min_yield = c[1].slider("Min gross yield (%)", 2.5, 6.0, 2.5, 0.25)
-    max_crime = c[2].select_slider("Max crime per 1,000 residents", options=list(range(20, 101, 10)), value=100, format_func=lambda v: f"< {v}")
+    budget = c[0].slider(f"Max capital value (CV {CVY})", 500_000, cv_top, cv_top, 50_000, format="$%d")
+    min_yield = c[1].slider("Min gross yield (%)", y_low, 6.0, y_low, 0.25)
+    max_crime = c[2].select_slider("Max crime per 1,000 residents", options=list(range(20, crime_top + 1, 10)), value=crime_top, format_func=lambda v: f"< {v}")
     c = st.columns(3)
-    min_growth = c[0].slider("Min rent growth, 10y (% a year)", 0.0, 6.0, 0.0, 0.5)
+    g_low = min(0.0, float(np.floor(base["rent_cagr_10y_pct"].min() * 2) / 2))
+    min_growth = c[0].slider("Min rent growth, 10y (% a year)", g_low, 6.0, g_low, 0.5)
     types = c[1].multiselect("Area type", sorted(S["area_type"].dropna().unique()), default=sorted(S["area_type"].dropna().unique()))
     hide = c[2].toggle("Hide high risk / crime hotspots", value=True)
     unranked = c[2].checkbox("Also show unranked areas (risk unknown)", value=False, disabled=not hide)
@@ -1341,7 +1348,6 @@ def view_opportunity():
     no_fall = c[0].toggle("Exclude falling 2-year rent", value=False, help="Leaves out areas whose rent fell over the last 2 years; areas with no 2-year figure stay.")
     need_3bed = c[1].toggle("Require a passing 3-bed house rent", value=False, help="Keeps only areas whose 3-bed house rent passes the sample checks (30+ new bonds, steady price).")
 
-    base = BENCH.dropna(subset=["median_cv_2024", "gross_yield_pct", "crime_per_1000_residents", "rent_cagr_10y_pct"])
     m = base[(base["median_cv_2024"] <= budget) & (base["gross_yield_pct"] >= min_yield) & (base["crime_per_1000_residents"] < max_crime)
              & (base["rent_cagr_10y_pct"] >= min_growth) & base["area_type"].isin(types)]
     if hide:
@@ -1406,7 +1412,7 @@ def view_family():
            "for that home are listed separately, never dropped. Crime hotspots are left out; apartment and inner-city areas are left out "
            "if you choose House, unless you turn the option on.")
     c = st.columns(4)
-    max_rent = c[0].number_input("Budget ($/wk)", 200, 2000, 580, 10)
+    max_rent = c[0].number_input("Budget ($/wk)", 200, 2000, TYPICAL_3BED, 10, help="Starts at the typical 3-bed house rent here (figures that pass the sample checks).")
     dwelling = c[1].selectbox("Dwelling", ["House", "Apartment", "Flat", "ALL"], format_func=lambda x: "Any type" if x == "ALL" else x)
     beds = c[2].selectbox("Bedrooms", BEDS, index=2, format_func=lambda x: BED_LABEL.get(x, x))
     groups = {"pct_under_15": "Children under 15", "pct_asian": "Asian", "pct_buddhist": "Buddhist", "pct_christian": "Christian",
@@ -1999,7 +2005,8 @@ def listings_url(sa2_name, dwelling, beds, max_rent):
         if not beds.endswith("+"):
             p["bedrooms_max"] = beds
     if dwelling != "ALL":
-        p["property_type"] = dwelling.lower()
+        # Trade Me ignores property_type=flat (checked live 20 Dec 2026: same count as no type); MBIE "Flat" = units and townhouses
+        p["property_type"] = {"Flat": "unit,townhouse"}.get(dwelling, dwelling.lower())
     return f"https://www.trademe.co.nz/a/property/residential/rent/{city.CFG['trade_me']}/search?" + urlencode(p)
 
 
@@ -2007,7 +2014,7 @@ def view_find():
     st.markdown("## Find a rental under my budget")
     mosque_toggle("find")
     c = st.columns(3)
-    max_rent = c[0].number_input("My budget ($ a week)", 200, 2000, 600, 10)
+    max_rent = c[0].number_input("My budget ($ a week)", 200, 2000, TYPICAL_3BED, 10, help="Starts at the typical 3-bed house rent here (figures that pass the sample checks).")
     dwelling = c[1].selectbox("Home type", ["House", "Apartment", "Flat", "ALL"], format_func=lambda x: "Any type" if x == "ALL" else x)
     beds = c[2].selectbox("Bedrooms", BEDS, index=2, format_func=lambda x: BED_LABEL.get(x, x))
     # Area filter kept apart from home type; key per home type so its default (search.py: off only for houses) resets on change

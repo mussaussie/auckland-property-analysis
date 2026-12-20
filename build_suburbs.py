@@ -376,6 +376,8 @@ def screen(prof):
         r[f"score_{name}"] = wv * r.value_score + wg * r.growth_score + wr * r.risk_score
         r[f"rank_{name}"] = r[f"score_{name}"].rank(ascending=False, method="min").astype(int)
     r["risk_tier"] = pd.qcut(r.risk_score, 3, labels=["Higher risk", "Middle", "Lower risk"])
+    worst = r.crime_per_1000_residents >= r.crime_per_1000_residents.quantile(0.9)  # liquidity and steady rent must not outvote crime
+    r["risk_tier"] = r.risk_tier.where(~(worst & (r.risk_tier == "Lower risk")), "Middle")
     res = pd.concat([r, u[~ok]]).assign(ranked=lambda d: d.suburb_id.isin(r.suburb_id))
     res["not_ranked_reason"] = np.select([res.ranked, res.missing_inputs != "", res.is_new_development],
                                          ["", "missing: " + res.missing_inputs,
