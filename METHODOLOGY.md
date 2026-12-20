@@ -129,7 +129,7 @@ The script reads specific column codes from four census tables (the `CENSUS` dic
 | `rent_timeseries_by_sa2.csv` | every quarter, every SA2: `rent_source_sa2`, median rent, active bonds, `lodged_bonds` (MBIE `Total Bonds`: new bonds lodged in the quarter) |
 | `median_rent_weekly` | **average of the last 4 quarters'** medians (smooths quarter-to-quarter noise; only 580 SA2s have a figure in the single latest quarter) |
 | `active_bonds` | active bonds in the latest quarter available |
-| `rent_change_5y_pct` | (last-4-quarter average ÷ average of the quarters 5–6 years ago − 1) × 100 |
+| `rent_change_5y_pct` | (last-4-quarter average ÷ average of the quarters 5–6 years ago − 1) × 100; blank unless 3+ of those 4 quarters are published |
 | `gross_yield_pct` | `median_rent_weekly` × 52 ÷ `median_cv_2024` × 100 |
 
 ### 4.5 Crime
@@ -139,7 +139,7 @@ The script reads specific column codes from four census tables (the `CENSUS` dic
 - Known bias: crimes are counted where they happen, but divided by the people who **live** there. Malls and the CBD have many visitors and few residents, so their rate is inflated. Police also exclude crimes inside homes other than burglary.
 
 ### 4.6 Amenities
-- `schools` = number of schools whose location falls in the SA2.
+- `schools` = number of open schools with year levels (the `facilities.py` types, so closed schools, specialist units and activity centres are left out) whose location falls in the SA2.
 - `pt_stops` = number of bus/train/ferry stops, excluding "parent stations" (location_type 1), which would double count their platforms.
 
 ### 4.7 Checks before saving
@@ -291,7 +291,7 @@ The dashboard and the AI agent should use these exact definitions and figures. C
 - Capping population growth does not fix new developments: scores are percentile ranks, so a cap at 30% leaves the top 20
   unchanged. Ranking them would bring Pukekohe South West, Takanini South East and Takanini McLennan into the top 20.
 - **Shared bonds** (`bonds_per_sa2`): a source SA2's active bonds split by each SA2's rented households, households × (1 −
-  owner-occupied share), stored as `bond_share`. Against the previous even split: top 20 differs by 1 (Papakura Eastburn in,
+  owner-occupied share), stored as `bond_share`. Where the census suppressed tenure, the city's household-weighted owner share is used (suburb rent shares and rent weights too), not 0, which treated those homes as all rented. Against the previous even split: top 20 differs by 1 (Papakura Eastburn in,
   Wellsford out), Spearman 0.999. Rented households include social housing, which private bonds don't cover.
 - Missing-data rule against the old skip-missing average, over the same 452: top 20 shares 20, Spearman **1.0000**, median
   shift 0 places, maximum 5 (18 of 20 before failing rents were set aside).

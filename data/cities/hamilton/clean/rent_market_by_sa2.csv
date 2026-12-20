@@ -1,6 +1,6 @@
 sa2_code,sa2_name,area_type,turnover_pct,rent_spread,lodged_4q,boom_pa,cooling_pa,rent_source_sa2,flag_borrowed_rent,analysis_ready
 175201,Te Rapa North,Affluent established suburbs,,,,,,175200,False,True
-175401,Burbush-Baverstock,Affluent established suburbs,,,,8.5,-3.34,175400,False,True
+175401,Burbush-Baverstock,Affluent established suburbs,,,,,-3.34,175400,False,True
 179202,Ruakura,Affluent established suburbs,36.62,1.12,114.0,9.33,-0.05,179200,True,True
 181301,Peacocke,Affluent established suburbs,,,,,,181300,False,True
 176301,Te Rapa South,Apartments & inner city,,,,,,176300,False,True

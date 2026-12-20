@@ -171,7 +171,7 @@ def core_figures(mem):
     counts = [c for c in cc.columns if c.startswith("_") or c in ("population_2018", "population_2023", "households_2023", "dwellings_2023")]
     out = bm.census_shares(mem.merge(cc[counts], left_on="sa2_code", right_index=True).groupby("suburb_id")[counts].sum(min_count=1))
     # medians cannot be combined exactly: weighted mean of the SA2 medians, marked approximate in the column name
-    sa["rented_households"] = sa.households_2023 * (1 - sa.pct_owner_occupied.fillna(0) / 100)
+    sa["rented_households"] = sa.households_2023 * (1 - owner_share(sa) / 100)
     for col, w in [("median_age", "population_2023"), ("median_personal_income", "population_2023"),
                    ("median_household_income", "households_2023"), ("census_median_rent_weekly", "rented_households"),
                    ("avg_bedrooms", "dwellings_2023")]:
@@ -250,7 +250,7 @@ def rent_area_shares(mem):
     """Share of each MBIE rent area that lies in each suburb, by rented households (MBIE bonds cover rented homes).
     A rent area split across suburbs gives each suburb its full median but only its share of the bonds."""
     master = pd.read_csv(CLEAN / "master_flagged.csv", usecols=["sa2_code", "rent_source_sa2", "households_2023", "pct_owner_occupied"])
-    master["rented"] = (master.households_2023 * (1 - master.pct_owner_occupied.fillna(0) / 100)).fillna(0)
+    master["rented"] = (master.households_2023 * (1 - owner_share(master) / 100)).fillna(0)
     s = mem.merge(master.dropna(subset=["rent_source_sa2"]), on="sa2_code")
     area_total = master.dropna(subset=["rent_source_sa2"]).groupby("rent_source_sa2").rented.sum()
     s = s.groupby(["suburb_id", "rent_source_sa2", "main"]).rented.sum().reset_index()
@@ -295,6 +295,13 @@ def rent_by_type(qs):
     return t
 
 
+def owner_share(df):
+    """% owner-occupied; where the census suppressed it, the city's household-weighted share (not 0, which made them 100% rented)."""
+    known = df.pct_owner_occupied.notna() & df.households_2023.notna()
+    city_pct = (df.pct_owner_occupied * df.households_2023)[known].sum() / df.households_2023[known].sum()
+    return df.pct_owner_occupied.fillna(city_pct)
+
+
 def rent_trends(qs):
     """Stage B: File 2, 4 and 5 rent-over-time measures, same formulas, on the suburb's quarterly series (all dwellings)."""
     ts = qs[(qs.dwelling == "ALL") & (qs.beds == "ALL")]
@@ -302,7 +309,8 @@ def rent_trends(qs):
 
     def window(years_back, col="median_rent", how="mean"):  # 4 quarters ending N years before the latest quarter
         end = latest - pd.DateOffset(years=years_back)
-        return ts[(ts.quarter > end - pd.DateOffset(years=1)) & (ts.quarter <= end)].groupby("suburb_id")[col].agg(how)
+        g = ts[(ts.quarter > end - pd.DateOffset(years=1)) & (ts.quarter <= end)].groupby("suburb_id")[col]
+        return g.agg(how).where(g.count() >= search.MIN_RENT_QUARTERS)  # a baseline needs 3+ published quarters, like current rent
 
     now = window(0)
     t = pd.DataFrame({f"rent_{n}y_ago": window(n) for n in [1, 5, 10]})

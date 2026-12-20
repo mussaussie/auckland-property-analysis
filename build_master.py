@@ -8,6 +8,7 @@ import geopandas as gpd
 import pandas as pd
 
 from city import CFG, CITY, CLEAN, DATA, SA2_FILE, SHARED
+from facilities import YEARS
 
 # Stats NZ column code -> our name (see data/census/*_fields.csv for the full dictionary)
 CENSUS = {
@@ -141,7 +142,8 @@ def main():
     latest = rent["quarter"].max()
     year = rent[rent["quarter"] > latest - pd.DateOffset(years=1)].groupby("sa2_code")  # last 4 quarters
     then = rent[(rent["quarter"] > latest - pd.DateOffset(years=6))
-                & (rent["quarter"] <= latest - pd.DateOffset(years=5))].groupby("sa2_code")["median_rent"].mean()
+                & (rent["quarter"] <= latest - pd.DateOffset(years=5))].groupby("sa2_code")["median_rent"]
+    then = then.mean().where(then.count() >= 3)  # 3+ published quarters, as search.MIN_RENT_QUARTERS
     m["median_rent_weekly"] = year["median_rent"].mean()
     m["active_bonds"] = year["active_bonds"].last()
     m["rent_change_5y_pct"] = 100 * (m["median_rent_weekly"] / then - 1)
@@ -164,7 +166,8 @@ def main():
     m["crime_per_1000_residents"] = 1000 * m["crime_total"] / m["population_2023"].where(m["population_2023"] >= 100)
 
     # --- amenities
-    schools = pd.read_csv(SHARED / "amenities" / "schools_directory.csv", usecols=["Latitude", "Longitude"])
+    schools = pd.read_csv(SHARED / "amenities" / "schools_directory.csv", usecols=["Latitude", "Longitude", "Status", "Org_Type"])
+    schools = schools[(schools.Status == "Open") & schools.Org_Type.isin(YEARS)]  # open schools with year levels, as facilities.py
     stops = read_stops()
     stops = stops[stops["location_type"] != 1]  # 1 = parent station, which would double count its platforms
     m["schools"] = by_sa2(points(schools, "Longitude", "Latitude"), sa2).groupby("sa2_code").size()
@@ -176,7 +179,7 @@ def main():
         assert m["median_cv_2024"].notna().sum() > 500 and m["median_rent_weekly"].notna().sum() > 400
     else:  # most SA2s have valuations (where published) and a rent
         assert (not CFG["cv"] or m["median_cv_2024"].notna().mean() > 0.8) and m["median_rent_weekly"].notna().mean() > 0.6
-    m.round(2).to_csv(CLEAN / "master_dataset_by_sa2.csv")
+    m.round(2).assign(lat=m["lat"].round(6), lon=m["lon"].round(6)).to_csv(CLEAN / "master_dataset_by_sa2.csv")  # coordinates: ~0.1 m, not ~1 km
     print(m.notna().sum().to_string())
     print(m.describe().T[["min", "50%", "max"]].round(1).to_string())
     print("crime months:", months[0], "to", months[-1], "| latest rent quarter:", latest.date())

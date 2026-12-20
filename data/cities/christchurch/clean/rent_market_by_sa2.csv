@@ -14,13 +14,13 @@ sa2_code,sa2_name,area_type,turnover_pct,rent_spread,lodged_4q,boom_pa,cooling_p
 316600,Yaldhurst,Affluent established suburbs,23.53,1.17,45.0,5.37,0.95,316600,False,True
 316700,Christchurch Airport,,,,,,,316700,False,False
 329001,Kennedys Bush,,34.25,1.11,132.0,,-0.89,329000,True,False
-318401,Marshland,Affluent established suburbs,20.55,1.18,75.0,3.3,0.93,318400,True,True
+318401,Marshland,Affluent established suburbs,20.55,1.18,75.0,,0.93,318400,True,True
 319101,Islington-Hornby Industrial,,,,,,,319100,False,False
 317100,Brooklands-Spencerville,,,,,,,317100,False,False
 330700,Bromley North,,,,,,,330700,False,False
 326200,Ōtakaro-Avon River Corridor,,,,,,,326200,False,False
 316800,Clearwater,Older & coastal,65.12,2.19,30.0,,,316800,False,True
-330000,Westmorland,Affluent established suburbs,,,,14.98,-12.34,330000,False,True
+330000,Westmorland,Affluent established suburbs,,,,,-12.34,330000,False,True
 332501,Lyttelton,Older & coastal,30.22,1.25,87.0,7.36,4.15,332500,False,True
 331900,Heathcote Valley,Older & coastal,31.65,1.21,36.0,8.42,5.05,331900,False,True
 317301,Belfast East,Middle suburbs,28.32,1.15,42.0,6.25,0.75,317300,False,True
@@ -39,10 +39,10 @@ sa2_code,sa2_name,area_type,turnover_pct,rent_spread,lodged_4q,boom_pa,cooling_p
 332000,Mount Pleasant,Affluent established suburbs,42.0,1.55,63.0,8.16,-4.37,332000,False,True
 324001,Burwood North,Outer suburbs & lifestyle blocks,26.56,1.17,42.0,8.37,5.84,324000,False,True
 329002,Halswell South East,Affluent established suburbs,34.25,1.11,132.0,,-0.89,329000,True,True
-331500,Woolston South,,,,,9.44,7.42,331500,False,False
+331500,Woolston South,,,,,,7.42,331500,False,False
 330300,Cashmere West,Affluent established suburbs,32.79,1.43,45.0,11.21,-3.78,330300,False,True
 331300,Cashmere East,Affluent established suburbs,26.92,1.36,57.0,5.16,3.54,331300,False,True
-331801,Brookhaven-Ferrymead,Outer suburbs & lifestyle blocks,26.17,1.35,24.0,5.87,2.21,331800,False,True
+331801,Brookhaven-Ferrymead,Outer suburbs & lifestyle blocks,26.17,1.35,24.0,,,331800,False,True
 320400,Hornby Central,,,,,,,320400,False,False
 324900,Hagley Park,,,,,,,324900,False,False
 321701,Mairehau North,Older & coastal,45.86,2.26,126.0,-14.69,8.57,321700,False,True
@@ -51,14 +51,14 @@ sa2_code,sa2_name,area_type,turnover_pct,rent_spread,lodged_4q,boom_pa,cooling_p
 327200,North Beach,Middle suburbs,22.74,1.23,78.0,8.07,3.16,327200,False,True
 328300,Rawhiti,Middle suburbs,21.52,1.26,57.0,9.86,0.02,328300,False,True
 323500,Middleton,,,,,4.69,32.93,323500,False,False
-317501,Burnside West,Outer suburbs & lifestyle blocks,,,,11.07,-2.53,317500,False,True
+317501,Burnside West,Outer suburbs & lifestyle blocks,,,,,,317500,False,True
 321600,Waitikiri,Affluent established suburbs,,,,,,321600,False,True
 332100,Redcliffs,Older & coastal,33.66,1.42,57.0,9.79,1.73,332100,False,True
 317900,Casebrook,Outer suburbs & lifestyle blocks,23.14,1.2,81.0,6.81,1.78,317900,False,True
 327700,Hoon Hay East,Outer suburbs & lifestyle blocks,32.05,1.13,66.0,9.77,-0.94,327700,False,True
 325100,Parklands,Outer suburbs & lifestyle blocks,21.12,1.21,60.0,7.43,3.19,325100,False,True
 320501,Northcote (Christchurch City),Middle suburbs,26.25,1.21,105.0,8.55,0.67,320500,False,True
-318200,Islington,Middle suburbs,,,,11.08,-0.74,318200,False,True
+318200,Islington,Middle suburbs,,,,,-0.74,318200,False,True
 330200,New Brighton,Middle suburbs,31.44,1.24,174.0,8.95,1.22,330200,False,True
 324300,Oaklands West,Outer suburbs & lifestyle blocks,37.44,1.18,63.0,7.77,0.15,324300,False,True
 324600,Shirley East,Older & coastal,25.81,1.19,60.0,4.68,2.19,324600,False,True
@@ -68,9 +68,9 @@ sa2_code,sa2_name,area_type,turnover_pct,rent_spread,lodged_4q,boom_pa,cooling_p
 326701,Hoon Hay West,Middle suburbs,17.56,1.19,36.0,8.57,2.34,326700,False,True
 323400,Shirley West,Middle suburbs,25.4,1.19,87.0,6.45,1.3,323400,False,True
 328400,Wainoni,Middle suburbs,18.99,1.25,60.0,8.37,0.77,328400,False,True
-322900,Awatea South,Affluent established suburbs,30.0,1.15,72.0,9.67,-4.62,322900,False,True
+322900,Awatea South,Affluent established suburbs,30.0,1.15,72.0,,,322900,False,True
 328001,Halswell South,Outer suburbs & lifestyle blocks,27.59,1.17,45.0,6.65,-2.12,328000,False,True
-317600,Regents Park,Older & coastal,,,,3.87,-1.28,317600,False,True
+317600,Regents Park,Older & coastal,,,,,,317600,False,True
 317400,Northwood,Older & coastal,23.16,1.21,42.0,6.84,-2.88,317400,False,True
 321301,Prestons,Affluent established suburbs,33.83,1.12,69.0,6.5,3.01,321300,True,True
 321400,Strowan,Affluent established suburbs,26.51,1.34,90.0,7.55,2.28,321400,False,True
@@ -116,7 +116,7 @@ sa2_code,sa2_name,area_type,turnover_pct,rent_spread,lodged_4q,boom_pa,cooling_p
 318700,Broomfield,Middle suburbs,26.67,1.14,33.0,5.99,6.94,318700,False,True
 322100,Malvern,Outer suburbs & lifestyle blocks,32.04,1.34,138.0,8.03,-1.12,322100,False,True
 322200,Rutland,Affluent established suburbs,39.11,1.44,126.0,10.17,2.0,322200,False,True
-318402,Burlington-Oakbridge,Older & coastal,20.55,1.18,75.0,3.3,0.93,318400,True,True
+318402,Burlington-Oakbridge,Older & coastal,20.55,1.18,75.0,,0.93,318400,True,True
 328900,Phillipstown,Apartments & inner city,28.31,1.27,345.0,8.67,3.07,328900,False,True
 321101,Hornby South,Middle suburbs,22.22,1.23,111.0,7.77,0.16,321100,True,True
 321500,Fendalton,Affluent established suburbs,45.86,1.46,45.0,3.88,5.59,321500,False,True
@@ -133,8 +133,8 @@ sa2_code,sa2_name,area_type,turnover_pct,rent_spread,lodged_4q,boom_pa,cooling_p
 319500,Avonhead East,Outer suburbs & lifestyle blocks,25.27,1.44,102.0,8.52,0.1,319500,False,True
 320900,Papanui East,Older & coastal,30.3,1.26,93.0,7.28,1.91,320900,False,True
 326500,Dallington,Middle suburbs,22.6,1.15,72.0,8.22,-1.66,326500,False,True
-318800,Redwood West,Middle suburbs,34.67,1.2,42.0,8.5,-0.51,318800,False,True
-330900,Opawa,Older & coastal,28.57,1.22,27.0,7.29,2.52,330900,False,True
+318800,Redwood West,Middle suburbs,34.67,1.2,42.0,,-0.51,318800,False,True
+330900,Opawa,Older & coastal,28.57,1.22,27.0,,2.52,330900,False,True
 327800,Avonside,Middle suburbs,28.07,1.18,24.0,7.55,-0.48,327800,False,True
 326800,Richmond South (Christchurch City),Apartments & inner city,32.68,1.23,276.0,8.68,1.05,326800,False,True
 329500,Hoon Hay South,Outer suburbs & lifestyle blocks,28.73,1.12,51.0,8.28,1.84,329500,False,True
@@ -144,7 +144,7 @@ sa2_code,sa2_name,area_type,turnover_pct,rent_spread,lodged_4q,boom_pa,cooling_p
 317701,Russley,Outer suburbs & lifestyle blocks,29.8,1.25,51.0,7.7,2.17,317700,True,True
 320300,Hornby West,Middle suburbs,19.79,1.21,72.0,7.6,0.83,320300,False,True
 328200,Spreydon South,Middle suburbs,26.67,1.12,156.0,7.85,0.16,328200,False,True
-326600,Christchurch Central,,,,,-6.03,11.22,326600,False,False
+326600,Christchurch Central,,,,,,,326600,False,False
 327000,Christchurch Central-East,Apartments & inner city,41.28,1.35,537.0,5.37,4.99,327000,False,True
 319000,Bishopdale South,Outer suburbs & lifestyle blocks,19.19,1.19,60.0,6.89,-0.42,319000,False,True
 325700,Christchurch Central-West,Apartments & inner city,38.99,1.25,189.0,5.77,-0.07,325700,False,True
@@ -165,7 +165,7 @@ sa2_code,sa2_name,area_type,turnover_pct,rent_spread,lodged_4q,boom_pa,cooling_p
 323200,Mona Vale,Outer suburbs & lifestyle blocks,28.99,1.52,99.0,8.31,3.56,323200,False,True
 324400,Riccarton South,Crowded family suburbs,29.33,1.42,342.0,7.17,1.73,324400,False,True
 322000,Upper Riccarton,Crowded family suburbs,27.41,1.68,72.0,8.59,5.08,322000,False,True
-331000,Woolston West,Middle suburbs,,,,0.79,11.49,331000,False,True
+331000,Woolston West,Middle suburbs,,,,,,331000,False,True
 328700,Sydenham West,Apartments & inner city,36.46,1.22,81.0,7.67,0.76,328700,False,True
 329400,Sydenham North,Apartments & inner city,27.04,1.2,162.0,7.15,-0.24,329400,False,True
 322800,Wigram West,Outer suburbs & lifestyle blocks,33.59,1.13,30.0,6.69,1.68,322800,False,True
