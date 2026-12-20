@@ -291,7 +291,7 @@ The dashboard and the AI agent should use these exact definitions and figures. C
 - Capping population growth does not fix new developments: scores are percentile ranks, so a cap at 30% leaves the top 20
   unchanged. Ranking them would bring Pukekohe South West, Takanini South East and Takanini McLennan into the top 20.
 - **Shared bonds** (`bonds_per_sa2`): a source SA2's active bonds split by each SA2's rented households, households × (1 −
-  owner-occupied share), stored as `bond_share`. Where the census suppressed tenure, the city's household-weighted owner share is used (suburb rent shares and rent weights too), not 0, which treated those homes as all rented. Against the previous even split: top 20 differs by 1 (Papakura Eastburn in,
+  owner-occupied share), stored as `bond_share`. File 4 leaves suppressed tenure blank. In the suburb calculations (`build_suburbs.py`: rent-area shares and census-rent weights) suppressed tenure takes the city's household-weighted owner share (one row per SA2), not 0, which treated those homes as all rented. Against the previous even split: top 20 differs by 1 (Papakura Eastburn in,
   Wellsford out), Spearman 0.999. Rented households include social housing, which private bonds don't cover.
 - Missing-data rule against the old skip-missing average, over the same 452: top 20 shares 20, Spearman **1.0000**, median
   shift 0 places, maximum 5 (18 of 20 before failing rents were set aside).
