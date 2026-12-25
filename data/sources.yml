@@ -8,7 +8,7 @@
 # used_for, what_we_did, file (under data/), used_in (views and cities).
 
 checked: 12 Dec 2026
-data_refreshed: 12 December 2026
+data_refreshed: 20 December 2026
 dashboard: https://auckland-property-dashboard.streamlit.app/
 
 temporal_mismatches:
