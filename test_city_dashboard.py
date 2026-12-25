@@ -224,7 +224,7 @@ class CityDashboardTests(unittest.TestCase):
                     if view == "Compare suburbs":
                         shown += " ".join(d.value.astype(str).to_string() for d in at.dataframe)
                     self.assertNotIn(rent + " ", shown.replace("<", " ").replace(":", " "))
-                    self.assertIn("insufficient data (fails sample checks)", shown)
+                    self.assertIn("Figure withheld: fails sample checks" if view == "Explore suburb" else "insufficient data (fails sample checks)", shown)
 
     def test_sales_reader_does_not_treat_spar_as_fisher(self):
         raw = pd.DataFrame({
