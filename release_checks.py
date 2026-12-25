@@ -555,7 +555,7 @@ check("Cornwallis (18 bonds, unstable): plain English shows 'fails sample checks
       "fails sample checks" in t and "cheaper than most" not in t and "18 source-area bonds" in t)
 at = run("Explore suburb", suburb="Cornwallis", level="suburb")
 check("Cornwallis Explore: rent KPI flagged, warning beside it, badge shown",
-      "(fails sample checks)" in kpi(at, "Weekly rent")[0] and "Rent fails sample checks" in text(at) and "18 source-area bonds" in text(at))
+      kpi(at, "Weekly rent")[0] == "— insufficient data (fails sample checks)" and "Rent fails sample checks" in text(at) and "18 source-area bonds" in text(at))
 c = ask(A(intent="area_info", areas=["Cornwallis"]), level="suburb")
 check("Chat Cornwallis: sample check says it fails", "Figure withheld: fails sample checks" in " ".join(table(c, "Sample check")[0]["Sample check"].astype(str)))
 

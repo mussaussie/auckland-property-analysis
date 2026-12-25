@@ -194,7 +194,10 @@ def load(level, stamp, city_key, loaded):  # search.py: shared with the chat; su
 @st.cache_data(max_entries=len(city.CITIES))
 def sa2_figures(stamp, city_key, loaded):
     """SA2 rows only (no series), for the suburb drill-down, so it doesn't load the whole SA2 level."""
-    return _sa2_rows()[["sa2_code", "sa2_name", "population_2023", "median_rent_weekly", "crime_per_1000_residents",
+    s, t = _sa2_rows(), pd.read_csv(f"{CLEAN}/rent_by_type_sa2.csv", dtype={"beds": str})
+    allh = t[(t["dwelling"] == "ALL") & (t["beds"] == "ALL")]
+    s["median_rent_weekly"] = s["median_rent_weekly"].mask(s["sa2_code"].isin(allh.loc[rent_sample_fails(allh), "sa2_code"]))
+    return s[["sa2_code", "sa2_name", "population_2023", "median_rent_weekly", "crime_per_1000_residents",
                         "analysis_ready", "crime_total", "flag_crime_hotspot", *CRIME_TYPES.values()]].set_index("sa2_code")
 
 
@@ -300,8 +303,10 @@ def backtest(city_key, stamp):
 
 _bt = backtest(city.CITY, STAMP)
 LATEST, ROLLING = "trained to Sep 2024", "13 origins 2012-2024"
-FC_LABEL = f"Experimental {CN}-trend scenario"
 FC_COVERAGE = pd.read_csv(f"{CLEAN}/rent_forecast_coverage.csv").iloc[0]  # combined, year 1 and year 2 (File 8 Step 5)
+FC_WEAK = FC_COVERAGE.cover_pct < 60  # an 80% range that held under 60% of the outcomes it was tested on
+FC_KIND = "Experimental (weak)" if FC_WEAK else "Experimental"
+FC_LABEL = f"{FC_KIND} {CN}-trend scenario"
 HAS_CV_CHANGE = BENCH["cv_change_2021_2024_pct"].notna().any()
 RISK_INPUTS = "crime, rent volatility, " + ("CV fall, " if HAS_CV_CHANGE else "") + "rental depth"
 INPUT_COUNT = 7 if HAS_CV_CHANGE else 6
@@ -320,10 +325,23 @@ FC_NOTE = (f"{FC_LABEL}: {CN}'s damped rent trend applied to this area's current
            # File 8 Step 5 output (bands from tests ending by Sep 2024, scored on 2024-26)
            f"Range = 10th to 90th percentile of past errors; ranges built from tests that ended by Sep 2024 held "
            f"{FC_COVERAGE.cover_pct:.0f}% of 2024–26 outcomes ({FC_COVERAGE.cover_y1_pct:.0f}% at one year, {FC_COVERAGE.cover_y2_pct:.0f}% at two), "
-           "so treat them as a guide, not a guarantee."
+           + ("weak coverage in past tests: do not treat this range as a guide." if FC_WEAK
+              else "so treat them as a guide, not a guarantee.")
            + (f" Suburb scenarios reuse the SA2 model's {CN} growth factors and error ranges on the suburb's current rent; "
               "no accuracy has been measured for suburbs." if SUB else ""))
 on = lambda r, k: r.get(k) == True  # noqa: E731,E712 (blank flags are NaN, which is truthy)
+
+
+def fc_range(r, y):
+    """Past-error range for forecast year y (1 or 2), with the weak-coverage warning beside the figures."""
+    return (f"past-error range {money(r.get(f'y{y}_low'))}–{money(r.get(f'y{y}_high'))}"
+            + (f" (weak coverage in past tests: held {FC_COVERAGE[f'cover_y{y}_pct']:.0f}% — do not treat this range as a guide)" if FC_WEAK else ""))
+
+
+def fc_caption(r, y):
+    if pd.isna(r.get(f"forecast_rent_y{y}")):
+        return "No scenario: no rent figure, or it fails the sample checks"
+    return f"{FC_KIND}. {r[f'year{y}_period']}; {fc_range(r, y)}; unchanged {money(r['rent_now'])}"
 
 
 def rent_fails(r):
@@ -339,7 +357,7 @@ def rent_check(r):
 
 
 def rent_text(r):
-    return money(r["median_rent_weekly"]) + (" (fails sample checks)" if rent_fails(r) else "")
+    return "— insufficient data (fails sample checks)" if rent_fails(r) else money(r["median_rent_weekly"])
 
 
 def coverage_text(r):
@@ -355,7 +373,7 @@ def warnings(r):
     if SUB and on(r, "flag_shared_rent_area"):
         out.append(("info", "Shared rent series: an MBIE rent area behind this suburb's rent also feeds another suburb, so their rent figures overlap."))
     if rent_fails(r):
-        out.append(("warning", f"Weekly rent {money(r['median_rent_weekly'])}: {rent_check(r)}. A rough guide only; check listings."))
+        out.append(("warning", f"Weekly rent: {rent_check(r)}. Check listings."))
     return out
 
 
@@ -473,6 +491,7 @@ def shortlist_table(df, n=15):
                     "cooling_pa", "crime_per_1000_residents", "rank_Balanced"]].copy()
     t.insert(3, "Rent check", np.select([t["median_rent_weekly"].isna(), df.head(n)["sa2_code"].isin(JUMPY)],
                                         ["No rent figure", "Fails sample checks"], "Passes"))
+    t["median_rent_weekly"] = t["median_rent_weekly"].mask(t["Rent check"] == "Fails sample checks")
     t.insert(4, "3-bed house rent check", [three_bed_check(r) for _, r in df.head(n).iterrows()])
     dataframe(t.rename(columns={
         "sa2_name": "Area", "area_type": "Area type", "median_rent_weekly": "Rent $/wk", "median_cv_2024": f"CV {CVY}",
@@ -489,7 +508,7 @@ def snapshot_cards(df, n=6, per_row=3):
     for i, (_, r) in enumerate(df.head(n).iterrows()):
         if i % per_row == 0:  # a new row of columns each time, so stacked (mobile) cards keep the list order
             cols = st.columns(per_row)
-        pills = [("Rent", money(r["median_rent_weekly"]) + "/wk"), ("Yield", num(r["gross_yield_pct"], "{:.2f}", "%")),
+        pills = [("Rent", "insufficient data" if rent_fails(r) else money(r["median_rent_weekly"]) + "/wk"), ("Yield", num(r["gross_yield_pct"], "{:.2f}", "%")),
                  ("Growth 10y", num(r["rent_cagr_10y_pct"], suffix="%/yr")), ("Rent 2y", num(r.get("cooling_pa"), "{:+.1f}", "%/yr")),
                  ("3-bed house rent", three_bed_check(r)), ("Crime", num(r["crime_per_1000_residents"], "{:.0f}", "/1k"))]
         pills = [p for p in pills if HAS_CV or p[0] != "Yield"]
@@ -732,7 +751,7 @@ STORY = [
          "A research screen, not investment advice. 6 of the top 20 have a 3-bed rent that fails sample checks."),
         ("04_weight_sensitivity", "The ranking holds under different weights",
          "Rank correlation is 0.97 between the Balanced, Income-focused and Cautious weightings; 13 areas are top 20 under all three.",
-         "Scores are relative to the 452 ranked areas, not absolute quality."),
+         "Scores are relative to the 450 ranked areas, not absolute quality."),
         ("04_score_map", "Screen scores on the map",
          "Scores are highest in the south and lowest in affluent established suburbs (median score 35).",
          "Read the score as past performance: 15 of the top 20 saw rent fall over the last two years."),
@@ -837,7 +856,7 @@ def view_story():
 def positioning(r):
     s = [f"{r.name} is {'an' if str(r.get('area_type', ''))[:1] in 'AEIOU' else 'a'} {str(r.get('area_type') or CN).lower()} area "
          f"with {r['population_2023']:,.0f} residents (2023 Census)."]
-    if pd.notna(r["median_rent_weekly"]):
+    if pd.notna(r["median_rent_weekly"]) and not rent_fails(r):
         s.append(f"New-tenancy rent of {money(r['median_rent_weekly'])} a week is higher than {pct_rank('median_rent_weekly', r['median_rent_weekly'])}% of analysis-ready areas")
         if pd.notna(r["median_cv_2024"]):
             s[-1] += f", and the {CVY} council valuation of {money(r['median_cv_2024'])} is higher than {pct_rank('median_cv_2024', r['median_cv_2024'])}%"
@@ -928,8 +947,8 @@ def report_sections(r):
             ("Rent growth, 10 years", num(r["rent_cagr_10y_pct"], suffix="% a year")),
             ("Rent trend, last 2 years", num(r["cooling_pa"], "{:+.1f}", "% a year") + (f" ({JUMPY_NOTE})" if r["sa2_code"] in JUMPY else "")),
             (f"Rent scenario ({FC_LABEL.lower()})",
-             f"{money(r.get('forecast_rent_y1'))} for {r.get('year1_period') or '-'}, past-error range "
-             f"{money(r.get('y1_low'))}-{money(r.get('y1_high'))}; unchanged-rent benchmark {money(r.get('rent_now'))}"
+             f"{money(r.get('forecast_rent_y1'))} for {r.get('year1_period') or '-'}, "
+             f"{fc_range(r, 1)}; unchanged-rent benchmark {money(r.get('rent_now'))}"
              if pd.notna(r.get("forecast_rent_y1")) else "-"),
             *[(f"Gross yield ({CVY} CV proxy)", num(r["gross_yield_pct"], "{:.2f}", "%")),
               (f"Capital value {CVY}", money(r["median_cv_2024"]) + " (council valuation, not a sale price)")] * HAS_CV,
@@ -1122,10 +1141,8 @@ def view_explore():
             ("Rent trend 2y", num(r["cooling_pa"], "{:+.1f}", "%/yr"),
              "Check: few rentals, too few published quarters or prices jump around" if r["sa2_code"] in JUMPY else "Last 2 years, annualised; noisy", BLUE),
             ("Rent change 5y", num(r["rent_change_5y_pct"], "{:+.1f}", "%"), "Total change", BLUE),
-            ("Scenario, year 1", money(r.get("forecast_rent_y1")), f"Experimental. {r.get('year1_period') or ''}; past-error range "
-             f"{money(r.get('y1_low'))}–{money(r.get('y1_high'))}; unchanged {money(r.get('rent_now'))}", AMBER),
-            ("Scenario, year 2", money(r.get("forecast_rent_y2")), f"Experimental. {r.get('year2_period') or ''}; past-error range "
-             f"{money(r.get('y2_low'))}–{money(r.get('y2_high'))}; unchanged {money(r.get('rent_now'))}", AMBER),
+            ("Scenario, year 1", money(r.get("forecast_rent_y1")), fc_caption(r, 1), AMBER),
+            ("Scenario, year 2", money(r.get("forecast_rent_y2")), fc_caption(r, 2), AMBER),
         ])
         ts = D["rent_ts"][D["rent_ts"]["sa2_code"] == r["sa2_code"]].sort_values("quarter")
         if ts.empty:
@@ -1299,8 +1316,10 @@ def view_compare():
             ("3-bed house rent", lambda r: "— insufficient data" if on(r, "flag_verify_3bed_house") else money(r["rent_3bed_house"])),
             (f"Gross yield ({CVY} CV proxy)", lambda r: num(r["gross_yield_pct"], "{:.2f}", "%")),
             ("Rent growth 10y", lambda r: num(r["rent_cagr_10y_pct"], suffix="%/yr")), ("Rent trend 2y", lambda r: num(r["cooling_pa"], "{:+.1f}", "%/yr")),
-            ("Experimental scenario, next year", lambda r: money(r.get("forecast_rent_y1")) + (f" ({r['year1_period']})" if pd.notna(r.get("forecast_rent_y1")) else "")),
-            ("Unchanged-rent benchmark", lambda r: money(r.get("rent_now"))),
+            (f"{FC_KIND} scenario", lambda r: money(r.get("forecast_rent_y1"))),
+            ("Scenario period", lambda r: r["year1_period"] if pd.notna(r.get("forecast_rent_y1")) else "—"),
+            ("Past-error range, next year", lambda r: f"{money(r['y1_low'])}–{money(r['y1_high'])}" if pd.notna(r.get("forecast_rent_y1")) else "—"),
+            ("Unchanged-rent benchmark", lambda r: money(r["rent_now"]) if pd.notna(r.get("forecast_rent_y1")) else "—"),
             ("Crime /1,000 residents", lambda r: num(r["crime_per_1000_residents"], "{:.0f}")), ("Crime rating", lambda r: r["crime_rating"]),
             (f"Screen rank (of {len(RANKED)})", lambda r: num(r.get("rank_Balanced"), "{:.0f}")), ("Residents 2023", lambda r: f"{r['population_2023']:,.0f}"),
             ("Median household income", lambda r: money(r["median_household_income"])), ("Owner-occupied", lambda r: num(r["pct_owner_occupied"], suffix="%")),
@@ -1310,7 +1329,12 @@ def view_compare():
         spec += [("Mosques mapped inside", lambda r: mosque_inside(r["mosques_in_area"])),
                  ("Nearest mapped mosque", lambda r: f"{r['nearest_mosque']}, {num(r['km_to_nearest_mosque'], suffix=' km')}")]
     spec = [x for x in spec if HAS_CV or not CV_LABEL.search(x[0])]
+    if FC_WEAK and rows["forecast_rent_y1"].notna().any():
+        st.warning(f"Rent scenario: weak coverage in past tests. {CN}'s past-error ranges held {FC_COVERAGE.cover_y1_pct:.0f}% of outcomes at "
+                   "one year (they are built to hold 80%). Do not treat the range below as a guide.")
     dataframe(pd.DataFrame({n: [f(rows.loc[n]) for _, f in spec] for n in compare}, index=[k for k, _ in spec]), use_container_width=True)
+    if rows["forecast_rent_y1"].notna().any():
+        caveat(FC_NOTE)
     for n in compare:
         for _, t in warnings(rows.loc[n]):
             caveat(f"{n}: {t}")
@@ -1538,7 +1562,7 @@ def view_map():
         rank = int(((vals < v) if low_first else (vals > v)).sum() + 1) if pd.notna(v) and R["sa2_code"] in set(pool_all["sa2_code"]) else None
         dollars = fmt.startswith(":$")
         card(f'<div class="kicker">Selected suburb</div><h4 style="margin-top:6px">{esc(suburb)}</h4>'
-             f'<p style="font-size:1.5rem;font-weight:700;margin:4px 0">{esc(money(v) if dollars else num(v, "{:,.1f}"))}</p>'
+             f'<p style="font-size:1.5rem;font-weight:700;margin:4px 0">{esc(rent_text(R) if key == "median_rent_weekly" else money(v) if dollars else num(v, "{:,.1f}"))}</p>'
              f'<p>{esc(label)}</p><p>{esc(f"Rank {rank} of {len(vals)} ({order.lower()} = 1)" if rank else "Not ranked on this map: " + ("wider-area estimate (no SA2 of its own)" if R.get("coverage") == "borrowed" else "rent fails the sample checks" if key in RENT_KEYS and rent_fails(R) else "no value or not analysis-ready"))}</p>')
         # Zero is a value; the list and the selected area use the same ranked population.
         top = (pool_all.nsmallest if low_first else pool_all.nlargest)(10, key)[["sa2_name", key]].rename(columns={"sa2_name": "Area", key: "Value"})
@@ -1697,8 +1721,8 @@ def view_data():
     out = S[list(keep)].assign(median_rent_weekly=S["median_rent_weekly"].mask(S["flag_rent_fails"] == True))  # noqa: E712 (as the caveat says)
     out = out.rename(columns=keep).round({"Rent $/wk (all homes)": 0, "3-bed house rent $/wk": 0, f"Median CV {CVY}": 0,
                                                     "Gross yield %": 2, "Crime per 1,000": 1})
-    if HAS_CV:  # as on screen, not 925000 (re-check 12 Dec 2026); spreadsheets still read "$925,000" as a number
-        out[f"Median CV {CVY}"] = out[f"Median CV {CVY}"].map(lambda v: f"${v:,.0f}" if pd.notna(v) else "")
+    if HAS_CV:  # whole dollars as a plain number: 925000
+        out[f"Median CV {CVY}"] = out[f"Median CV {CVY}"].astype("Int64")
     st.download_button(f"Download the {UNIT} table (CSV)", out.to_csv(index=False).encode("utf-8"),
                        f"{city.CITY}_{UNIT.lower()}_table.csv", "text/csv")
     caveat(f"One row per {UNIT}, rounded as shown on the dashboard. Rents that fail the sample checks are blank. Rent period {RENT_PERIOD}.")
@@ -1872,8 +1896,8 @@ def view_rent():
     else:
         st.info("No published rent by home size for this area.")
     if pd.notna(r.get("forecast_rent_y1")):
-        fact("grey", f"Experimental scenario for next year: about {money(r['forecast_rent_y1'])} a week "
-                     f"(past-error range {money(r['y1_low'])}–{money(r['y1_high'])}); unchanged rent would be {money(r['rent_now'])}",
+        fact("grey", f"{FC_KIND} scenario for next year: about {money(r['forecast_rent_y1'])} a week "
+                     f"({fc_range(r, 1)}); unchanged rent would be {money(r['rent_now'])}",
              f"For {r['year1_period']}, all home types. " + FC_NOTE)
     caveat(f"Rents are new-tenancy bonds (MBIE), average of published quarters in the last 12 months ({RENT_PERIOD}). Sample checks = 30+ new rentals, at least 3 published quarters and a "
            "steady price; passing them does not make a figure precise. A withheld figure failed them: under 30 new rentals, too few published quarters, prices jump around, "
@@ -1909,7 +1933,7 @@ def view_simple():
     if pd.isna(rent):
         fact("grey", "Rent: no figure", "Too few homes are rented here to give a typical rent.")
     elif rent_fails(r):  # no colour and no comparison on a figure that fails the checks
-        fact("grey", f"Rent: about {money(rent)} a week (fails sample checks)",
+        fact("grey", "Rent: insufficient data (fails sample checks)",
              f"{rent_check(r)}. Too few new rentals, or prices jump between quarters, to compare with the rest of {CN}; check listings.")
     else:
         p = pct_rank("median_rent_weekly", rent)

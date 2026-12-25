@@ -278,13 +278,13 @@ The dashboard and the AI agent should use these exact definitions and figures. C
   (section 6); the cheapest `ok` 3-bed house estimates start at about $608 (Pukekohe).
 
 ### File 4: investment screen
-- **Who is ranked: 452 of 530.** Complete cases only: the 34 missing an input are listed with `missing_inputs` (29 lack only
-  rent volatility, 3 only 10-year rent growth, 1 both, 1 population change). **New developments** (`is_new_development`:
+- **Who is ranked: 450 of 530.** Complete cases only: the 37 missing an input are listed with `missing_inputs` (16 lack only
+  rent volatility, 6 only 10-year rent growth, 14 both, 1 population change). **New developments** (`is_new_development`:
   population more than doubled 2018–23 **and** rent borrowed from a 2018 source SA2 shared with other SA2s) are also listed,
   not ranked: 15 complete ones; their 10-year growth and volatility describe the source area's older housing. Every unranked
   row has `not_ranked_reason`. **Failing rents** (`flag_rent_fails`, the dashboard's `search.rent_sample_fails` on the
-  all-homes rent: under 30 new bonds, unsteady price or under 3 published quarters) are listed, not ranked: 29 complete ones
-  (since 19 Dec 2026; none was in the top 20, so the top 20 is unchanged). Their gross yield is withheld on the dashboard and
+  all-homes rent: under 30 new bonds, unsteady price or under 3 published quarters) are listed, not ranked: 28 complete ones
+  (since 19 Dec 2026; ranking them too would change 1 of the top 20). Their gross yield is withheld on the dashboard and
   File 8 publishes no scenario for them (102 SA2 and 82 suburb rows across the four cities). An SA2 that doubled with its own rent series stays ranked with `flag_rapid_growth` (Long Bay).
 - `lodged_3bed_house_4q` and `flag_verify_3bed_house` (File 2) are carried next to `rent_3bed_house`: 6 of the top 20 are
   marked verify (21–27 new lodgements a year).
@@ -293,8 +293,8 @@ The dashboard and the AI agent should use these exact definitions and figures. C
 - **Shared bonds** (`bonds_per_sa2`): a source SA2's active bonds split by each SA2's rented households, households × (1 −
   owner-occupied share), stored as `bond_share`. File 4 leaves suppressed tenure blank. In the suburb calculations (`build_suburbs.py`: rent-area shares and census-rent weights) suppressed tenure takes the city's household-weighted owner share (one row per SA2), not 0, which treated those homes as all rented. Against the previous even split: top 20 differs by 1 (Papakura Eastburn in,
   Wellsford out), Spearman 0.999. Rented households include social housing, which private bonds don't cover.
-- Missing-data rule against the old skip-missing average, over the same 452: top 20 shares 20, Spearman **1.0000**, median
-  shift 0 places, maximum 5 (18 of 20 before failing rents were set aside).
+- Missing-data rule against the old skip-missing average, over the same 450: top 20 shares 20, Spearman **1.0000**, median
+  shift 0 places, maximum 4 (18 of 20 before failing rents were set aside).
 - **Recent rent** (`rent_change_2y_pa`, File 5's annualised change over the last 2 years) is shown, not scored. Top 20:
   median −1.4% a year, 15 of 20 falling; other ranked SA2s −0.7%, 59% falling; 2 of the top 20 are among the 100 fastest-falling.
 - Labels: **gross yield (2024 CV proxy)**: new-tenancy rent ÷ 2024 council capital value, which lags sale prices.

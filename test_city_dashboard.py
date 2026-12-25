@@ -10,6 +10,7 @@ from streamlit.testing.v1 import AppTest
 
 import city
 import search
+from chat import fact_sheet
 from sales_data import council_sales
 from search import load_data, with_home_rent
 
@@ -164,6 +165,66 @@ class CityDashboardTests(unittest.TestCase):
         for c in ("christchurch", "wellington"):
             cols = pd.read_csv(city.SHARED / "cities" / c / "clean" / "suburb_profiles.csv", nrows=1).columns
             self.assertFalse({"km_to_al_madinah_coed", "km_to_zayed_college_girls"} & set(cols), c)
+
+    def test_compare_shows_forecast_range_and_withholds_it_on_failing_rents(self):
+        for name in city.CITIES:
+            clean = city.ROOT / "data" / "clean" if name == "auckland" else city.SHARED / "cities" / name / "clean"
+            cover = pd.read_csv(clean / "rent_forecast_coverage.csv").iloc[0]
+            weak = name in ("wellington", "hamilton")  # their ranges held 42% and 40%
+            kind = "Experimental (weak)" if weak else "Experimental"
+            for level, file, col in (("suburb", "suburb_rent_forecast.csv", "suburb_name"), ("sa2", "rent_forecast_by_sa2.csv", "sa2_name")):
+                with self.subTest(city=name, level=level):
+                    at = app("Compare suburbs", name, level)
+                    pick = next(m for m in at.multiselect if m.label == "Compare suburbs")
+                    f = pd.read_csv(clean / file)
+                    f = f[f[col].isin(pick.options)].set_index(col)
+                    good = f[f.forecast_rent_y1.notna()].iloc[0]
+                    bad = f[f.forecast_rent_y1.isna() & f.rent_now.notna()].index[:1].tolist()
+                    pick.set_value([good.name, *bad]).run()
+                    self.assertFalse(at.exception)
+                    table = next(d.value for d in at.dataframe if "Past-error range, next year" in d.value.index)
+                    rows = table.loc[[f"{kind} scenario", "Scenario period", "Past-error range, next year", "Unchanged-rent benchmark"]]
+                    self.assertEqual(rows[good.name].tolist(), [f"${good.forecast_rent_y1:,.0f}", good.year1_period,
+                                                               f"${good.y1_low:,.0f}–${good.y1_high:,.0f}", f"${good.rent_now:,.0f}"])
+                    for n in bad:
+                        self.assertEqual(rows[n].tolist(), ["—"] * 4)
+                    self.assertIn(f"held {cover.cover_pct:.0f}% of 2024–26 outcomes ({cover.cover_y1_pct:.0f}% at one year", copy(at))
+                    self.assertEqual(any("weak coverage in past tests" in w.value for w in at.warning), weak)
+                    for view in ("Explore suburb", f"Rent in {city.CITIES[name]['name']}"):
+                        at = AppTest.from_file("app.py", default_timeout=35)
+                        for k, v in {"view": view, "city": name, "level": level, "suburb": good.name}.items():
+                            at.session_state[k] = v
+                        at.run()
+                        self.assertFalse(at.exception)
+                        self.assertTrue(f"{kind}. " in copy(at) or f"{kind} scenario for next year" in copy(at), view)
+                        self.assertEqual("(weak coverage in past tests: held" in copy(at), weak)
+
+    def test_failing_all_home_rent_is_never_printed(self):
+        """Every page that names one area, both levels: the withheld all-homes rent appears nowhere, its reason does."""
+        for name, level in (("auckland", "suburb"), ("wellington", "sa2")):
+            city.use(name)
+            data = load_data(level)
+            s = data["sa2"]
+            r = s[s.flag_rent_fails & s.analysis_ready].iloc[0]
+            rent = f"${r.median_rent_weekly:,.0f}"
+            self.assertNotIn(rent, "\n".join(x for x in fact_sheet(data, s[s.sa2_code == r.sa2_code]).splitlines() if "Typical rent" in x))
+            city.use("auckland")
+            for view in ("Explore suburb", "Suburb in plain English", "Map lab", "Compare suburbs"):
+                with self.subTest(city=name, view=view):
+                    at = AppTest.from_file("app.py", default_timeout=35)
+                    for k, v in {"view": view, "city": name, "level": level, "suburb": r.sa2_name}.items():
+                        at.session_state[k] = v
+                    at.run()
+                    if view == "Map lab":
+                        next(x for x in at.selectbox if x.label == "Metric").set_value("median_rent_weekly").run()
+                    if view == "Compare suburbs":
+                        next(m for m in at.multiselect if m.label == view).set_value([r.sa2_name]).run()
+                    self.assertFalse(at.exception)
+                    shown = copy(at) + " ".join(w.value for w in at.warning)
+                    if view == "Compare suburbs":
+                        shown += " ".join(d.value.astype(str).to_string() for d in at.dataframe)
+                    self.assertNotIn(rent + " ", shown.replace("<", " ").replace(":", " "))
+                    self.assertIn("insufficient data (fails sample checks)", shown)
 
     def test_sales_reader_does_not_treat_spar_as_fisher(self):
         raw = pd.DataFrame({

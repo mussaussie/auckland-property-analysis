@@ -350,7 +350,7 @@ def fact_sheet(data, rows):
         lines.append(f"\n## {r['sa2_name']}")
         for label, col, fmt, cmp in FACTS:
             v = r.get(col)
-            if pd.isna(v):
+            if pd.isna(v) or (col == "median_rent_weekly" and r["flag_rent_fails"]):  # the sample-check line below says it is withheld
                 continue
             a = f" (median of {city.NAME} {unit(data)}s: {fmt.format(akl[col].median())})" if cmp else ""
             lines.append(f"- {label.format(period=period, cv_year=city.CFG['cv_year'], crime_period=city.CFG['crime_period'], stops=city.CFG['stops'])}: {fmt.format(v)}{a}")
