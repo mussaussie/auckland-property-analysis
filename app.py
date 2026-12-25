@@ -379,7 +379,7 @@ def warnings(r):
 
 def show_warnings(r):
     for level, text in warnings(r):
-        getattr(st, level)(text)
+        getattr(st, level)(text.replace("$", r"\$"))  # two dollar figures in one line would render as a LaTeX formula
 
 
 def badges(r):
@@ -1107,8 +1107,9 @@ def view_explore():
          + badge_html(badges(r)) + f'<p style="margin-top:8px">{esc(positioning(r))}</p>'
          )
     show_warnings(r)
+    tile_rent = "—" if rent_fails(r) else money(r["median_rent_weekly"])  # the caption gives the reason; rent_text is too long for a tile
     kpis([
-        ("Weekly rent", rent_text(r), rent_check(r) or "New tenancies, last 4 quarters", AMBER),
+        ("Weekly rent", tile_rent, rent_check(r) or "New tenancies, last 4 quarters", AMBER),
         (f"Capital value {CVY}", money(r["median_cv_2024"]), "Council valuation, not a sale price", AMBER),
         ("Gross yield (rent ÷ CV)", num(r["gross_yield_pct"], "{:.2f}", "%"), f"{CVY} CV proxy, before costs", BLUE),
         ("Rent growth 10y", num(r["rent_cagr_10y_pct"], suffix="%/yr"), "Past performance", GREEN),
@@ -1192,7 +1193,7 @@ def view_explore():
         gap = f"{r['rent_premium_pct']:+.1f}%" if on(r, "in_premium_analysis") else "—"
         kpis([
             ("Baseline rent (census)", money(r["census_median_rent_weekly"]), "All renting households, March 2023", AMBER),
-            ("Bond rent now", rent_text(r), "New tenancies, last 4 quarters", AMBER),
+            ("Bond rent now", tile_rent, "Withheld: fails sample checks" if rent_fails(r) else "New tenancies, last 4 quarters", AMBER),
             ("Gross yield (rent ÷ CV)", num(r["gross_yield_pct"], "{:.2f}", "%"), f"{CVY} CV proxy, before costs", BLUE),
             ("New-tenancy gap 2023", gap, "Bond rent vs census rent; two populations, not a tenant discount", BLUE),
             ("Rent volatility", num(r.get("rent_volatility"), suffix=" pts"), "Std dev of yearly change; high often means a thin market", RED),
